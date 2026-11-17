@@ -42,4 +42,38 @@ describe("describeError", () => {
 			"at Object.<anonymous> (index.js:12:3)",
 		]);
 	});
+
+	// Regression: an install directory with a space (or any character a file URL percent-encodes) used to drop every
+	// frame. These are the shapes V8 prints for ESM and CommonJS modules under such a directory.
+	it("keeps frames from absolute paths that contain spaces or percent-encoding", () => {
+		const error = new Error("x");
+		error.stack = [
+			"Error: x",
+			"    at inner (file:///Users/me/My%20Projects/app/dist/index.mjs:1:27)",
+			"    at file:///srv/r%C3%A9sum%C3%A9/index.mjs:4:2",
+			"    at Object.<anonymous> (/Users/me/My Projects/app/index.cjs:2:13)",
+			"    at /Users/me/My Projects/app/index.cjs:3:4",
+			"    at main (C:\\Program Files\\app\\index.js:5:6)",
+		].join("\n");
+		expect((describeError(error) as { stack?: string[] }).stack).toEqual([
+			"at inner (file:///Users/me/My%20Projects/app/dist/index.mjs:1:27)",
+			"at file:///srv/r%C3%A9sum%C3%A9/index.mjs:4:2",
+			"at Object.<anonymous> (/Users/me/My Projects/app/index.cjs:2:13)",
+			"at /Users/me/My Projects/app/index.cjs:3:4",
+			"at main (C:\\Program Files\\app\\index.js:5:6)",
+		]);
+	});
+
+	it("still rejects message-like lines with spaces that are not absolute paths", () => {
+		const error = new Error("x");
+		error.stack = [
+			"Error: x",
+			`    at ${secret} and more:1:2`,
+			`    at private value (shared with ${secret}:3:4)`,
+			"    at handler (/app/index.js:1:1)",
+		].join("\n");
+		const described = describeError(error);
+		expect((described as { stack?: string[] }).stack).toEqual(["at handler (/app/index.js:1:1)"]);
+		expect(JSON.stringify(described)).not.toContain(secret);
+	});
 });

@@ -13,9 +13,13 @@ export function platformRequestId(headers: Headers | undefined) {
 }
 
 // "at fn (location)" or "at location", where the location ends in ":line:column" or is "index N" (Promise.all).
-// A line of a message that merely starts with "at " does not pass.
-const STACK_FRAME =
-	/^at (?:(?:async |new )?[\w.$<>[\] ]+ \((?:[\w./\\:<>@+~-]+:\d+:\d+|index \d+)\)|(?:[\w./\\:<>@+~-]+:\d+:\d+))$/;
+// A line of a message that merely starts with "at " does not pass. Locations may be percent-encoded (ESM prints
+// `file:///srv/my%20app/…`), and an absolute path (`/…`, `file://…`, `C:\…`) may contain spaces, as an install directory
+// can; a relative location with spaces is still rejected, so message text like "at some value:1:2" stays out.
+const LOCATION = String.raw`(?:(?:file:\/\/|\/|[A-Za-z]:[\\/])[\w./\\:<>@+~% -]*?|[\w./\\:<>@+~%-]+):\d+:\d+`;
+const STACK_FRAME = new RegExp(
+	String.raw`^at (?:(?:async |new )?[\w.$<>[\] ]+ \((?:${LOCATION}|index \d+)\)|${LOCATION})$`,
+);
 
 // V8 starts a stack with "<name>: <message>"; the message can hold SQL parameters or submitted text. Frames only.
 function stackFrames(error: Error) {
