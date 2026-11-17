@@ -2,6 +2,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { expect, it } from "vite-plus/test";
 
 it("keeps smoke dispatches out of release publishing and production deployment", () => {
@@ -218,7 +219,7 @@ esac
 `,
 			{ mode: 0o755 },
 		);
-		const result = spawnSync("bash", [new URL("./docker/promote.sh", import.meta.url).pathname], {
+		const result = spawnSync("bash", [fileURLToPath(new URL("./docker/promote.sh", import.meta.url))], {
 			encoding: "utf8",
 			env: {
 				...process.env,
