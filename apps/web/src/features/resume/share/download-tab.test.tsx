@@ -21,7 +21,7 @@ vi.mock("@/features/resume/export/use-resume-export", () => ({
 	sanitizeFileName: (value: string) => value,
 }));
 
-it("offers peer feedback only after a successful export and clears it for a new format or failure", async () => {
+it("confirms a successful export, without external links, and clears it for a new format or failure", async () => {
 	i18n.load("en", {});
 	i18n.activate("en");
 	const file = new Blob(["fictional resume"]);
@@ -32,28 +32,25 @@ it("offers peer feedback only after a successful export and clears it for a new 
 			<DownloadTab onReview={() => undefined} />
 		</I18nProvider>,
 	);
-	const invite = () => screen.queryByRole("link", { name: "Get resume feedback on Discord" });
-	expect(invite()).toBeNull();
-	expect(screen.queryByRole("link", { name: "Donate" })).toBeNull();
+	const done = () => screen.queryByText("Downloaded. Good luck out there.");
+	// No upstream community or donation links (see UPSTREAM.md).
+	const external = () => [...document.querySelectorAll("a[href^='http']")];
+	expect(done()).toBeNull();
 	fireEvent.click(screen.getByRole("button", { name: "Download PDF" }));
-	expect(invite()).toBeNull();
-	expect(screen.queryByRole("link", { name: "Donate" })).toBeNull();
+	expect(done()).toBeNull();
 	finish(file);
-	const link = await screen.findByRole("link", { name: "Get resume feedback on Discord" });
-	expect(link.getAttribute("href")).toBe("https://discord.gg/9kAqrGcwn5");
+	expect(await screen.findByText("Downloaded. Good luck out there.")).toBeTruthy();
+	expect(external()).toEqual([]);
 	expect(mocks.download).toHaveBeenCalledWith(file, "resume.pdf");
-	expect(screen.getByRole("link", { name: "Donate" })).toBeTruthy();
 
 	fireEvent.click(screen.getByRole("radio", { name: /Word/ }));
-	expect(invite()).toBeNull();
-	expect(screen.queryByRole("link", { name: "Donate" })).toBeNull();
+	expect(done()).toBeNull();
 	mocks.generate.mockRejectedValueOnce(new Error("Export unavailable"));
 	fireEvent.click(screen.getByRole("button", { name: "Download Word" }));
 	await screen.findByRole("alert");
-	expect(invite()).toBeNull();
-	expect(screen.queryByRole("link", { name: "Donate" })).toBeNull();
+	expect(done()).toBeNull();
 	expect(mocks.download).toHaveBeenCalledTimes(1);
 	mocks.generate.mockResolvedValueOnce(file);
 	fireEvent.click(screen.getByRole("button", { name: "Download PDF instead" }));
-	expect(await screen.findByRole("link", { name: "Get resume feedback on Discord" })).toBeTruthy();
+	expect(await screen.findByText("Downloaded. Good luck out there.")).toBeTruthy();
 });

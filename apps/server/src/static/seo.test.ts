@@ -13,13 +13,15 @@ vi.mock("@reactive-resume/api/features/resume/web-page", () => ({
 
 const { handleLlms, handlePagesSitemap, handleResumesSitemap } = await import("./seo");
 
-it("keeps search documentation in llms.txt with instance-local product and API links", async () => {
+it("keeps llms.txt to instance-local product and API links, without upstream search or docs", async () => {
 	mocks.env.APP_URL = "https://resume.example.test/";
 	try {
 		const response = handleLlms();
 		const text = await response.text();
 		expect(response.headers.get("Content-Type")).toBe("text/plain; charset=UTF-8");
-		expect(text).toContain("## Search\n\nThis site has a search endpoint: https://context7.com/api/v2/ask?");
+		expect(text).not.toContain("## Search");
+		expect(text).not.toContain("context7");
+		expect(text).not.toContain("docs.rxresu.me");
 		expect(text).toContain("[Homepage](https://resume.example.test/)");
 		expect(text).toContain("[Get started](https://resume.example.test/dashboard)");
 		expect(text).toContain("[OpenAPI specification](https://resume.example.test/openapi.json)");

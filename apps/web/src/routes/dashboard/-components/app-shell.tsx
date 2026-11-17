@@ -14,6 +14,7 @@ import { Icon } from "@reactive-resume/ui/components/icon";
 import { ariaShortcut, formatShortcut, Kbd } from "@reactive-resume/ui/components/kbd";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@reactive-resume/ui/components/tooltip";
 import { useBreakpoint } from "@reactive-resume/ui/hooks/use-breakpoint";
+import { APP_NAME } from "@reactive-resume/utils/brand";
 import { getInitials } from "@reactive-resume/utils/string";
 import { cn } from "@reactive-resume/utils/style";
 import { MobileTabIndicator } from "@/components/layout/mobile-tab-indicator";
@@ -265,7 +266,7 @@ function Sidebar() {
 		>
 			<Link to="/" className="mb-2 flex h-9 items-center gap-2.5 px-2 text-[15px] leading-5 font-semibold">
 				<BrandIcon variant="icon" alt="" className="size-6 shrink-0" />
-				Reactive Resume
+				{APP_NAME}
 			</Link>
 
 			<button
@@ -390,7 +391,7 @@ function Rail() {
 			aria-label={t`Main`}
 			className="sticky top-0 flex h-svh flex-col items-center gap-1 border-e border-line bg-bg pt-4 pb-3 [view-transition-name:app-nav]"
 		>
-			<Link to="/" aria-label="Reactive Resume" className="mb-2 grid size-9 place-items-center rounded-md">
+			<Link to="/" aria-label={APP_NAME} className="mb-2 grid size-9 place-items-center rounded-md">
 				<BrandIcon variant="icon" alt="" className="size-6" />
 			</Link>
 			<RailTip label={t`Search or jump to…`} icon="magnifying-glass">

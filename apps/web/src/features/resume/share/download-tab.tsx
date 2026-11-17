@@ -13,6 +13,7 @@ import { Checkbox } from "@reactive-resume/ui/components/checkbox";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { Spinner } from "@reactive-resume/ui/components/spinner";
 import { toast } from "@reactive-resume/ui/components/toast";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
 import { downloadWithAnchor } from "@reactive-resume/utils/file";
 import { cn } from "@reactive-resume/utils/style";
 import { applicationsListQueryOptions } from "@/features/applications/queries";
@@ -73,7 +74,7 @@ export const getExportFormats = (): DownloadFormat[] => [
 		label: "JSON",
 		extension: ".json",
 		icon: "brackets-curly",
-		description: t`A complete backup. Imports back into Reactive Resume.`,
+		description: t`A complete backup. Imports back into ${appName}.`,
 	},
 ];
 
@@ -218,17 +219,9 @@ export function DownloadActions({ state, label, onDownload, onDownloadPdf }: Dow
 
 			{state === "done" && (
 				<p className={cn(ENTER_CLASS, "flex items-start gap-2 text-[13px] leading-[19px] text-ink-2")}>
-					<Icon name="hand-heart" size={18} className="shrink-0 text-ink-3" />
+					<Icon name="check-circle" size={18} className="shrink-0 text-ink-3" />
 					<span>
-						<Trans>Good luck out there. Reactive Resume stays free because people chip in.</Trans>{" "}
-						<a
-							href="https://opencollective.com/reactive-resume/donate"
-							target="_blank"
-							rel="noopener noreferrer"
-							className="font-medium text-accent-text underline underline-offset-2 hover:text-accent-hover"
-						>
-							<Trans>Donate</Trans>
-						</a>
+						<Trans>Downloaded. Good luck out there.</Trans>
 					</span>
 				</p>
 			)}
@@ -344,22 +337,6 @@ export function DownloadTab({ onReview }: DownloadTabProps) {
 				onDownload={() => void download(format)}
 				onDownloadPdf={format === "pdf" ? undefined : () => void download("pdf")}
 			/>
-			{state === "done" && (
-				<div className="grid gap-1.5 rounded-lg border border-line p-3 text-[13px] leading-[19px]">
-					<a
-						href="https://discord.gg/9kAqrGcwn5"
-						target="_blank"
-						rel="noopener noreferrer"
-						className="flex items-center gap-2 font-medium text-accent-text underline underline-offset-2 hover:text-accent-hover"
-					>
-						<Icon name="chat-text" size={18} />
-						<Trans>Get resume feedback on Discord</Trans>
-					</a>
-					<p className="text-ink-2">
-						<Trans>Ask the community. Remove personal details before posting.</Trans>
-					</p>
-				</div>
-			)}
 		</div>
 	);
 }

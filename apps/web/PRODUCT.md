@@ -1,4 +1,4 @@
-# Reactive Resume: Web Product
+# lol: Web Product
 
 <!-- impeccable:product-schema 1 -->
 
@@ -16,7 +16,7 @@ Help people turn their experience into professional application documents and ma
 
 ## Positioning
 
-Reactive Resume is a free, open-source resume builder with privacy and data ownership as durable commitments. Users can run the application on their own infrastructure. Document editing, reviewable AI assistance, and application tracking belong to the same workflow.
+lol is a commercial career workspace built on a fork of Reactive Resume (see `../../UPSTREAM.md`), with privacy, truthfulness and user control of AI changes as durable commitments. Document editing, reviewable AI assistance, and application tracking belong to the same workflow. Product requirements live in `../../docs/`.
 
 ## Operating Context
 
@@ -29,14 +29,14 @@ Reactive Resume is a free, open-source resume builder with privacy and data owne
 
 - Resume creation, importing, template customization, PDF/JSON/DOCX export, and public sharing.
 - Cover-letter editing and application tracking.
-- Preserve free and open-source access, privacy, and user control of their data.
+- Preserve privacy and user control of their data. Never invent qualifications or promise hiring outcomes.
 - Preserve multilingual and right-to-left support throughout workflows and accessible labels.
 - The web app is a client-rendered React SPA. Public marketing pages are prerendered at build time.
 - Feature UI belongs in `src/features` and routes in `src/routes`; shared UI primitives belong in `../../packages/ui`.
 
 ## Brand Commitments
 
-Keep the Reactive Resume name and existing brand assets. The incumbent visual system is documented in the inherited `../../DESIGN.md`; product setup does not replace that system. Resume templates retain their own identities independently of app styling.
+The product name is a single constant (`APP_NAME` in `../../packages/utils/src/brand.ts`); interface strings take it as an `{appName}` placeholder. Brand assets in `public/` are placeholders drawn from `BRAND_MARK_PATH` until a designed identity exists. The visual system is documented in `DESIGN.md`. Resume templates retain their own identities independently of app styling.
 
 ## Evidence on Hand
 

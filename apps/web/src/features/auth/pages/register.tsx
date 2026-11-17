@@ -140,8 +140,8 @@ export function RegisterPage({ disableEmailAuth, isGuest = false }: Props) {
 				{isGuest ? (
 					<Trans>Create an account and what you made as a guest moves into it.</Trans>
 				) : (
-					<Trans comment="Reassurance under the registration title, repeating the homepage's promise">
-						Free, with no ads and no paywall.
+					<Trans comment="Subtitle under the registration title">
+						Resumes, cover letters and job applications in one place.
 					</Trans>
 				)}
 			</ConnectingClient>

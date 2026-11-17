@@ -13,6 +13,7 @@ import { careerProfileDataSchema } from "@reactive-resume/schema/career";
 import { resumeDataSchema } from "@reactive-resume/schema/resume/data";
 import { createResumeDataJsonSchema } from "@reactive-resume/schema/resume/json-schema";
 import { writableResumeDataSchema } from "@reactive-resume/schema/resume/write";
+import { APP_ID, APP_NAME } from "@reactive-resume/utils/brand";
 import { searchRegionsSchema } from "@reactive-resume/utils/region";
 
 export const openAPIRouter = {
@@ -80,7 +81,7 @@ const healthDependencySchema = {
 const healthResponseSchema = {
 	type: "object",
 	properties: {
-		service: { type: "string", enum: ["reactive-resume"] },
+		service: { type: "string", enum: [APP_ID] },
 		version: { type: "string", description: "The running application's build version." },
 		revision: {
 			anyOf: [{ type: "string", pattern: "^[a-f0-9]{40}$" }, { enum: [null] }],
@@ -126,12 +127,9 @@ function legacyOperationIds() {
 export async function generateOpenApiSpec({ appUrl, version }: GenerateOpenApiSpecOptions) {
 	const spec = await openAPIGenerator.generate(openAPIRouter, {
 		info: {
-			title: "Reactive Resume",
+			title: APP_NAME,
 			version,
-			description:
-				"Reactive Resume API. Mutations do not support Idempotency-Key. Do not automatically retry POST, PUT, PATCH or DELETE requests after a timeout: first read the resource to determine whether the operation succeeded. Existing enum values and response shapes are retained for compatibility.",
-			license: { name: "MIT", url: "https://github.com/reactive-resume/reactive-resume/blob/main/LICENSE" },
-			contact: { name: "Amruth Pillai", email: "amruth@rxresu.me", url: "https://amruthpillai.com" },
+			description: `${APP_NAME} API. Mutations do not support Idempotency-Key. Do not automatically retry POST, PUT, PATCH or DELETE requests after a timeout: first read the resource to determine whether the operation succeeded. Existing enum values and response shapes are retained for compatibility.`,
 		},
 		servers: [{ url: `${appUrl}/api/openapi` }],
 		paths: {
@@ -156,7 +154,6 @@ export async function generateOpenApiSpec({ appUrl, version }: GenerateOpenApiSp
 				},
 			},
 		},
-		externalDocs: { url: "https://docs.rxresu.me", description: "Reactive Resume Documentation" },
 		commonSchemas: {
 			ResumeData: { schema: writableResumeDataSchema, strategy: "input" },
 		},

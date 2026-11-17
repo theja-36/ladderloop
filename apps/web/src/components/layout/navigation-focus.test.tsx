@@ -14,6 +14,7 @@ import {
 import { AlertDialog, AlertDialogContent, AlertDialogTitle } from "@reactive-resume/ui/components/alert-dialog";
 import { Dialog, DialogContent, DialogTitle } from "@reactive-resume/ui/components/dialog";
 import { Toaster } from "@reactive-resume/ui/components/toast";
+import { APP_NAME } from "@reactive-resume/utils/brand";
 import { NavigationFocus } from "./navigation-focus";
 import { getPageTitle } from "@/libs/seo";
 
@@ -102,7 +103,7 @@ it.each([undefined, "low", "high"] as const)(
 		}
 		await act(() => router.navigate({ to: "/two" }));
 		await waitFor(() => expect(screen.getByRole("heading", { name: "Two" })).toHaveFocus());
-		expect(document.title).toBe("Two | Reactive Resume");
+		expect(document.title).toBe(`Two | ${APP_NAME}`);
 		const field = screen.getByRole("textbox", { name: "Search" });
 		field.focus();
 		await act(() => router.navigate({ to: "/two", search: { q: "retained" } }));

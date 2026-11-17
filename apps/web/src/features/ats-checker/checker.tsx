@@ -14,6 +14,7 @@ import { Icon } from "@reactive-resume/ui/components/icon";
 import { Spinner } from "@reactive-resume/ui/components/spinner";
 import { Tabs, TabsContent, TabsCount, TabsList, TabsTrigger } from "@reactive-resume/ui/components/tabs";
 import { Textarea } from "@reactive-resume/ui/components/textarea";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
 import { cn } from "@reactive-resume/utils/style";
 import { PdfDamagedError, PdfPasswordRequiredError, PdfTooLargeError, PdfUnreadableError } from "./extract-client";
 import { getPdfCategoryLabel, getPdfFindingMessage } from "./messages";
@@ -568,11 +569,7 @@ function Result({ result, file, signedIn, importError, onFix, onFile, onReset }:
 					) : (
 						<>
 							<Button size="lg" className="w-full leading-5" onClick={onFix}>
-								{issues.length === 0 ? (
-									<Trans>Edit it in Reactive Resume</Trans>
-								) : (
-									<Trans>Fix these in the editor</Trans>
-								)}
+								{issues.length === 0 ? <Trans>Edit it in {appName}</Trans> : <Trans>Fix these in the editor</Trans>}
 							</Button>
 							<p className="text-center text-xs/4 text-ink-3 max-lg:hidden">
 								<Trans>Brings this file into a free resume and opens Check.</Trans>

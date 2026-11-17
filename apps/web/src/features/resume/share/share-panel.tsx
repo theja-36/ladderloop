@@ -20,6 +20,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@reactive-resume/ui/com
 import { Switch } from "@reactive-resume/ui/components/switch";
 import { Textarea } from "@reactive-resume/ui/components/textarea";
 import { toast } from "@reactive-resume/ui/components/toast";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
 import { downloadWithAnchor } from "@reactive-resume/utils/file";
 import { cn } from "@reactive-resume/utils/style";
 import { AddressField } from "./address-field";
@@ -558,7 +559,7 @@ function CreditRow() {
 					draft.metadata.web = { ...draft.metadata.web, showCredit: checked };
 				})
 			}
-			label={t`Show “Made with Reactive Resume”`}
+			label={t`Show “Made with ${appName}”`}
 		/>
 	);
 }

@@ -1,5 +1,63 @@
 # Progress Log
 
+## 2026-11-17: Rebrand slice closeout (verification)
+
+Full report: `docs/rebrand-closeout.md`.
+- Poppler installed (Homebrew); the 16 PDF `pdftotext` tests now pass.
+- Frame-parser defect fixed (`apps/server/src/http/error-log.ts`): frames from install paths with spaces or `%`-encoding were dropped. Regression tests were shown to fail on the old code at a no-space path.
+- Production build 2/2. `/third-party-notices.txt` served by the production server: 200, `text/plain`, byte-identical to the source.
+- **Final integrated run on one revision, cache disabled:** in-scope 20/20 tasks, 6,195 passed, 0 failed, 9 skipped. Mobile is separate: 149/149 tests, with 1 suite blocked by a private upstream artifact. Typecheck 21/21. Lint clean.
+- Still open:
+  - Public marketing homepage shows upstream identity (launch blocker).
+  - Font OFL texts and full third-party licence texts are not served.
+  - D-007 deletion-cascade gap.
+  - Target countries inferred from the time zone.
+  - Nothing committed, pending owner approval.
+
+
+## 2026-11-17: Rebrand slice (complete)
+
+**What changed:**
+- Brand constant `packages/utils/src/brand.ts` (`APP_NAME`, `APP_ID`, `BRAND_MARK_PATH`). Static places that can't import it are listed in its header comment.
+- **Security:**
+  - Removed the hard-coded upstream OAuth callback (`https://rxresu.me/auth/native-callback`), which let any client registered with it skip consent on our instance. It's now the optional `OAUTH_FIRST_PARTY_CALLBACK_URL` (`packages/env/src/server.ts`, `turbo.json`, `.env.example`); unset means no client skips consent.
+  - Tests: `apps/server/src/http/oauth-first-party-unset.integration.test.ts` (new) and the updated `oauth-flow.integration.test.ts`.
+- **Upstream identity removed:**
+  - Account emails: the "passion project by Amruth Pillai" footer, and the upstream logo fallback.
+  - Server SEO: structured-data organisation, contact and social links; the Context7 search link, its site key and verification tag; the "free, open-source, MIT, price 0" claims.
+  - OpenAPI licence, contact and docs; MCP, integration and catalog metadata.
+  - In-app donation, Discord, Crowdin, GitHub and MIT links.
+  - "Free, no ads, no paywall" copy on auth pages and page titles.
+  - Both `funding.json` files.
+- Settings now link to `/third-party-notices.txt`, rewritten with the Reactive Resume and Forme MIT notices.
+- Rebranded: app chrome, auth, 2FA issuer, page titles, PDF web-page credit and mark, insights export watermark, iCalendar PRODID, health `service` id, `index.html`, manifest, `apps/web/PRODUCT.md`/`DESIGN.md`.
+- Placeholder assets generated from `BRAND_MARK_PATH`: icon, logo, favicons, PWA, Apple, maskable, social banner.
+- **Catalogs:**
+  - 14 messages moved to an `{appName}` placeholder in all 56 locales, keeping translations (784 entries, 0 cleared).
+  - About 9 rewritten or new strings are untranslated outside English for now.
+  - `lingui:extract` and `pdf:translations` re-run; catalogs in sync.
+- **Upstream test bugs fixed:** two tests built file paths with `URL.pathname`, which breaks on paths containing spaces; they now use `fileURLToPath`.
+
+**Checks (actual results):**
+- Typecheck 21/21.
+- Lint `--deny-warnings` and format check clean on all 59 changed TS files.
+- Full suite with DB suites, against throwaway Postgres 18 and Redis 7: 6,172 vitest tests passed, 9 skipped, 21 failed; mobile Jest 149 passed. Every failure afterwards was either fixed (email, ICS, title, error-message, download-tab, font-hook, docker-publishing tests, re-run green per file) or is one of these environmental cases:
+  - 16 `pdf` `export-text` tests: Poppler `pdftotext` is not installed (same as the spike).
+  - 2 `server` `error-log` tests: the stack-frame pattern deliberately rejects paths with spaces, and this repo lives under `arcatic jobs/`. They passed in the space-free spike copy.
+  - 1 `mobile` suite: reads `.agents/handoff/…`, which isn't in the archive. Mobile is out of scope (D-012).
+- Manual check in the in-app browser (local dev, synthetic account):
+  - Sign-up page: title "Create account | lol"; brand text and mark; neutral subtitle.
+  - Dashboard sidebar brand.
+  - Settings footer "lol 6.1.1" plus "Open-source notices".
+  - `/api/health` reports `service: "lol"`; `llms.txt` and the manifest are rebranded.
+
+**Known leftovers (next slices):**
+- Marketing homepage (`apps/web/src/features/homepage`, GitHub-stars endpoint), the docs site (`docs/` .mdx and `spec.json`), mobile app, `plugins/`, `.claude-plugin/`, `cloudron/`, `packages/dsh-plugin`, upstream CI/publish workflows (`.github/workflows`, which still check `service == "reactive-resume"` and push to the upstream registry), `server.json`, `crowdin.yml`.
+- Template renames.
+- Product version still shows the upstream 6.1.1.
+- The internal Redis key prefix `reactive-resume` (not user-visible).
+- "Reactive Resume" stays only where it names the JSON format users import, and in provenance and notices.
+
 ## 2026-11-17: Foundation imported into `lol` (Phase 2 start)
 
 **Done:**

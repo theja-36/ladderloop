@@ -5,6 +5,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { APP_NAME } from "@reactive-resume/utils/brand";
 
 const mocks = vi.hoisted(() => ({
 	send: vi.fn(),
@@ -524,7 +525,7 @@ it("names a lost connection and offers another AI connection only for provider f
 	const view = screen.getByRole("textbox", { name: "Message the coach" });
 	fireEvent.change(view, { target: { value: "Hello" } });
 	fireEvent.keyDown(view, { key: "Enter" });
-	await screen.findByText("Couldn't reach Reactive Resume. Check your internet connection, then try again.");
+	await screen.findByText(`Couldn't reach ${APP_NAME}. Check your internet connection, then try again.`);
 	expect(screen.queryByRole("button", { name: "Change connection" })).toBeNull();
 });
 

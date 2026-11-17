@@ -1,3 +1,4 @@
+import { APP_NAME } from "@reactive-resume/utils/brand";
 import webPageCatalog from "./web-page-catalog.json";
 
 /** The interface text on a web page, in English; `web-page-catalog.json` translates it (`pnpm pdf:translations`). */
@@ -9,7 +10,7 @@ const ENGLISH = {
 	copyLink: "Copy link",
 	share: "Share",
 	linkCopied: "Link copied",
-	credit: "Made with Reactive Resume",
+	credit: "Made with {appName}",
 	buildResume: "Build your resume",
 	passwordTitle: "This resume is password-protected",
 	passwordHint: "Enter the password the resume owner shared with you.",
@@ -20,7 +21,7 @@ const ENGLISH = {
 	wrongPassword: "That password isn't correct. Check it with the resume owner and try again.",
 	unavailableTitle: "This resume isn't shared right now",
 	unavailableHint: "If someone sent you this link, ask them for a new one.",
-	home: "Go to Reactive Resume",
+	home: "Go to {appName}",
 	ownerUnavailableHint: "Only you can see this address. Publish it in Share.",
 	ownerPublish: "Open Share",
 };
@@ -36,7 +37,10 @@ const catalogs: Record<string, Record<string, string>> = webPageCatalog;
 export function webPageMessages(locale: string): WebPageMessages {
 	const catalog = Object.hasOwn(catalogs, locale) ? catalogs[locale] : undefined;
 	return Object.fromEntries(
-		Object.entries(ENGLISH).map(([key, english]) => [key, catalog?.[english] || english]),
+		Object.entries(ENGLISH).map(([key, english]) => [
+			key,
+			(catalog?.[english] || english).replaceAll("{appName}", APP_NAME),
+		]),
 	) as WebPageMessages;
 }
 

@@ -1114,6 +1114,11 @@ msgstr "{answerCount, plural, one {# megírt válasz} other {# megírt válasz}}
 msgid "{answerCount} of {0} written"
 msgstr "{answerCount}/{0} megírva"
 
+#: src/features/settings/root.tsx
+#: src/routes/dashboard/settings/route.tsx
+msgid "{appName} {__APP_VERSION__}"
+msgstr "{appName} {__APP_VERSION__}"
+
 #: src/features/resume/editor/design/fit.ts
 msgid "{authored, plural, =1 {Couldn't fit on one page, even at 9 pt, so the design is back as it was. Add a page or shorten entries.} other {Couldn't fit on # pages, even at 9 pt, so the design is back as it was. Add a page or shorten entries.}}"
 msgstr "{authored, plural, =1 {Egy oldalra nem fért el még 9 pontos méretben sem, ezért a dizájn visszaállt, mint volt. Adj hozzá oldalt, vagy rövidíts a bejegyzéseken.} other {# oldalra nem fért el még 9 pontos méretben sem, ezért a dizájn visszaállt, mint volt. Adj hozzá oldalt, vagy rövidíts a bejegyzéseken.}}"
@@ -2093,8 +2098,8 @@ msgid "A accepts and R rejects the focused edit. ↑ and ↓ move between edits.
 msgstr "A elfogadja és R elutasítja a fókuszált szerkesztést. ↑ és ↓ válthat a szerkesztések között."
 
 #: src/routes/builder/letter/-components/download-sheet.tsx
-msgid "A backup of this letter. Imports back into Reactive Resume as a letter."
-msgstr "A levél biztonsági másolata. Levélként importálja vissza a Reactive Resume-ba."
+msgid "A backup of this letter. Imports back into {appName} as a letter."
+msgstr "A levél biztonsági másolata. Levélként importálja vissza a {appName}-ba."
 
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "A bullet"
@@ -2109,8 +2114,8 @@ msgid "A comfortable length, and it fits on one page."
 msgstr "Kényelmes hosszúságú, egy oldalon elfér."
 
 #: src/features/resume/share/download-tab.tsx
-msgid "A complete backup. Imports back into Reactive Resume."
-msgstr "Teljes biztonsági mentés. Visszaimportálható a Reactive Resume-ba."
+msgid "A complete backup. Imports back into {appName}."
+msgstr "Teljes biztonsági mentés. Visszaimportálható a {appName}-ba."
 
 #: src/features/career/workspace/practise.tsx
 msgid "A connection bills speech separately and may use tokens on your account. Your browser's speech is free, but its maker may process the audio. The server keeps transcripts, never recordings."
@@ -2288,11 +2293,6 @@ msgstr "Egy számjegyekkel írt dátum országonként másképp értelmezhető."
 msgid "A page is rotated."
 msgstr "Egy oldal el van forgatva."
 
-#. Email footer. author: Amruth Pillai, linked
-#: src/features/auth/email-text.ts
-msgid "A passion project by {author}."
-msgstr "Szenvedélyprojekt. Készítette: {author}."
-
 #: src/features/resume/editor/check/job-match.tsx
 msgid "A pasted posting can be saved as an application afterwards."
 msgstr "A beillesztett álláshirdetés utólag elmenthető álláspályázatként."
@@ -2417,13 +2417,13 @@ msgstr "Téma: {0}"
 msgid "About {0} · {label} · {model}"
 msgstr "Téma: {0} · {label} · {model}"
 
+#: src/features/settings/root.tsx
+msgid "About {appName}"
+msgstr "A {appName}-ről"
+
 #: src/features/career/workspace/practise.tsx
 msgid "About 90 seconds when spoken"
 msgstr "Kimondva kb. 90 másodperc"
-
-#: src/features/settings/root.tsx
-msgid "About Reactive Resume"
-msgstr "A Reactive Resume-ről"
 
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "About the job"
@@ -3617,7 +3617,7 @@ msgstr "Jóváhagyás és csomag létrehozása"
 msgid "Approve change"
 msgstr "Változtatás jóváhagyása"
 
-#. Email preview text. appName: Reactive Resume
+#. Email preview text. appName: the product name
 #: src/features/auth/email-text.ts
 msgid "Approve changing your {appName} email address"
 msgstr "A(z) {appName} e-mail-címed megváltoztatásának jóváhagyása"
@@ -3737,10 +3737,6 @@ msgstr "Kérje meg az asszisztenst, hogy dolgozza fel"
 msgid "Ask the coach"
 msgstr "Kérdezd a coachot"
 
-#: src/features/resume/share/download-tab.tsx
-msgid "Ask the community. Remove personal details before posting."
-msgstr "Kérdezd a közösséget. Közzététel előtt távolítsd el a személyes adatokat."
-
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Ask the person who runs this server"
 msgstr "Kérdezd meg a szerver üzemeltetőjét"
@@ -3839,6 +3835,10 @@ msgstr "ATS-barát"
 #: src/features/homepage/check.tsx
 msgid "ATS readability"
 msgstr "ATS olvashatóság"
+
+#: src/libs/seo.ts
+msgid "ATS resume checker"
+msgstr ""
 
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
@@ -4301,8 +4301,8 @@ msgid "Brings this file into a free resume and opens Check."
 msgstr "Ezt a fájlt egy ingyenes önéletrajzba hozza, és megnyitja az Ellenőrzést."
 
 #: src/libs/seo.ts
-msgid "Browse free resume templates, compare one-column and two-column layouts, and download sample PDFs. Customize your resume and export to PDF or Word."
-msgstr "Böngésszen az ingyenes önéletrajz-sablonok között, hasonlítsa össze az egy- és kétoszlopos elrendezéseket, és töltse le a minta PDF-fájlokat. Szabja személyre önéletrajzát, és exportálja PDF vagy Microsoft Word formátumba."
+msgid "Browse resume templates, compare one-column and two-column layouts, and download sample PDFs. Customize your resume and export to PDF or Word."
+msgstr ""
 
 #: src/features/homepage/hero.tsx
 msgid "Build a professional resume, download it as PDF or Word, and manage your job search in one place. Free templates, no ads, no paywall."
@@ -4391,7 +4391,6 @@ msgstr "a nap végéig"
 msgid "by feature."
 msgstr "funkciónként."
 
-#: src/features/auth/email-text.ts
 #: src/features/homepage/footer.tsx
 msgid "By the community, for the community."
 msgstr "A közösség által, a közösségért."
@@ -5427,17 +5426,17 @@ msgstr "Jelszó megerősítése"
 msgid "Confirm the time, link and who you'll meet. Glance at the resume and letter you sent."
 msgstr "Erősítsd meg az időpontot, a linket és hogy kivel találkozol. Fusd át az elküldött önéletrajzot és levelet."
 
-#. Email sent to a new address to finish an email change. appName: Reactive Resume
+#. Email sent to a new address to finish an email change. appName: the product name
 #: src/features/auth/email-text.ts
 msgid "Confirm this address to finish changing your {appName} email. The link works for 1 hour."
 msgstr "Erősítsd meg ezt a címet, hogy befejezd a(z) {appName} e-mail-címed megváltoztatását. A link 1 óráig érvényes."
 
-#. Verification email. appName: Reactive Resume
+#. Verification email. appName: the product name
 #: src/features/auth/email-text.ts
 msgid "Confirm this is your email address for {appName}. The link works for 1 hour."
 msgstr "Erősítsd meg, hogy ez az e-mail-címed a(z) {appName} alkalmazásban. A link 1 óráig érvényes."
 
-#. Email preview text. appName: Reactive Resume
+#. Email preview text. appName: the product name
 #: src/features/auth/email-text.ts
 msgid "Confirm your new {appName} email address"
 msgstr "A(z) {appName} új e-mail-címed megerősítése"
@@ -6233,8 +6232,8 @@ msgid "Couldn't propose these edits: {0}"
 msgstr "Nem sikerült javasolni ezeket a módosításokat: {0}"
 
 #: src/libs/error-message.ts
-msgid "Couldn't reach Reactive Resume. Check your internet connection, then try again."
-msgstr "A Reactive Resume nem elérhető. Ellenőrizd az internetkapcsolatot, majd próbáld újra."
+msgid "Couldn't reach {appName}. Check your internet connection, then try again."
+msgstr "A {appName} nem elérhető. Ellenőrizd az internetkapcsolatot, majd próbáld újra."
 
 #: src/features/documents/import/use-resume-import.ts
 msgid "Couldn't reach the AI provider. Try again in a moment."
@@ -6863,6 +6862,10 @@ msgstr "Először hozzon létre vagy importáljon önéletrajzot a Dokumentumok 
 #: src/features/documents/new-document-dialog.tsx
 msgid "Create resume"
 msgstr "Önéletrajz létrehozása"
+
+#: src/libs/seo.ts
+msgid "Create, tailor and share your resume, with PDF and Word downloads, and track your job applications."
+msgstr ""
 
 #: src/features/documents/documents-page.tsx
 #: src/features/resume/share/format.ts
@@ -7502,10 +7505,6 @@ msgstr "{providerName}-fiókod leválasztása…"
 msgid "Dismiss"
 msgstr "Elvetés"
 
-#: src/features/settings/project-links.ts
-msgid "Docs"
-msgstr "Dokumentáció"
-
 #: src/features/resume/editor/chrome.tsx
 msgid "Document menu: {name}"
 msgstr "Dokumentum menü: {name}"
@@ -7572,12 +7571,6 @@ msgstr "Ne küldje el a {0}-t"
 #: src/libs/orpc/ai-consent.ts
 msgid "Don't share"
 msgstr "Nem osztom meg"
-
-#: src/features/resume/share/download-menu.tsx
-#: src/features/resume/share/download-tab.tsx
-#: src/features/settings/project-links.ts
-msgid "Donate"
-msgstr "Adományoz"
 
 #. Read after a stage name in the application's stage stepper: this stage is finished.
 #: src/components/calm/stage-stepper.tsx
@@ -7706,6 +7699,11 @@ msgstr "Letöltött {file}"
 #: src/features/resume/share/download-tab.tsx
 msgid "Downloaded {file} and the cover letter"
 msgstr "Letöltötte a {file}-t és a kísérőlevelet"
+
+#: src/features/resume/share/download-menu.tsx
+#: src/features/resume/share/download-tab.tsx
+msgid "Downloaded. Good luck out there."
+msgstr ""
 
 #: src/features/resume/share/share-panel.tsx
 msgid "downloads"
@@ -8007,8 +8005,8 @@ msgid "Edit interview…"
 msgstr "Interjú szerkesztése…"
 
 #: src/features/ats-checker/checker.tsx
-msgid "Edit it in Reactive Resume"
-msgstr "Szerkeszd meg a Reactive Resume-ban"
+msgid "Edit it in {appName}"
+msgstr "Szerkeszd meg a {appName}-ban"
 
 #: src/components/input/chip-input.tsx
 msgid "Edit keyword"
@@ -9096,9 +9094,10 @@ msgstr "LibreOffice-hoz és más nyílt szerkesztőkhöz. Egyszerűbb elrendezé
 msgid "For portals and recruiters that ask for Word. Simpler layout."
 msgstr "Olyan portálokhoz és toborzókhoz, amelyek Wordöt kérnek. Egyszerűbb elrendezés."
 
+#. Password reset email footer. appName: the product name
 #: src/features/auth/email-text.ts
-msgid "For security, only use links from emails sent by Reactive Resume."
-msgstr "A biztonság érdekében csak a Reactive Resume által küldött e-mailekben lévő linkeket használd."
+msgid "For security, only use links from emails sent by {appName}."
+msgstr "A biztonság érdekében csak a {appName} által küldött e-mailekben lévő linkeket használd."
 
 #: src/features/career/workspace/debrief.tsx
 msgid "For the next round:"
@@ -9175,12 +9174,12 @@ msgid "Found for “{0}” · posting checked {1}"
 msgstr "Találat erre: „{0}” · álláshirdetés ellenőrizve: {1}"
 
 #: src/libs/orpc/ai-consent.ts
-msgid "Found posting links are read by Reactive Resume and the sites being read."
-msgstr "A talált hirdetés-linkek elolvasásra kerülnek a Reactive Resume és az olvasott oldalak által."
+msgid "Found posting links are read by {appName} and the sites being read."
+msgstr "A talált hirdetés-linkek elolvasásra kerülnek a {appName} és az olvasott oldalak által."
 
 #: src/libs/orpc/ai-consent.ts
-msgid "Found posting links are read by Reactive Resume and, when needed, {reader} and the sites being read. The reader may charge."
-msgstr "A talált hirdetés-linkek elolvasásra kerülnek a Reactive Resume és szükség esetén a(z) {reader} és az olvasott oldalak által. Az olvasás díjköteles lehet."
+msgid "Found posting links are read by {appName} and, when needed, {reader} and the sites being read. The reader may charge."
+msgstr "A talált hirdetés-linkek elolvasásra kerülnek a {appName} és szükség esetén a(z) {reader} és az olvasott oldalak által. Az olvasás díjköteles lehet."
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Found the role and company on the page. Review the details before saving."
@@ -9189,18 +9188,6 @@ msgstr "Megtaláltuk az oldalon a pozíciót és a céget. Mentés előtt ellen�
 #: src/features/auth/layout.tsx
 msgid "Free and open source. Your data stays yours."
 msgstr "Ingyenes és nyílt forráskódú. Az adataid a tieid maradnak."
-
-#: src/libs/seo.ts
-msgid "Free ATS resume checker"
-msgstr "Ingyenes ATS önéletrajz-ellenőrző"
-
-#: src/libs/seo.ts
-msgid "Free resume builder with PDF & Word downloads"
-msgstr "Ingyenes önéletrajz-készítő PDF és Microsoft Word letöltéssel"
-
-#: src/libs/seo.ts
-msgid "Free resume templates with PDF examples"
-msgstr "Ingyenes önéletrajzsablonok PDF-példákkal"
 
 #: src/features/templates/gallery.tsx
 msgid "Free to customize, with PDF and Word downloads and no watermark. Switch templates anytime without rewriting your content."
@@ -9214,19 +9201,6 @@ msgstr "Szabadon testreszabható, PDF és Word letöltéssel, vízjel nélkül. 
 #: src/routes/builder/letter/-components/letter-page.tsx
 msgid "Free-form"
 msgstr "Szabad formátumú"
-
-#: src/libs/seo.ts
-msgid "Free, open-source resume builder. Create, update, and share your resume, with PDF and Word downloads, no ads and no paywall."
-msgstr "Ingyenes, nyílt forráskódú önéletrajzkészítő. Hozza létre, frissítse és ossza meg önéletrajzát a PDF és Word letöltésekkel, hirdetések és fizetőfal nélkül."
-
-#: src/features/auth/pages/login.tsx
-msgid "Free, with no ads and no paywall"
-msgstr "Ingyenes, reklámok és fizetős korlátok nélkül"
-
-#. Reassurance under the registration title, repeating the homepage's promise
-#: src/features/auth/pages/register.tsx
-msgid "Free, with no ads and no paywall."
-msgstr "Ingyenes, reklámok és fizetős korlátok nélkül."
 
 #: src/features/documents/import/import-page.tsx
 msgid "Free. The file never leaves your browser."
@@ -9409,10 +9383,6 @@ msgstr "Kapj új pozíciókat itt minden reggel"
 msgid "Get ready in the workspace: likely questions, who you'll meet and stories to tell."
 msgstr "Készülj fel a munkaterületen: várható kérdések, akikkel találkozol, és elmondható történetek."
 
-#: src/features/resume/share/download-tab.tsx
-msgid "Get resume feedback on Discord"
-msgstr "Kérj visszajelzést az önéletrajzodra a Discordon"
-
 #: src/features/homepage/footer.tsx
 msgid "Get started"
 msgstr "Kezdje el"
@@ -9452,15 +9422,16 @@ msgstr "Keresztnév"
 msgid "Go home"
 msgstr "Menj haza"
 
+#. appName: the product name
+#: src/features/feedback/review-page.tsx
+#: src/features/resume/share/web-page-text.ts
+msgid "Go to {appName}"
+msgstr "Ugrás a {appName} oldalára"
+
 #: src/features/homepage/marketing-layout.tsx
 #: src/features/homepage/ui.tsx
 msgid "Go to dashboard"
 msgstr "Tovább az irányítópultra"
-
-#: src/features/feedback/review-page.tsx
-#: src/features/resume/share/web-page-text.ts
-msgid "Go to Reactive Resume"
-msgstr "Ugrás a Reactive Resume oldalára"
 
 #: src/components/layout/error-screen.tsx
 #: src/components/layout/not-found-screen.tsx
@@ -9472,11 +9443,6 @@ msgstr "Ugrás a Mára"
 #: src/features/resume/share/address-field.tsx
 msgid "Goes live at {0} when you publish."
 msgstr "Elérhető lesz itt: {0}, ha közzéteszed."
-
-#: src/features/resume/share/download-menu.tsx
-#: src/features/resume/share/download-tab.tsx
-msgid "Good luck out there. Reactive Resume stays free because people chip in."
-msgstr "Sok sikert odakint. A Reactive Resume ingyenes marad, mert az emberek beszállnak."
 
 #. Authentication provider display name in account settings
 #. Brand name label for Google social sign-in button
@@ -9632,10 +9598,6 @@ msgstr "Segíts egy eredményemből történetet formálni"
 #: src/features/career/coach.tsx
 msgid "Help me weigh the offer I have against what I want."
 msgstr "Segíts összevetni a kézben lévő ajánlatomat azzal, amit szeretnék."
-
-#: src/features/settings/preferences.tsx
-msgid "Help translate"
-msgstr "Segíts fordítani"
 
 #: src/features/homepage/sections.tsx
 msgid "Help translate it into yours."
@@ -11298,12 +11260,12 @@ msgid "Link a fact to practice this story"
 msgstr "Kapcsolj egy tényt a történet gyakorlásához"
 
 #: src/features/applications/components/application-form-sheet.tsx
-msgid "Link a Reactive Resume (recommended)"
-msgstr "Reactive Resume összekapcsolása (ajánlott)"
+msgid "Link a resume (recommended)"
+msgstr ""
 
 #: src/features/applications/components/application-form-sheet.tsx
-msgid "Link a Reactive Resume to use a fit check against each requirement and tailoring."
-msgstr "Csatolj egy Reactive Resume önéletrajzt az egyes követelményekkel szembeni illeszkedés-ellenőrzéshez és testreszabáshoz."
+msgid "Link a resume to use a fit check against each requirement and tailoring."
+msgstr ""
 
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
@@ -11694,13 +11656,10 @@ msgstr "{0}/{1} privát lett. A leveleknek nincs nyilvános linkje, a zárolt do
 msgid "Made {0} of {1} public. Letters have no public link, and locked documents are left as they are."
 msgstr "{0}/{1} nyilvános lett. A leveleknek nincs nyilvános linkje, a zárolt dokumentumok pedig változatlanok maradnak."
 
+#. appName: the product name
 #: src/features/resume/share/web-page-text.ts
-msgid "Made with Reactive Resume"
-msgstr "Készült a Reactive Resume-mal"
-
-#: src/features/resume/share/web-page-text.ts
-msgid "Made with Reactive Resume, free and open source"
-msgstr "Reactive Resume-val készült, ingyenes és nyílt forráskódú"
+msgid "Made with {appName}"
+msgstr "Készült a {appName}-mal"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -14091,6 +14050,10 @@ msgstr "Kuka megnyitása"
 msgid "Open web page"
 msgstr "Weboldal megnyitása"
 
+#: src/features/settings/project-links.ts
+msgid "Open-source notices"
+msgstr ""
+
 #: src/features/settings/ai/providers.tsx
 msgid "OpenAI, Anthropic, Gemini, Ollama and more"
 msgstr "OpenAI, Anthropic, Gemini, Ollama és továbbiak"
@@ -15537,18 +15500,9 @@ msgstr "Exportáld újra beágyazott betűtípusokkal, majd nyisd meg a fájlt, 
 msgid "Re: Senior Product Designer"
 msgstr "Re: Senior termékdizájner"
 
-#: src/features/settings/root.tsx
-#: src/routes/dashboard/settings/route.tsx
-msgid "Reactive Resume {__APP_VERSION__} · MIT"
-msgstr "Reactive Resume {__APP_VERSION__} · MIT"
-
 #: src/features/homepage/sections.tsx
 msgid "Reactive Resume is open source under the MIT License. Amruth Pillai and a community of contributors keep it running, and donations pay for hosting and development. There’s no paid tier."
 msgstr "A Reactive Resume nyílt forráskódú, MIT licenc alatt. Amruth Pillai és a közreműködők közössége tartja életben, az adományok pedig fedezik a tárhelyet és a fejlesztést. Nincs fizetős csomag."
-
-#: src/features/settings/preferences.tsx
-msgid "Reactive Resume is translated by volunteers."
-msgstr "A Reactive Resume-ot önkéntesek fordítják."
 
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
@@ -16421,7 +16375,6 @@ msgstr "Válaszolj az ajánlatra eddig: {0} · {deadlineRelative}. A saját e-ma
 
 #: src/features/homepage/footer.tsx
 #: src/features/homepage/sections.tsx
-#: src/features/settings/project-links.ts
 msgid "Report a bug"
 msgstr "Hiba bejelentése"
 
@@ -16473,7 +16426,7 @@ msgstr "Dizájn visszaállítása alapértelmezettre"
 msgid "Reset password"
 msgstr "Jelszó visszaállítása"
 
-#. Email preview text. appName: Reactive Resume
+#. Email preview text. appName: the product name
 #: src/features/auth/email-text.ts
 msgid "Reset your {appName} password"
 msgstr "A(z) {appName} jelszavad visszaállítása"
@@ -16645,6 +16598,10 @@ msgstr "önéletrajz készítéséhez"
 msgid "Resume builder"
 msgstr "önéletrajz készítő"
 
+#: src/libs/seo.ts
+msgid "Resume builder with PDF & Word downloads"
+msgstr ""
+
 #: src/features/resume/editor/check/writing-tab.tsx
 msgid "Resume changed since this review. Review these suggestions as out of date or run again."
 msgstr "Az önéletrajz megváltozott az átnézés óta. Nézd át ezeket a javaslatokat elavultként, vagy futtasd újra."
@@ -16698,6 +16655,10 @@ msgstr "Önéletrajz-javaslatok"
 msgid "Resume recorded as sent"
 msgstr "Önéletrajz elküldöttként rögzítve"
 
+#: src/libs/seo.ts
+msgid "Resume templates with PDF examples"
+msgstr ""
+
 #: src/features/career/role-suggestions.tsx
 msgid "Resume to share for suggestions"
 msgstr "Megosztandó önéletrajz a javaslatokhoz"
@@ -16728,6 +16689,15 @@ msgstr "Az önéletrajzok és levelek mindig fehér papíron jelennek meg, a té
 #: src/features/homepage/sections.tsx
 msgid "Resumes created"
 msgstr "önéletrajzok készültek"
+
+#: src/features/auth/pages/login.tsx
+msgid "Resumes, cover letters and job applications in one place"
+msgstr ""
+
+#. Subtitle under the registration title
+#: src/features/auth/pages/register.tsx
+msgid "Resumes, cover letters and job applications in one place."
+msgstr ""
 
 #: src/features/auth/error.ts
 msgid "Retire unused application lanes before combining these accounts; the combined pipeline exceeds 40 active lanes."
@@ -18312,8 +18282,8 @@ msgid "Show"
 msgstr "Megjelenítés"
 
 #: src/features/resume/share/share-panel.tsx
-msgid "Show “Made with Reactive Resume”"
-msgstr "„Reactive Resume-val készült” megjelenítése"
+msgid "Show “Made with {appName}”"
+msgstr "„{appName}-val készült” megjelenítése"
 
 #. placeholder {0}: i18n.number(Math.min(remaining, COLUMN_PAGE_SIZE))
 #: src/features/applications/components/board.tsx
@@ -18803,7 +18773,7 @@ msgstr "Néhány szövegrész el van forgatva."
 msgid "Some uploaded files were skipped. Check upload-manifest.json in the archive."
 msgstr "Néhány feltöltött fájl kimaradt. Nézd meg az archívumban az upload-manifest.json fájlt."
 
-#. Email change approval. appName: Reactive Resume; previousEmail and newEmail are email addresses
+#. Email change approval. appName: the product name; previousEmail and newEmail are email addresses
 #: src/features/auth/email-text.ts
 msgid "Someone asked to change your {appName} email from {previousEmail} to {newEmail}."
 msgstr "Valaki a(z) {appName} e-mail-címed megváltoztatását kérte erről: {previousEmail}, erre: {newEmail}."
@@ -18829,7 +18799,6 @@ msgstr "Rendezés: {0}"
 #: src/features/applications/components/application-form-sheet.tsx
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/career/knowledge/facts.tsx
-#: src/features/settings/project-links.ts
 msgid "Source"
 msgstr "Forrás"
 
@@ -21176,8 +21145,8 @@ msgid "Track a job you're applying to and link the resume you sent."
 msgstr "Kövesd nyomon az állást, amelyre jelentkezel, és kapcsold hozzá az elküldött önéletrajzot."
 
 #: src/features/applications/components/insights-view.tsx
-msgid "Tracked using Reactive Resume"
-msgstr "Követve a Reactive Resume-mal"
+msgid "Tracked using {appName}"
+msgstr "Követve a {appName}-mal"
 
 #: src/features/homepage/sections.tsx
 msgid "Tracking"
@@ -21443,8 +21412,8 @@ msgid "Two offers, each in its own currency and pay period."
 msgstr "Két ajánlat, mindegyik a saját pénznemében és fizetési időszakával."
 
 #: src/features/auth/layout.tsx
-msgid "Two resumes made with Reactive Resume"
-msgstr "Két önéletrajz, a Reactive Resume-mal készítve"
+msgid "Two resumes made with {appName}"
+msgstr "Két önéletrajz, a {appName}-mal készítve"
 
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "Two rows: company, then position"
@@ -22140,7 +22109,7 @@ msgstr "Ott erősítsd meg, majd próbáld újra."
 msgid "Verify your email"
 msgstr "Erősítsd meg az e-mail-címedet"
 
-#. Email preview text. appName: Reactive Resume
+#. Email preview text. appName: the product name
 #: src/features/auth/email-text.ts
 msgid "Verify your email for {appName}"
 msgstr "Erősítsd meg az e-mail-címedet a(z) {appName} alkalmazásban"
@@ -22325,7 +22294,7 @@ msgstr "Lehetőségek AI nélkül"
 msgid "WCAG 2.1 AA"
 msgstr "WCAG 2.1 AA"
 
-#. Password reset email. appName: Reactive Resume
+#. Password reset email. appName: the product name
 #: src/features/auth/email-text.ts
 msgid "We received a request to reset your {appName} password."
 msgstr "Kérés érkezett a(z) {appName} jelszavad visszaállítására."

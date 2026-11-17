@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
+import { APP_ID } from "@reactive-resume/utils/brand";
 import { buildIcs } from "./ics";
 
 describe("buildIcs", () => {
@@ -19,7 +20,7 @@ describe("buildIcs", () => {
 		expect(ics.split("\r\n")).toEqual([
 			"BEGIN:VCALENDAR",
 			"VERSION:2.0",
-			"PRODID:-//Reactive Resume//Applications//EN",
+			`PRODID:-//${APP_ID}//Applications//EN`,
 			"CALSCALE:GREGORIAN",
 			"METHOD:PUBLISH",
 			"BEGIN:VEVENT",

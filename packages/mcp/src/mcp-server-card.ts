@@ -1,3 +1,4 @@
+import { APP_ID, APP_NAME } from "@reactive-resume/utils/brand";
 import { prepareMcpDiscovery } from "./discovery";
 import { MCP_TOOL_NAME as T } from "./mcp-tool-names";
 import { PROMPT_META } from "./prompts";
@@ -5,16 +6,15 @@ import { PROMPT_META } from "./prompts";
 const RESUME_ID_ARGUMENT = [{ name: "id", description: "Resume ID.", required: true }] as const;
 
 /** Shared server identity for both the live MCP server and the static server card. */
-export function buildMcpServerInfo(version: string, baseUrl = "https://rxresu.me") {
+export function buildMcpServerInfo(version: string, baseUrl = "http://localhost:3000") {
 	// A self-hosted server names itself, not the hosted service.
 	const origin = new URL(baseUrl).origin;
 	return {
-		name: "reactive-resume",
+		name: APP_ID,
 		version,
-		title: "Reactive Resume",
+		title: APP_NAME,
 		websiteUrl: origin,
-		description:
-			"Reactive Resume is a free and open-source resume builder. Use this MCP server to interact with your resume using an LLM of your choice.",
+		description: `Use this MCP server to read and edit your ${APP_NAME} resumes with an LLM of your choice.`,
 		icons: [
 			{ src: `${origin}/icon/light.svg`, mimeType: "image/svg+xml", theme: "light" as const },
 			{ src: `${origin}/icon/dark.svg`, mimeType: "image/svg+xml", theme: "dark" as const },

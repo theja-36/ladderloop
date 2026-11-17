@@ -6,6 +6,7 @@ import { Link, useRouteContext } from "@tanstack/react-router";
 import { Avatar, AvatarFallback, AvatarImage } from "@reactive-resume/ui/components/avatar";
 import { Button } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
 import { getLanguageName } from "@reactive-resume/utils/locale";
 import { getInitials } from "@reactive-resume/utils/string";
 import { getProjectLinks } from "./project-links";
@@ -121,9 +122,11 @@ export function SettingsRoot() {
 			</Button>
 			<footer className="mt-2 t-small text-ink-3">
 				<p>
-					<Trans>Reactive Resume {__APP_VERSION__} · MIT</Trans>
+					<Trans>
+						{appName} {__APP_VERSION__}
+					</Trans>
 				</p>
-				<nav aria-label={t`About Reactive Resume`} className="flex flex-wrap gap-x-4 gap-y-2 pt-1">
+				<nav aria-label={t`About ${appName}`} className="flex flex-wrap gap-x-4 gap-y-2 pt-1">
 					{getProjectLinks().map((link) => (
 						<a
 							key={link.href}

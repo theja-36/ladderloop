@@ -3,6 +3,7 @@ import { i18n } from "@lingui/core";
 import { ORPCError } from "@orpc/client";
 import { AGENT_REPLY_ERRORS } from "@reactive-resume/ai/tools/agent-tool-contracts";
 import { SUBMITTED_DOCUMENT_LOCKED } from "@reactive-resume/schema/applications/errors";
+import { APP_NAME } from "@reactive-resume/utils/brand";
 import {
 	getOrpcErrorMessage,
 	getReadableErrorMessage,
@@ -48,7 +49,7 @@ describe("getReadableErrorMessage", () => {
 });
 
 describe("connection and reply failures", () => {
-	const offline = "Couldn't reach Reactive Resume. Check your internet connection, then try again.";
+	const offline = `Couldn't reach ${APP_NAME}. Check your internet connection, then try again.`;
 
 	it("names a lost connection in every browser's words, but not other type errors", () => {
 		for (const message of ["Failed to fetch", "Load failed", "NetworkError when attempting to fetch resource."])

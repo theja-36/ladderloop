@@ -14,6 +14,7 @@ import { Label } from "@reactive-resume/ui/components/label";
 import { Spinner } from "@reactive-resume/ui/components/spinner";
 import { Textarea } from "@reactive-resume/ui/components/textarea";
 import { toast } from "@reactive-resume/ui/components/toast";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
 import { List, ListRow } from "@/components/calm/list-row";
 import { SectionHeading } from "@/components/calm/section-heading";
 import { StageDot } from "@/components/calm/stage-dot";
@@ -89,7 +90,7 @@ function FeedbackUnavailable({ reason }: FeedbackUnavailableProps) {
 					)}
 				</p>
 				<Link to="/" className={buttonVariants({ variant: "secondary", className: "mt-2.5" })}>
-					<Trans>Go to Reactive Resume</Trans>
+					<Trans>Go to {appName}</Trans>
 				</Link>
 			</div>
 		</main>
@@ -119,7 +120,7 @@ function FeedbackReview({ token, view }: FeedbackReviewProps) {
 				</div>
 				<Link to="/" className="ms-auto flex shrink-0 items-center gap-2 rounded-xs t-caption text-ink-3">
 					<BrandIcon variant="icon" alt="" className="size-[18px]" />
-					<span className="max-sm:sr-only">Reactive Resume</span>
+					<span className="max-sm:sr-only">{appName}</span>
 				</Link>
 			</header>
 

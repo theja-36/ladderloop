@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vite-plus/test";
+import { APP_ID } from "@reactive-resume/utils/brand";
 
 const mocks = vi.hoisted(() => ({
 	auth: {},
@@ -112,7 +113,7 @@ describe("handleAgentCatalog", () => {
 		expect(catalog.entries).toHaveLength(1);
 		const [entry] = catalog.entries;
 		expect(entry).toMatchObject({
-			identifier: "urn:air:rxresu.me:mcp:reactive-resume",
+			identifier: `urn:air:rxresu.me:mcp:${APP_ID}`,
 			type: "application/mcp-server-card+json",
 			url: "https://rxresu.me/.well-known/mcp/server-card.json",
 		});

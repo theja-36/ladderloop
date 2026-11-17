@@ -7,6 +7,7 @@ import * as tables from "@reactive-resume/db/schema";
 import { sendCareerNotification } from "@reactive-resume/email/transport";
 import { env } from "@reactive-resume/env/server";
 import { followUpInstant } from "@reactive-resume/schema/applications/follow-up";
+import { APP_NAME } from "@reactive-resume/utils/brand";
 import { generateId } from "@reactive-resume/utils/string";
 import { STALE_AGENT_RUN_TTL_MS } from "../agent/runs";
 import { aiProvidersService } from "../ai-providers/service";
@@ -865,7 +866,7 @@ async function sendPendingEmail() {
 			const sent = await sendCareerNotification({
 				to: owner.email,
 				subject: noticeText(notification.notice).title,
-				text: "You have a career update in Reactive Resume.",
+				text: `You have a career update in ${APP_NAME}.`,
 				url: new URL(notification.url ?? CAREER_URL, env.APP_URL).toString(),
 				key: notification.key,
 			});

@@ -2,9 +2,8 @@ import { oauthProviderAuthServerMetadata, oauthProviderOpenIdConfigMetadata } fr
 import { auth } from "@reactive-resume/auth/config";
 import { env } from "@reactive-resume/env/server";
 import { buildMcpServerCard } from "@reactive-resume/mcp/server-card";
+import { APP_ID, APP_NAME } from "@reactive-resume/utils/brand";
 import { appVersion } from "../app-version";
-
-const DOCS_URL = "https://docs.rxresu.me";
 
 export const handleOAuthAuthorizationServer = oauthProviderAuthServerMetadata(auth);
 export const handleOpenIdConfiguration = oauthProviderOpenIdConfigMetadata(auth);
@@ -38,15 +37,14 @@ export function handleAgentCatalog() {
 	const baseUrl = appUrl();
 	const catalog = {
 		specVersion: "1.0",
-		host: { displayName: "Reactive Resume", documentationUrl: DOCS_URL, logoUrl: `${baseUrl}/pwa-512x512.png` },
+		host: { displayName: APP_NAME, documentationUrl: `${baseUrl}/llms.txt`, logoUrl: `${baseUrl}/pwa-512x512.png` },
 		entries: [
 			{
-				identifier: `urn:air:${new URL(baseUrl).hostname}:mcp:reactive-resume`,
-				displayName: "Reactive Resume MCP server",
+				identifier: `urn:air:${new URL(baseUrl).hostname}:mcp:${APP_ID}`,
+				displayName: `${APP_NAME} MCP server`,
 				type: "application/mcp-server-card+json",
 				url: `${baseUrl}/.well-known/mcp/server-card.json`,
-				description:
-					"Reads and edits the user's resumes, cover letters and job applications in Reactive Resume, a free and open-source resume builder.",
+				description: `Reads and edits the user's resumes, cover letters and job applications in ${APP_NAME}.`,
 				tags: ["resume", "cover letter", "job applications", "careers"],
 				representativeQueries: [
 					"update my resume with my new job",
@@ -107,12 +105,11 @@ function buildIntegrations() {
 
 	return {
 		version: 3,
-		summary:
-			"Reactive Resume is a free and open-source resume builder. Agents can read and edit a user's resumes, cover letters and job applications through the REST API or the MCP server.",
+		summary: `Agents can read and edit a user's ${APP_NAME} resumes, cover letters and job applications through the REST API or the MCP server.`,
 		credentials: {
 			"api-key": {
 				type: "api_key",
-				label: "Reactive Resume API key",
+				label: `${APP_NAME} API key`,
 				generateUrl: `${baseUrl}/dashboard/settings/ai`,
 				setup: [
 					"Open **Settings → AI & developer**, select **New key** in the **API keys** section and name it. Under **Access**, choose **Read only** unless the tool needs to change your documents. Choose when it expires, then copy it.",
@@ -122,20 +119,20 @@ function buildIntegrations() {
 			},
 			oauth: {
 				type: "oauth2",
-				label: "Reactive Resume OAuth",
+				label: `${APP_NAME} OAuth`,
 				setup: [
 					`OAuth authorization-code flow with dynamic client registration (RFC 7591). Clients discover the authorization server from \`${baseUrl}/.well-known/oauth-protected-resource\` (issuer \`${authorizationServer()}\`).`,
 					`Send \`resource=${baseUrl}\` on authorization, token exchange and refresh requests (RFC 8707). Authorization without a resource is refused with invalid_target.`,
-					"The user signs in to a permanent Reactive Resume account and approves the client on the consent screen; guest accounts cannot connect apps. Send the resulting access token as `Authorization: Bearer <token>`.",
+					`The user signs in to a permanent ${APP_NAME} account and approves the client on the consent screen; guest accounts cannot connect apps. Send the resulting access token as \`Authorization: Bearer <token>\`.`,
 				].join("\n\n"),
 			},
 		},
 		surfaces: [
 			{
 				type: "http",
-				slug: "reactive-resume-api",
-				name: "Reactive Resume REST API",
-				docs: `${DOCS_URL}/guides/using-the-api`,
+				slug: `${APP_ID}-api`,
+				name: `${APP_NAME} REST API`,
+				docs: `${baseUrl}/openapi.json`,
 				basis,
 				spec: `${baseUrl}/openapi.json`,
 				url: `${baseUrl}/api/openapi`,
@@ -157,9 +154,9 @@ function buildIntegrations() {
 			},
 			{
 				type: "mcp",
-				slug: "reactive-resume-mcp",
-				name: "Reactive Resume MCP server",
-				docs: `${DOCS_URL}/guides/using-the-mcp-server`,
+				slug: `${APP_ID}-mcp`,
+				name: `${APP_NAME} MCP server`,
+				docs: `${baseUrl}/llms.txt`,
 				basis,
 				url: `${baseUrl}/mcp`,
 				transports: ["streamable-http"],
@@ -189,13 +186,13 @@ export function handleApiCatalog() {
 			{
 				anchor: `${baseUrl}/api/openapi`,
 				"service-desc": [{ href: `${baseUrl}/openapi.json`, type: "application/vnd.oai.openapi+json" }],
-				"service-doc": [{ href: `${DOCS_URL}/guides/using-the-api`, type: "text/html" }],
+				"service-doc": [{ href: `${baseUrl}/openapi.json`, type: "application/json" }],
 				status: [{ href: `${baseUrl}/api/health`, type: "application/json" }],
 			},
 			{
 				anchor: `${baseUrl}/mcp`,
 				"service-desc": [{ href: `${baseUrl}/.well-known/mcp/server-card.json`, type: "application/json" }],
-				"service-doc": [{ href: `${DOCS_URL}/guides/using-the-mcp-server`, type: "text/html" }],
+				"service-doc": [{ href: `${baseUrl}/llms.txt`, type: "text/plain" }],
 			},
 		],
 	};

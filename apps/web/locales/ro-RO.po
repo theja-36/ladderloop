@@ -1114,6 +1114,11 @@ msgstr "{answerCount, plural, one {# răspuns scris} few {# răspunsuri scrise} 
 msgid "{answerCount} of {0} written"
 msgstr "{answerCount} din {0} scrise"
 
+#: src/features/settings/root.tsx
+#: src/routes/dashboard/settings/route.tsx
+msgid "{appName} {__APP_VERSION__}"
+msgstr "{appName} {__APP_VERSION__}"
+
 #: src/features/resume/editor/design/fit.ts
 msgid "{authored, plural, =1 {Couldn't fit on one page, even at 9 pt, so the design is back as it was. Add a page or shorten entries.} other {Couldn't fit on # pages, even at 9 pt, so the design is back as it was. Add a page or shorten entries.}}"
 msgstr "{authored, plural, =1 {Nu a încăput pe o pagină, nici la 9 pt, așa că designul a revenit la forma anterioară. Adăugați o pagină sau scurtați intrările.} one {Nu a încăput pe # pagină, nici la 9 pt, așa că designul a revenit la forma anterioară. Adăugați o pagină sau scurtați intrările.} few {Nu a încăput pe # pagini, nici la 9 pt, așa că designul a revenit la forma anterioară. Adăugați o pagină sau scurtați intrările.} other {Nu a încăput pe # de pagini, nici la 9 pt, așa că designul a revenit la forma anterioară. Adăugați o pagină sau scurtați intrările.}}"
@@ -2093,8 +2098,8 @@ msgid "A accepts and R rejects the focused edit. ↑ and ↓ move between edits.
 msgstr "A acceptă și R respinge editarea focalizată. ↑ și ↓ se deplasează între editări."
 
 #: src/routes/builder/letter/-components/download-sheet.tsx
-msgid "A backup of this letter. Imports back into Reactive Resume as a letter."
-msgstr "O copie de rezervă a acestei scrisori. Se importă înapoi în Reactive Resume sub formă de scrisoare."
+msgid "A backup of this letter. Imports back into {appName} as a letter."
+msgstr "O copie de rezervă a acestei scrisori. Se importă înapoi în {appName} sub formă de scrisoare."
 
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "A bullet"
@@ -2109,8 +2114,8 @@ msgid "A comfortable length, and it fits on one page."
 msgstr "O lungime confortabilă și se potrivește pe o singură pagină."
 
 #: src/features/resume/share/download-tab.tsx
-msgid "A complete backup. Imports back into Reactive Resume."
-msgstr "O copie de rezervă completă. Se importă înapoi în Reactive Resume."
+msgid "A complete backup. Imports back into {appName}."
+msgstr "O copie de rezervă completă. Se importă înapoi în {appName}."
 
 #: src/features/career/workspace/practise.tsx
 msgid "A connection bills speech separately and may use tokens on your account. Your browser's speech is free, but its maker may process the audio. The server keeps transcripts, never recordings."
@@ -2288,11 +2293,6 @@ msgstr "O dată numerică este citită diferit în funcție de țară."
 msgid "A page is rotated."
 msgstr "O pagină este rotită."
 
-#. Email footer. author: Amruth Pillai, linked
-#: src/features/auth/email-text.ts
-msgid "A passion project by {author}."
-msgstr "Un proiect din pasiune de {author}."
-
 #: src/features/resume/editor/check/job-match.tsx
 msgid "A pasted posting can be saved as an application afterwards."
 msgstr "O postare de angajare lipită poate fi salvată ulterior ca cerere de angajare."
@@ -2417,13 +2417,13 @@ msgstr "Despre {0}"
 msgid "About {0} · {label} · {model}"
 msgstr "Despre {0} · {label} · {model}"
 
+#: src/features/settings/root.tsx
+msgid "About {appName}"
+msgstr "Despre {appName}"
+
 #: src/features/career/workspace/practise.tsx
 msgid "About 90 seconds when spoken"
 msgstr "Cam 90 de secunde, rostit"
-
-#: src/features/settings/root.tsx
-msgid "About Reactive Resume"
-msgstr "Despre Reactive Resume"
 
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "About the job"
@@ -3617,7 +3617,7 @@ msgstr "Aprobați și creați pachetul"
 msgid "Approve change"
 msgstr "Aprobați modificarea"
 
-#. Email preview text. appName: Reactive Resume
+#. Email preview text. appName: the product name
 #: src/features/auth/email-text.ts
 msgid "Approve changing your {appName} email address"
 msgstr "Aprobați schimbarea adresei de e-mail {appName}"
@@ -3737,10 +3737,6 @@ msgstr "Cereți asistentului să o lucreze"
 msgid "Ask the coach"
 msgstr "Întrebați coach-ul"
 
-#: src/features/resume/share/download-tab.tsx
-msgid "Ask the community. Remove personal details before posting."
-msgstr "Întreabă comunitatea. Elimină datele personale înainte de a publica."
-
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Ask the person who runs this server"
 msgstr "Întrebați persoana care administrează acest server"
@@ -3839,6 +3835,10 @@ msgstr "Compatibil ATS"
 #: src/features/homepage/check.tsx
 msgid "ATS readability"
 msgstr "Lizibilitatea ATS"
+
+#: src/libs/seo.ts
+msgid "ATS resume checker"
+msgstr ""
 
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
@@ -4301,8 +4301,8 @@ msgid "Brings this file into a free resume and opens Check."
 msgstr "Aduce acest fișier într-un CV gratuit și deschide Verificare."
 
 #: src/libs/seo.ts
-msgid "Browse free resume templates, compare one-column and two-column layouts, and download sample PDFs. Customize your resume and export to PDF or Word."
-msgstr "Răsfoiți șabloane gratuite de CV, comparați machetele cu o coloană și două coloane și descărcați exemple de fișiere PDF. Personalizați-vă CV-ul și exportați-l în PDF sau Microsoft Word."
+msgid "Browse resume templates, compare one-column and two-column layouts, and download sample PDFs. Customize your resume and export to PDF or Word."
+msgstr ""
 
 #: src/features/homepage/hero.tsx
 msgid "Build a professional resume, download it as PDF or Word, and manage your job search in one place. Free templates, no ads, no paywall."
@@ -4391,7 +4391,6 @@ msgstr "până la sfârșitul zilei"
 msgid "by feature."
 msgstr "după funcție."
 
-#: src/features/auth/email-text.ts
 #: src/features/homepage/footer.tsx
 msgid "By the community, for the community."
 msgstr "Construit de comunitate, pentru comunitate."
@@ -5427,17 +5426,17 @@ msgstr "Confirmă parola"
 msgid "Confirm the time, link and who you'll meet. Glance at the resume and letter you sent."
 msgstr "Confirmați ora, linkul și cu cine vă întâlniți. Aruncați o privire pe CV-ul și scrisoarea trimise."
 
-#. Email sent to a new address to finish an email change. appName: Reactive Resume
+#. Email sent to a new address to finish an email change. appName: the product name
 #: src/features/auth/email-text.ts
 msgid "Confirm this address to finish changing your {appName} email. The link works for 1 hour."
 msgstr "Confirmați această adresă pentru a finaliza schimbarea e-mailului {appName}. Linkul este valabil 1 oră."
 
-#. Verification email. appName: Reactive Resume
+#. Verification email. appName: the product name
 #: src/features/auth/email-text.ts
 msgid "Confirm this is your email address for {appName}. The link works for 1 hour."
 msgstr "Confirmați că aceasta este adresa dvs. de e-mail pentru {appName}. Linkul este valabil 1 oră."
 
-#. Email preview text. appName: Reactive Resume
+#. Email preview text. appName: the product name
 #: src/features/auth/email-text.ts
 msgid "Confirm your new {appName} email address"
 msgstr "Confirmați noua adresă de e-mail {appName}"
@@ -6233,8 +6232,8 @@ msgid "Couldn't propose these edits: {0}"
 msgstr "Nu am putut propune aceste modificări: {0}"
 
 #: src/libs/error-message.ts
-msgid "Couldn't reach Reactive Resume. Check your internet connection, then try again."
-msgstr "Reactive Resume nu a putut fi accesat. Verificați conexiunea la internet, apoi încercați din nou."
+msgid "Couldn't reach {appName}. Check your internet connection, then try again."
+msgstr "{appName} nu a putut fi accesat. Verificați conexiunea la internet, apoi încercați din nou."
 
 #: src/features/documents/import/use-resume-import.ts
 msgid "Couldn't reach the AI provider. Try again in a moment."
@@ -6863,6 +6862,10 @@ msgstr "Mai întâi creează sau importă un CV în Documente."
 #: src/features/documents/new-document-dialog.tsx
 msgid "Create resume"
 msgstr "Creați CV-ul"
+
+#: src/libs/seo.ts
+msgid "Create, tailor and share your resume, with PDF and Word downloads, and track your job applications."
+msgstr ""
 
 #: src/features/documents/documents-page.tsx
 #: src/features/resume/share/format.ts
@@ -7502,10 +7505,6 @@ msgstr "Se deconectează contul {providerName}…"
 msgid "Dismiss"
 msgstr "Închide"
 
-#: src/features/settings/project-links.ts
-msgid "Docs"
-msgstr "Documentație"
-
 #: src/features/resume/editor/chrome.tsx
 msgid "Document menu: {name}"
 msgstr "Meniul document: {name}"
@@ -7572,12 +7571,6 @@ msgstr "Nu trimiteți {0}"
 #: src/libs/orpc/ai-consent.ts
 msgid "Don't share"
 msgstr "Nu partajați"
-
-#: src/features/resume/share/download-menu.tsx
-#: src/features/resume/share/download-tab.tsx
-#: src/features/settings/project-links.ts
-msgid "Donate"
-msgstr "Dona"
 
 #. Read after a stage name in the application's stage stepper: this stage is finished.
 #: src/components/calm/stage-stepper.tsx
@@ -7706,6 +7699,11 @@ msgstr "{file} descărcat"
 #: src/features/resume/share/download-tab.tsx
 msgid "Downloaded {file} and the cover letter"
 msgstr "S-au descărcat {file} și scrisoarea de intenție"
+
+#: src/features/resume/share/download-menu.tsx
+#: src/features/resume/share/download-tab.tsx
+msgid "Downloaded. Good luck out there."
+msgstr ""
 
 #: src/features/resume/share/share-panel.tsx
 msgid "downloads"
@@ -8007,8 +8005,8 @@ msgid "Edit interview…"
 msgstr "Editați interviul..."
 
 #: src/features/ats-checker/checker.tsx
-msgid "Edit it in Reactive Resume"
-msgstr "Editați-l în Reactive Resume"
+msgid "Edit it in {appName}"
+msgstr "Editați-l în {appName}"
 
 #: src/components/input/chip-input.tsx
 msgid "Edit keyword"
@@ -9096,9 +9094,10 @@ msgstr "Pentru LibreOffice și alte editoare deschise. Aspect mai simplu."
 msgid "For portals and recruiters that ask for Word. Simpler layout."
 msgstr "Pentru portaluri și recrutori care cer Word. Aspect mai simplu."
 
+#. Password reset email footer. appName: the product name
 #: src/features/auth/email-text.ts
-msgid "For security, only use links from emails sent by Reactive Resume."
-msgstr "Din motive de securitate, folosiți doar linkuri din e-mailurile trimise de Reactive Resume."
+msgid "For security, only use links from emails sent by {appName}."
+msgstr "Din motive de securitate, folosiți doar linkuri din e-mailurile trimise de {appName}."
 
 #: src/features/career/workspace/debrief.tsx
 msgid "For the next round:"
@@ -9175,12 +9174,12 @@ msgid "Found for “{0}” · posting checked {1}"
 msgstr "Găsit pentru „{0}” · anunț verificat {1}"
 
 #: src/libs/orpc/ai-consent.ts
-msgid "Found posting links are read by Reactive Resume and the sites being read."
-msgstr "Linkurile anunțurilor găsite sunt citite de Reactive Resume și de site-urile citite."
+msgid "Found posting links are read by {appName} and the sites being read."
+msgstr "Linkurile anunțurilor găsite sunt citite de {appName} și de site-urile citite."
 
 #: src/libs/orpc/ai-consent.ts
-msgid "Found posting links are read by Reactive Resume and, when needed, {reader} and the sites being read. The reader may charge."
-msgstr "Linkurile anunțurilor găsite sunt citite de Reactive Resume și, când este necesar, de {reader} și de site-urile citite. Cititorul poate percepe costuri."
+msgid "Found posting links are read by {appName} and, when needed, {reader} and the sites being read. The reader may charge."
+msgstr "Linkurile anunțurilor găsite sunt citite de {appName} și, când este necesar, de {reader} și de site-urile citite. Cititorul poate percepe costuri."
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Found the role and company on the page. Review the details before saving."
@@ -9189,18 +9188,6 @@ msgstr "Am găsit postul și compania pe pagină. Verificați detaliile înainte
 #: src/features/auth/layout.tsx
 msgid "Free and open source. Your data stays yours."
 msgstr "Gratuit și open source. Datele rămân ale dvs."
-
-#: src/libs/seo.ts
-msgid "Free ATS resume checker"
-msgstr "Verificator gratuit de CV ATS"
-
-#: src/libs/seo.ts
-msgid "Free resume builder with PDF & Word downloads"
-msgstr "Creator de CV gratuit cu descărcări PDF și Microsoft Word"
-
-#: src/libs/seo.ts
-msgid "Free resume templates with PDF examples"
-msgstr "Șabloane de CV gratuite cu exemple PDF"
 
 #: src/features/templates/gallery.tsx
 msgid "Free to customize, with PDF and Word downloads and no watermark. Switch templates anytime without rewriting your content."
@@ -9214,19 +9201,6 @@ msgstr "Gratuit de personalizat, cu descărcări PDF și Word și fără filigra
 #: src/routes/builder/letter/-components/letter-page.tsx
 msgid "Free-form"
 msgstr "Formă liberă"
-
-#: src/libs/seo.ts
-msgid "Free, open-source resume builder. Create, update, and share your resume, with PDF and Word downloads, no ads and no paywall."
-msgstr "Generator de CV gratuit, open-source. Creați, actualizați și distribuiți CV-ul dvs., cu descărcări PDF și Word, fără anunțuri și fără paywall."
-
-#: src/features/auth/pages/login.tsx
-msgid "Free, with no ads and no paywall"
-msgstr "Gratuit, fără reclame și fără plată"
-
-#. Reassurance under the registration title, repeating the homepage's promise
-#: src/features/auth/pages/register.tsx
-msgid "Free, with no ads and no paywall."
-msgstr "Gratuit, fără reclame și fără plată."
 
 #: src/features/documents/import/import-page.tsx
 msgid "Free. The file never leaves your browser."
@@ -9409,10 +9383,6 @@ msgstr "Primiți aici posturi noi în fiecare dimineață"
 msgid "Get ready in the workspace: likely questions, who you'll meet and stories to tell."
 msgstr "Pregătiți-vă în spațiul de lucru: întrebări probabile, cu cine vă veți întâlni și povești de spus."
 
-#: src/features/resume/share/download-tab.tsx
-msgid "Get resume feedback on Discord"
-msgstr "Primește păreri despre CV-ul tău pe Discord"
-
 #: src/features/homepage/footer.tsx
 msgid "Get started"
 msgstr "Începeți"
@@ -9452,15 +9422,16 @@ msgstr "Prenume"
 msgid "Go home"
 msgstr "Du-te acasă"
 
+#. appName: the product name
+#: src/features/feedback/review-page.tsx
+#: src/features/resume/share/web-page-text.ts
+msgid "Go to {appName}"
+msgstr "Mergi la {appName}"
+
 #: src/features/homepage/marketing-layout.tsx
 #: src/features/homepage/ui.tsx
 msgid "Go to dashboard"
 msgstr "Mergi la panoul de control"
-
-#: src/features/feedback/review-page.tsx
-#: src/features/resume/share/web-page-text.ts
-msgid "Go to Reactive Resume"
-msgstr "Mergi la Reactive Resume"
 
 #: src/components/layout/error-screen.tsx
 #: src/components/layout/not-found-screen.tsx
@@ -9472,11 +9443,6 @@ msgstr "Mergeți la Astăzi"
 #: src/features/resume/share/address-field.tsx
 msgid "Goes live at {0} when you publish."
 msgstr "Devine activ la {0} când publicați."
-
-#: src/features/resume/share/download-menu.tsx
-#: src/features/resume/share/download-tab.tsx
-msgid "Good luck out there. Reactive Resume stays free because people chip in."
-msgstr "Mult noroc acolo. Reactive Resume rămâne gratuit, deoarece oamenii cipează."
 
 #. Authentication provider display name in account settings
 #. Brand name label for Google social sign-in button
@@ -9632,10 +9598,6 @@ msgstr "Ajută-mă să transform o realizare într-o poveste"
 #: src/features/career/coach.tsx
 msgid "Help me weigh the offer I have against what I want."
 msgstr "Ajută-mă să cântăresc oferta pe care o am față de ce îmi doresc."
-
-#: src/features/settings/preferences.tsx
-msgid "Help translate"
-msgstr "Ajută la traducere"
 
 #: src/features/homepage/sections.tsx
 msgid "Help translate it into yours."
@@ -11298,12 +11260,12 @@ msgid "Link a fact to practice this story"
 msgstr "Asociază un fapt pentru a exersa această poveste"
 
 #: src/features/applications/components/application-form-sheet.tsx
-msgid "Link a Reactive Resume (recommended)"
-msgstr "Asociază un Reactive Resume (recomandat)"
+msgid "Link a resume (recommended)"
+msgstr ""
 
 #: src/features/applications/components/application-form-sheet.tsx
-msgid "Link a Reactive Resume to use a fit check against each requirement and tailoring."
-msgstr "Asociați un CV Reactive Resume pentru a folosi verificarea potrivirii cu fiecare cerință și adaptarea."
+msgid "Link a resume to use a fit check against each requirement and tailoring."
+msgstr ""
 
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
@@ -11694,13 +11656,10 @@ msgstr "{0} din {1} au devenit private. Scrisorile nu au link public, iar docume
 msgid "Made {0} of {1} public. Letters have no public link, and locked documents are left as they are."
 msgstr "{0} din {1} au devenit publice. Scrisorile nu au link public, iar documentele blocate rămân neschimbate."
 
+#. appName: the product name
 #: src/features/resume/share/web-page-text.ts
-msgid "Made with Reactive Resume"
-msgstr "Creat cu Reactive Resume"
-
-#: src/features/resume/share/web-page-text.ts
-msgid "Made with Reactive Resume, free and open source"
-msgstr "Realizat cu Reactive Resume, gratuit și open source"
+msgid "Made with {appName}"
+msgstr "Creat cu {appName}"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -14091,6 +14050,10 @@ msgstr "Deschideți Coșul de gunoi"
 msgid "Open web page"
 msgstr "Deschide pagina web"
 
+#: src/features/settings/project-links.ts
+msgid "Open-source notices"
+msgstr ""
+
 #: src/features/settings/ai/providers.tsx
 msgid "OpenAI, Anthropic, Gemini, Ollama and more"
 msgstr "OpenAI, Anthropic, Gemini, Ollama și altele"
@@ -15537,18 +15500,9 @@ msgstr "Exportați din nou cu fonturile încorporate, apoi deschideți fișierul
 msgid "Re: Senior Product Designer"
 msgstr "Re: Senior Product Designer"
 
-#: src/features/settings/root.tsx
-#: src/routes/dashboard/settings/route.tsx
-msgid "Reactive Resume {__APP_VERSION__} · MIT"
-msgstr "Reactive Resume {__APP_VERSION__} · MIT"
-
 #: src/features/homepage/sections.tsx
 msgid "Reactive Resume is open source under the MIT License. Amruth Pillai and a community of contributors keep it running, and donations pay for hosting and development. There’s no paid tier."
 msgstr "Reactive Resume este open source sub licența MIT. Amruth Pillai și o comunitate de contributori îl mențin în funcțiune, iar donațiile acoperă găzduirea și dezvoltarea. Nu există niciun plan plătit."
-
-#: src/features/settings/preferences.tsx
-msgid "Reactive Resume is translated by volunteers."
-msgstr "Reactive Resume este tradus de voluntari."
 
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
@@ -16421,7 +16375,6 @@ msgstr "Răspundeți la ofertă până pe {0} · {deadlineRelative}. Trimiteți 
 
 #: src/features/homepage/footer.tsx
 #: src/features/homepage/sections.tsx
-#: src/features/settings/project-links.ts
 msgid "Report a bug"
 msgstr "Raportează o eroare"
 
@@ -16473,7 +16426,7 @@ msgstr "Resetați designul la valorile implicite"
 msgid "Reset password"
 msgstr "Resetează parola"
 
-#. Email preview text. appName: Reactive Resume
+#. Email preview text. appName: the product name
 #: src/features/auth/email-text.ts
 msgid "Reset your {appName} password"
 msgstr "Resetați parola {appName}"
@@ -16645,6 +16598,10 @@ msgstr "pentru crearea CV-urilor"
 msgid "Resume builder"
 msgstr "constructor de CV"
 
+#: src/libs/seo.ts
+msgid "Resume builder with PDF & Word downloads"
+msgstr ""
+
 #: src/features/resume/editor/check/writing-tab.tsx
 msgid "Resume changed since this review. Review these suggestions as out of date or run again."
 msgstr "CV-ul s-a modificat de la această revizuire. Tratați aceste sugestii ca depășite sau rulați din nou."
@@ -16698,6 +16655,10 @@ msgstr "Propuneri pentru CV"
 msgid "Resume recorded as sent"
 msgstr "CV înregistrat ca trimis"
 
+#: src/libs/seo.ts
+msgid "Resume templates with PDF examples"
+msgstr ""
+
 #: src/features/career/role-suggestions.tsx
 msgid "Resume to share for suggestions"
 msgstr "CV de partajat pentru sugestii"
@@ -16728,6 +16689,15 @@ msgstr "CV-urile și scrisorile apar mereu pe hârtie albă, indiferent de temă
 #: src/features/homepage/sections.tsx
 msgid "Resumes created"
 msgstr "CV-urile create"
+
+#: src/features/auth/pages/login.tsx
+msgid "Resumes, cover letters and job applications in one place"
+msgstr ""
+
+#. Subtitle under the registration title
+#: src/features/auth/pages/register.tsx
+msgid "Resumes, cover letters and job applications in one place."
+msgstr ""
 
 #: src/features/auth/error.ts
 msgid "Retire unused application lanes before combining these accounts; the combined pipeline exceeds 40 active lanes."
@@ -18312,8 +18282,8 @@ msgid "Show"
 msgstr "Afișați"
 
 #: src/features/resume/share/share-panel.tsx
-msgid "Show “Made with Reactive Resume”"
-msgstr "Afișează „Realizat cu Reactive Resume”"
+msgid "Show “Made with {appName}”"
+msgstr "Afișează „Realizat cu {appName}”"
 
 #. placeholder {0}: i18n.number(Math.min(remaining, COLUMN_PAGE_SIZE))
 #: src/features/applications/components/board.tsx
@@ -18803,7 +18773,7 @@ msgstr "O parte din text este rotită."
 msgid "Some uploaded files were skipped. Check upload-manifest.json in the archive."
 msgstr "Unele fișiere încărcate au fost omise. Verifică upload-manifest.json din arhivă."
 
-#. Email change approval. appName: Reactive Resume; previousEmail and newEmail are email addresses
+#. Email change approval. appName: the product name; previousEmail and newEmail are email addresses
 #: src/features/auth/email-text.ts
 msgid "Someone asked to change your {appName} email from {previousEmail} to {newEmail}."
 msgstr "Cineva a cerut schimbarea adresei de e-mail {appName} din {previousEmail} în {newEmail}."
@@ -18829,7 +18799,6 @@ msgstr "Sortare: {0}"
 #: src/features/applications/components/application-form-sheet.tsx
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/career/knowledge/facts.tsx
-#: src/features/settings/project-links.ts
 msgid "Source"
 msgstr "Sursă"
 
@@ -21176,8 +21145,8 @@ msgid "Track a job you're applying to and link the resume you sent."
 msgstr "Urmăriți un loc de muncă la care aplicați și conectați CV-ul pe care l-ați trimis."
 
 #: src/features/applications/components/insights-view.tsx
-msgid "Tracked using Reactive Resume"
-msgstr "Urmărit cu Reactive Resume"
+msgid "Tracked using {appName}"
+msgstr "Urmărit cu {appName}"
 
 #: src/features/homepage/sections.tsx
 msgid "Tracking"
@@ -21443,8 +21412,8 @@ msgid "Two offers, each in its own currency and pay period."
 msgstr "Două oferte, fiecare în propria monedă și perioadă de plată."
 
 #: src/features/auth/layout.tsx
-msgid "Two resumes made with Reactive Resume"
-msgstr "Două CV-uri create cu Reactive Resume"
+msgid "Two resumes made with {appName}"
+msgstr "Două CV-uri create cu {appName}"
 
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "Two rows: company, then position"
@@ -22140,7 +22109,7 @@ msgstr "Verificați-l acolo, apoi încercați din nou."
 msgid "Verify your email"
 msgstr "Verificați-vă e-mailul"
 
-#. Email preview text. appName: Reactive Resume
+#. Email preview text. appName: the product name
 #: src/features/auth/email-text.ts
 msgid "Verify your email for {appName}"
 msgstr "Verificați-vă e-mailul pentru {appName}"
@@ -22325,7 +22294,7 @@ msgstr "Modalități fără AI"
 msgid "WCAG 2.1 AA"
 msgstr "WCAG 2.1 AA"
 
-#. Password reset email. appName: Reactive Resume
+#. Password reset email. appName: the product name
 #: src/features/auth/email-text.ts
 msgid "We received a request to reset your {appName} password."
 msgstr "Am primit o cerere de resetare a parolei {appName}."

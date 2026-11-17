@@ -8,10 +8,10 @@ import { env } from "@reactive-resume/env/server";
 import { jsonLdScript, socialMetaTags } from "@reactive-resume/pdf/web-page-document";
 import { templateSchema } from "@reactive-resume/schema/templates";
 import { isAppSectionPath, isFeedbackPath, RESERVED_SEGMENTS } from "@reactive-resume/utils/app-paths";
+import { APP_NAME } from "@reactive-resume/utils/brand";
 import { defaultLocale, getLocaleAlternates, languageTag, localizedUrl } from "@reactive-resume/utils/locale";
 import { escapeHtml } from "@reactive-resume/utils/string";
 import { getPageLocale } from "./locale";
-import { CONTEXT7_ASK_URL } from "./seo";
 
 function resolveWebDistPath() {
 	const candidates = [
@@ -105,7 +105,6 @@ export function contentSecurityPolicy(html = "") {
 }
 
 export const BASE_SECURITY_HEADERS = {
-	Link: `<${CONTEXT7_ASK_URL}>; rel="search"; type="text/plain"; title="Search rxresu.me"`,
 	"X-Frame-Options": "DENY",
 	"X-Content-Type-Options": "nosniff",
 	"Referrer-Policy": "strict-origin-when-cross-origin",
@@ -135,15 +134,11 @@ function preloadLinks(html: string) {
  * any resume-derived markup goes in, so text that slipped past escaping could never allow itself.
  */
 function htmlResponse(html: string, headers: Record<string, string>, template = html) {
-	const verification = new URL(CONTEXT7_ASK_URL).searchParams.get("siteKey") ?? "";
-	const body = html.replace(
-		"</head>",
-		() => `<meta name="context7-site-verification" content="${verification}"></head>`,
-	);
-	return new Response(body, {
+	const link = [headers.Link, ...preloadLinks(template)].filter(Boolean).join(", ");
+	return new Response(html, {
 		headers: {
 			...headers,
-			Link: [headers.Link, ...preloadLinks(template)].filter(Boolean).join(", "),
+			...(link ? { Link: link } : {}),
 			// Pages name the current build's assets, so a release purges this tag from Cloudflare's cache
 			// (.github/workflows/docker-publish.yml).
 			"Cache-Tag": "html",
@@ -152,38 +147,28 @@ function htmlResponse(html: string, headers: Record<string, string>, template = 
 	});
 }
 
-const githubUrl = "https://github.com/reactive-resume/reactive-resume";
 // The English copy, for a build without prerendered pages; a prerendered page carries its own locale's title and
 // description, and the social cards reuse them.
-const ROOT_TITLE = "Free resume builder with PDF &amp; Word downloads | Reactive Resume";
+const ROOT_TITLE = `Resume builder with PDF &amp; Word downloads | ${APP_NAME}`;
 const ROOT_DESCRIPTION =
-	"Free, open-source resume builder. Create, update, and share your resume, with PDF and Word downloads, no ads and no paywall.";
-const ATS_CHECKER_TITLE = "Free ATS resume checker | Reactive Resume";
+	"Create, tailor and share your resume, with PDF and Word downloads, and track your job applications.";
+const ATS_CHECKER_TITLE = `ATS resume checker | ${APP_NAME}`;
 const ATS_CHECKER_DESCRIPTION =
 	"Check whether software can read your resume PDF. Runs entirely in your browser, so your file is never uploaded.";
-const TEMPLATES_TITLE = "Free resume templates with PDF examples | Reactive Resume";
+const TEMPLATES_TITLE = `Resume templates with PDF examples | ${APP_NAME}`;
 const TEMPLATES_DESCRIPTION =
-	"Browse free resume templates, compare one-column and two-column layouts, and download sample PDFs. Customize your resume and export to PDF or Word.";
+	"Browse resume templates, compare one-column and two-column layouts, and download sample PDFs. Customize your resume and export to PDF or Word.";
 
 type StructuredData = Record<string, unknown>;
 
-/** Who makes Reactive Resume, referenced by id from every page's structured data. */
+/** Who makes the product, referenced by id from every page's structured data. */
 function organization(origin: string): StructuredData {
 	return {
 		"@type": "Organization",
 		"@id": `${origin}/#organization`,
-		name: "Reactive Resume",
+		name: APP_NAME,
 		url: `${origin}/`,
-		contactPoint: { "@type": "ContactPoint", contactType: "support", email: "amruth@rxresu.me" },
 		logo: { "@type": "ImageObject", url: `${origin}/pwa-512x512.png`, width: 512, height: 512 },
-		sameAs: [
-			githubUrl,
-			"https://www.linkedin.com/company/reactive-resume",
-			"https://opencollective.com/reactive-resume",
-			"https://www.reddit.com/r/reactiveresume",
-			"https://discord.gg/aSyA5ZSxpb",
-			"https://crowdin.com/project/reactive-resume",
-		],
 	};
 }
 
@@ -196,7 +181,6 @@ const FEATURE_LIST = [
 	"Public or password-protected sharing links",
 	"Cover letters and a job application tracker",
 	"Optional AI assistant with your own API key",
-	"Self-hosting with Docker",
 ];
 
 /** The page's own words, as its prerendered HTML has them in the visitor's language, for the structured data. */
@@ -210,7 +194,7 @@ const decodeHtml = (value: string) =>
 		.replace(/&gt;/g, ">")
 		.replace(/&amp;/g, "&");
 
-// "ATS Checker | Reactive Resume" → "ATS Checker": the page's name without the site's.
+// "ATS Checker | <app name>" → "ATS Checker": the page's name without the site's.
 const pageName = (title: string) => decodeHtml(title).split(" | ")[0]?.trim() || decodeHtml(title);
 
 function homepageStructuredData(origin: string, text: PageText): StructuredData {
@@ -222,21 +206,18 @@ function homepageStructuredData(origin: string, text: PageText): StructuredData 
 			{
 				"@type": "WebSite",
 				"@id": `${origin}/#website`,
-				name: "Reactive Resume",
+				name: APP_NAME,
 				url: rootUrl,
 				publisher: { "@id": `${origin}/#organization` },
 			},
 			{
 				"@type": ["SoftwareApplication", "WebApplication"],
-				name: "Reactive Resume",
+				name: APP_NAME,
 				url: rootUrl,
 				description: decodeHtml(text.description),
 				inLanguage: languageTag(text.locale),
 				applicationCategory: "BusinessApplication",
 				operatingSystem: "Web",
-				isAccessibleForFree: true,
-				offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-				license: `${githubUrl}/blob/main/LICENSE`,
 				publisher: { "@id": `${origin}/#organization` },
 				// The feature list is written in English; other languages leave it out rather than mix languages.
 				...(text.locale === defaultLocale ? { featureList: FEATURE_LIST } : {}),
@@ -258,9 +239,7 @@ function atsCheckerStructuredData(origin: string, text: PageText): StructuredDat
 				inLanguage: languageTag(text.locale),
 				applicationCategory: "BusinessApplication",
 				operatingSystem: "Web",
-				isAccessibleForFree: true,
-				offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-				isPartOf: { "@type": "WebSite", "@id": `${origin}/#website`, name: "Reactive Resume", url: `${origin}/` },
+				isPartOf: { "@type": "WebSite", "@id": `${origin}/#website`, name: APP_NAME, url: `${origin}/` },
 				provider: { "@id": `${origin}/#organization` },
 			},
 		],

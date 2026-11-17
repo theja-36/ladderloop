@@ -21,12 +21,16 @@ Verified with `diff -rq` (excluding `node_modules`):
 2. `docs/` additionally contains this project's Phase 0 documents (`docs/repository-*.md`, `docs/decisions.md`, etc.). No upstream file was overwritten.
 3. Added: `UPSTREAM.md`, `THIRD_PARTY_NOTICES.md`, `third_party/reactive-resume/`, `AGENTS.md` (+ `CLAUDE.md` symlink).
 
-Everything else, including upstream branding, is **unchanged in this baseline**. Rebranding and flagging off out-of-scope surfaces (D-012) happen in separate, reviewable commits.
+Everything else, including upstream branding, is **unchanged in the baseline commit**. Later commits change it; `docs/progress.md` lists what each slice changed, and the rebrand slice is summarized below.
 
-## Upstream-branded or upstream-hosted surfaces still present (to address in the rebrand slice)
+## Upstream-branded or upstream-hosted surfaces still present after the rebrand slice
 
-- Name, logos, sponsor assets and copy throughout `apps/web`, `apps/server/src/static`, `docs/`, `README.md`.
+- Marketing homepage copy (`apps/web/src/features/homepage`), the docs site (`docs/`), `README.md`, upstream CI/publish workflows (`.github/workflows`), `server.json`.
 - `.claude-plugin/marketplace.json` and `plugins/reactive-resume/` (the latter's `.mcp.json` points at the upstream's hosted service). `plugins/` is wired into the server build (`apps/server/src/static/agent-skills.ts`).
 - `apps/mobile` (Expo), the Cloudflare target (`wrangler.jsonc`, `apps/server/src/cloudflare`), `cloudron/`, `vercel.json`, `crowdin.yml`, `context7.json`.
 - Template names in `packages/pdf/src/templates/` reference a third-party franchise and must be renamed before launch.
 - Document fonts are fetched from Google Fonts at runtime (`packages/fonts/src/webfontlist.json`). Self-host them (D-011).
+
+## Rebrand slice (after the baseline)
+
+The product name, assets and in-app identity now come from `packages/utils/src/brand.ts`, and upstream contact, donation, community, licence and pricing claims were removed from the app, emails, SEO and API metadata. An upstream-domain OAuth trust was replaced with operator configuration (`OAUTH_FIRST_PARTY_CALLBACK_URL`). "Reactive Resume" remains only as the name of the JSON import format, in provenance and licence notices, and in the surfaces still listed in `docs/progress.md` under "Known leftovers".

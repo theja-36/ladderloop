@@ -3,8 +3,6 @@ import { t } from "@lingui/core/macro";
 
 /** The project's own pages, under Settings on desktop and as rows on the phone's Settings root. */
 export const getProjectLinks = (): { href: string; label: string; icon: IconName }[] => [
-	{ href: "https://docs.rxresu.me", label: t`Docs`, icon: "book-open" },
-	{ href: "https://github.com/reactive-resume/reactive-resume", label: t`Source`, icon: "code" },
-	{ href: "https://github.com/reactive-resume/reactive-resume/issues", label: t`Report a bug`, icon: "bug" },
-	{ href: "https://opencollective.com/reactive-resume/donate", label: t`Donate`, icon: "hand-heart" },
+	// Third-party software this product includes, with its licenses (THIRD_PARTY_NOTICES.md in the repository).
+	{ href: "/third-party-notices.txt", label: t`Open-source notices`, icon: "code" },
 ];

@@ -4,6 +4,7 @@ import { getStorageService } from "@reactive-resume/api/features/storage";
 import { db } from "@reactive-resume/db/client";
 import { getRedis } from "@reactive-resume/db/redis";
 import { env } from "@reactive-resume/env/server";
+import { APP_ID } from "@reactive-resume/utils/brand";
 import { appVersion } from "../app-version";
 
 const HEALTHCHECK_TIMEOUT_MS = 1_500;
@@ -70,7 +71,7 @@ export async function handleHealth() {
 	const status = [database, storage, redis].some((check) => check?.status === "unhealthy") ? "unhealthy" : "healthy";
 
 	const checks = {
-		service: "reactive-resume",
+		service: APP_ID,
 		version: appVersion,
 		revision: env.APP_REVISION ?? null,
 		status,

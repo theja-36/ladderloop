@@ -4,6 +4,7 @@ import { t } from "@lingui/core/macro";
 import { createElement } from "react";
 import { aiConfiguredModels, aiModelForTask, aiTaskForOperation } from "@reactive-resume/ai/task-models";
 import { aiDestination, NO_AI_DESTINATION, supportsNativeWebSearch } from "@reactive-resume/ai/types";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
 import { confirmOperation } from "@/hooks/use-confirm";
 
 type ConsentApi = Pick<typeof client, "aiProviders" | "agent" | "webAccess" | "ai" | "auth">;
@@ -164,8 +165,8 @@ export async function authorizeAiRequest(
 		const webNotice =
 			scheduled && fields.kind === "discovery"
 				? reader
-					? t`Found posting links are read by Reactive Resume and, when needed, ${reader} and the sites being read. The reader may charge.`
-					: t`Found posting links are read by Reactive Resume and the sites being read.`
+					? t`Found posting links are read by ${appName} and, when needed, ${reader} and the sites being read. The reader may charge.`
+					: t`Found posting links are read by ${appName} and the sites being read.`
 				: web
 					? t`Web destination: ${access?.searxng ? t`your server's search service` : (access?.provider ?? t`built-in reader`)}.`
 					: "";

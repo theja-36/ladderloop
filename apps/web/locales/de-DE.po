@@ -1114,6 +1114,11 @@ msgstr "{answerCount, plural, one {# schriftliche Antwort} other {# schriftliche
 msgid "{answerCount} of {0} written"
 msgstr "{answerCount} von {0} geschrieben"
 
+#: src/features/settings/root.tsx
+#: src/routes/dashboard/settings/route.tsx
+msgid "{appName} {__APP_VERSION__}"
+msgstr "{appName} {__APP_VERSION__}"
+
 #: src/features/resume/editor/design/fit.ts
 msgid "{authored, plural, =1 {Couldn't fit on one page, even at 9 pt, so the design is back as it was. Add a page or shorten entries.} other {Couldn't fit on # pages, even at 9 pt, so the design is back as it was. Add a page or shorten entries.}}"
 msgstr "{authored, plural, =1 {Passte selbst bei 9 pt nicht auf eine Seite, daher ist das Design wieder wie vorher. Fügen Sie eine Seite hinzu oder kürzen Sie Einträge.} other {Passte selbst bei 9 pt nicht auf # Seiten, daher ist das Design wieder wie vorher. Fügen Sie eine Seite hinzu oder kürzen Sie Einträge.}}"
@@ -2093,8 +2098,8 @@ msgid "A accepts and R rejects the focused edit. ↑ and ↓ move between edits.
 msgstr "A akzeptiert und R lehnt die fokussierte Bearbeitung ab. ↑ und ↓ bewegen sich zwischen den Bearbeitungen."
 
 #: src/routes/builder/letter/-components/download-sheet.tsx
-msgid "A backup of this letter. Imports back into Reactive Resume as a letter."
-msgstr "Eine Sicherungskopie dieses Briefes. Wird als Brief zurück in Reactive Resume importiert."
+msgid "A backup of this letter. Imports back into {appName} as a letter."
+msgstr "Eine Sicherungskopie dieses Briefes. Wird als Brief zurück in {appName} importiert."
 
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "A bullet"
@@ -2109,8 +2114,8 @@ msgid "A comfortable length, and it fits on one page."
 msgstr "Eine angenehme Länge, und es passt auf eine Seite."
 
 #: src/features/resume/share/download-tab.tsx
-msgid "A complete backup. Imports back into Reactive Resume."
-msgstr "Eine vollständige Sicherung. Lässt sich wieder in Reactive Resume importieren."
+msgid "A complete backup. Imports back into {appName}."
+msgstr "Eine vollständige Sicherung. Lässt sich wieder in {appName} importieren."
 
 #: src/features/career/workspace/practise.tsx
 msgid "A connection bills speech separately and may use tokens on your account. Your browser's speech is free, but its maker may process the audio. The server keeps transcripts, never recordings."
@@ -2288,11 +2293,6 @@ msgstr "Ein numerisches Datum wird in verschiedenen Ländern unterschiedlich gel
 msgid "A page is rotated."
 msgstr "Eine Seite ist gedreht."
 
-#. Email footer. author: Amruth Pillai, linked
-#: src/features/auth/email-text.ts
-msgid "A passion project by {author}."
-msgstr "Ein Herzensprojekt von {author}."
-
 #: src/features/resume/editor/check/job-match.tsx
 msgid "A pasted posting can be saved as an application afterwards."
 msgstr "Eine eingefügte Stellenausschreibung kann anschließend als Bewerbung gespeichert werden."
@@ -2417,13 +2417,13 @@ msgstr "Über {0}"
 msgid "About {0} · {label} · {model}"
 msgstr "Über {0} · {label} · {model}"
 
+#: src/features/settings/root.tsx
+msgid "About {appName}"
+msgstr "Über {appName}"
+
 #: src/features/career/workspace/practise.tsx
 msgid "About 90 seconds when spoken"
 msgstr "Etwa 90 Sekunden, laut gesprochen"
-
-#: src/features/settings/root.tsx
-msgid "About Reactive Resume"
-msgstr "Über Reactive Resume"
 
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "About the job"
@@ -3617,7 +3617,7 @@ msgstr "Genehmigen und Paket erstellen"
 msgid "Approve change"
 msgstr "Änderung genehmigen"
 
-#. Email preview text. appName: Reactive Resume
+#. Email preview text. appName: the product name
 #: src/features/auth/email-text.ts
 msgid "Approve changing your {appName} email address"
 msgstr "Änderung Ihrer {appName}-E-Mail-Adresse genehmigen"
@@ -3737,10 +3737,6 @@ msgstr "Bitten Sie den Assistenten, es einzuarbeiten"
 msgid "Ask the coach"
 msgstr "Coach fragen"
 
-#: src/features/resume/share/download-tab.tsx
-msgid "Ask the community. Remove personal details before posting."
-msgstr "Frag die Community. Entferne persönliche Daten, bevor du etwas postest."
-
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Ask the person who runs this server"
 msgstr "Fragen Sie die Person, die diesen Server betreibt"
@@ -3839,6 +3835,10 @@ msgstr "ATS-freundlich"
 #: src/features/homepage/check.tsx
 msgid "ATS readability"
 msgstr "ATS Lesbarkeit"
+
+#: src/libs/seo.ts
+msgid "ATS resume checker"
+msgstr ""
 
 #: src/features/resume/editor/design/template-group.tsx
 #: src/features/templates/gallery.tsx
@@ -4301,8 +4301,8 @@ msgid "Brings this file into a free resume and opens Check."
 msgstr "Übernimmt diese Datei in einen kostenlosen Lebenslauf und öffnet die Prüfung."
 
 #: src/libs/seo.ts
-msgid "Browse free resume templates, compare one-column and two-column layouts, and download sample PDFs. Customize your resume and export to PDF or Word."
-msgstr "Durchsuchen Sie kostenlose Lebenslaufvorlagen, vergleichen Sie ein- und zweispaltige Layouts und laden Sie Beispiel-PDF-Dateien herunter. Passen Sie Ihren Lebenslauf an und exportieren Sie ihn als PDF oder Microsoft Word."
+msgid "Browse resume templates, compare one-column and two-column layouts, and download sample PDFs. Customize your resume and export to PDF or Word."
+msgstr ""
 
 #: src/features/homepage/hero.tsx
 msgid "Build a professional resume, download it as PDF or Word, and manage your job search in one place. Free templates, no ads, no paywall."
@@ -4391,7 +4391,6 @@ msgstr "bis Tagesende"
 msgid "by feature."
 msgstr "nach Funktion."
 
-#: src/features/auth/email-text.ts
 #: src/features/homepage/footer.tsx
 msgid "By the community, for the community."
 msgstr "Von der Gemeinschaft, für die Gemeinschaft."
@@ -5427,17 +5426,17 @@ msgstr "Passwort bestätigen"
 msgid "Confirm the time, link and who you'll meet. Glance at the resume and letter you sent."
 msgstr "Bestätigen Sie Uhrzeit, Link und Gesprächspartner. Werfen Sie einen Blick auf den gesendeten Lebenslauf und das Anschreiben."
 
-#. Email sent to a new address to finish an email change. appName: Reactive Resume
+#. Email sent to a new address to finish an email change. appName: the product name
 #: src/features/auth/email-text.ts
 msgid "Confirm this address to finish changing your {appName} email. The link works for 1 hour."
 msgstr "Bestätigen Sie diese Adresse, um die Änderung Ihrer {appName}-E-Mail-Adresse abzuschließen. Der Link ist 1 Stunde gültig."
 
-#. Verification email. appName: Reactive Resume
+#. Verification email. appName: the product name
 #: src/features/auth/email-text.ts
 msgid "Confirm this is your email address for {appName}. The link works for 1 hour."
 msgstr "Bestätigen Sie, dass dies Ihre E-Mail-Adresse für {appName} ist. Der Link ist 1 Stunde gültig."
 
-#. Email preview text. appName: Reactive Resume
+#. Email preview text. appName: the product name
 #: src/features/auth/email-text.ts
 msgid "Confirm your new {appName} email address"
 msgstr "Bestätigen Sie Ihre neue {appName}-E-Mail-Adresse"
@@ -6233,8 +6232,8 @@ msgid "Couldn't propose these edits: {0}"
 msgstr "Diese Änderungen konnten nicht vorgeschlagen werden: {0}"
 
 #: src/libs/error-message.ts
-msgid "Couldn't reach Reactive Resume. Check your internet connection, then try again."
-msgstr "Reactive Resume ist nicht erreichbar. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut."
+msgid "Couldn't reach {appName}. Check your internet connection, then try again."
+msgstr "{appName} ist nicht erreichbar. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut."
 
 #: src/features/documents/import/use-resume-import.ts
 msgid "Couldn't reach the AI provider. Try again in a moment."
@@ -6863,6 +6862,10 @@ msgstr "Erstelle oder importiere zuerst einen Lebenslauf unter Dokumente."
 #: src/features/documents/new-document-dialog.tsx
 msgid "Create resume"
 msgstr "Lebenslauf erstellen"
+
+#: src/libs/seo.ts
+msgid "Create, tailor and share your resume, with PDF and Word downloads, and track your job applications."
+msgstr ""
 
 #: src/features/documents/documents-page.tsx
 #: src/features/resume/share/format.ts
@@ -7502,10 +7505,6 @@ msgstr "Die Verknüpfung Ihres {providerName}-Kontos wird aufgehoben…"
 msgid "Dismiss"
 msgstr "Ausblenden"
 
-#: src/features/settings/project-links.ts
-msgid "Docs"
-msgstr "Dokumentation"
-
 #: src/features/resume/editor/chrome.tsx
 msgid "Document menu: {name}"
 msgstr "Dokumentmenü: {name}"
@@ -7572,12 +7571,6 @@ msgstr "Senden Sie nicht {0}"
 #: src/libs/orpc/ai-consent.ts
 msgid "Don't share"
 msgstr "Nicht teilen"
-
-#: src/features/resume/share/download-menu.tsx
-#: src/features/resume/share/download-tab.tsx
-#: src/features/settings/project-links.ts
-msgid "Donate"
-msgstr "Spenden"
 
 #. Read after a stage name in the application's stage stepper: this stage is finished.
 #: src/components/calm/stage-stepper.tsx
@@ -7706,6 +7699,11 @@ msgstr "{file} heruntergeladen"
 #: src/features/resume/share/download-tab.tsx
 msgid "Downloaded {file} and the cover letter"
 msgstr "{file} und das Anschreiben heruntergeladen"
+
+#: src/features/resume/share/download-menu.tsx
+#: src/features/resume/share/download-tab.tsx
+msgid "Downloaded. Good luck out there."
+msgstr ""
 
 #: src/features/resume/share/share-panel.tsx
 msgid "downloads"
@@ -8007,8 +8005,8 @@ msgid "Edit interview…"
 msgstr "Interview bearbeiten…"
 
 #: src/features/ats-checker/checker.tsx
-msgid "Edit it in Reactive Resume"
-msgstr "In Reactive Resume bearbeiten"
+msgid "Edit it in {appName}"
+msgstr "In {appName} bearbeiten"
 
 #: src/components/input/chip-input.tsx
 msgid "Edit keyword"
@@ -9096,9 +9094,10 @@ msgstr "Für LibreOffice und andere offene Editoren. Einfacheres Layout."
 msgid "For portals and recruiters that ask for Word. Simpler layout."
 msgstr "Für Portale und Recruiter, die Word verlangen. Einfacheres Layout."
 
+#. Password reset email footer. appName: the product name
 #: src/features/auth/email-text.ts
-msgid "For security, only use links from emails sent by Reactive Resume."
-msgstr "Aus Sicherheitsgründen verwenden Sie nur Links aus E-Mails, die von Reactive Resume gesendet wurden."
+msgid "For security, only use links from emails sent by {appName}."
+msgstr "Aus Sicherheitsgründen verwenden Sie nur Links aus E-Mails, die von {appName} gesendet wurden."
 
 #: src/features/career/workspace/debrief.tsx
 msgid "For the next round:"
@@ -9175,12 +9174,12 @@ msgid "Found for “{0}” · posting checked {1}"
 msgstr "Gefunden für „{0}“ · Stellenanzeige geprüft {1}"
 
 #: src/libs/orpc/ai-consent.ts
-msgid "Found posting links are read by Reactive Resume and the sites being read."
-msgstr "Gefundene Links zu Stellenanzeigen werden von Reactive Resume und den gelesenen Websites gelesen."
+msgid "Found posting links are read by {appName} and the sites being read."
+msgstr "Gefundene Links zu Stellenanzeigen werden von {appName} und den gelesenen Websites gelesen."
 
 #: src/libs/orpc/ai-consent.ts
-msgid "Found posting links are read by Reactive Resume and, when needed, {reader} and the sites being read. The reader may charge."
-msgstr "Gefundene Links zu Stellenanzeigen werden von Reactive Resume und, wenn nötig, {reader} und den gelesenen Websites gelesen. Der Reader kann Gebühren berechnen."
+msgid "Found posting links are read by {appName} and, when needed, {reader} and the sites being read. The reader may charge."
+msgstr "Gefundene Links zu Stellenanzeigen werden von {appName} und, wenn nötig, {reader} und den gelesenen Websites gelesen. Der Reader kann Gebühren berechnen."
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Found the role and company on the page. Review the details before saving."
@@ -9189,18 +9188,6 @@ msgstr "Position und Unternehmen auf der Seite gefunden. Prüfen Sie die Details
 #: src/features/auth/layout.tsx
 msgid "Free and open source. Your data stays yours."
 msgstr "Kostenlos und Open Source. Ihre Daten bleiben Ihre."
-
-#: src/libs/seo.ts
-msgid "Free ATS resume checker"
-msgstr "Kostenloser ATS Lebenslauf-Checker"
-
-#: src/libs/seo.ts
-msgid "Free resume builder with PDF & Word downloads"
-msgstr "Kostenloser Lebenslauf-Editor mit PDF- und Word-Download"
-
-#: src/libs/seo.ts
-msgid "Free resume templates with PDF examples"
-msgstr "Kostenlose Lebenslaufvorlagen mit PDF-Beispielen"
 
 #: src/features/templates/gallery.tsx
 msgid "Free to customize, with PDF and Word downloads and no watermark. Switch templates anytime without rewriting your content."
@@ -9214,19 +9201,6 @@ msgstr "Frei anpassbar, mit PDF- und Word-Downloads und ohne Wasserzeichen. Wech
 #: src/routes/builder/letter/-components/letter-page.tsx
 msgid "Free-form"
 msgstr "Freiform"
-
-#: src/libs/seo.ts
-msgid "Free, open-source resume builder. Create, update, and share your resume, with PDF and Word downloads, no ads and no paywall."
-msgstr "Kostenloser, quelloffener Lebenslauf-Editor. Erstellen, aktualisieren und teilen Sie Ihren Lebenslauf, mit Downloads als PDF und Word, ohne Werbung und ohne Bezahlschranke."
-
-#: src/features/auth/pages/login.tsx
-msgid "Free, with no ads and no paywall"
-msgstr "Kostenlos, ohne Werbung und ohne Bezahlschranke"
-
-#. Reassurance under the registration title, repeating the homepage's promise
-#: src/features/auth/pages/register.tsx
-msgid "Free, with no ads and no paywall."
-msgstr "Kostenlos, ohne Werbung und ohne Bezahlschranke."
 
 #: src/features/documents/import/import-page.tsx
 msgid "Free. The file never leaves your browser."
@@ -9409,10 +9383,6 @@ msgstr "Jeden Morgen neue Stellen hier erhalten"
 msgid "Get ready in the workspace: likely questions, who you'll meet and stories to tell."
 msgstr "Bereiten Sie sich im Arbeitsbereich vor: wahrscheinliche Fragen, wen Sie treffen, und Geschichten zum Erzählen."
 
-#: src/features/resume/share/download-tab.tsx
-msgid "Get resume feedback on Discord"
-msgstr "Feedback zum Lebenslauf auf Discord erhalten"
-
 #: src/features/homepage/footer.tsx
 msgid "Get started"
 msgstr "Fangen Sie an"
@@ -9452,15 +9422,16 @@ msgstr "Vorname"
 msgid "Go home"
 msgstr "Nach Hause gehen"
 
+#. appName: the product name
+#: src/features/feedback/review-page.tsx
+#: src/features/resume/share/web-page-text.ts
+msgid "Go to {appName}"
+msgstr "Zu {appName}"
+
 #: src/features/homepage/marketing-layout.tsx
 #: src/features/homepage/ui.tsx
 msgid "Go to dashboard"
 msgstr "Weiter zum Dashboard"
-
-#: src/features/feedback/review-page.tsx
-#: src/features/resume/share/web-page-text.ts
-msgid "Go to Reactive Resume"
-msgstr "Zu Reactive Resume"
 
 #: src/components/layout/error-screen.tsx
 #: src/components/layout/not-found-screen.tsx
@@ -9472,11 +9443,6 @@ msgstr "Zu Heute"
 #: src/features/resume/share/address-field.tsx
 msgid "Goes live at {0} when you publish."
 msgstr "Erscheint unter {0}, sobald Sie veröffentlichen."
-
-#: src/features/resume/share/download-menu.tsx
-#: src/features/resume/share/download-tab.tsx
-msgid "Good luck out there. Reactive Resume stays free because people chip in."
-msgstr "Viel Glück da draußen. Reactive Resume bleibt kostenlos, weil Leute mitmachen."
 
 #. Authentication provider display name in account settings
 #. Brand name label for Google social sign-in button
@@ -9632,10 +9598,6 @@ msgstr "Helfen Sie mir, aus einer Leistung eine Geschichte zu machen"
 #: src/features/career/coach.tsx
 msgid "Help me weigh the offer I have against what I want."
 msgstr "Hilf mir, das erhaltene Angebot gegen meine Vorstellungen abzuwägen."
-
-#: src/features/settings/preferences.tsx
-msgid "Help translate"
-msgstr "Helfen Sie beim Übersetzen"
 
 #: src/features/homepage/sections.tsx
 msgid "Help translate it into yours."
@@ -11298,12 +11260,12 @@ msgid "Link a fact to practice this story"
 msgstr "Verknüpfen Sie einen Fakt, um diese Geschichte zu üben"
 
 #: src/features/applications/components/application-form-sheet.tsx
-msgid "Link a Reactive Resume (recommended)"
-msgstr "Reactive Resume verknüpfen (empfohlen)"
+msgid "Link a resume (recommended)"
+msgstr ""
 
 #: src/features/applications/components/application-form-sheet.tsx
-msgid "Link a Reactive Resume to use a fit check against each requirement and tailoring."
-msgstr "Verknüpfen Sie einen Reactive-Resume-Lebenslauf, um eine Eignungsprüfung gegen jede Anforderung und eine Anpassung zu nutzen."
+msgid "Link a resume to use a fit check against each requirement and tailoring."
+msgstr ""
 
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
@@ -11694,13 +11656,10 @@ msgstr "{0} von {1} privat gemacht. Anschreiben haben keinen öffentlichen Link,
 msgid "Made {0} of {1} public. Letters have no public link, and locked documents are left as they are."
 msgstr "{0} von {1} öffentlich gemacht. Anschreiben haben keinen öffentlichen Link, und gesperrte Unterlagen bleiben unverändert."
 
+#. appName: the product name
 #: src/features/resume/share/web-page-text.ts
-msgid "Made with Reactive Resume"
-msgstr "Erstellt mit Reactive Resume"
-
-#: src/features/resume/share/web-page-text.ts
-msgid "Made with Reactive Resume, free and open source"
-msgstr "Hergestellt mit Reactive Resume, kostenlos und Open Source"
+msgid "Made with {appName}"
+msgstr "Erstellt mit {appName}"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -14091,6 +14050,10 @@ msgstr "Papierkorb öffnen"
 msgid "Open web page"
 msgstr "Webseite öffnen"
 
+#: src/features/settings/project-links.ts
+msgid "Open-source notices"
+msgstr ""
+
 #: src/features/settings/ai/providers.tsx
 msgid "OpenAI, Anthropic, Gemini, Ollama and more"
 msgstr "OpenAI, Anthropic, Gemini, Ollama und weitere"
@@ -15537,18 +15500,9 @@ msgstr "Exportieren Sie erneut mit eingebetteten Schriftarten, öffnen Sie dann 
 msgid "Re: Senior Product Designer"
 msgstr "AW: Senior Product Designer"
 
-#: src/features/settings/root.tsx
-#: src/routes/dashboard/settings/route.tsx
-msgid "Reactive Resume {__APP_VERSION__} · MIT"
-msgstr "Reactive Resume {__APP_VERSION__} · MIT"
-
 #: src/features/homepage/sections.tsx
 msgid "Reactive Resume is open source under the MIT License. Amruth Pillai and a community of contributors keep it running, and donations pay for hosting and development. There’s no paid tier."
 msgstr "Reactive Resume ist Open Source unter der MIT-Lizenz. Amruth Pillai und eine Community von Mitwirkenden halten es am Laufen, und Spenden finanzieren Hosting und Entwicklung. Es gibt keine kostenpflichtige Version."
-
-#: src/features/settings/preferences.tsx
-msgid "Reactive Resume is translated by volunteers."
-msgstr "Reactive Resume wird von Freiwilligen übersetzt."
 
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
@@ -16421,7 +16375,6 @@ msgstr "Antworten Sie bis {0} auf das Angebot · {deadlineRelative}. Sie senden 
 
 #: src/features/homepage/footer.tsx
 #: src/features/homepage/sections.tsx
-#: src/features/settings/project-links.ts
 msgid "Report a bug"
 msgstr "Einen Fehler melden"
 
@@ -16473,7 +16426,7 @@ msgstr "Design auf Standard zurücksetzen"
 msgid "Reset password"
 msgstr "Passwort zurücksetzen"
 
-#. Email preview text. appName: Reactive Resume
+#. Email preview text. appName: the product name
 #: src/features/auth/email-text.ts
 msgid "Reset your {appName} password"
 msgstr "Setzen Sie Ihr {appName}-Passwort zurück"
@@ -16645,6 +16598,10 @@ msgstr "Lebensläufe erstellen"
 msgid "Resume builder"
 msgstr "Lebenslauf-Editor"
 
+#: src/libs/seo.ts
+msgid "Resume builder with PDF & Word downloads"
+msgstr ""
+
 #: src/features/resume/editor/check/writing-tab.tsx
 msgid "Resume changed since this review. Review these suggestions as out of date or run again."
 msgstr "Der Lebenslauf wurde seit dieser Prüfung geändert. Diese Vorschläge sind veraltet; prüfe sie oder starte erneut."
@@ -16698,6 +16655,10 @@ msgstr "Lebenslaufvorschläge"
 msgid "Resume recorded as sent"
 msgstr "Lebenslauf als gesendet erfasst"
 
+#: src/libs/seo.ts
+msgid "Resume templates with PDF examples"
+msgstr ""
+
 #: src/features/career/role-suggestions.tsx
 msgid "Resume to share for suggestions"
 msgstr "Lebenslauf zum Teilen für Vorschläge"
@@ -16728,6 +16689,15 @@ msgstr "Lebensläufe und Anschreiben erscheinen unabhängig vom Design immer auf
 #: src/features/homepage/sections.tsx
 msgid "Resumes created"
 msgstr "Lebensläufe erstellt"
+
+#: src/features/auth/pages/login.tsx
+msgid "Resumes, cover letters and job applications in one place"
+msgstr ""
+
+#. Subtitle under the registration title
+#: src/features/auth/pages/register.tsx
+msgid "Resumes, cover letters and job applications in one place."
+msgstr ""
 
 #: src/features/auth/error.ts
 msgid "Retire unused application lanes before combining these accounts; the combined pipeline exceeds 40 active lanes."
@@ -18312,8 +18282,8 @@ msgid "Show"
 msgstr "Anzeigen"
 
 #: src/features/resume/share/share-panel.tsx
-msgid "Show “Made with Reactive Resume”"
-msgstr "„Hergestellt mit Reactive Resume“ anzeigen"
+msgid "Show “Made with {appName}”"
+msgstr "„Hergestellt mit {appName}“ anzeigen"
 
 #. placeholder {0}: i18n.number(Math.min(remaining, COLUMN_PAGE_SIZE))
 #: src/features/applications/components/board.tsx
@@ -18803,7 +18773,7 @@ msgstr "Manche Textteile sind gedreht."
 msgid "Some uploaded files were skipped. Check upload-manifest.json in the archive."
 msgstr "Einige hochgeladene Dateien wurden ausgelassen. Details stehen in upload-manifest.json im Archiv."
 
-#. Email change approval. appName: Reactive Resume; previousEmail and newEmail are email addresses
+#. Email change approval. appName: the product name; previousEmail and newEmail are email addresses
 #: src/features/auth/email-text.ts
 msgid "Someone asked to change your {appName} email from {previousEmail} to {newEmail}."
 msgstr "Jemand möchte Ihre {appName}-E-Mail-Adresse von {previousEmail} zu {newEmail} ändern."
@@ -18829,7 +18799,6 @@ msgstr "Sortierung: {0}"
 #: src/features/applications/components/application-form-sheet.tsx
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/career/knowledge/facts.tsx
-#: src/features/settings/project-links.ts
 msgid "Source"
 msgstr "Quelle"
 
@@ -21176,8 +21145,8 @@ msgid "Track a job you're applying to and link the resume you sent."
 msgstr "Verfolge eine Stelle, auf die du dich bewirbst, und verknüpfe den gesendeten Lebenslauf."
 
 #: src/features/applications/components/insights-view.tsx
-msgid "Tracked using Reactive Resume"
-msgstr "Erfasst mit Reactive Resume"
+msgid "Tracked using {appName}"
+msgstr "Erfasst mit {appName}"
 
 #: src/features/homepage/sections.tsx
 msgid "Tracking"
@@ -21443,8 +21412,8 @@ msgid "Two offers, each in its own currency and pay period."
 msgstr "Zwei Angebote, jedes in eigener Währung und eigenem Zahlungszeitraum."
 
 #: src/features/auth/layout.tsx
-msgid "Two resumes made with Reactive Resume"
-msgstr "Zwei mit Reactive Resume erstellte Lebensläufe"
+msgid "Two resumes made with {appName}"
+msgstr "Zwei mit {appName} erstellte Lebensläufe"
 
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "Two rows: company, then position"
@@ -22140,7 +22109,7 @@ msgstr "Bestätigen Sie es dort und versuchen Sie es erneut."
 msgid "Verify your email"
 msgstr "Bestätigen Sie Ihre E-Mail-Adresse"
 
-#. Email preview text. appName: Reactive Resume
+#. Email preview text. appName: the product name
 #: src/features/auth/email-text.ts
 msgid "Verify your email for {appName}"
 msgstr "Bestätigen Sie Ihre E-Mail-Adresse für {appName}"
@@ -22325,7 +22294,7 @@ msgstr "Wege ohne KI"
 msgid "WCAG 2.1 AA"
 msgstr "WCAG 2.1 AA"
 
-#. Password reset email. appName: Reactive Resume
+#. Password reset email. appName: the product name
 #: src/features/auth/email-text.ts
 msgid "We received a request to reset your {appName} password."
 msgstr "Wir haben eine Anfrage erhalten, Ihr {appName}-Passwort zurückzusetzen."

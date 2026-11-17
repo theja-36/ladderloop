@@ -7,6 +7,7 @@ import { Trans } from "@lingui/react/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "@reactive-resume/ui/components/toast";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
 import { downloadWithAnchor } from "@reactive-resume/utils/file";
 import { createLetterFile, letterFileName } from "@/features/letters/export";
 import { useLetterEditorStore } from "@/features/letters/store";
@@ -66,7 +67,7 @@ function useLetterFormats(letter: Letter | null): DownloadFormat<LetterFormat>[]
 			: []),
 		...others.map((option) =>
 			option.id === "json"
-				? { ...option, description: t`A backup of this letter. Imports back into Reactive Resume as a letter.` }
+				? { ...option, description: t`A backup of this letter. Imports back into ${appName} as a letter.` }
 				: option.id === "md"
 					? // A letter has no headings.
 						{ ...option, description: t`Plain text. Paste into application forms and emails.` }

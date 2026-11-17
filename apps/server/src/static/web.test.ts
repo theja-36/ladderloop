@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
+import { APP_NAME } from "@reactive-resume/utils/brand";
 
 const mocks = vi.hoisted(() => ({
 	env: { APP_URL: "https://rxresu.me", FONT_MIRROR_URL: undefined as string | undefined },
@@ -40,9 +41,6 @@ it("builds font-src with the application and configured mirror origins", () => {
 	}
 });
 
-const searchLink =
-	'<https://context7.com/api/v2/ask?siteKey=ask_b3fd9335a63f1b21b1a814ac>; rel="search"; type="text/plain"; title="Search rxresu.me"';
-
 describe("web app fallback classification", () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
@@ -59,13 +57,13 @@ describe("web app fallback classification", () => {
 		vi.mocked(fs.readFile).mockResolvedValue('<html><head></head><body><div id="app"></div></body></html>');
 		const response = await handleWebApp(new Request(`${origin}${path}`));
 		const html = await response.text();
-		expect(html).toContain('<meta name="context7-site-verification" content="ask_b3fd9335a63f1b21b1a814ac"></head>');
-		expect(html).not.toContain("data-context7-ask");
+		// The fork carries no upstream search index or site verification (see UPSTREAM.md).
+		expect(html).not.toContain("context7");
 		expect(html).not.toContain("Page index:");
 		expect(html).not.toContain("This site has a search endpoint:");
-		expect(response.headers.get("Link")).toBe(searchLink);
+		expect(response.headers.get("Link")).toBeNull();
 		const head = await handleWebApp(new Request(`${origin}${path}`, { method: "HEAD" }));
-		expect(head.headers.get("Link")).toBe(searchLink);
+		expect(head.headers.get("Link")).toBeNull();
 		expect(await head.text()).toBe("");
 	});
 
@@ -93,7 +91,11 @@ describe("web app fallback classification", () => {
 		expect(html).toContain(
 			'<meta property="og:description" content="Reactive Resume is a free and open-source resume builder that makes it easy to create, update, and share your resume.">',
 		);
-		expect(html).toContain('"contactType":"support","email":"amruth@rxresu.me"');
+		// The structured data names this product and claims no upstream contact, price or licence.
+		expect(html).toContain(`"@type":"Organization","@id":"https://rxresu.me/#organization","name":"${APP_NAME}"`);
+		expect(html).not.toContain("contactPoint");
+		expect(html).not.toContain("amruth@");
+		expect(html).not.toContain("isAccessibleForFree");
 		expect(html).not.toContain("utm_source");
 
 		const dashboardResponse = await handleWebApp(new Request("https://example.com/dashboard"));
@@ -264,7 +266,7 @@ describe("web app fallback classification", () => {
 
 		expect(response.headers.get("Cache-Tag")).toBe("html");
 		expect(response.headers.get("Link")).toBe(
-			`${searchLink}, </assets/index-a.css>; rel=preload; as=style; crossorigin, </assets/figtree-b.woff2>; rel=preload; as=font; crossorigin`,
+			"</assets/index-a.css>; rel=preload; as=style; crossorigin, </assets/figtree-b.woff2>; rel=preload; as=font; crossorigin",
 		);
 	});
 

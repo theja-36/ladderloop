@@ -16,16 +16,18 @@ import {
 	Tailwind,
 	Text,
 } from "react-email";
+import { APP_NAME } from "@reactive-resume/utils/brand";
 import { isRTL } from "@reactive-resume/utils/locale";
 import { authEmailMessages, formatMessage } from "./auth-messages";
 
 // ponytail: server dev consumes this source through tsx, which emits React.createElement here.
 void React;
 
-const appName = "Reactive Resume";
-// A PNG from this installation (mail clients block SVG, and a self-hosted server shouldn't lean on the public site).
-const appUrl = (process.env.APP_URL ?? "https://rxresu.me").replace(/\/+$/, "");
-const logoUrl = `${appUrl}/apple-touch-icon-180x180.png`;
+const appName = APP_NAME;
+// A PNG from this installation (mail clients block SVG). Without APP_URL there is no logo rather than one loaded from
+// another site.
+const appUrl = process.env.APP_URL?.replace(/\/+$/, "");
+const logoUrl = appUrl ? `${appUrl}/apple-touch-icon-180x180.png` : undefined;
 
 // The app's Desk & Paper values, with system fallbacks: a light ground survives clients that force dark mode.
 const colors = {
@@ -62,7 +64,6 @@ function AuthEmailLayout({
 	outro,
 }: AuthEmailLayoutProps) {
 	const messages = authEmailMessages(locale);
-	const [creditBefore = "", creditAfter = ""] = messages.credit.split("{author}");
 	// Body repeats both on its wrapper table and defaults them to English, left to right.
 	const dir = isRTL(locale) ? "rtl" : "ltr";
 
@@ -81,9 +82,11 @@ function AuthEmailLayout({
 						className="mx-auto my-8 w-full max-w-xl rounded-md p-8"
 						style={{ backgroundColor: colors.paper, border: `1px solid ${colors.line}` }}
 					>
-						<Section>
-							<Img src={logoUrl} alt={appName} width="40" height="40" className="block rounded-md" />
-						</Section>
+						{logoUrl && (
+							<Section>
+								<Img src={logoUrl} alt={appName} width="40" height="40" className="block rounded-md" />
+							</Section>
+						)}
 
 						<Section className="mt-6">
 							<Heading
@@ -131,20 +134,7 @@ function AuthEmailLayout({
 							<Hr className="my-8" style={{ borderColor: colors.line }} />
 
 							<Text className="m-0 text-xs" style={{ color: colors.muted }}>
-								{messages.community}
-							</Text>
-							<Text className="m-0 text-xs" style={{ color: colors.muted }}>
-								{creditBefore}
-								<Link
-									target="_blank"
-									rel="noopener noreferrer"
-									href="https://amruthpillai.com"
-									className="underline underline-offset-2"
-									style={{ color: colors.muted }}
-								>
-									Amruth Pillai
-								</Link>
-								{creditAfter}
+								{appName}
 							</Text>
 						</Section>
 					</Container>
@@ -179,7 +169,7 @@ export function resetPasswordEmail({ url, locale }: { url: string; locale: Local
 		details: messages.resetDetails,
 		action: messages.resetAction,
 		url,
-		outro: messages.resetOutro,
+		outro: formatMessage(messages.resetOutro, values),
 	};
 	return {
 		subject: messages.resetSubject,
