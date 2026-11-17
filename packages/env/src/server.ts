@@ -175,6 +175,9 @@ export const env = createEnv({
 		OAUTH_AUTHORIZATION_URL: z.url({ protocol: /https?/ }).optional(),
 		OAUTH_TOKEN_URL: z.url({ protocol: /https?/ }).optional(),
 		OAUTH_USER_INFO_URL: z.url({ protocol: /https?/ }).optional(),
+		// The one redirect URI whose OAuth client may skip the consent screen (a signed first-party native app that alone
+		// can receive it). Unset: no client skips consent.
+		OAUTH_FIRST_PARTY_CALLBACK_URL: z.url({ protocol: /^https$/ }).optional(),
 		OAUTH_SCOPES: z
 			.string()
 			.min(1)

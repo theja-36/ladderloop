@@ -7,6 +7,9 @@ vi.mock("@reactive-resume/email/transport", () => ({ sendEmail: vi.fn() }));
 // Run only against an explicitly supplied disposable database, after applying migrations.
 const databaseURL = process.env.OAUTH_TEST_DATABASE_URL;
 if (databaseURL) process.env.FLAG_ENABLE_GUEST_LOGIN = "true";
+// A test-only first-party callback; `oauth-first-party-unset.integration.test.ts` covers the unset default.
+const APP_CALLBACK = "https://app.example.test/auth/native-callback";
+if (databaseURL) process.env.OAUTH_FIRST_PARTY_CALLBACK_URL = APP_CALLBACK;
 
 describe.skipIf(!databaseURL)("MCP OAuth flow with PostgreSQL", () => {
 	// Public (`none`) clients' exchange and refresh are covered by the desktop-client test below.
@@ -237,7 +240,7 @@ describe.skipIf(!databaseURL)("MCP OAuth flow with PostgreSQL", () => {
 		const { handleAuth } = await import("./auth");
 		const { verifyOAuthToken } = await import("@reactive-resume/auth/config");
 		const origin = process.env.APP_URL;
-		const appCallback = "https://rxresu.me/auth/native-callback";
+		const appCallback = APP_CALLBACK;
 		const post = (path: string, body: object, cookie = "") =>
 			handleAuth(
 				new Request(`${origin}/api/auth/${path}`, {
@@ -248,7 +251,7 @@ describe.skipIf(!databaseURL)("MCP OAuth flow with PostgreSQL", () => {
 			);
 		const register = async (redirect_uris: string[]) => {
 			const response = await post("oauth2/register", {
-				client_name: "Reactive Resume for Android",
+				client_name: "First-party app for Android",
 				redirect_uris,
 				token_endpoint_auth_method: "none",
 				application_type: "native",
@@ -339,7 +342,7 @@ describe.skipIf(!databaseURL)("MCP OAuth flow with PostgreSQL", () => {
 		process.env.AUTH_SECRET = "oauth-integration-test-secret-only";
 		const { handleAuth } = await import("./auth");
 		const origin = process.env.APP_URL;
-		const appCallback = "https://rxresu.me/auth/native-callback";
+		const appCallback = APP_CALLBACK;
 		const other = "https://elsewhere.example/callback";
 		const post = (path: string, body: object, cookie = "") =>
 			handleAuth(
@@ -421,7 +424,7 @@ describe.skipIf(!databaseURL)("MCP OAuth flow with PostgreSQL", () => {
 		const schema = await import("@reactive-resume/db/schema");
 		const { eq } = await import("drizzle-orm");
 		const origin = process.env.APP_URL;
-		const appCallback = "https://rxresu.me/auth/native-callback";
+		const appCallback = APP_CALLBACK;
 		const other = "https://elsewhere.example/callback";
 		const post = (path: string, body: object, cookie = "") =>
 			handleAuth(
@@ -445,7 +448,7 @@ describe.skipIf(!databaseURL)("MCP OAuth flow with PostgreSQL", () => {
 			.join("; ");
 
 		const registration = await post("oauth2/register", {
-			client_name: "Reactive Resume for Android",
+			client_name: "First-party app for Android",
 			redirect_uris: [appCallback],
 			token_endpoint_auth_method: "none",
 			application_type: "native",

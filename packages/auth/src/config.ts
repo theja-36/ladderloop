@@ -230,16 +230,19 @@ async function revokeTokensFromBeforeGrant(oauthQuery: string, headers: Headers 
 }
 
 /**
- * The Reactive Resume apps register their own client with this one callback. Only the signed official app receives it
- * (verified App Links and Universal Links; the web fallback opens it by package name), so an authorization code sent
- * there can't reach anyone else, and its sign-in skips the consent screen.
+ * A signed first-party native app registers its own client with this one callback. Only that app receives it
+ * (verified App Links and Universal Links), so an authorization code sent there can't reach anyone else, and its
+ * sign-in skips the consent screen. It is operator configuration, never a hard-coded domain: a fork must not trust a
+ * callback on someone else's domain. Unset, no client skips consent.
  */
-const FIRST_PARTY_APP_CALLBACK = "https://rxresu.me/auth/native-callback";
+const firstPartyAppCallback = (): string | undefined => env.OAUTH_FIRST_PARTY_CALLBACK_URL;
 
 async function trustFirstPartyClient(client: Record<string, unknown>) {
+	const callback = firstPartyAppCallback();
+	if (!callback) return;
 	const redirects = client.redirect_uris;
 	if (typeof client.client_id !== "string" || !Array.isArray(redirects)) return;
-	if (redirects.length !== 1 || redirects[0] !== FIRST_PARTY_APP_CALLBACK) return;
+	if (redirects.length !== 1 || redirects[0] !== callback) return;
 	await db
 		.update(schema.oauthClient)
 		.set({ skipConsent: true })
@@ -251,6 +254,15 @@ async function trustFirstPartyClient(client: Record<string, unknown>) {
  * changed afterwards asks for consent like any other.
  */
 async function revokeMisplacedTrust(clientId: string) {
+	const callback = firstPartyAppCallback();
+	if (!callback) {
+		// Nothing is trusted without a configured callback, including trust granted under an earlier configuration.
+		await db
+			.update(schema.oauthClient)
+			.set({ skipConsent: false })
+			.where(and(eq(schema.oauthClient.clientId, clientId), eq(schema.oauthClient.skipConsent, true)));
+		return;
+	}
 	await db
 		.update(schema.oauthClient)
 		.set({ skipConsent: false })
@@ -258,7 +270,7 @@ async function revokeMisplacedTrust(clientId: string) {
 			and(
 				eq(schema.oauthClient.clientId, clientId),
 				eq(schema.oauthClient.skipConsent, true),
-				sql`${schema.oauthClient.redirectUris} <> ARRAY[${FIRST_PARTY_APP_CALLBACK}]::text[]`,
+				sql`${schema.oauthClient.redirectUris} <> ARRAY[${callback}]::text[]`,
 			),
 		);
 }
