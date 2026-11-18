@@ -368,11 +368,13 @@ export function useBatchActions() {
 		/** The selected loaded documents, not every document in Trash. The server skips anything no longer in Trash. */
 		purge: async (documents: readonly DocumentSummary[]) => {
 			let deleted = 0;
+			let kept = 0;
 			let failure: unknown;
 			for (const group of chunks(documents)) {
 				try {
 					const result = await purgeMany.mutateAsync({ documents: group.map(ref) });
 					deleted += result.deleted;
+					kept += result.kept ?? 0;
 				} catch (error) {
 					failure = error;
 				}
@@ -381,6 +383,17 @@ export function useBatchActions() {
 			if (deleted === documents.length)
 				toast.add({
 					description: plural(deleted, { one: "# document deleted forever", other: "# documents deleted forever" }),
+				});
+			else if (kept > 0 && deleted + kept === documents.length)
+				toast.add({
+					description: `${deleted > 0 ? `${plural(deleted, { one: "# document deleted forever.", other: "# documents deleted forever." })} ` : ""}${plural(
+						kept,
+						{
+							one: "# was sent with a job application, so it's kept as the record of what you sent. Delete that application for good first.",
+							other:
+								"# were sent with job applications, so they're kept as the record of what you sent. Delete those applications for good first.",
+						},
+					)}`,
 				});
 			else if (deleted === 0 && failure) toastError(failure, t`Couldn't delete the selected documents. Try again.`);
 			else if (deleted > 0)
@@ -396,11 +409,21 @@ export function useBatchActions() {
 			try {
 				const result = await emptyTrash.mutateAsync({});
 				await refresh();
+				const kept = result.kept ?? 0;
+				const keptNote = plural(kept, {
+					one: "# document stays: it was sent with a job application, so it's kept as the record of what you sent.",
+					other:
+						"# documents stay: they were sent with job applications, so they're kept as the record of what you sent.",
+				});
 				toast.add({
 					description:
 						result.deleted === 0
-							? t`Trash was already empty`
-							: plural(result.deleted, { one: "# document deleted forever", other: "# documents deleted forever" }),
+							? kept > 0
+								? keptNote
+								: t`Trash was already empty`
+							: kept > 0
+								? `${plural(result.deleted, { one: "# document deleted forever.", other: "# documents deleted forever." })} ${keptNote}`
+								: plural(result.deleted, { one: "# document deleted forever", other: "# documents deleted forever" }),
 				});
 				return true;
 			} catch (error) {

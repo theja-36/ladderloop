@@ -229,6 +229,8 @@ export function TrashPage({ kind, onKindChange }: TrashPageProps) {
 		const only = rows.length === 1 ? rows[0] : undefined;
 		if (!only && rows.length === 0) return;
 		const kept = only ? plural(only.daysLeft, { one: "# more day", other: "# more days" }) : "";
+		// The server keeps a document an application was sent with (D-007), so a dialog never promises otherwise.
+		const sentNote = t`A document sent with a job application stays, as the record of what you sent.`;
 		const confirmed = await confirm(
 			!only
 				? plural(rows.length, {
@@ -240,12 +242,12 @@ export function TrashPage({ kind, onKindChange }: TrashPageProps) {
 					: t`Delete “${only.name}” permanently?`,
 			{
 				description: !only
-					? t`They are deleted for good now, with their history and timelines. Keeping them leaves them in Trash. This can't be undone.`
+					? `${t`They are deleted for good now, with their history and timelines. Keeping them leaves them in Trash. This can't be undone.`} ${sentNote}`
 					: only.kind === "application"
 						? t`Its timeline, notes and contacts go with it. Linked documents are kept. Keeping it leaves it in Trash for ${kept}.`
 						: only.document.type === "resume"
-							? t`This resume, its version history and its feedback links are deleted for good. Keeping it leaves it in Trash for ${kept}.`
-							: t`This cover letter and its version history are deleted for good. Keeping it leaves it in Trash for ${kept}.`,
+							? `${t`This resume, its version history and its feedback links are deleted for good. Keeping it leaves it in Trash for ${kept}.`} ${sentNote}`
+							: `${t`This cover letter and its version history are deleted for good. Keeping it leaves it in Trash for ${kept}.`} ${sentNote}`,
 				confirmText: t`Delete permanently`,
 				cancelText: t`Keep in Trash`,
 				variant: "danger",
@@ -273,11 +275,14 @@ export function TrashPage({ kind, onKindChange }: TrashPageProps) {
 	const emptyTrash = async () => {
 		const documentCount = plural(totals.documents, { one: "# document", other: "# documents" });
 		const applicationCount = plural(totals.applications, { one: "# application", other: "# applications" });
+		// The server keeps a document an application was sent with (D-007), so the dialog says so for documents.
+		const sentNote = t`A document sent with a job application stays, as the record of what you sent.`;
+		const base =
+			totals.documents && totals.applications
+				? t`${documentCount} and ${applicationCount} are deleted for good now, with their history and timelines, instead of after 30 days. This can't be undone.`
+				: t`${totals.documents ? documentCount : applicationCount} are deleted for good now, with their history and timelines, instead of after 30 days. This can't be undone.`;
 		const confirmed = await confirm(t`Empty Trash?`, {
-			description:
-				totals.documents && totals.applications
-					? t`${documentCount} and ${applicationCount} are deleted for good now, with their history and timelines, instead of after 30 days. This can't be undone.`
-					: t`${totals.documents ? documentCount : applicationCount} are deleted for good now, with their history and timelines, instead of after 30 days. This can't be undone.`,
+			description: totals.documents ? `${base} ${sentNote}` : base,
 			confirmText: t`Empty Trash`,
 			cancelText: t`Keep in Trash`,
 			variant: "danger",

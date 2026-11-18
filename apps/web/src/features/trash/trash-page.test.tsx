@@ -160,7 +160,7 @@ it("asks once, with a plain danger button, before deleting a document permanentl
 	await waitFor(() => expect(batch.purge).toHaveBeenCalledWith([oldDraft]));
 	expect(confirm).toHaveBeenCalledWith("Delete “Old draft” permanently?", {
 		description:
-			"This resume, its version history and its feedback links are deleted for good. Keeping it leaves it in Trash for 30 more days.",
+			"This resume, its version history and its feedback links are deleted for good. Keeping it leaves it in Trash for 30 more days. A document sent with a job application stays, as the record of what you sent.",
 		confirmText: "Delete permanently",
 		cancelText: "Keep in Trash",
 		variant: "danger",
@@ -208,7 +208,7 @@ it("empties both kinds after a confirmation that counts each", async () => {
 		"Empty Trash?",
 		expect.objectContaining({
 			description:
-				"2 documents and 1 application are deleted for good now, with their history and timelines, instead of after 30 days. This can't be undone.",
+				"2 documents and 1 application are deleted for good now, with their history and timelines, instead of after 30 days. This can't be undone. A document sent with a job application stays, as the record of what you sent.",
 			confirmText: "Empty Trash",
 			variant: "danger",
 		}),

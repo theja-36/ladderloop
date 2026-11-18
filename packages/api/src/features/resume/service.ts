@@ -18,6 +18,7 @@ import {
 	isNull,
 	lt,
 	ne,
+	not,
 	notExists,
 	sql,
 } from "drizzle-orm";
@@ -40,6 +41,7 @@ import {
 import { assertAiOperations, readAiUsage } from "../ai/usage";
 import { adoptEmbeddedLetters } from "../cover-letters/embedded";
 import { idInUse, lockUser } from "../documents/ownership";
+import { DOCUMENT_SENT_MESSAGE, resumeSentWithApplication } from "../documents/sent-records";
 import { enqueueStorageCleanup, reportStorageCleanupSummary, runStorageCleanup } from "../storage/cleanup";
 import { grantResumeAccess, hasResumeAccess } from "./access";
 import {
@@ -1087,7 +1089,8 @@ export const resumeService = {
 
 	/**
 	 * With `trashedBefore`, deletes only if the resume is still in Trash since before then (Trash expiry): a resume
-	 * restored meanwhile stays, and a lock doesn't keep an expired one.
+	 * restored meanwhile stays, and a lock doesn't keep an expired one. A resume an application was sent with is never
+	 * deleted here (D-007): an explicit delete fails with DOCUMENT_SENT, and Trash expiry leaves it in place.
 	 */
 	delete: async (input: { id: string; userId: string; trashedBefore?: Date }) => {
 		const target = and(
@@ -1097,15 +1100,30 @@ export const resumeService = {
 		);
 		const deleted = await db.transaction(async (tx) => {
 			await lockUser(tx, input.userId);
-			const [resume] = await tx.select({ isLocked: schema.resume.isLocked }).from(schema.resume).where(target);
+			const [resume] = await tx
+				.select({
+					isLocked: schema.resume.isLocked,
+					sent: sql<boolean>`${resumeSentWithApplication(schema.resume.id)}`,
+				})
+				.from(schema.resume)
+				.where(target);
 
 			if (!resume) {
 				if (input.trashedBefore) return false;
 				throw new ORPCError("NOT_FOUND");
 			}
+			if (resume.sent) {
+				if (input.trashedBefore) return false;
+				throw new ORPCError("DOCUMENT_SENT", { status: 409, message: DOCUMENT_SENT_MESSAGE });
+			}
 			if (resume.isLocked && !input.trashedBefore) throw new ORPCError("RESUME_LOCKED", { status: 403 });
 
-			await tx.delete(schema.resume).where(target);
+			// The guard is repeated in the statement, so an application sent meanwhile still keeps the resume.
+			const removed = await tx
+				.delete(schema.resume)
+				.where(and(target, not(resumeSentWithApplication(schema.resume.id))))
+				.returning({ id: schema.resume.id });
+			if (removed.length === 0) return false;
 			await enqueueStorageCleanup(tx, input.userId, resumeStorageKeys(input.userId, input.id));
 			return true;
 		});
@@ -1129,8 +1147,9 @@ export const resumeService = {
 
 	/**
 	 * Permanently deletes a batch of this account's trashed resumes in one statement. `ids` narrows it to selected
-	 * documents; `trashedBefore` keeps a resume restored by another request. Cleanup jobs are written in the same
-	 * transaction; a bounded immediate pass runs after commit and the scheduler retries anything still pending.
+	 * documents; `trashedBefore` keeps a resume restored by another request. Resumes an application was sent with stay
+	 * (D-007). Cleanup jobs are written in the same transaction; a bounded immediate pass runs after commit and the
+	 * scheduler retries anything still pending.
 	 */
 	deleteTrashedMany: async (input: { userId: string; ids?: readonly string[]; trashedBefore?: Date }) => {
 		const target = and(
@@ -1138,6 +1157,7 @@ export const resumeService = {
 			isNotNull(schema.resume.trashedAt),
 			input.ids ? inArray(schema.resume.id, [...input.ids]) : undefined,
 			input.trashedBefore ? lt(schema.resume.trashedAt, input.trashedBefore) : undefined,
+			not(resumeSentWithApplication(schema.resume.id)),
 		);
 		const ids = await db.transaction(async (tx) => {
 			await lockUser(tx, input.userId);

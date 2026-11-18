@@ -3234,7 +3234,14 @@ describe.skipIf(!databaseUrl)("career knowledge, context and data lifecycle", ()
 					await editor.query("SELECT id FROM cover_letter WHERE id = 'contended-letter' FOR UPDATE");
 				else await editor.query("SELECT id FROM resume WHERE id = 'shared-resume' FOR UPDATE");
 				await editor.query("COMMIT");
-				expect(await completion).toEqual({ error: null });
+				const outcome = await completion;
+				if (operation === "resume deletion") {
+					// D-007: shared-resume was submitted with applications (sent-acme, sent-nova), so it is kept. The ordering
+					// still holds: the delete waited for the user lock above and ends with the policy decision, not a lock
+					// timeout or deadlock.
+					expect(outcome.error).toMatchObject({ code: "DOCUMENT_SENT", status: 409 });
+					expect(String((outcome.error as Error).message)).not.toMatch(/lock timeout|deadlock/i);
+				} else expect(outcome).toEqual({ error: null });
 			} finally {
 				await editor.query("ROLLBACK");
 				editor.release();

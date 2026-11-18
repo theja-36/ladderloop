@@ -205,7 +205,7 @@ export const documentsRouter = {
 				"/documents/purge",
 				"purgeDocument",
 				"Delete a document now",
-				"Permanently deletes a document that is already in Trash.",
+				"Permanently deletes a document that is already in Trash. A document a job application was sent with is kept as the record of what was sent and the request fails with DOCUMENT_SENT (409); delete that application for good (including from Trash) first.",
 			),
 		)
 		.input(documentsDto.purge.input)
@@ -220,7 +220,7 @@ export const documentsRouter = {
 				"/documents/purge/batch",
 				"purgeDocuments",
 				"Delete selected documents now",
-				"Permanently deletes the selected loaded documents that are still in Trash. Active, already deleted, or another account's documents are skipped.",
+				"Permanently deletes the selected loaded documents that are still in Trash. Active, already deleted, or another account's documents are skipped, and so are documents a job application was sent with (counted in `kept`).",
 			),
 		)
 		.input(documentsDto.purgeMany.input)

@@ -68,6 +68,8 @@ export function getOrpcErrorMessage(
 	if (!(error instanceof ORPCError)) return getReadableErrorMessage(error, options.fallback);
 	if (error.data?.reason === SUBMITTED_DOCUMENT_LOCKED)
 		return t`This application keeps the documents you submitted. Choose an application without a submitted letter, or duplicate the letter for another job.`;
+	if (error.code === "DOCUMENT_SENT")
+		return t`This document was sent with a job application, so it's kept as the record of what you sent. Delete that application for good (including from Trash) first to delete the document for good.`;
 	if (error.code === "AI_CREDENTIAL_DECRYPTION_FAILED")
 		return t`The saved provider key can't be decrypted. Enter the key again in Settings → AI & developer.`;
 

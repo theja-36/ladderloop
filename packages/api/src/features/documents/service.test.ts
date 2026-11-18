@@ -18,6 +18,15 @@ vi.mock("../resume/service", () => ({
 	notifyResumeUpdated: vi.fn(),
 }));
 vi.mock("../cover-letters/service", () => ({ coverLetterService: { getById: vi.fn(), update: vi.fn() } }));
+// The sent-document predicates build subqueries on the real client; here they're plain SQL so the mocked db can run.
+vi.mock("./sent-records", async () => {
+	const { sql } = await import("drizzle-orm");
+	return {
+		DOCUMENT_SENT_MESSAGE: "kept",
+		resumeSentWithApplication: () => sql`false`,
+		letterSentWithApplication: () => sql`false`,
+	};
+});
 vi.mock("../applications/service", () => ({
 	applicationService: applicationServiceMock,
 	insertApplication: insertApplicationMock,
@@ -74,12 +83,25 @@ describe("Trash", () => {
 		});
 
 		dbMock.select.mockReturnValueOnce(rows([{ isLocked: false, trashedAt: new Date() }]));
+		// No application was sent with it.
+		dbMock.select.mockReturnValueOnce(rows([{ total: 0 }]));
 		await documentsService.purge({ userId: "u1", type: "resume", id: "r1" });
 		expect(resumeServiceMock.delete).toHaveBeenCalledWith({
 			id: "r1",
 			userId: "u1",
 			trashedBefore: expect.any(Date),
 		});
+	});
+
+	it("refuses to delete now a document a job application was sent with (D-007)", async () => {
+		dbMock.select.mockReturnValueOnce(rows([{ isLocked: false, trashedAt: new Date() }]));
+		dbMock.select.mockReturnValueOnce(rows([{ total: 1 }]));
+
+		await expect(documentsService.purge({ userId: "u1", type: "resume", id: "r1" })).rejects.toMatchObject({
+			code: "DOCUMENT_SENT",
+			status: 409,
+		});
+		expect(resumeServiceMock.delete).not.toHaveBeenCalled();
 	});
 
 	it("propagates a failed batch delete so the caller can report it", async () => {

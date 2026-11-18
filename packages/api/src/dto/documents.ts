@@ -127,11 +127,25 @@ export const documentsDto = {
 		output: z.object({
 			deleted: z.number().int().nonnegative(),
 			skipped: z.number().int().nonnegative().describe("Active, already deleted, or another account's documents."),
+			kept: z
+				.number()
+				.int()
+				.nonnegative()
+				.optional()
+				.describe("Of the skipped, documents kept because a job application was sent with them."),
 		}),
 	},
 	emptyTrash: {
 		input: z.object({}).optional(),
-		output: z.object({ deleted: z.number().int().nonnegative() }),
+		output: z.object({
+			deleted: z.number().int().nonnegative(),
+			kept: z
+				.number()
+				.int()
+				.nonnegative()
+				.optional()
+				.describe("Documents left in Trash because a job application was sent with them."),
+		}),
 	},
 	copyForJob: {
 		input: z.object({

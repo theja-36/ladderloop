@@ -2,7 +2,7 @@ import type { EditableFields } from "../../dto/application";
 import type { DocumentFilters, DocumentSummary } from "../../dto/documents";
 import type { DbOrTx } from "@reactive-resume/db/client";
 import { ORPCError } from "@orpc/client";
-import { and, asc, count, eq, gte, inArray, isNotNull, isNull, lt, sql } from "drizzle-orm";
+import { and, asc, count, eq, gte, inArray, isNotNull, isNull, lt, not, sql } from "drizzle-orm";
 import { db } from "@reactive-resume/db/client";
 import * as schema from "@reactive-resume/db/schema";
 import { activeApplications } from "../applications/access";
@@ -12,6 +12,7 @@ import { notifyResumeUpdated, resumeService, writeResumeFields } from "../resume
 import { followNameWithSlug } from "../resume/slugs";
 import { listDocumentPage, listDocuments } from "./listing";
 import { isRetriedCreate, lockUser, recordCreateRequest } from "./ownership";
+import { DOCUMENT_SENT_MESSAGE, letterSentWithApplication, resumeSentWithApplication } from "./sent-records";
 
 type DocumentType = DocumentSummary["type"];
 type DocumentRef = { userId: string; type: DocumentType; id: string };
@@ -126,9 +127,14 @@ async function deleteForGood(ref: DocumentRef, trashedBefore?: Date) {
 		return resumeService.delete({ id: ref.id, userId: ref.userId, ...(trashedBefore ? { trashedBefore } : {}) });
 	await db.transaction(async (tx) => {
 		await lockUser(tx, ref.userId);
-		await tx
-			.delete(schema.coverLetter)
-			.where(and(owned(ref), trashedBefore ? lt(schema.coverLetter.trashedAt, trashedBefore) : undefined));
+		await tx.delete(schema.coverLetter).where(
+			and(
+				owned(ref),
+				trashedBefore ? lt(schema.coverLetter.trashedAt, trashedBefore) : undefined,
+				// A letter an application was sent with stays (D-007).
+				not(letterSentWithApplication(schema.coverLetter.id)),
+			),
+		);
 	});
 }
 
@@ -147,11 +153,52 @@ async function deleteLettersForGood(input: { userId: string; ids?: readonly stri
 					isNotNull(schema.coverLetter.trashedAt),
 					input.ids ? inArray(schema.coverLetter.id, [...input.ids]) : undefined,
 					input.trashedBefore ? lt(schema.coverLetter.trashedAt, input.trashedBefore) : undefined,
+					not(letterSentWithApplication(schema.coverLetter.id)),
 				),
 			)
 			.returning({ id: schema.coverLetter.id });
 	});
 	return rows.length;
+}
+
+/**
+ * How many of this account's trashed documents (only the given IDs, when given) stay because an application was sent
+ * with them (D-007). Reported with bulk deletes so the app can say why they remain.
+ */
+async function countKeptInTrash(input: {
+	userId: string;
+	resumeIds?: readonly string[];
+	letterIds?: readonly string[];
+}) {
+	const [[resumes], [letters]] = await Promise.all([
+		input.resumeIds?.length === 0
+			? [{ total: 0 }]
+			: db
+					.select({ total: count() })
+					.from(schema.resume)
+					.where(
+						and(
+							eq(schema.resume.userId, input.userId),
+							isNotNull(schema.resume.trashedAt),
+							input.resumeIds ? inArray(schema.resume.id, [...input.resumeIds]) : undefined,
+							resumeSentWithApplication(schema.resume.id),
+						),
+					),
+		input.letterIds?.length === 0
+			? [{ total: 0 }]
+			: db
+					.select({ total: count() })
+					.from(schema.coverLetter)
+					.where(
+						and(
+							eq(schema.coverLetter.userId, input.userId),
+							isNotNull(schema.coverLetter.trashedAt),
+							input.letterIds ? inArray(schema.coverLetter.id, [...input.letterIds]) : undefined,
+							letterSentWithApplication(schema.coverLetter.id),
+						),
+					),
+	]);
+	return (resumes?.total ?? 0) + (letters?.total ?? 0);
 }
 
 /** One account's documents trashed more than 30 days ago go for good; runs when the account lists its documents. */
@@ -161,11 +208,23 @@ async function purgeExpired(userId: string) {
 		db
 			.select({ id: schema.resume.id })
 			.from(schema.resume)
-			.where(and(eq(schema.resume.userId, userId), lt(schema.resume.trashedAt, cutoff))),
+			.where(
+				and(
+					eq(schema.resume.userId, userId),
+					lt(schema.resume.trashedAt, cutoff),
+					not(resumeSentWithApplication(schema.resume.id)),
+				),
+			),
 		db
 			.select({ id: schema.coverLetter.id })
 			.from(schema.coverLetter)
-			.where(and(eq(schema.coverLetter.userId, userId), lt(schema.coverLetter.trashedAt, cutoff))),
+			.where(
+				and(
+					eq(schema.coverLetter.userId, userId),
+					lt(schema.coverLetter.trashedAt, cutoff),
+					not(letterSentWithApplication(schema.coverLetter.id)),
+				),
+			),
 	]);
 
 	await Promise.allSettled([
@@ -184,13 +243,14 @@ async function purgeExpiredTrash(limit = 50) {
 		db
 			.select({ id: schema.resume.id, userId: schema.resume.userId })
 			.from(schema.resume)
-			.where(lt(schema.resume.trashedAt, cutoff))
+			// Kept documents (D-007) are never selected, so they can't fill every batch and starve the rest.
+			.where(and(lt(schema.resume.trashedAt, cutoff), not(resumeSentWithApplication(schema.resume.id))))
 			.orderBy(asc(schema.resume.trashedAt))
 			.limit(limit),
 		db
 			.select({ id: schema.coverLetter.id, userId: schema.coverLetter.userId })
 			.from(schema.coverLetter)
-			.where(lt(schema.coverLetter.trashedAt, cutoff))
+			.where(and(lt(schema.coverLetter.trashedAt, cutoff), not(letterSentWithApplication(schema.coverLetter.id))))
 			.orderBy(asc(schema.coverLetter.trashedAt))
 			.limit(limit),
 	]);
@@ -373,7 +433,8 @@ export const documentsService = {
 
 	/**
 	 * "Delete permanently" for the selected loaded documents. Only this account's documents still in Trash when the
-	 * request runs are deleted, so a concurrent restore wins. Anything else counts as skipped rather than failing.
+	 * request runs are deleted, so a concurrent restore wins. Anything else counts as skipped rather than failing;
+	 * `kept` counts the skipped ones an application was sent with (D-007).
 	 */
 	purgeMany: async (input: { userId: string; documents: DocumentSelection[] }) => {
 		const cutoff = new Date();
@@ -388,12 +449,15 @@ export const documentsService = {
 				: deleteLettersForGood({ userId: input.userId, ids: letterIds, trashedBefore: cutoff }),
 		]);
 		const deleted = resumes + letters;
-		return { deleted, skipped: input.documents.length - deleted };
+		const kept = await countKeptInTrash({ userId: input.userId, resumeIds, letterIds });
+		// `kept` appears only when something was kept, so the common response is unchanged for existing clients.
+		return { deleted, skipped: input.documents.length - deleted, ...(kept > 0 ? { kept } : {}) };
 	},
 
 	/**
 	 * Empty Trash: deletes every one of this account's trashed documents server-side, not the IDs the client has
-	 * loaded. Active documents and other accounts' Trash are untouched, and a concurrent restore wins.
+	 * loaded. Active documents and other accounts' Trash are untouched, and a concurrent restore wins. Documents an
+	 * application was sent with stay, counted in `kept` (D-007).
 	 */
 	emptyTrash: async (input: { userId: string }) => {
 		const cutoff = new Date();
@@ -401,13 +465,21 @@ export const documentsService = {
 			resumeService.deleteTrashedMany({ userId: input.userId, trashedBefore: cutoff }),
 			deleteLettersForGood({ userId: input.userId, trashedBefore: cutoff }),
 		]);
-		return { deleted: resumes + letters };
+		const kept = await countKeptInTrash({ userId: input.userId });
+		return { deleted: resumes + letters, ...(kept > 0 ? { kept } : {}) };
 	},
 
 	/** "Delete now…": only for documents already in Trash. */
 	purge: async (input: DocumentRef) => {
 		const state = await readState(input);
 		if (!state.trashedAt) throw new ORPCError("BAD_REQUEST", { message: "Move the document to Trash first." });
+		// An explicit delete says why a document an application was sent with stays, instead of skipping it quietly.
+		const kept = await countKeptInTrash({
+			userId: input.userId,
+			resumeIds: input.type === "resume" ? [input.id] : [],
+			letterIds: input.type === "letter" ? [input.id] : [],
+		});
+		if (kept > 0) throw new ORPCError("DOCUMENT_SENT", { status: 409, message: DOCUMENT_SENT_MESSAGE });
 		// A concurrent restore wins; Trash deletes don't need a lock because deleting is the point of being there.
 		await deleteForGood(input, new Date());
 	},

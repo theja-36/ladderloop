@@ -26,6 +26,11 @@ vi.mock("../../middleware/rate-limit", async (original) => ({
 
 vi.mock("../cover-letters/embedded", () => ({ adoptEmbeddedLetters: vi.fn(async () => undefined) }));
 vi.mock("@reactive-resume/db/client", () => ({ db: dbMock }));
+// The sent-document predicate builds a subquery on the real client; plain SQL lets the mocked transaction run it.
+vi.mock("../documents/sent-records", async () => {
+	const { sql } = await import("drizzle-orm");
+	return { DOCUMENT_SENT_MESSAGE: "kept", resumeSentWithApplication: () => sql`false` };
+});
 vi.mock("@reactive-resume/db/schema", () => ({
 	resume: {
 		id: "id",
@@ -73,6 +78,8 @@ vi.mock("drizzle-orm", () => ({
 	gte: (...a: unknown[]) => a,
 	isNotNull: (...a: unknown[]) => a,
 	isNull: (...a: unknown[]) => a,
+	lt: (...a: unknown[]) => a,
+	not: (...a: unknown[]) => a,
 	notInArray: (...a: unknown[]) => a,
 	sql: Object.assign((strings: TemplateStringsArray, ...values: unknown[]) => ({ strings, values }), {
 		join: (values: unknown[]) => values,
@@ -600,8 +607,8 @@ describe("delete", () => {
 	});
 
 	it("allows permanently deleting a resume that is in Trash", async () => {
-		const deleteWhere = vi.fn((_condition?: unknown) => Promise.resolve());
-		const selectWhere = vi.fn((_condition?: unknown) => Promise.resolve([{ isLocked: false }]));
+		const deleteWhere = vi.fn((_condition?: unknown) => ({ returning: async () => [{ id: "r1" }] }));
+		const selectWhere = vi.fn((_condition?: unknown) => Promise.resolve([{ isLocked: false, sent: false }]));
 		runTransaction({
 			select: vi
 				.fn()
@@ -623,6 +630,27 @@ describe("delete", () => {
 			storageKeys: ["uploads/u1/screenshots/r1", "uploads/u1/pdfs/r1"],
 			limit: 2,
 		});
+	});
+	it("refuses an explicit delete of a resume an application was sent with, and leaves it on Trash expiry (D-007)", async () => {
+		const deleteWhere = vi.fn((_condition?: unknown) => ({ returning: async () => [{ id: "r1" }] }));
+		const transaction = () => ({
+			select: vi
+				.fn()
+				.mockReturnValueOnce(createLockedSelectChain([{ id: "u1" }]).chain)
+				.mockReturnValueOnce(createSelectChain([{ isLocked: false, sent: true }])),
+			delete: () => ({ where: deleteWhere }),
+		});
+
+		runTransaction(transaction());
+		await expect(resumeService.delete({ id: "r1", userId: "u1" })).rejects.toMatchObject({
+			code: "DOCUMENT_SENT",
+			status: 409,
+		});
+
+		runTransaction(transaction());
+		await expect(resumeService.delete({ id: "r1", userId: "u1", trashedBefore: new Date() })).resolves.toBeUndefined();
+		expect(deleteWhere).not.toHaveBeenCalled();
+		expect(cleanupMock.enqueueStorageCleanup).not.toHaveBeenCalled();
 	});
 });
 

@@ -281,7 +281,9 @@ describe.skipIf(!databaseUrl)("Trash batch operations", () => {
 		expect(letter?.trashedAt).toBeNull();
 	});
 
-	it("permanently deletes selected Trash documents, preserves active ones, and keeps submitted history rows", async () => {
+	// D-007: a document an application was sent with stays as the record of what went out. Upstream deleted it and left
+	// the application pointing at nothing; the sent version must survive, so the resume is kept and reported.
+	it("permanently deletes selected Trash documents, preserves active ones, and keeps a resume an application was sent with", async () => {
 		await getDb()
 			.insert(tables.resumeVersion)
 			.values({
@@ -309,35 +311,160 @@ describe.skipIf(!databaseUrl)("Trash batch operations", () => {
 			resumeId: "alice-active",
 		});
 		putResumeFiles("alice", "alice-trashed-1");
+		putResumeFiles("alice", "alice-trashed-2");
 
 		const result = await service.purgeMany({
 			userId: "alice",
 			documents: [
 				{ type: "resume", id: "alice-trashed-1" },
+				{ type: "resume", id: "alice-trashed-2" },
 				{ type: "resume", id: "alice-active" },
 				{ type: "resume", id: "bob-trashed" },
 				{ type: "letter", id: "alice-letter" },
 			],
 		});
 
-		expect(result).toEqual({ deleted: 2, skipped: 2 });
+		expect(result).toEqual({ deleted: 2, skipped: 3, kept: 1 });
 		const [active] = await getDb().select().from(tables.resume).where(eq(tables.resume.id, "alice-active"));
 		expect(active).toBeDefined();
 		const [foreign] = await getDb().select().from(tables.resume).where(eq(tables.resume.id, "bob-trashed"));
 		expect(foreign).toBeDefined();
-		expect(await getDb().select().from(tables.resume).where(eq(tables.resume.id, "alice-trashed-1"))).toHaveLength(0);
+		expect(await getDb().select().from(tables.resume).where(eq(tables.resume.id, "alice-trashed-2"))).toHaveLength(0);
 		expect(
 			await getDb().select().from(tables.coverLetter).where(eq(tables.coverLetter.id, "alice-letter")),
 		).toHaveLength(0);
 
+		// The sent resume, its sent version and the application's link to it all stay.
+		const [kept] = await getDb().select().from(tables.resume).where(eq(tables.resume.id, "alice-trashed-1"));
+		expect(kept?.trashedAt).toBeInstanceOf(Date);
 		const [submitted] = await getDb().select().from(tables.application).where(eq(tables.application.id, "submitted"));
-		expect(submitted).toMatchObject({ resumeId: null, sentResumeVersionId: null, sentCheckScore: 82 });
-		const [activeJob] = await getDb().select().from(tables.application).where(eq(tables.application.id, "active-job"));
-		expect(activeJob?.resumeId).toBe("alice-active");
+		expect(submitted).toMatchObject({
+			resumeId: "alice-trashed-1",
+			sentResumeVersionId: "sent-version",
+			sentCheckScore: 82,
+		});
 		expect(
 			await getDb().select().from(tables.resumeVersion).where(eq(tables.resumeVersion.id, "sent-version")),
+		).toHaveLength(1);
+		const [activeJob] = await getDb().select().from(tables.application).where(eq(tables.application.id, "active-job"));
+		expect(activeJob?.resumeId).toBe("alice-active");
+		// Only the deleted resume's private files are cleaned up.
+		expect([...fixture.storageKeys].toSorted()).toEqual(resumeFiles("alice", "alice-trashed-1").toSorted());
+	});
+
+	it("refuses an explicit Delete now for a sent document, and lets it go once its application is deleted", async () => {
+		await getDb()
+			.insert(tables.resumeVersion)
+			.values({
+				id: "sent-version",
+				resumeId: "alice-trashed-1",
+				userId: "alice",
+				kind: "sent",
+				data: structuredClone(defaultResumeData),
+			});
+		await getDb()
+			.insert(tables.coverLetterVersion)
+			.values({
+				id: "sent-letter-version",
+				coverLetterId: "alice-letter",
+				userId: "alice",
+				kind: "sent",
+				data: {
+					name: "Sent letter",
+					recipient: "Orbital",
+					content: "<p>Synthetic letter.</p>",
+					style: style(),
+					layout: "freeform",
+					recipientName: "",
+					recipientCompany: "Orbital",
+					letterDate: null,
+				},
+			});
+		await getDb().insert(tables.application).values({
+			id: "submitted",
+			userId: "alice",
+			company: "Orbital",
+			role: "Engineer",
+			status: "applied",
+			resumeId: "alice-trashed-1",
+			sentResumeVersionId: "sent-version",
+			coverLetterId: "alice-letter",
+			sentCoverLetterVersionId: "sent-letter-version",
+		});
+
+		for (const ref of [
+			{ type: "resume" as const, id: "alice-trashed-1" },
+			{ type: "letter" as const, id: "alice-letter" },
+		]) {
+			await expect(service.purge({ userId: "alice", ...ref })).rejects.toMatchObject({
+				code: "DOCUMENT_SENT",
+				status: 409,
+			});
+		}
+		// Empty Trash deletes the rest and reports what it kept.
+		expect(await service.emptyTrash({ userId: "alice" })).toEqual({ deleted: 1, kept: 2 });
+		expect(await getDb().select().from(tables.resume).where(eq(tables.resume.id, "alice-trashed-2"))).toHaveLength(0);
+		expect(await getDb().select().from(tables.resume).where(eq(tables.resume.id, "alice-trashed-1"))).toHaveLength(1);
+		expect(
+			await getDb().select().from(tables.coverLetter).where(eq(tables.coverLetter.id, "alice-letter")),
+		).toHaveLength(1);
+
+		// Once the application is gone, nothing points at the sent versions and the documents can be deleted.
+		await getDb().delete(tables.application).where(eq(tables.application.id, "submitted"));
+		await service.purge({ userId: "alice", type: "resume", id: "alice-trashed-1" });
+		await service.purge({ userId: "alice", type: "letter", id: "alice-letter" });
+		expect(await getDb().select().from(tables.resume).where(eq(tables.resume.id, "alice-trashed-1"))).toHaveLength(0);
+		expect(
+			await getDb().select().from(tables.coverLetter).where(eq(tables.coverLetter.id, "alice-letter")),
 		).toHaveLength(0);
-		expect(fixture.storageKeys.size).toBe(0);
+	});
+
+	it("never lets Trash expiry delete a sent document, and doesn't let kept documents block the sweep", async () => {
+		const expired = new Date(Date.now() - 31 * 24 * 60 * 60 * 1000);
+		await getDb().update(tables.resume).set({ trashedAt: expired }).where(eq(tables.resume.userId, "alice"));
+		await getDb().update(tables.coverLetter).set({ trashedAt: expired }).where(eq(tables.coverLetter.userId, "alice"));
+		// The kept resume is strictly the oldest, so a sweep that selected it would pick it first every time.
+		await getDb()
+			.update(tables.resume)
+			.set({ trashedAt: new Date(expired.getTime() - 24 * 60 * 60 * 1000) })
+			.where(eq(tables.resume.id, "alice-trashed-1"));
+		await getDb()
+			.insert(tables.resumeVersion)
+			.values({
+				id: "sent-version",
+				resumeId: "alice-trashed-1",
+				userId: "alice",
+				kind: "sent",
+				data: structuredClone(defaultResumeData),
+			});
+		await getDb().insert(tables.application).values({
+			id: "submitted",
+			userId: "alice",
+			company: "Orbital",
+			role: "Engineer",
+			status: "applied",
+			resumeId: "alice-trashed-1",
+			sentResumeVersionId: "sent-version",
+		});
+
+		// Batches of one: alice-active and alice-trashed-2 must both go in two ticks despite the older kept resume.
+		await service.purgeExpiredTrash(1);
+		await service.purgeExpiredTrash(1);
+
+		const left = await getDb()
+			.select({ id: tables.resume.id })
+			.from(tables.resume)
+			.where(eq(tables.resume.userId, "alice"));
+		expect(left.map(({ id }) => id).toSorted()).toEqual(["alice-trashed-1"]);
+		const [submitted] = await getDb().select().from(tables.application).where(eq(tables.application.id, "submitted"));
+		expect(submitted?.sentResumeVersionId).toBe("sent-version");
+		expect(
+			await getDb().select().from(tables.coverLetter).where(eq(tables.coverLetter.id, "alice-letter")),
+		).toHaveLength(0);
+
+		// The per-account sweep (run when Trash is listed) keeps it too.
+		await service.purgeExpired("alice");
+		expect(await getDb().select().from(tables.resume).where(eq(tables.resume.id, "alice-trashed-1"))).toHaveLength(1);
 	});
 
 	it("keeps durable cleanup work when storage fails, then removes the private cache on retry", async () => {
