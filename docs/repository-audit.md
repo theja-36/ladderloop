@@ -26,6 +26,23 @@ Audit date: 2026-11-17. Companion files: `repository-inventory.md`, `reuse-matri
 
 ---
 
+## Update 2026-11-18: full 20-field audit completed
+
+Every audited repository except the two shortlisted foundations now has its own 20-field, status-labelled file in [`audit/`](audit/). Reactive Resume and JobSync keep their longer write-ups in sections 1 and 2 below. The condensed rows further down were written first; where a per-repository file disagrees with a condensed row, **the per-repository file is newer and wins**.
+
+Same method as above: static only, nothing installed or executed, no personal documents or cookie files opened, no secret values reproduced. Builds and tests are `N` (not run) everywhere.
+
+| Verdict | Repositories (files in `audit/`) |
+|---|---|
+| Foundation / isolated module | Reactive Resume, JobSync (sections 1 and 2 of this file) |
+| Reimplement the idea | [job-tracker-main 2](audit/job-tracker-main-2.md) |
+| Reference only | [Eregion](audit/Eregion-Job-Finding-Agent-main.md), [JobNavigator](audit/JobNavigator-main.md), [CareerDesk](audit/CareerDesk-main.md), [JobCtrl](audit/JobCtrl-main.md) (AGPL), [dossier](audit/dossier-main.md) (AGPL), [jobfindsme](audit/jobfindsme-main.md), [JobTrail](audit/JobTrail-master.md), [jobseek](audit/jobseek-main.md), [OpenApply](audit/OpenApply-master.md), [seekter](audit/seekter-main.md), [rendercv](audit/rendercv-main.md), [wordcraft](audit/wordcraft-main.md), [Awesome-CV](audit/Awesome-CV-master.md), [Massive list](audit/Massive-Job-Internship-Sites-main.md), [awesome-ai-startups](audit/awesome-ai-startups-hiring-main.md) |
+| Reject | [AutoApply](audit/AutoApply-master.md), [Auto_job_applier_linkedIn](audit/Auto_job_applier_linkedIn-main.md), [EasyApplyJobsBot](audit/EasyApplyJobsBot-main.md), [JobScout](audit/JobScout-main.md), [Job_Apply_Agent](audit/Job_Apply_Agent-main.md), [job_pilot](audit/job_pilot-main.md) (Adzuna to be verified), [job-tracker-main](audit/job-tracker-main.md), [jobtriage](audit/jobtriage-master.md) |
+
+Vendor terms for the candidate job sources were checked against the vendors' own pages: [`audit/source-terms-verification.md`](audit/source-terms-verification.md). Headline: Adzuna needs a licence for a revenue-generating product, and the Greenhouse, Lever and Ashby pages describe public read APIs but grant no third-party redistribution licence.
+
+Counts that disagree between a README and its own files are recorded as such rather than resolved (for example awesome-ai-startups: 240+ in the README text, 160+ in `_config.yml`, 277 table rows).
+
 ## Summary verdicts
 
 | # | Repository | Verdict | One-line reason |

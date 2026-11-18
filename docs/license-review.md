@@ -50,6 +50,17 @@ I read every `LICENSE`/`LICENCE`/`LICENSE-*`/`NOTICE` file in full. I checked `p
 - Production dependency tree: 1,362 packages, no AGPL, GPL-only, SSPL or non-commercial licenses. The LGPL, MPL, OFL and CC-BY items need only notices or unmodified use. See `spike-reactive-resume.md`.
 - Document fonts are fetched from Google Fonts at runtime. That's a privacy item (D-011), not a license blocker.
 
+## Update 2026-11-18 (full audit and vendor terms)
+
+- Per-repository licence findings are in `audit/*.md` (field 17). New notes beyond the table above:
+  - **Awesome-CV: LPPL 1.3c.** A modified class must not keep the same name. The author's sample résumé is not freely reusable (`README.md:167`). Reference only.
+  - **wordcraft: MIT OR Apache-2.0**, but the ArtCraft name, wordmark and logos are excluded (`docs/brand/LICENSE-brand.txt`). Reference only.
+  - **Massive list: Apache-2.0** covers the list's text, not the listed sites.
+  - **awesome-ai-startups-hiring: no licence** (field 17); the funding data carries its own accuracy warning. Reference only.
+  - **rendercv: MIT**; Typst and bundled fonts have their own licences (not reviewed). Reference only.
+- **Vendor terms for candidate data sources** (not code licences) are in `audit/source-terms-verification.md`. Adzuna's terms require a licence for a product that generates revenue or leads, with attribution (a labelled "Adzuna" logo link). Greenhouse, Lever and Ashby document public read endpoints but state no licence for third-party reuse; that gap is a question for the vendors, not something to assume away. These are summaries relayed by a fetch tool and must be re-read at the source before reliance.
+- No legal clearance is claimed. This is an engineering-level review that identifies obligations; a qualified lawyer should review before launch.
+
 ## Open license questions to resolve before adopting Reactive Resume (original list; see update above)
 
 - `@formepdf/core` / `@formepdf/react` 0.31.0: license and any native/WASM binary terms.

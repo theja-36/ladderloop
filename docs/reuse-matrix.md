@@ -35,6 +35,24 @@ The legend and the gate are at the bottom of this page. No code has been incorpo
 | Typst rendering | rendercv | `src/`, `schema.json` | MIT | Fallback only | — |
 | LinkedIn / Indeed automation, stealth browsers | AutoApply, Auto_job_applier, EasyApplyJobsBot, JobScout, JobNavigator, jobseek crawler, job_pilot | see audit §15–22 | various | **Reject** | Violates integration policy |
 
+## Added 2026-11-18 (full audit and vendor-terms check)
+
+| Product capability (module) | Best source found | Evidence | License | Proposed action | Notes / gaps |
+|---|---|---|---|---|---|
+| Job intake without a third-party licence (C) | Our own: user pastes a URL or text; saves a job from a page | n/a | n/a | **Build first** | Needs no source licence. Fits the first journey slice. |
+| Source registry with per-source terms status (C) | dossier `SOURCE_INFO` (countries, quota, attribution, terms status) | `audit/dossier-main.md` | AGPL | **Reimplement idea only** | Only sources whose terms status is `permitted` may be enabled. Default `unreviewed`. |
+| Employer ATS boards: Greenhouse, Lever, Ashby (C) | Vendor docs; JobSync adapters (MIT) as reference | `audit/source-terms-verification.md` | MIT (JobSync code) | **Reimplement in TypeScript, behind the registry, after terms review** | APIs are public but grant no aggregator licence; no rate limits published. Owner decision plus vendor terms read first. |
+| Adzuna feed (C) | Adzuna API | `audit/source-terms-verification.md` | Vendor terms | **Hold** | Licence needed for a revenue-generating product after a 14-day trial; country list and rate limits unverified. |
+| Liveness, attempts with `file_sha256`, `uncertain` state (D, E) | jobfindsme | `audit/jobfindsme-main.md` | MIT | Reimplement idea | Fits the immutable sent-version rule. |
+| Listings / events / advisory duplicate keys / reviewed merges (D) | job-tracker-main 2 | `audit/job-tracker-main-2.md` | MIT | Reimplement idea | See D-006. |
+| Validate invented metrics, dates, titles, employers (B) | JobCtrl | `audit/JobCtrl-main.md` | AGPL | Reimplement idea only | Supports the no-fabrication rule. |
+| Exact-version approval, dry-run form inspection, at-most-once send, duplicate blocking, LLM daily budget (E, G) | JobCtrl | same | AGPL | Reimplement idea only | |
+| AI evaluation cases, approve/reject operations (B, G) | CareerDesk | `audit/CareerDesk-main.md` | MIT | Reference | Design for our own eval set with synthetic personas. |
+| Single server-side entitlement predicate (G) | jobseek | `audit/jobseek-main.md` | MIT (code); CC BY-NC (job data) | Reimplement idea; never use its data | |
+| ATS text-extraction test corpus method | rendercv `scripts/ats_proof/` | `audit/rendercv-main.md` | MIT | Reference method | Useful for export tests; no ATS-acceptance claims. |
+| DOCX fidelity reference | wordcraft `crates/docx` | `audit/wordcraft-main.md` | MIT OR Apache-2.0 | Reference | Rust; not adopted. |
+| Research backlog of sources to evaluate | Massive-Job-Internship-Sites list | `audit/Massive-Job-Internship-Sites-main.md` | Apache-2.0 (list text) | Reference | Each listed site's own terms apply; the list's claims are unverified marketing. |
+
 ## Legend
 
 - **Adopt:** take the code as part of the foundation (Option A fork) or vendored core (Option B).

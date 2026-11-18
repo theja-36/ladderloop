@@ -1,5 +1,19 @@
 # Progress Log
 
+## 2026-11-18: Audit completion and job-source terms check (docs only, uncommitted)
+
+**What changed (documentation only; no code, no external calls with user data):**
+- Wrote the 20-field, status-labelled audit for the 24 repositories that lacked one: `docs/audit/*.md`. Reactive Resume and JobSync stay in `repository-audit.md`. `repository-audit.md` now has an index and says the per-repository file wins where it differs from an older condensed row.
+- Checked the candidate job sources at the vendors' own pages: `docs/audit/source-terms-verification.md`. Greenhouse GET endpoints are public and unauthenticated, Lever lists published postings publicly, and Ashby documents a public board endpoint. None of the three states a licence for third-party reuse. Greenhouse and Ashby publish no rate limits; Lever publishes one only for application POSTs. Adzuna's terms summary says a revenue-generating product needs a licence after a 14-day trial; its country list was not found on the pages fetched.
+- Updated `reuse-matrix.md`, `license-review.md`, `security-risks.md`; added D-020 (source registry with terms status) and D-021 (hold Adzuna), and annotated D-010.
+
+**Not verified:**
+- Vendor terms were read through a fetch tool that returns summaries. They must be re-read at source, and the three ATS vendors' full terms (site footers) were not located.
+- Adzuna country list and rate limit; "19 countries" and "250 calls a day" from Dossier remain unverified.
+- Nothing was built or run for this step, so no test results change. `VERIFIED_JOB_SOURCES` is still empty.
+
+**Next proposed slice:** user-supplied job intake (paste URL or text, save job, link to application) behind a source-registry table; no outbound job fetching until terms are cleared.
+
 ## 2026-11-17: Journey slice (verified, uncommitted)
 
 Scope from `docs/rebrand-closeout.md` §7.

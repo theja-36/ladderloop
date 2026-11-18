@@ -59,6 +59,21 @@ Scope: risks in the **audited third-party folders** and what they imply for `lol
 
 None of these patterns will be carried into `lol` (see the forthcoming `integration-policy.md`). Positive counter-examples to emulate: JobCtrl and AutoApply stop at CAPTCHA (`inspection.py:23`, `bot/bot.py:292–299`), and seekter's README forbids touching CAPTCHA and Easy Apply.
 
+## Added 2026-11-18 (full audit): further findings
+
+No values below were reproduced; locations are in the per-repository files under `audit/`.
+
+| Folder | Finding | Why it matters | Action |
+|---|---|---|---|
+| AutoApply-master | Default `apply_mode` is `full_auto` (`config/settings.py:147`): applications submit without review. Portal passwords go to the OS keyring and **fall back to the database** when none exists (`core/portal_auth.py:88-104`). Browser launched with `--disable-blink-features=AutomationControlled`. | Unattended submission and credential storage are what D-003 and D-008 reject. | Reject; do not port. |
+| Auto_job_applier_linkedIn-main | LinkedIn username and password in a Python file (`config/secrets.py:22-23`); `undetected_chromedriver` to avoid bot detection. | Credential in source; ToS breach; evasion. | Reject. |
+| Job_Apply_Agent-main | `backend/test_jwt_decode.py` holds a Cognito user-pool ID, client ID and a real (now expired) access token. `deps.py` prints the Authorization header and a token prefix to stdout. Platform logins are Fernet-encrypted with a single key. I displayed the token once by mistake while reading the file; it is expired, and I did not record it anywhere. | Token leakage into logs; shared-key credential store. | Owner of the identifiers should rotate them. Reject the repo. |
+| seekter-main | `.claude/settings.json` pre-approves `Bash(curl -sS:*)` and its own scripts. | An agent session opened in that folder would run them without a prompt. | Do not open an agent session there; D-013 covers dependency/agent instructions. |
+| JobNavigator-main | `Dockerfile.runner:14,34` installs Node and a CLI by piping remote scripts to bash; Playwright stealth arguments; LinkedIn personal-collection scraping; Telegram/email tokens. | Supply-chain and ToS risk. Its Himalayas source notes the API's own terms ask to send applicants through `applicationLink`. | Reference only; never run its Dockerfile. |
+| rendercv-main | `.claude/settings.json` has a PostToolUse hook that runs `just check`. | Same agent-folder risk; low. | Do not open an agent session in the folder. |
+| Awesome-CV, wordcraft, rendercv | Parsing or compiling untrusted input (LaTeX `--shell-escape`, Typst, DOCX). | A hosted renderer needs sandboxing and resource limits. | Applies if any is ever adopted. |
+| Massive-Job-Internship-Sites-main | README advertises "Contact For Renting" through messaging links unrelated to the list. | Treat every link as untrusted. | No links visited. |
+
 ## Implications for `lol` (inputs to the Phase 1 threat model)
 
 1. **Fixtures:** only synthetic personas we write ourselves. Never sample data from these folders.
