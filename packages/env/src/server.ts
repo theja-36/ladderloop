@@ -238,6 +238,9 @@ export const env = createEnv({
 		FLAG_ALLOW_UNSAFE_AI_BASE_URL: z.stringbool().default(false),
 		FLAG_ALLOW_UNSAFE_OAUTH_REDIRECT_URI: z.stringbool().default(false),
 		FLAG_OLACV_SUGGESTION: z.stringbool().default(false),
+		// The public marketing pages (/, /ats-checker, /resume-templates) inherited from upstream. Off until lol has its
+		// own: those paths redirect to /dashboard (sign-in when signed out) and leave the sitemap.
+		FLAG_ENABLE_MARKETING_PAGES: z.stringbool().default(false),
 	},
 	runtimeEnv: deploymentEnvironment(process.env),
 	emptyStringAsUndefined: true,

@@ -12,6 +12,7 @@ import { APP_NAME } from "@reactive-resume/utils/brand";
 import { defaultLocale, getLocaleAlternates, languageTag, localizedUrl } from "@reactive-resume/utils/locale";
 import { escapeHtml } from "@reactive-resume/utils/string";
 import { getPageLocale } from "./locale";
+import { MARKETING_PATHS, marketingPagesEnabled } from "./seo";
 
 function resolveWebDistPath() {
 	const candidates = [
@@ -399,6 +400,11 @@ export async function handleWebApp(request: Request, readFile: ReadWebFile = (pa
 	// The footer's "Templates" and old links: the gallery lives at /resume-templates. Old per-template previews stay gone.
 	if (pathname === "/templates" || pathname === "/templates/")
 		return new Response(null, { status: 301, headers: { Location: `/resume-templates${requestUrl.search}` } });
+
+	// The inherited marketing pages still carry upstream copy, so unless an operator turns them on they send visitors
+	// into the app (sign-in when signed out). A temporary redirect, so turning them on later isn't cached away.
+	if (!marketingPagesEnabled() && MARKETING_PATHS.has(pathname))
+		return new Response(null, { status: 302, headers: { Location: "/dashboard", "Cache-Control": "no-store" } });
 
 	const headers = getFallbackResponseHeaders(pathname);
 	if (!headers)

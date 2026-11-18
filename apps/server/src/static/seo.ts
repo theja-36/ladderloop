@@ -38,8 +38,12 @@ export function handleRobots() {
 	return textResponse(body);
 }
 
-// The marketing pages; resumes whose owners opted in are listed on the sitemap's other pages.
-const sitemapPaths = ["/", "/ats-checker", "/resume-templates"];
+/** The public marketing pages, served only with FLAG_ENABLE_MARKETING_PAGES (they still carry upstream copy). */
+export const MARKETING_PATHS: ReadonlySet<string> = new Set(["/", "/ats-checker", "/resume-templates"]);
+export const marketingPagesEnabled = () => env.FLAG_ENABLE_MARKETING_PAGES;
+
+// The marketing pages, when served; resumes whose owners opted in are listed on the sitemap's other pages.
+const sitemapPaths = () => (marketingPagesEnabled() ? [...MARKETING_PATHS] : []);
 
 const escapeXml = (value: string) =>
 	value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -70,7 +74,7 @@ export async function handleSitemap() {
 
 export function handlePagesSitemap() {
 	const baseUrl = appUrl();
-	const urls = sitemapPaths.flatMap((path) => {
+	const urls = sitemapPaths().flatMap((path) => {
 		const pageUrl = `${baseUrl}${path}`;
 		const languages = getLocaleAlternates(pageUrl);
 		const alternates = languages.map(
@@ -112,9 +116,13 @@ export function handleLlms() {
 		"",
 		"## Product",
 		"",
-		`- [Homepage](${baseUrl}/)`,
-		`- [Resume templates](${baseUrl}/resume-templates): ${templateSchema.options.length} templates with sample PDFs.`,
-		`- [ATS checker](${baseUrl}/ats-checker): shows the text applicant tracking systems extract from a resume PDF. It runs in the browser; the file is never uploaded.`,
+		...(marketingPagesEnabled()
+			? [
+					`- [Homepage](${baseUrl}/)`,
+					`- [Resume templates](${baseUrl}/resume-templates): ${templateSchema.options.length} templates with sample PDFs.`,
+					`- [ATS checker](${baseUrl}/ats-checker): shows the text applicant tracking systems extract from a resume PDF. It runs in the browser; the file is never uploaded.`,
+				]
+			: []),
 		`- [Get started](${baseUrl}/dashboard): create an account and a first resume.`,
 		"",
 		"## Facts",

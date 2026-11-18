@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vite-plus/test";
 import { supportedLocales } from "@reactive-resume/utils/locale";
 
-const mocks = vi.hoisted(() => ({ env: { APP_URL: "https://rxresu.me/" } }));
+const mocks = vi.hoisted(() => ({ env: { APP_URL: "https://rxresu.me/", FLAG_ENABLE_MARKETING_PAGES: true } }));
 
 vi.mock("@reactive-resume/env/server", () => ({ env: mocks.env }));
 vi.mock("@reactive-resume/api/features/resume/web-page", () => ({
@@ -68,5 +68,22 @@ describe("localized sitemap", () => {
 			}
 		}
 		expect(xml).not.toContain("/dashboard");
+	});
+});
+
+describe("marketing pages switched off (the default)", () => {
+	it("leaves them out of the sitemap and llms.txt", async () => {
+		mocks.env.FLAG_ENABLE_MARKETING_PAGES = false;
+		try {
+			const xml = await handlePagesSitemap().text();
+			expect(xml).not.toContain("<loc>");
+			const text = await handleLlms().text();
+			expect(text).not.toContain("[Homepage]");
+			expect(text).not.toContain("/ats-checker");
+			expect(text).not.toContain("/resume-templates");
+			expect(text).toContain("[Get started](https://rxresu.me/dashboard)");
+		} finally {
+			mocks.env.FLAG_ENABLE_MARKETING_PAGES = true;
+		}
 	});
 });

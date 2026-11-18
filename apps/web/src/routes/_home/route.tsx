@@ -1,8 +1,13 @@
 import { Trans } from "@lingui/react/macro";
-import { createFileRoute, Outlet, useMatch } from "@tanstack/react-router";
+import { createFileRoute, Outlet, redirect, useMatch } from "@tanstack/react-router";
 import { MarketingLayout } from "@/features/homepage/marketing-layout";
 
 export const Route = createFileRoute("/_home")({
+	// The inherited marketing pages still carry upstream copy; unless the operator turns them on
+	// (FLAG_ENABLE_MARKETING_PAGES), visitors go straight into the app, which sends signed-out visitors to sign in.
+	beforeLoad: ({ context }) => {
+		if (!context.flags.marketingPages) throw redirect({ to: "/dashboard", replace: true });
+	},
 	component: RouteComponent,
 });
 

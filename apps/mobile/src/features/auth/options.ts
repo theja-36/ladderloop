@@ -23,6 +23,7 @@ const storyboardOptions: AuthOptions = {
 		appUrl: "https://rxresu.me",
 		customDomains: false,
 		olacvSuggestion: false,
+		marketingPages: false,
 	},
 	providers: { credential: "Email", passkey: "Passkey", google: "Google", github: "GitHub" },
 };

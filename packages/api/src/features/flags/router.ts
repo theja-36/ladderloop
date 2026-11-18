@@ -14,6 +14,7 @@ export type FeatureFlags = {
 	aliasUrl?: string | undefined;
 	customDomains?: boolean;
 	olacvSuggestion?: boolean;
+	marketingPages?: boolean;
 	fontMirrorUrl?: string | undefined;
 };
 
@@ -59,6 +60,9 @@ export const flagsRouter = {
 				olacvSuggestion: z
 					.boolean()
 					.describe("Whether accounts without a custom domain see a suggestion to register one at OlaCV."),
+				marketingPages: z
+					.boolean()
+					.describe("Whether the public marketing pages are served; when false they redirect to the app."),
 			}),
 		)
 		.handler(() => ({
@@ -72,5 +76,6 @@ export const flagsRouter = {
 			...(env.APP_ALIAS_URL ? { aliasUrl: new URL(env.APP_ALIAS_URL).origin } : {}),
 			customDomains: isCustomDomainsEnabled(),
 			olacvSuggestion: env.FLAG_OLACV_SUGGESTION,
+			marketingPages: env.FLAG_ENABLE_MARKETING_PAGES,
 		})),
 };

@@ -1,10 +1,15 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
-import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { APP_NAME } from "@reactive-resume/utils/brand";
 
 const mocks = vi.hoisted(() => ({
-	env: { APP_URL: "https://rxresu.me", FONT_MIRROR_URL: undefined as string | undefined },
+	// Most cases here exercise the inherited marketing pages, so they run with them on; the default (off) is tested below.
+	env: {
+		APP_URL: "https://rxresu.me",
+		FONT_MIRROR_URL: undefined as string | undefined,
+		FLAG_ENABLE_MARKETING_PAGES: true,
+	},
 	serveStatic: vi.fn(() => vi.fn()),
 }));
 
@@ -39,6 +44,34 @@ it("builds font-src with the application and configured mirror origins", () => {
 	} finally {
 		mocks.env.FONT_MIRROR_URL = undefined;
 	}
+});
+
+describe("marketing pages switched off (the default)", () => {
+	beforeEach(() => {
+		mocks.env.FLAG_ENABLE_MARKETING_PAGES = false;
+		vi.mocked(fs.readFile).mockResolvedValue('<html><head></head><body><div id="app"></div></body></html>');
+	});
+
+	it.each(["/", "/?locale=de-DE", "/index.html", "/ats-checker", "/resume-templates"])(
+		"sends %s into the app instead of serving upstream copy",
+		async (path) => {
+			for (const method of ["GET", "HEAD"]) {
+				const response = await handleWebApp(new Request(`https://rxresu.me${path}`, { method }));
+				expect(response.status).toBe(302);
+				expect(response.headers.get("Location")).toBe("/dashboard");
+				expect(response.headers.get("Cache-Control")).toBe("no-store");
+			}
+		},
+	);
+
+	it("still serves the app's own pages", async () => {
+		const response = await handleWebApp(new Request("https://rxresu.me/dashboard"));
+		expect(response.status).toBe(200);
+	});
+
+	afterEach(() => {
+		mocks.env.FLAG_ENABLE_MARKETING_PAGES = true;
+	});
 });
 
 describe("web app fallback classification", () => {
