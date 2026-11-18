@@ -238,6 +238,11 @@ msgstr "{0, plural, one {Dzień #} other {# dni}}"
 
 #. placeholder {0}: result.deleted
 #: src/features/documents/document-actions.tsx
+msgid "{0, plural, one {# document deleted forever.} other {# documents deleted forever.}}"
+msgstr ""
+
+#. placeholder {0}: result.deleted
+#: src/features/documents/document-actions.tsx
 msgid "{0, plural, one {# document deleted forever} other {# documents deleted forever}}"
 msgstr "{0, plural, one {# dokument usunięty na zawsze} few {# dokumenty usunięte na zawsze} many {# dokumentów usuniętych na zawsze} other {# dokumentu usuniętego na zawsze}}"
 
@@ -1135,10 +1140,6 @@ msgstr "{authored, plural, =1 {Dopasuj do jednej strony} few {Dopasuj do # stron
 msgid "{authored, plural, =1 {Fits on one page: {details}} other {Fits on # pages: {details}}}"
 msgstr "{authored, plural, =1 {Mieści się na jednej stronie: {details}} few {Mieści się na # stronach: {details}} many {Mieści się na # stronach: {details}} other {Mieści się na # strony: {details}}}"
 
-#: src/features/career/knowledge/search-regions-field.tsx
-msgid "{automaticNames} comes from your timezone. Web searches look for work in these countries, up to three."
-msgstr "{automaticNames} wynika z Twojej strefy czasowej. Wyszukiwanie w sieci szuka pracy w tych krajach, maksymalnie w trzech."
-
 #: src/features/documents/new-document-dialog.tsx
 msgid "{base} (copy)"
 msgstr "{base} (kopia)"
@@ -1360,6 +1361,10 @@ msgid "{deleted, plural, one {# application deleted permanently} other {# applic
 msgstr "{deleted, plural, one {Trwale usunięto # podanie} few {Trwale usunięto # podania} many {Trwale usunięto # podań} other {Trwale usunięto # podania}}"
 
 #: src/features/documents/document-actions.tsx
+msgid "{deleted, plural, one {# document deleted forever.} other {# documents deleted forever.}}"
+msgstr ""
+
+#: src/features/documents/document-actions.tsx
 msgid "{deleted, plural, one {# document deleted forever} other {# documents deleted forever}}"
 msgstr "{deleted, plural, one {# dokument usunięty na zawsze} few {# dokumenty usunięte na zawsze} many {# dokumentów usuniętych na zawsze} other {# dokumentu usuniętego na zawsze}}"
 
@@ -1498,6 +1503,14 @@ msgstr "{item} upuszczono w miejscu początkowym. Nic nie zostało przeniesione.
 #: src/features/applications/use-application-actions.ts
 msgid "{kept, plural, one {# application changed in the meantime, so it keeps its newer stage} other {# applications changed in the meantime, so they keep their newer stage}}"
 msgstr "{kept, plural, one {# aplikacja zmieniła się w międzyczasie, więc zachowuje nowszy etap} few {# aplikacje zmieniły się w międzyczasie, więc zachowują nowszy etap} many {# aplikacji zmieniło się w międzyczasie, więc zachowują nowszy etap} other {# aplikacji zmieniło się w międzyczasie, więc zachowuje nowszy etap}}"
+
+#: src/features/documents/document-actions.tsx
+msgid "{kept, plural, one {# document stays: it was sent with a job application, so it's kept as the record of what you sent.} other {# documents stay: they were sent with job applications, so they're kept as the record of what you sent.}}"
+msgstr ""
+
+#: src/features/documents/document-actions.tsx
+msgid "{kept, plural, one {# was sent with a job application, so it's kept as the record of what you sent. Delete that application for good first.} other {# were sent with job applications, so they're kept as the record of what you sent. Delete those applications for good first.}}"
+msgstr ""
 
 #: src/features/career/today.tsx
 msgid "{kind} at {company}"
@@ -2157,6 +2170,10 @@ msgstr "Zakres dat jest zapisany w formacie, którego większość oprogramowani
 #: src/features/resume/editor/check/issues.ts
 msgid "A date won't be read"
 msgstr "Data nie zostanie odczytana"
+
+#: src/features/trash/trash-page.tsx
+msgid "A document sent with a job application stays, as the record of what you sent."
+msgstr ""
 
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "A draft needs AI."
@@ -4871,6 +4888,7 @@ msgstr "Wybierz bazowe CV"
 msgid "Choose a connection"
 msgstr "Wybierz połączenie"
 
+#: src/features/settings/preferences.tsx
 #: src/features/settings/profile.tsx
 msgid "Choose a country"
 msgstr "Wybierz kraj"
@@ -6382,6 +6400,10 @@ msgstr "Nie udało się zapisać zmiany. Spróbuj ponownie."
 msgid "Couldn't save the connection. Try again."
 msgstr "Nie udało się zapisać połączenia. Spróbuj ponownie."
 
+#: src/features/settings/preferences.tsx
+msgid "Couldn't save the country you live in. Try again."
+msgstr ""
+
 #: src/features/career/workspace/debrief.tsx
 msgid "Couldn't save the debrief. Your draft is kept."
 msgstr "Nie udało się zapisać omówienia. Twój szkic został zachowany."
@@ -6688,8 +6710,12 @@ msgid "Countries"
 msgstr "Kraje"
 
 #: src/features/career/knowledge/search-regions-field.tsx
-msgid "Countries to search"
-msgstr "Kraje do przeszukania"
+msgid "Countries you want to work in"
+msgstr ""
+
+#: src/features/settings/preferences.tsx
+msgid "Country you live in"
+msgstr ""
 
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/applications/components/manage-lanes-sheet.tsx
@@ -12789,6 +12815,7 @@ msgid "No conversations about this document yet."
 msgstr "Nie ma jeszcze żadnych rozmów na temat tego dokumentu."
 
 #: src/features/career/knowledge/search-regions-field.tsx
+#: src/features/settings/preferences.tsx
 msgid "No country matches."
 msgstr "Nie znaleziono krajów."
 
@@ -13217,6 +13244,10 @@ msgstr "Niedostępne w tej przeglądarce"
 #: src/features/resume/share/share-panel.tsx
 msgid "Not available while the resume needs a password."
 msgstr "Niedostępne, gdy CV wymaga hasła."
+
+#: src/features/career/knowledge/search-regions-field.tsx
+msgid "Not chosen yet"
+msgstr ""
 
 #: src/features/settings/account/security.tsx
 msgid "Not connected"
@@ -18033,6 +18064,10 @@ msgctxt "What went to the AI provider with a message"
 msgid "Sent with your message"
 msgstr "Wysłano z Twoją wiadomością"
 
+#: src/features/settings/preferences.tsx
+msgid "Separate from the countries you want to work in, your language and your timezone."
+msgstr ""
+
 #: src/features/career/workspace/prepare-review.tsx
 msgid "Separate questions with a blank line. Up to five questions, 2,000 characters each."
 msgstr "Oddziel pytania pustym wierszem. Maksymalnie pięć pytań po 2000 znaków."
@@ -20565,6 +20600,10 @@ msgstr "To urządzenie · ostatnia aktywność {active}"
 msgid "This document"
 msgstr "Ten dokument"
 
+#: src/libs/error-message.ts
+msgid "This document was sent with a job application, so it's kept as the record of what you sent. Delete that application for good (including from Trash) first to delete the document for good."
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 msgid "This employer"
 msgstr "Ten pracodawca"
@@ -21651,6 +21690,10 @@ msgstr "Do 20 tagów na dokument, po 40 znaków."
 msgid "Up to 20 tags per document, 40 characters per tag."
 msgstr "Do 20 znaczników na dokument, 40 znaków na znacznik."
 
+#: src/features/career/knowledge/search-regions-field.tsx
+msgid "Up to three. Searches look for work in these countries; with none, they aren't limited to a country. This is separate from where you live."
+msgstr ""
+
 #. placeholder {0}: previous.data.title
 #: src/features/assistant/tool-approvals.tsx
 msgid "Update “{0}” in Knowledge?"
@@ -21870,10 +21913,6 @@ msgstr "Używaj w doradztwie: {excerpt}"
 #: src/features/resume/share/address-field.tsx
 msgid "Use Latin letters a–z, numbers and single dashes."
 msgstr "Używaj łacińskich liter a–z, cyfr i pojedynczych myślników."
-
-#: src/features/career/knowledge/search-regions-field.tsx
-msgid "Use my timezone"
-msgstr "Użyj mojej strefy czasowej"
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Use one column"
@@ -22359,10 +22398,6 @@ msgstr "Wyszukiwanie w Internecie nie zostało zakończone."
 #: src/features/assistant/conversation.tsx
 msgid "Web search failed: {0}"
 msgstr "Wyszukiwanie w sieci nie powiodło się: {0}"
-
-#: src/features/career/knowledge/search-regions-field.tsx
-msgid "Web searches look for work in these countries, up to three."
-msgstr "Wyszukiwanie w sieci szuka pracy w tych krajach, maksymalnie w trzech."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/resume/editor/write/basics-card.tsx

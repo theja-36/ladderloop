@@ -1,5 +1,44 @@
 # Progress Log
 
+## 2026-11-17: Journey slice (verified, uncommitted)
+
+Scope from `docs/rebrand-closeout.md` §7.
+
+**What changed:**
+- **D-007, sent snapshots survive deletion.**
+  - Resumes and letters an application was sent with can no longer be deleted for good: "Delete now" fails with `DOCUMENT_SENT`, bulk deletes and Empty Trash report `kept`, and Trash expiry never selects them.
+  - Implemented in `packages/api/src/features/documents/sent-records.ts`, `documents/service.ts` and `resume/service.ts`; the UI toasts explain kept documents.
+  - Two upstream tests that asserted the old cascade were rewritten to the new rule (`documents/service.integration.test.ts`, `career/service.integration.test.ts` lock-ordering case).
+- **Marketing pages off by default** (`FLAG_ENABLE_MARKETING_PAGES`). `/`, `/ats-checker` and `/resume-templates` redirect to `/dashboard` on the server and in the web app, and leave the sitemap and `llms.txt`.
+- **Country concepts separated (D-019):**
+  - New `user.residence_country`, `user.billing_country` and `user.billing_currency` (migration `20261117203031_residence_and_billing_country`). Residence is editable in Settings and through `PATCH /auth/profile`; billing fields can't be set by users.
+  - Target countries are no longer inferred from the time zone, and searching no longer writes them.
+  - Per-country market configuration with an empty verified-sources registry (`packages/schema/src/markets.ts`).
+- **New tests:** DB-backed journey test (`packages/api/src/features/applications/journey.integration.test.ts`); D-007 integration and unit tests; marketing-gate tests; markets tests; region tests rewritten to the explicit-only rule.
+- **Docs:** `docs/data-model.md` and `docs/region-support.md` (partial Phase 1); decisions D-017 to D-019.
+
+**Final verification (one revision, `md5(git diff)` = `e75e7c006bc141023617231a43af0836` before and after):**
+- The one failing API test from the earlier run (`account.integration.test.ts`, profile shape) was a contract change: the profile now returns `residenceCountry`. I updated the expectation and added a test for residence (`persists the country of residence on its own…`): it validates codes (XX, gb, EU and Europe are refused), checks nothing else changes, and billing values supplied through the profile are ignored.
+- Typecheck 21/21 (uncached). Lint `--deny-warnings` and format clean on 43 changed TS files. Catalogs synced.
+- Production build (web + server) 2/2.
+- **Full uncached suite with DB suites: in scope 20/20 tasks, 6,206 passed, 0 failed, 9 skipped** (upstream's own skips). Mobile, separately: 149/149 tests, 1 suite blocked by the private upstream file (`docs/rebrand-closeout.md` §3.4).
+
+**Browser walk-through against the production build (synthetic account, local throwaway DB):**
+- `/` redirects to the "lol" sign-in page; `/ats-checker` and `/resume-templates` return 302 to `/dashboard` with `no-store`; sitemap and `llms.txt` list no marketing pages; `/api/health` reports `lol`.
+- Sign up, then Settings → Preferences: "Country you live in" starts empty even though the timezone is Europe/London (nothing inferred). Choosing India saved with `POST /api/auth/update-user` and survived a reload. In the database only `residence_country` changed (timezone, locale and billing stayed as before).
+- Career → Preferences: "Countries you want to work in" reads "Not chosen yet" (not India, not the UK).
+- Created a blank resume, added an experience entry, and reloaded: it persisted. Download PDF produced no console errors.
+- Saved a job as Applied with the resume through the UI: the application has a `sent` resume version containing "Example Labs". The form says the choice "is kept as it was sent and never changes".
+- Moved the resume to Trash and chose Empty Trash: the resume, its sent version and the application's link all survived, and the toast read "1 document stays: it was sent with a job application, so it's kept as the record of what you sent."
+- **Found and fixed:** the Empty Trash and Delete-permanently confirmations promised the document would be deleted for good. They now add "A document sent with a job application stays, as the record of what you sent."
+
+**Not verified:**
+- The new migration against a database holding pre-existing rows (this container was fresh). It only adds three nullable columns; integration tests apply all migrations in order.
+- That Better Auth's `input: false` blocks billing fields at the auth layer; only the router's input schema (which drops unknown keys) was tested.
+- The contents of the downloaded PDF file in the browser. PDF bytes were checked in the spike, and the DOCX build is covered by the journey test.
+- Editing the resume in the browser *after* applying (covered by the DB journey test through the API).
+- Playwright end-to-end tests, AI features, and email delivery.
+
 ## 2026-11-17: Rebrand slice closeout (verification)
 
 Full report: `docs/rebrand-closeout.md`.

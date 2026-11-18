@@ -238,6 +238,11 @@ msgstr "{0, plural, one {# dag} other {# dae}}"
 
 #. placeholder {0}: result.deleted
 #: src/features/documents/document-actions.tsx
+msgid "{0, plural, one {# document deleted forever.} other {# documents deleted forever.}}"
+msgstr ""
+
+#. placeholder {0}: result.deleted
+#: src/features/documents/document-actions.tsx
 msgid "{0, plural, one {# document deleted forever} other {# documents deleted forever}}"
 msgstr "{0, plural, one {# dokument vir altyd uitgevee} other {# dokumente vir altyd uitgevee}}"
 
@@ -1135,10 +1140,6 @@ msgstr "{authored, plural, =1 {Pas op een bladsy} other {Pas op # bladsye}}"
 msgid "{authored, plural, =1 {Fits on one page: {details}} other {Fits on # pages: {details}}}"
 msgstr "{authored, plural, =1 {Pas op een bladsy: {details}} other {Pas op # bladsye: {details}}}"
 
-#: src/features/career/knowledge/search-regions-field.tsx
-msgid "{automaticNames} comes from your timezone. Web searches look for work in these countries, up to three."
-msgstr "{automaticNames} kom van jou tydsone. Websoektogte soek werk in hierdie lande, tot drie."
-
 #: src/features/documents/new-document-dialog.tsx
 msgid "{base} (copy)"
 msgstr "{base} (kopie)"
@@ -1360,6 +1361,10 @@ msgid "{deleted, plural, one {# application deleted permanently} other {# applic
 msgstr "{deleted, plural, one {# aansoek permanent uitgevee} other {# aansoeke permanent uitgevee}}"
 
 #: src/features/documents/document-actions.tsx
+msgid "{deleted, plural, one {# document deleted forever.} other {# documents deleted forever.}}"
+msgstr ""
+
+#: src/features/documents/document-actions.tsx
 msgid "{deleted, plural, one {# document deleted forever} other {# documents deleted forever}}"
 msgstr "{deleted, plural, one {# dokument vir altyd uitgevee} other {# dokumente vir altyd uitgevee}}"
 
@@ -1498,6 +1503,14 @@ msgstr "{item} is neergesit waar dit begin het. Niks is geskuif nie."
 #: src/features/applications/use-application-actions.ts
 msgid "{kept, plural, one {# application changed in the meantime, so it keeps its newer stage} other {# applications changed in the meantime, so they keep their newer stage}}"
 msgstr "{kept, plural, one {# aansoek het intussen verander, so dit behou sy nuwer fase} other {# aansoeke het intussen verander, so hulle behou hul nuwer fase}}"
+
+#: src/features/documents/document-actions.tsx
+msgid "{kept, plural, one {# document stays: it was sent with a job application, so it's kept as the record of what you sent.} other {# documents stay: they were sent with job applications, so they're kept as the record of what you sent.}}"
+msgstr ""
+
+#: src/features/documents/document-actions.tsx
+msgid "{kept, plural, one {# was sent with a job application, so it's kept as the record of what you sent. Delete that application for good first.} other {# were sent with job applications, so they're kept as the record of what you sent. Delete those applications for good first.}}"
+msgstr ""
 
 #: src/features/career/today.tsx
 msgid "{kind} at {company}"
@@ -2157,6 +2170,10 @@ msgstr "'n Datumreeks is in 'n vorm geskryf wat meeste sagteware nie kan lees ni
 #: src/features/resume/editor/check/issues.ts
 msgid "A date won't be read"
 msgstr "'n Datum sal nie gelees word nie"
+
+#: src/features/trash/trash-page.tsx
+msgid "A document sent with a job application stays, as the record of what you sent."
+msgstr ""
 
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "A draft needs AI."
@@ -4871,6 +4888,7 @@ msgstr "Kies ’n basis-CV"
 msgid "Choose a connection"
 msgstr "Kies ’n verbinding"
 
+#: src/features/settings/preferences.tsx
 #: src/features/settings/profile.tsx
 msgid "Choose a country"
 msgstr "Kies ’n land"
@@ -6382,6 +6400,10 @@ msgstr "Kon nie die verandering stoor nie. Probeer weer."
 msgid "Couldn't save the connection. Try again."
 msgstr "Kon nie die verbinding bewaar nie. Probeer weer."
 
+#: src/features/settings/preferences.tsx
+msgid "Couldn't save the country you live in. Try again."
+msgstr ""
+
 #: src/features/career/workspace/debrief.tsx
 msgid "Couldn't save the debrief. Your draft is kept."
 msgstr "Kon nie die nabespreking bewaar nie. Jou konsep word behou."
@@ -6688,8 +6710,12 @@ msgid "Countries"
 msgstr "Lande"
 
 #: src/features/career/knowledge/search-regions-field.tsx
-msgid "Countries to search"
-msgstr "Lande om te deursoek"
+msgid "Countries you want to work in"
+msgstr ""
+
+#: src/features/settings/preferences.tsx
+msgid "Country you live in"
+msgstr ""
 
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/applications/components/manage-lanes-sheet.tsx
@@ -12789,6 +12815,7 @@ msgid "No conversations about this document yet."
 msgstr "Nog geen gesprekke oor hierdie dokument nie."
 
 #: src/features/career/knowledge/search-regions-field.tsx
+#: src/features/settings/preferences.tsx
 msgid "No country matches."
 msgstr "Geen lande gevind nie."
 
@@ -13217,6 +13244,10 @@ msgstr "Nie in hierdie blaaier beskikbaar nie"
 #: src/features/resume/share/share-panel.tsx
 msgid "Not available while the resume needs a password."
 msgstr "Nie beskikbaar terwyl die CV 'n wagwoord benodig nie."
+
+#: src/features/career/knowledge/search-regions-field.tsx
+msgid "Not chosen yet"
+msgstr ""
 
 #: src/features/settings/account/security.tsx
 msgid "Not connected"
@@ -18033,6 +18064,10 @@ msgctxt "What went to the AI provider with a message"
 msgid "Sent with your message"
 msgstr "Saam met jou boodskap gestuur"
 
+#: src/features/settings/preferences.tsx
+msgid "Separate from the countries you want to work in, your language and your timezone."
+msgstr ""
+
 #: src/features/career/workspace/prepare-review.tsx
 msgid "Separate questions with a blank line. Up to five questions, 2,000 characters each."
 msgstr "Skei vrae met ’n leë reël. Hoogstens vyf vrae van 2 000 karakters elk."
@@ -20565,6 +20600,10 @@ msgstr "Hierdie toestel · laas aktief {active}"
 msgid "This document"
 msgstr "Hierdie dokument"
 
+#: src/libs/error-message.ts
+msgid "This document was sent with a job application, so it's kept as the record of what you sent. Delete that application for good (including from Trash) first to delete the document for good."
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 msgid "This employer"
 msgstr "Hierdie werkgewer"
@@ -21651,6 +21690,10 @@ msgstr "Tot 20 merkers per dokument, 40 karakters elk."
 msgid "Up to 20 tags per document, 40 characters per tag."
 msgstr "Tot 20 merkers per dokument, 40 karakters per merker."
 
+#: src/features/career/knowledge/search-regions-field.tsx
+msgid "Up to three. Searches look for work in these countries; with none, they aren't limited to a country. This is separate from where you live."
+msgstr ""
+
 #. placeholder {0}: previous.data.title
 #: src/features/assistant/tool-approvals.tsx
 msgid "Update “{0}” in Knowledge?"
@@ -21870,10 +21913,6 @@ msgstr "Gebruik in afrigting: {excerpt}"
 #: src/features/resume/share/address-field.tsx
 msgid "Use Latin letters a–z, numbers and single dashes."
 msgstr "Gebruik Latynse letters a–z, syfers en enkelstrepies."
-
-#: src/features/career/knowledge/search-regions-field.tsx
-msgid "Use my timezone"
-msgstr "Gebruik my tydsone"
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Use one column"
@@ -22359,10 +22398,6 @@ msgstr "Websoektog het nie voltooi nie."
 #: src/features/assistant/conversation.tsx
 msgid "Web search failed: {0}"
 msgstr "Websoektog het misluk: {0}"
-
-#: src/features/career/knowledge/search-regions-field.tsx
-msgid "Web searches look for work in these countries, up to three."
-msgstr "Websoektogte soek werk in hierdie lande, tot drie."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/resume/editor/write/basics-card.tsx

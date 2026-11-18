@@ -238,6 +238,11 @@ msgstr "{0, plural, one {# दिवस} other {# दिवस}}"
 
 #. placeholder {0}: result.deleted
 #: src/features/documents/document-actions.tsx
+msgid "{0, plural, one {# document deleted forever.} other {# documents deleted forever.}}"
+msgstr ""
+
+#. placeholder {0}: result.deleted
+#: src/features/documents/document-actions.tsx
 msgid "{0, plural, one {# document deleted forever} other {# documents deleted forever}}"
 msgstr "{0, plural, one {# कागदपत्र कायमचे हटवले} other {# कागदपत्रे कायमचे हटवली}}"
 
@@ -1135,10 +1140,6 @@ msgstr "{authored, plural, =1 {एका पानात बसवा} other {# 
 msgid "{authored, plural, =1 {Fits on one page: {details}} other {Fits on # pages: {details}}}"
 msgstr "{authored, plural, =1 {एका पानात बसते: {details}} other {# पानांत बसते: {details}}}"
 
-#: src/features/career/knowledge/search-regions-field.tsx
-msgid "{automaticNames} comes from your timezone. Web searches look for work in these countries, up to three."
-msgstr "{automaticNames} तुमच्या टाइमझोनवरून येते. वेब शोध या देशांमध्ये, जास्तीत जास्त तीन, काम शोधतात."
-
 #: src/features/documents/new-document-dialog.tsx
 msgid "{base} (copy)"
 msgstr "{base} (कॉपी)"
@@ -1360,6 +1361,10 @@ msgid "{deleted, plural, one {# application deleted permanently} other {# applic
 msgstr "{deleted, plural, one {# अर्ज कायमचा हटवला} other {# अर्ज कायमचे हटवले}}"
 
 #: src/features/documents/document-actions.tsx
+msgid "{deleted, plural, one {# document deleted forever.} other {# documents deleted forever.}}"
+msgstr ""
+
+#: src/features/documents/document-actions.tsx
 msgid "{deleted, plural, one {# document deleted forever} other {# documents deleted forever}}"
 msgstr "{deleted, plural, one {# कागदपत्र कायमचे हटवले} other {# कागदपत्रे कायमचे हटवली}}"
 
@@ -1498,6 +1503,14 @@ msgstr "{item} मूळ जागीच ठेवले. काहीही ह
 #: src/features/applications/use-application-actions.ts
 msgid "{kept, plural, one {# application changed in the meantime, so it keeps its newer stage} other {# applications changed in the meantime, so they keep their newer stage}}"
 msgstr "{kept, plural, one {# अर्ज तोवरात बदलला, म्हणून त्याचा नवीन स्टेज कायम राहतो} other {# अर्ज तोवरात बदलले, म्हणून त्यांचा नवीन स्टेज कायम राहतो}}"
+
+#: src/features/documents/document-actions.tsx
+msgid "{kept, plural, one {# document stays: it was sent with a job application, so it's kept as the record of what you sent.} other {# documents stay: they were sent with job applications, so they're kept as the record of what you sent.}}"
+msgstr ""
+
+#: src/features/documents/document-actions.tsx
+msgid "{kept, plural, one {# was sent with a job application, so it's kept as the record of what you sent. Delete that application for good first.} other {# were sent with job applications, so they're kept as the record of what you sent. Delete those applications for good first.}}"
+msgstr ""
 
 #: src/features/career/today.tsx
 msgid "{kind} at {company}"
@@ -2157,6 +2170,10 @@ msgstr "तारीख श्रेणी अशा स्वरूपात �
 #: src/features/resume/editor/check/issues.ts
 msgid "A date won't be read"
 msgstr "तारीख वाचली जाणार नाही"
+
+#: src/features/trash/trash-page.tsx
+msgid "A document sent with a job application stays, as the record of what you sent."
+msgstr ""
 
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "A draft needs AI."
@@ -4871,6 +4888,7 @@ msgstr "बेस रेझ्युमे निवडा"
 msgid "Choose a connection"
 msgstr "कनेक्शन निवडा"
 
+#: src/features/settings/preferences.tsx
 #: src/features/settings/profile.tsx
 msgid "Choose a country"
 msgstr "देश निवडा"
@@ -6382,6 +6400,10 @@ msgstr "बदल जतन करता आला नाही. पुन्ह
 msgid "Couldn't save the connection. Try again."
 msgstr "कनेक्शन जतन करता आले नाही. पुन्हा प्रयत्न करा."
 
+#: src/features/settings/preferences.tsx
+msgid "Couldn't save the country you live in. Try again."
+msgstr ""
+
 #: src/features/career/workspace/debrief.tsx
 msgid "Couldn't save the debrief. Your draft is kept."
 msgstr "आढावा जतन करता आला नाही. तुमचा मसुदा ठेवला आहे."
@@ -6688,8 +6710,12 @@ msgid "Countries"
 msgstr "देश"
 
 #: src/features/career/knowledge/search-regions-field.tsx
-msgid "Countries to search"
-msgstr "शोध घेण्यासाठीचे देश"
+msgid "Countries you want to work in"
+msgstr ""
+
+#: src/features/settings/preferences.tsx
+msgid "Country you live in"
+msgstr ""
 
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/applications/components/manage-lanes-sheet.tsx
@@ -12789,6 +12815,7 @@ msgid "No conversations about this document yet."
 msgstr "या दस्तऐवजाबद्दल अद्याप कोणतेही संभाषण नाही."
 
 #: src/features/career/knowledge/search-regions-field.tsx
+#: src/features/settings/preferences.tsx
 msgid "No country matches."
 msgstr "कोणतेही देश आढळले नाहीत."
 
@@ -13217,6 +13244,10 @@ msgstr "या ब्राउझरमध्ये उपलब्ध नाह
 #: src/features/resume/share/share-panel.tsx
 msgid "Not available while the resume needs a password."
 msgstr "रेझ्युमेला पासवर्ड आवश्यक असताना उपलब्ध नाही."
+
+#: src/features/career/knowledge/search-regions-field.tsx
+msgid "Not chosen yet"
+msgstr ""
 
 #: src/features/settings/account/security.tsx
 msgid "Not connected"
@@ -18033,6 +18064,10 @@ msgctxt "What went to the AI provider with a message"
 msgid "Sent with your message"
 msgstr "तुमच्या संदेशासोबत पाठवले"
 
+#: src/features/settings/preferences.tsx
+msgid "Separate from the countries you want to work in, your language and your timezone."
+msgstr ""
+
 #: src/features/career/workspace/prepare-review.tsx
 msgid "Separate questions with a blank line. Up to five questions, 2,000 characters each."
 msgstr "प्रश्न रिकाम्या ओळीने वेगळे करा. जास्तीत जास्त पाच प्रश्न, प्रत्येकी २,००० अक्षरे."
@@ -20565,6 +20600,10 @@ msgstr "हे डिव्हाइस · शेवटचे सक्रिय
 msgid "This document"
 msgstr "हा दस्तऐवज"
 
+#: src/libs/error-message.ts
+msgid "This document was sent with a job application, so it's kept as the record of what you sent. Delete that application for good (including from Trash) first to delete the document for good."
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 msgid "This employer"
 msgstr "हा नियोक्ता"
@@ -21651,6 +21690,10 @@ msgstr "प्रत्येक दस्तऐवजासाठी 20 पर�
 msgid "Up to 20 tags per document, 40 characters per tag."
 msgstr "प्रत्येक दस्तऐवजाला २० पर्यंत टॅग, प्रत्येक टॅगला ४० वर्ण."
 
+#: src/features/career/knowledge/search-regions-field.tsx
+msgid "Up to three. Searches look for work in these countries; with none, they aren't limited to a country. This is separate from where you live."
+msgstr ""
+
 #. placeholder {0}: previous.data.title
 #: src/features/assistant/tool-approvals.tsx
 msgid "Update “{0}” in Knowledge?"
@@ -21870,10 +21913,6 @@ msgstr "कोचिंगमध्ये वापरा: {excerpt}"
 #: src/features/resume/share/address-field.tsx
 msgid "Use Latin letters a–z, numbers and single dashes."
 msgstr "लॅटिन अक्षरे a–z, संख्या आणि सिंगल डॅश वापरा."
-
-#: src/features/career/knowledge/search-regions-field.tsx
-msgid "Use my timezone"
-msgstr "माझा टाइम झोन वापरा"
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Use one column"
@@ -22359,10 +22398,6 @@ msgstr "वेब शोध पूर्ण झाला नाही."
 #: src/features/assistant/conversation.tsx
 msgid "Web search failed: {0}"
 msgstr "वेब शोध अयशस्वी: {0}"
-
-#: src/features/career/knowledge/search-regions-field.tsx
-msgid "Web searches look for work in these countries, up to three."
-msgstr "वेब शोध या देशांमध्ये, जास्तीत जास्त तीन, काम शोधतात."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/resume/editor/write/basics-card.tsx

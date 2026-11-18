@@ -238,6 +238,11 @@ msgstr "{0, plural, one {# día} other {# días}}"
 
 #. placeholder {0}: result.deleted
 #: src/features/documents/document-actions.tsx
+msgid "{0, plural, one {# document deleted forever.} other {# documents deleted forever.}}"
+msgstr ""
+
+#. placeholder {0}: result.deleted
+#: src/features/documents/document-actions.tsx
 msgid "{0, plural, one {# document deleted forever} other {# documents deleted forever}}"
 msgstr "{0, plural, one {# documento eliminado para siempre} other {# documentos eliminados para siempre}}"
 
@@ -1135,10 +1140,6 @@ msgstr "{authored, plural, =1 {Ajustar a una página} other {Ajustar a # página
 msgid "{authored, plural, =1 {Fits on one page: {details}} other {Fits on # pages: {details}}}"
 msgstr "{authored, plural, =1 {Cabe en una página: {details}} other {Cabe en # páginas: {details}}}"
 
-#: src/features/career/knowledge/search-regions-field.tsx
-msgid "{automaticNames} comes from your timezone. Web searches look for work in these countries, up to three."
-msgstr "{automaticNames} se basa en tu zona horaria. Las búsquedas web buscan trabajo en estos países, hasta tres."
-
 #: src/features/documents/new-document-dialog.tsx
 msgid "{base} (copy)"
 msgstr "{base} (copia)"
@@ -1360,6 +1361,10 @@ msgid "{deleted, plural, one {# application deleted permanently} other {# applic
 msgstr "{deleted, plural, one {# candidatura eliminada definitivamente} other {# candidaturas eliminadas definitivamente}}"
 
 #: src/features/documents/document-actions.tsx
+msgid "{deleted, plural, one {# document deleted forever.} other {# documents deleted forever.}}"
+msgstr ""
+
+#: src/features/documents/document-actions.tsx
 msgid "{deleted, plural, one {# document deleted forever} other {# documents deleted forever}}"
 msgstr "{deleted, plural, one {# documento eliminado para siempre} other {# documentos eliminados para siempre}}"
 
@@ -1498,6 +1503,14 @@ msgstr "{item} se ha soltado en su posición inicial. No se ha movido nada."
 #: src/features/applications/use-application-actions.ts
 msgid "{kept, plural, one {# application changed in the meantime, so it keeps its newer stage} other {# applications changed in the meantime, so they keep their newer stage}}"
 msgstr "{kept, plural, one {# candidatura cambió mientras tanto, así que conserva su etapa más reciente} other {# candidaturas cambiaron mientras tanto, así que conservan su etapa más reciente}}"
+
+#: src/features/documents/document-actions.tsx
+msgid "{kept, plural, one {# document stays: it was sent with a job application, so it's kept as the record of what you sent.} other {# documents stay: they were sent with job applications, so they're kept as the record of what you sent.}}"
+msgstr ""
+
+#: src/features/documents/document-actions.tsx
+msgid "{kept, plural, one {# was sent with a job application, so it's kept as the record of what you sent. Delete that application for good first.} other {# were sent with job applications, so they're kept as the record of what you sent. Delete those applications for good first.}}"
+msgstr ""
 
 #: src/features/career/today.tsx
 msgid "{kind} at {company}"
@@ -2157,6 +2170,10 @@ msgstr "Un intervalo de fechas está escrito en un formato que la mayoría del s
 #: src/features/resume/editor/check/issues.ts
 msgid "A date won't be read"
 msgstr "No se leerá una fecha"
+
+#: src/features/trash/trash-page.tsx
+msgid "A document sent with a job application stays, as the record of what you sent."
+msgstr ""
 
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "A draft needs AI."
@@ -4871,6 +4888,7 @@ msgstr "Elige un currículum base"
 msgid "Choose a connection"
 msgstr "Elige una conexión"
 
+#: src/features/settings/preferences.tsx
 #: src/features/settings/profile.tsx
 msgid "Choose a country"
 msgstr "Elige un país"
@@ -6382,6 +6400,10 @@ msgstr "No se pudo guardar el cambio. Inténtalo de nuevo."
 msgid "Couldn't save the connection. Try again."
 msgstr "No se pudo guardar la conexión. Inténtalo de nuevo."
 
+#: src/features/settings/preferences.tsx
+msgid "Couldn't save the country you live in. Try again."
+msgstr ""
+
 #: src/features/career/workspace/debrief.tsx
 msgid "Couldn't save the debrief. Your draft is kept."
 msgstr "No se pudo guardar el repaso. Tu borrador se conserva."
@@ -6688,8 +6710,12 @@ msgid "Countries"
 msgstr "Países"
 
 #: src/features/career/knowledge/search-regions-field.tsx
-msgid "Countries to search"
-msgstr "Países en los que buscar"
+msgid "Countries you want to work in"
+msgstr ""
+
+#: src/features/settings/preferences.tsx
+msgid "Country you live in"
+msgstr ""
 
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/applications/components/manage-lanes-sheet.tsx
@@ -12789,6 +12815,7 @@ msgid "No conversations about this document yet."
 msgstr "Aún no hay conversaciones sobre este documento."
 
 #: src/features/career/knowledge/search-regions-field.tsx
+#: src/features/settings/preferences.tsx
 msgid "No country matches."
 msgstr "No se encontraron países."
 
@@ -13217,6 +13244,10 @@ msgstr "No disponible en este navegador"
 #: src/features/resume/share/share-panel.tsx
 msgid "Not available while the resume needs a password."
 msgstr "No disponible mientras el currículum necesite contraseña."
+
+#: src/features/career/knowledge/search-regions-field.tsx
+msgid "Not chosen yet"
+msgstr ""
 
 #: src/features/settings/account/security.tsx
 msgid "Not connected"
@@ -18033,6 +18064,10 @@ msgctxt "What went to the AI provider with a message"
 msgid "Sent with your message"
 msgstr "Enviado con tu mensaje"
 
+#: src/features/settings/preferences.tsx
+msgid "Separate from the countries you want to work in, your language and your timezone."
+msgstr ""
+
 #: src/features/career/workspace/prepare-review.tsx
 msgid "Separate questions with a blank line. Up to five questions, 2,000 characters each."
 msgstr "Separa las preguntas con una línea en blanco. Hasta cinco preguntas de 2.000 caracteres cada una."
@@ -20565,6 +20600,10 @@ msgstr "Este dispositivo · última actividad {active}"
 msgid "This document"
 msgstr "este documento"
 
+#: src/libs/error-message.ts
+msgid "This document was sent with a job application, so it's kept as the record of what you sent. Delete that application for good (including from Trash) first to delete the document for good."
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 msgid "This employer"
 msgstr "Este empleador"
@@ -21651,6 +21690,10 @@ msgstr "Hasta 20 etiquetas por documento, de 40 caracteres cada una."
 msgid "Up to 20 tags per document, 40 characters per tag."
 msgstr "Hasta 20 etiquetas por documento, 40 caracteres por etiqueta."
 
+#: src/features/career/knowledge/search-regions-field.tsx
+msgid "Up to three. Searches look for work in these countries; with none, they aren't limited to a country. This is separate from where you live."
+msgstr ""
+
 #. placeholder {0}: previous.data.title
 #: src/features/assistant/tool-approvals.tsx
 msgid "Update “{0}” in Knowledge?"
@@ -21870,10 +21913,6 @@ msgstr "Usar en el coaching: {excerpt}"
 #: src/features/resume/share/address-field.tsx
 msgid "Use Latin letters a–z, numbers and single dashes."
 msgstr "Utilice letras latinas a–z, números y guiones simples."
-
-#: src/features/career/knowledge/search-regions-field.tsx
-msgid "Use my timezone"
-msgstr "Usar mi zona horaria"
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Use one column"
@@ -22359,10 +22398,6 @@ msgstr "La búsqueda web no terminó."
 #: src/features/assistant/conversation.tsx
 msgid "Web search failed: {0}"
 msgstr "La búsqueda web falló: {0}"
-
-#: src/features/career/knowledge/search-regions-field.tsx
-msgid "Web searches look for work in these countries, up to three."
-msgstr "Las búsquedas web buscan trabajo en estos países, hasta tres."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/resume/editor/write/basics-card.tsx

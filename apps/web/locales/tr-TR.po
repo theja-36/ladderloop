@@ -238,6 +238,11 @@ msgstr "{0, plural, one {# günü} other {# gün sayısı}}"
 
 #. placeholder {0}: result.deleted
 #: src/features/documents/document-actions.tsx
+msgid "{0, plural, one {# document deleted forever.} other {# documents deleted forever.}}"
+msgstr ""
+
+#. placeholder {0}: result.deleted
+#: src/features/documents/document-actions.tsx
 msgid "{0, plural, one {# document deleted forever} other {# documents deleted forever}}"
 msgstr "{0, plural, one {# belge kalıcı olarak silindi} other {# belge kalıcı olarak silindi}}"
 
@@ -1135,10 +1140,6 @@ msgstr "{authored, plural, =1 {Bir sayfaya sığdır} other {# sayfaya sığdır
 msgid "{authored, plural, =1 {Fits on one page: {details}} other {Fits on # pages: {details}}}"
 msgstr "{authored, plural, =1 {Bir sayfaya sığıyor: {details}} other {# sayfaya sığıyor: {details}}}"
 
-#: src/features/career/knowledge/search-regions-field.tsx
-msgid "{automaticNames} comes from your timezone. Web searches look for work in these countries, up to three."
-msgstr "{automaticNames} saat diliminizden geliyor. Web aramaları en fazla üç olmak üzere bu ülkelerdeki işleri arar."
-
 #: src/features/documents/new-document-dialog.tsx
 msgid "{base} (copy)"
 msgstr "{base} (kopya)"
@@ -1360,6 +1361,10 @@ msgid "{deleted, plural, one {# application deleted permanently} other {# applic
 msgstr "{deleted, plural, one {# başvuru kalıcı olarak silindi} other {# başvuru kalıcı olarak silindi}}"
 
 #: src/features/documents/document-actions.tsx
+msgid "{deleted, plural, one {# document deleted forever.} other {# documents deleted forever.}}"
+msgstr ""
+
+#: src/features/documents/document-actions.tsx
 msgid "{deleted, plural, one {# document deleted forever} other {# documents deleted forever}}"
 msgstr "{deleted, plural, one {# belge kalıcı olarak silindi} other {# belge kalıcı olarak silindi}}"
 
@@ -1498,6 +1503,14 @@ msgstr "{item} başladığı yere bırakıldı. Hiçbir şey taşınmadı."
 #: src/features/applications/use-application-actions.ts
 msgid "{kept, plural, one {# application changed in the meantime, so it keeps its newer stage} other {# applications changed in the meantime, so they keep their newer stage}}"
 msgstr "{kept, plural, one {# başvuru bu arada değişti, bu yüzden daha yeni aşamasını koruyor} other {# başvuru bu arada değişti, bu yüzden daha yeni aşamalarını koruyor}}"
+
+#: src/features/documents/document-actions.tsx
+msgid "{kept, plural, one {# document stays: it was sent with a job application, so it's kept as the record of what you sent.} other {# documents stay: they were sent with job applications, so they're kept as the record of what you sent.}}"
+msgstr ""
+
+#: src/features/documents/document-actions.tsx
+msgid "{kept, plural, one {# was sent with a job application, so it's kept as the record of what you sent. Delete that application for good first.} other {# were sent with job applications, so they're kept as the record of what you sent. Delete those applications for good first.}}"
+msgstr ""
 
 #: src/features/career/today.tsx
 msgid "{kind} at {company}"
@@ -2157,6 +2170,10 @@ msgstr "Bir tarih aralığı, çoğu yazılımın okuyamayacağı bir biçimde y
 #: src/features/resume/editor/check/issues.ts
 msgid "A date won't be read"
 msgstr "Tarih okunmayacak"
+
+#: src/features/trash/trash-page.tsx
+msgid "A document sent with a job application stays, as the record of what you sent."
+msgstr ""
 
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "A draft needs AI."
@@ -4871,6 +4888,7 @@ msgstr "Bir temel özgeçmiş seçin"
 msgid "Choose a connection"
 msgstr "Bağlantı seçin"
 
+#: src/features/settings/preferences.tsx
 #: src/features/settings/profile.tsx
 msgid "Choose a country"
 msgstr "Bir ülke seçin"
@@ -6382,6 +6400,10 @@ msgstr "Değişiklik kaydedilemedi. Tekrar deneyin."
 msgid "Couldn't save the connection. Try again."
 msgstr "Bağlantı kaydedilemedi. Tekrar deneyin."
 
+#: src/features/settings/preferences.tsx
+msgid "Couldn't save the country you live in. Try again."
+msgstr ""
+
 #: src/features/career/workspace/debrief.tsx
 msgid "Couldn't save the debrief. Your draft is kept."
 msgstr "Değerlendirme kaydedilemedi. Taslağınız saklandı."
@@ -6688,8 +6710,12 @@ msgid "Countries"
 msgstr "Ülkeler"
 
 #: src/features/career/knowledge/search-regions-field.tsx
-msgid "Countries to search"
-msgstr "Aranacak ülkeler"
+msgid "Countries you want to work in"
+msgstr ""
+
+#: src/features/settings/preferences.tsx
+msgid "Country you live in"
+msgstr ""
 
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/applications/components/manage-lanes-sheet.tsx
@@ -12789,6 +12815,7 @@ msgid "No conversations about this document yet."
 msgstr "Bu belge hakkında henüz bir konuşma yok."
 
 #: src/features/career/knowledge/search-regions-field.tsx
+#: src/features/settings/preferences.tsx
 msgid "No country matches."
 msgstr "Hiçbir ülke bulunamadı."
 
@@ -13217,6 +13244,10 @@ msgstr "Bu tarayıcıda kullanılamıyor"
 #: src/features/resume/share/share-panel.tsx
 msgid "Not available while the resume needs a password."
 msgstr "Özgeçmiş şifre gerektirirken kullanılamaz."
+
+#: src/features/career/knowledge/search-regions-field.tsx
+msgid "Not chosen yet"
+msgstr ""
 
 #: src/features/settings/account/security.tsx
 msgid "Not connected"
@@ -18033,6 +18064,10 @@ msgctxt "What went to the AI provider with a message"
 msgid "Sent with your message"
 msgstr "Mesajınızla gönderilen"
 
+#: src/features/settings/preferences.tsx
+msgid "Separate from the countries you want to work in, your language and your timezone."
+msgstr ""
+
 #: src/features/career/workspace/prepare-review.tsx
 msgid "Separate questions with a blank line. Up to five questions, 2,000 characters each."
 msgstr "Soruları boş satırla ayırın. Her biri 2.000 karakter olan en fazla beş soru."
@@ -20565,6 +20600,10 @@ msgstr "Bu cihaz · son etkinlik: {active}"
 msgid "This document"
 msgstr "Bu belge"
 
+#: src/libs/error-message.ts
+msgid "This document was sent with a job application, so it's kept as the record of what you sent. Delete that application for good (including from Trash) first to delete the document for good."
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 msgid "This employer"
 msgstr "Bu işveren"
@@ -21651,6 +21690,10 @@ msgstr "Belge başına en fazla 20 etiket, her biri 40 karakter."
 msgid "Up to 20 tags per document, 40 characters per tag."
 msgstr "Belge başına en fazla 20 etiket, etiket başına 40 karakter."
 
+#: src/features/career/knowledge/search-regions-field.tsx
+msgid "Up to three. Searches look for work in these countries; with none, they aren't limited to a country. This is separate from where you live."
+msgstr ""
+
 #. placeholder {0}: previous.data.title
 #: src/features/assistant/tool-approvals.tsx
 msgid "Update “{0}” in Knowledge?"
@@ -21870,10 +21913,6 @@ msgstr "Koçlukta kullan: {excerpt}"
 #: src/features/resume/share/address-field.tsx
 msgid "Use Latin letters a–z, numbers and single dashes."
 msgstr "Latin harfler (a–z), sayılar ve tek çizgiler kullanın."
-
-#: src/features/career/knowledge/search-regions-field.tsx
-msgid "Use my timezone"
-msgstr "Saat dilimimi kullan"
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Use one column"
@@ -22359,10 +22398,6 @@ msgstr "Web araması tamamlanmadı."
 #: src/features/assistant/conversation.tsx
 msgid "Web search failed: {0}"
 msgstr "Web araması başarısız oldu: {0}"
-
-#: src/features/career/knowledge/search-regions-field.tsx
-msgid "Web searches look for work in these countries, up to three."
-msgstr "Web aramaları en fazla üç olmak üzere bu ülkelerdeki işleri arar."
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/resume/editor/write/basics-card.tsx
