@@ -11,8 +11,10 @@ import { Icon } from "@reactive-resume/ui/components/icon";
 import { Kbd } from "@reactive-resume/ui/components/kbd";
 import { RadioGroup, RadioGroupItem } from "@reactive-resume/ui/components/radio-group";
 import { Switch } from "@reactive-resume/ui/components/switch";
+import { countryName, SEARCH_REGION_CODES } from "@reactive-resume/utils/region";
 import { cn } from "@reactive-resume/utils/style";
 import { SettingsRow, SettingsSection } from "./section";
+import { useSaveAccountField } from "./use-save-account-field";
 import { deviceTimeZone, useSaveTimezone } from "./use-save-timezone";
 import { List, ListRow } from "@/components/calm/list-row";
 import { Combobox } from "@/components/ui/combobox";
@@ -31,6 +33,7 @@ const THEMES: Array<{ value: Theme; icon: IconName; note: MessageDescriptor }> =
 export function PreferencesSettings() {
 	const languageId = useId();
 	const timezoneId = useId();
+	const residenceId = useId();
 
 	return (
 		<>
@@ -54,6 +57,7 @@ export function PreferencesSettings() {
 						<LocaleCombobox id={languageId} aria-label={t`Interface language`} className={pickerClassName} />
 					</SettingsRow>
 					<TimezoneSetting id={timezoneId} />
+					<ResidenceCountrySetting id={residenceId} />
 				</List>
 			</SettingsSection>
 
@@ -172,6 +176,55 @@ function TimezoneSetting({ id }: { id: string }) {
 				placeholder={t`Search timezones`}
 				emptyMessage={t`No timezone matches.`}
 				onValueChange={(zone) => zone && zone !== value && void save(zone)}
+			/>
+		</SettingsRow>
+	);
+}
+
+/**
+ * The country the user lives in. Separate from the countries they want to work in (Career → Preferences), the
+ * interface language, the timezone and billing: changing it changes none of those (docs/decisions.md D-009).
+ */
+function ResidenceCountrySetting({ id }: { id: string }) {
+	const { i18n } = useLingui();
+	const { session } = useRouteContext({ strict: false });
+	const saved = session?.user.residenceCountry ?? null;
+	const [value, setValue] = useState<string | null>(saved);
+	const save = useSaveAccountField();
+	const options = useMemo(
+		() =>
+			SEARCH_REGION_CODES.map((code) => ({ value: code, label: countryName(code, i18n.locale) })).sort((a, b) =>
+				a.label.localeCompare(b.label, i18n.locale),
+			),
+		[i18n.locale],
+	);
+
+	const choose = async (code: string | null) => {
+		if (code === value) return;
+		const previous = value;
+		setValue(code);
+		const ok = await save({ residenceCountry: code }, t`Couldn't save the country you live in. Try again.`);
+		if (!ok) setValue(previous);
+	};
+
+	return (
+		<SettingsRow
+			title={
+				<label htmlFor={id} className="block">
+					<Trans>Country you live in</Trans>
+				</label>
+			}
+			description={<Trans>Separate from the countries you want to work in, your language and your timezone.</Trans>}
+		>
+			<Combobox
+				id={id}
+				aria-label={t`Country you live in`}
+				className={pickerClassName}
+				options={options}
+				value={value}
+				placeholder={t`Choose a country`}
+				emptyMessage={t`No country matches.`}
+				onValueChange={(code) => void choose(code ?? null)}
 			/>
 		</SettingsRow>
 	);

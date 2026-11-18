@@ -25,7 +25,6 @@ import {
 	type SavedItemData,
 } from "@reactive-resume/schema/career";
 import { canUseCareerStory } from "@reactive-resume/schema/career-practice";
-import { countryForTimeZone } from "@reactive-resume/utils/region";
 import { generateId } from "@reactive-resume/utils/string";
 import { requestRunCancellation } from "../agent/cancellation";
 import { aiProvidersService } from "../ai-providers/service";
@@ -598,25 +597,6 @@ export const careerService = {
 		const [row] = await db.select().from(tables.careerProfile).where(eq(tables.careerProfile.userId, userId));
 		return careerProfileDataSchema.parse(row?.data ?? {});
 	},
-	/** Only untouched UTC accounts adopt a device country. Share the save lock so explicit choices always win. */
-	initializeSearchRegions: (userId: string, deviceTimeZone: string) =>
-		db.transaction(async (tx) => {
-			await lockUser(tx, userId);
-			const [row] = await tx
-				.select({ data: tables.careerProfile.data, timezone: tables.user.timezone })
-				.from(tables.user)
-				.leftJoin(tables.careerProfile, eq(tables.careerProfile.userId, tables.user.id))
-				.where(eq(tables.user.id, userId));
-			const data = careerProfileDataSchema.parse(row?.data ?? {});
-			const country = countryForTimeZone(deviceTimeZone);
-			if (row?.timezone !== "UTC" || data.searchRegions !== undefined || !country) return data;
-			data.searchRegions = [country];
-			await tx
-				.insert(tables.careerProfile)
-				.values({ userId, data })
-				.onConflictDoUpdate({ target: tables.careerProfile.userId, set: { data, updatedAt: new Date() } });
-			return data;
-		}),
 	saveProfile: (userId: string, input: CareerProfileUpdate) =>
 		db.transaction(async (tx) => {
 			await lockUser(tx, userId);

@@ -43,6 +43,7 @@ import { env } from "@reactive-resume/env/server";
 import { APP_NAME } from "@reactive-resume/utils/brand";
 import { defaultLocale, isLocale, localeSchema } from "@reactive-resume/utils/locale";
 import { rateLimitConfig } from "@reactive-resume/utils/rate-limit";
+import { countryCodeSchema } from "@reactive-resume/utils/region";
 import { generateId, toUsername } from "@reactive-resume/utils/string";
 import { timezoneSchema } from "@reactive-resume/utils/timezone";
 import { isAllowedOAuthRedirectUri } from "@reactive-resume/utils/url-security.node";
@@ -1188,6 +1189,15 @@ const getAuthConfig = () => {
 					required: false,
 					validator: { input: localeSchema },
 				},
+				// Country of residence, chosen by the user. Independent of target countries, locale and timezone (D-009).
+				residenceCountry: {
+					type: "string",
+					required: false,
+					validator: { input: countryCodeSchema.nullable() },
+				},
+				// Billing fields belong to billing (not built yet): readable, never set through profile updates.
+				billingCountry: { type: "string", required: false, input: false },
+				billingCurrency: { type: "string", required: false, input: false },
 			},
 		},
 
@@ -1379,7 +1389,14 @@ export const auth: Auth = new Proxy({} as Auth, {
 	},
 });
 
-type ProfileUpdate = { name?: string; username?: string; image?: string | null; timezone?: string; locale?: string };
+type ProfileUpdate = {
+	name?: string;
+	username?: string;
+	image?: string | null;
+	timezone?: string;
+	locale?: string;
+	residenceCountry?: string | null;
+};
 
 // Only these server calls can install the identity; their cookie headers never leave this module.
 export const accountAuth = {

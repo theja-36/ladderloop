@@ -1959,42 +1959,37 @@ describe.skipIf(!databaseUrl)("career knowledge, context and data lifecycle", ()
 		expect(after.sentCoverLetterVersionId).toBe(before.sentCoverLetterVersionId);
 	});
 
-	it("adopts the device country on the first search without a Preferences visit", async () => {
+	// D-009: target employment countries are only what the user chose. Neither the account time zone, the device time
+	// zone nor the country of residence fills them in, and searching never writes them.
+	it("never infers target countries from a time zone or residence, and searching never saves any", async () => {
 		const { searchScope } = await import("../web-access/regions");
 		await service.saveProfile("alice", careerProfileDataSchema.parse({ priorities: "Autonomy" }));
-		expect(await searchScope("alice", "Australia/Melbourne")).toEqual({ regions: ["AU"], locations: [] });
-		expect(await service.profile("alice")).toMatchObject({ priorities: "Autonomy", searchRegions: ["AU"] });
-		expect((await service.profile("bob")).searchRegions).toBeUndefined();
-		await searchScope("alice", "Europe/Berlin");
-		expect((await service.profile("alice")).searchRegions).toEqual(["AU"]);
+		await getDb()
+			.update(tables.user)
+			.set({ timezone: "Europe/Berlin", residenceCountry: "IN" })
+			.where(eq(tables.user.id, "alice"));
+
+		expect(await searchScope("alice")).toEqual({ regions: [], locations: [] });
+		expect((await service.profile("alice")).searchRegions).toBeUndefined();
 	});
 
-	it.each([null, [], ["DE"]])(
-		"keeps explicit search regions %j when the device country differs",
+	it.each([null, [], ["DE"], ["GB", "IE"]])(
+		"searches exactly the chosen target countries %j",
 		async (searchRegions) => {
 			const { searchScope } = await import("../web-access/regions");
 			await service.saveProfile("alice", careerProfileDataSchema.parse({ searchRegions }));
-			expect((await searchScope("alice", "Australia/Melbourne")).regions).toEqual(searchRegions ?? []);
+			expect((await searchScope("alice")).regions).toEqual(searchRegions ?? []);
 			expect((await service.profile("alice")).searchRegions).toEqual(searchRegions);
 		},
 	);
 
-	it("uses the account country before the device and ignores unknown device time zones", async () => {
-		const { searchScope } = await import("../web-access/regions");
-		await getDb().update(tables.user).set({ timezone: "Europe/Berlin" }).where(eq(tables.user.id, "alice"));
-		expect((await searchScope("alice", "Australia/Melbourne")).regions).toEqual(["DE"]);
-		expect((await service.profile("alice")).searchRegions).toBeUndefined();
-		expect((await searchScope("bob", "Not/AZone")).regions).toEqual([]);
-		expect((await service.profile("bob")).searchRegions).toBeUndefined();
-	});
-
-	it("keeps a concurrent explicit preference save when initializing the device country", async () => {
-		const { searchScope } = await import("../web-access/regions");
-		await Promise.all([
-			searchScope("alice", "Australia/Melbourne"),
-			service.saveProfile("alice", careerProfileDataSchema.parse({ priorities: "Autonomy", searchRegions: ["DE"] })),
-		]);
-		expect(await service.profile("alice")).toMatchObject({ priorities: "Autonomy", searchRegions: ["DE"] });
+	it("keeps target countries when residence, locale or timezone change", async () => {
+		await service.saveProfile("alice", careerProfileDataSchema.parse({ searchRegions: ["AU"] }));
+		await getDb()
+			.update(tables.user)
+			.set({ residenceCountry: "GB", locale: "de-DE", timezone: "Asia/Kolkata" })
+			.where(eq(tables.user.id, "alice"));
+		expect((await service.profile("alice")).searchRegions).toEqual(["AU"]);
 	});
 
 	it("keeps stored search regions when a save from an older client leaves the key out", async () => {

@@ -247,11 +247,7 @@ function PreferencesForm({ initial }: PreferencesFormProps) {
 								value={draft.locations}
 								onChange={(locations) => change({ locations })}
 							/>
-							<SearchRegionsField
-								value={draft.searchRegions}
-								accountTimeZone={timeZone}
-								onChange={(searchRegions) => change({ searchRegions })}
-							/>
+							<SearchRegionsField value={draft.searchRegions} onChange={(searchRegions) => change({ searchRegions })} />
 						</div>
 						<div className="grid gap-1.5">
 							<Label htmlFor={`${id}-priorities`}>

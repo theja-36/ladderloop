@@ -46,6 +46,7 @@ export const authService = {
 				emailVerified: schema.user.emailVerified,
 				timezone: schema.user.timezone,
 				locale: schema.user.locale,
+				residenceCountry: schema.user.residenceCountry,
 			})
 			.from(schema.user)
 			.where(eq(schema.user.id, userId));
@@ -72,6 +73,7 @@ export const authService = {
 				image: schema.user.image,
 				timezone: schema.user.timezone,
 				locale: schema.user.locale,
+				residenceCountry: schema.user.residenceCountry,
 				emailVerified: schema.user.emailVerified,
 				createdAt: schema.user.createdAt,
 				updatedAt: schema.user.updatedAt,

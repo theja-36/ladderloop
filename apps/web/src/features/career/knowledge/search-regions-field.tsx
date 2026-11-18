@@ -35,17 +35,18 @@ export const fieldChipRemoveClassName =
 
 export type SearchRegionsFieldProps = {
 	value: string[] | null | undefined;
-	accountTimeZone: string;
-	onChange: (next: string[] | null) => void;
+	onChange: (next: string[]) => void;
 };
 
-/** Countries web searches target: the time zone's country by default, up to three chosen, or none for anywhere. */
-export function SearchRegionsField({ value, accountTimeZone, onChange }: SearchRegionsFieldProps) {
+/**
+ * Target employment countries: up to three, chosen by the user. Never filled in from the time zone, locale or country
+ * of residence (docs/decisions.md D-009); with none chosen, searches aren't limited to a country.
+ */
+export function SearchRegionsField({ value, onChange }: SearchRegionsFieldProps) {
 	const { i18n } = useLingui();
 	const labelId = useId();
 	const { contains } = useFilter();
-	const device = Intl.DateTimeFormat().resolvedOptions().timeZone;
-	const shown = shownSearchRegions(value, accountTimeZone, device);
+	const shown = shownSearchRegions(value);
 	const full = shown.codes.length >= MAX_SEARCH_REGIONS;
 
 	const countries = useMemo(
@@ -56,7 +57,6 @@ export function SearchRegionsField({ value, accountTimeZone, onChange }: SearchR
 		[i18n.locale],
 	);
 	const name = (code: string) => countryName(code, i18n.locale);
-	const automaticNames = shown.codes.map(name).join(", ");
 
 	const apply = (action: SearchRegionsAction) => {
 		const next = nextSearchRegions(shown.codes, action);
@@ -74,7 +74,7 @@ export function SearchRegionsField({ value, accountTimeZone, onChange }: SearchR
 		<>
 			<div role="group" aria-labelledby={labelId} className="grid content-start gap-1.5">
 				<span id={labelId} className="text-[13px]/[18px] font-medium text-ink-2">
-					<Trans>Countries to search</Trans>
+					<Trans>Countries you want to work in</Trans>
 				</span>
 				<div className={chipFieldClassName}>
 					{shown.codes.map((code) => {
@@ -95,7 +95,7 @@ export function SearchRegionsField({ value, accountTimeZone, onChange }: SearchR
 					})}
 					{shown.codes.length === 0 && (
 						<span className="px-1 text-sm text-ink-3">
-							<Trans>Anywhere</Trans>
+							{shown.chosen ? <Trans>Anywhere</Trans> : <Trans>Not chosen yet</Trans>}
 						</span>
 					)}
 					<ComboboxRoot
@@ -141,22 +141,10 @@ export function SearchRegionsField({ value, accountTimeZone, onChange }: SearchR
 			</div>
 			{/* Under both fields of the row it sits in: it explains the pair. */}
 			<p className="flex flex-wrap items-center gap-x-1 text-xs/4 text-ink-3 sm:col-span-2">
-				{shown.automatic && shown.codes.length > 0 ? (
-					<Trans>
-						{automaticNames} comes from your timezone. Web searches look for work in these countries, up to three.
-					</Trans>
-				) : (
-					<Trans>Web searches look for work in these countries, up to three.</Trans>
-				)}
-				{!shown.automatic && (
-					<button
-						type="button"
-						onClick={() => apply({ type: "automatic" })}
-						className="text-ink-2 underline underline-offset-2 hover:text-ink"
-					>
-						<Trans>Use my timezone</Trans>
-					</button>
-				)}
+				<Trans>
+					Up to three. Searches look for work in these countries; with none, they aren't limited to a country. This is
+					separate from where you live.
+				</Trans>
 			</p>
 		</>
 	);

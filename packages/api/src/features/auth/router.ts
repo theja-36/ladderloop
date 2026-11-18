@@ -16,6 +16,7 @@ import {
 import { coverLetterSchema } from "@reactive-resume/schema/cover-letter/data";
 import { accountBackupLimits, accountUploadSkipReasons } from "@reactive-resume/utils/account-zip";
 import { localeSchema } from "@reactive-resume/utils/locale";
+import { countryCodeSchema } from "@reactive-resume/utils/region";
 import { timezoneSchema } from "@reactive-resume/utils/timezone";
 import { protectedProcedure, publicProcedure } from "../../context";
 import { applicationDto } from "../../dto/application";
@@ -65,7 +66,7 @@ export const authRouter = {
 			operationId: "getProfile",
 			summary: "Get your profile",
 			description:
-				"Returns only the authenticated user's profile, timezone and interface language (null until an app reports one). No secrets are included.",
+				"Returns only the authenticated user's profile, timezone, interface language (null until an app reports one) and country of residence (null until chosen). No secrets are included.",
 		})
 		.input(z.object({}).optional())
 		.output(
@@ -79,6 +80,7 @@ export const authRouter = {
 					email: true,
 					emailVerified: true,
 					timezone: true,
+					residenceCountry: true,
 				})
 				.extend({ locale: localeSchema.nullable() }),
 		)
@@ -92,7 +94,7 @@ export const authRouter = {
 			operationId: "updateProfile",
 			summary: "Update your profile",
 			description:
-				"Updates only the authenticated user's name, username, image, timezone, or interface language. The language picks the language of account emails. Usernames must be unique.",
+				"Updates only the authenticated user's name, username, image, timezone, interface language, or country of residence. The language picks the language of account emails. Usernames must be unique. Country of residence is separate from target employment countries, which live in the career profile.",
 		})
 		.input(
 			z.object({
@@ -107,6 +109,7 @@ export const authRouter = {
 				image: z.url().nullable().optional(),
 				timezone: timezoneSchema.optional(),
 				locale: localeSchema.optional(),
+				residenceCountry: countryCodeSchema.nullable().optional(),
 			}),
 		)
 		.output(z.object({ status: z.boolean() }))
@@ -117,6 +120,7 @@ export const authRouter = {
 				...(input.image !== undefined ? { image: input.image } : {}),
 				...(input.timezone !== undefined ? { timezone: input.timezone } : {}),
 				...(input.locale !== undefined ? { locale: input.locale } : {}),
+				...(input.residenceCountry !== undefined ? { residenceCountry: input.residenceCountry } : {}),
 			}),
 		),
 
@@ -330,6 +334,7 @@ export const authRouter = {
 					image: true,
 					timezone: true,
 					locale: true,
+					residenceCountry: true,
 					emailVerified: true,
 					createdAt: true,
 					updatedAt: true,

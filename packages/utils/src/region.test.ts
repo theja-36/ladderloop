@@ -61,48 +61,17 @@ describe("searchRegionsSchema", () => {
 
 describe("shownSearchRegions", () => {
 	it("shows a stored list as chosen", () => {
-		expect(shownSearchRegions(["DE", "FR"], "Asia/Singapore", "Asia/Singapore")).toEqual({
-			codes: ["DE", "FR"],
-			automatic: false,
-		});
+		expect(shownSearchRegions(["DE", "FR"])).toEqual({ codes: ["DE", "FR"], chosen: true });
 	});
 
-	it("shows an empty list as anywhere, not automatic", () => {
-		expect(shownSearchRegions([], "Asia/Singapore", "Asia/Singapore")).toEqual({
-			codes: [],
-			automatic: false,
-		});
+	it("shows an empty list as chosen anywhere", () => {
+		expect(shownSearchRegions([])).toEqual({ codes: [], chosen: true });
 	});
 
-	it("shows the account time zone's country when automatic", () => {
-		expect(shownSearchRegions(null, "Asia/Singapore", "Australia/Melbourne")).toEqual({
-			codes: ["SG"],
-			automatic: true,
-		});
-		expect(shownSearchRegions(undefined, "Asia/Singapore", null)).toEqual({
-			codes: ["SG"],
-			automatic: true,
-		});
-	});
-
-	it("shows the device country only for untouched UTC accounts", () => {
-		expect(shownSearchRegions(undefined, "UTC", "Australia/Melbourne")).toEqual({
-			codes: ["AU"],
-			automatic: true,
-		});
-		expect(shownSearchRegions(undefined, undefined, "Australia/Melbourne")).toEqual({
-			codes: ["AU"],
-			automatic: true,
-		});
-	});
-
-	it("keeps explicit automatic mode on the account time zone, showing no country when it names none", () => {
-		expect(shownSearchRegions(null, "UTC", "Australia/Melbourne")).toEqual({ codes: [], automatic: true });
-		expect(shownSearchRegions(null, "UTC", "UTC")).toEqual({ codes: [], automatic: true });
-		expect(shownSearchRegions(null, "Etc/GMT+5", "Australia/Melbourne")).toEqual({
-			codes: [],
-			automatic: true,
-		});
+	// D-009: target countries are never filled in from a time zone, locale or residence.
+	it("shows nothing chosen yet when unset, whatever the time zone", () => {
+		expect(shownSearchRegions(null)).toEqual({ codes: [], chosen: false });
+		expect(shownSearchRegions(undefined)).toEqual({ codes: [], chosen: false });
 	});
 });
 

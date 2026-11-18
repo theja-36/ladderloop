@@ -990,7 +990,7 @@ function createAgent(input: {
 		handlers: {
 			searchWeb: timedToolHandler("search_web", async (query: string, signal: AbortSignal) => {
 				// General research searches the user's countries but keeps the query as written.
-				const { regions } = await searchScope(input.userId, input.deviceTimeZone);
+				const { regions } = await searchScope(input.userId);
 				const result = await searchWeb(query, {
 					connection: input.searchConnection ?? input.connection,
 					userId: input.userId,

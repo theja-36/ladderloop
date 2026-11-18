@@ -669,6 +669,8 @@ describe.skipIf(!process.env.OAUTH_TEST_DATABASE_URL)("account wrapper ownership
 				emailVerified: false,
 				timezone: "Europe/Berlin",
 				locale: null,
+				// Country of residence is its own field: null until chosen, and never derived from the timezone (D-009).
+				residenceCountry: null,
 			});
 			const anonymous = createRouterClient(authRouter, {
 				context: {
@@ -723,6 +725,83 @@ describe.skipIf(!process.env.OAUTH_TEST_DATABASE_URL)("account wrapper ownership
 				.from(schema.user)
 				.where(eq(schema.user.id, other.id));
 			expect(untouched?.timezone).toBe("UTC");
+		});
+	});
+
+	// D-009: residence is its own field. It is saved only when the user sets it, changes nothing else, and the billing
+	// fields (set by billing alone) can't be written through the profile.
+	it("persists the country of residence on its own, validates it, and never touches timezone, locale or billing", async () => {
+		await withDatabasePool(pool, async () => {
+			const [owner, other] = await db
+				.insert(schema.user)
+				.values([
+					{
+						id: "residence-owner",
+						name: "Residence owner",
+						email: "residence@example.test",
+						username: "residence-owner",
+						displayUsername: "ResidenceOwner",
+						timezone: "Asia/Kolkata",
+					},
+					{
+						id: "residence-other",
+						name: "Other",
+						email: "other-residence@example.test",
+						username: "residence-other",
+						displayUsername: "ResidenceOther",
+					},
+				])
+				.returning();
+			if (!owner || !other) throw new Error("Missing residence fixtures");
+			const client = createRouterClient(authRouter, {
+				context: {
+					locale: "en-US",
+					reqHeaders: new Headers(),
+					resHeaders: new Headers(),
+					authentication: { user: owner, method: "bearer", permissions: ["read", "write", "delete"] },
+				},
+			});
+			const read = async (id: string) =>
+				(
+					await db
+						.select({
+							residenceCountry: schema.user.residenceCountry,
+							timezone: schema.user.timezone,
+							locale: schema.user.locale,
+							billingCountry: schema.user.billingCountry,
+							billingCurrency: schema.user.billingCurrency,
+						})
+						.from(schema.user)
+						.where(eq(schema.user.id, id))
+				)[0];
+
+			await expect(client.updateProfile({ residenceCountry: "GB" })).resolves.toEqual({ status: true });
+			expect(await read(owner.id)).toEqual({
+				residenceCountry: "GB",
+				timezone: "Asia/Kolkata",
+				locale: null,
+				billingCountry: null,
+				billingCurrency: null,
+			});
+			expect((await client.getProfile()).residenceCountry).toBe("GB");
+
+			// Not a country code, a lowercase code, and "Europe" are all refused; the saved value stays.
+			for (const bad of ["XX", "gb", "EU", "Europe"])
+				await expect(client.updateProfile({ residenceCountry: bad })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+			expect((await read(owner.id))?.residenceCountry).toBe("GB");
+
+			// Billing fields are not part of the profile contract: supplying them changes nothing.
+			await Reflect.apply(client.updateProfile, undefined, [
+				{ residenceCountry: "IN", billingCountry: "US", billingCurrency: "USD" },
+			]).catch(() => undefined);
+			const afterBilling = await read(owner.id);
+			expect(afterBilling?.billingCountry).toBeNull();
+			expect(afterBilling?.billingCurrency).toBeNull();
+
+			// It can be cleared, and another account is never affected.
+			await expect(client.updateProfile({ residenceCountry: null })).resolves.toEqual({ status: true });
+			expect((await read(owner.id))?.residenceCountry).toBeNull();
+			expect((await read(other.id))?.residenceCountry).toBeNull();
 		});
 	});
 

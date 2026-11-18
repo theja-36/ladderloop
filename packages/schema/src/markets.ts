@@ -1,0 +1,144 @@
+import z from "zod";
+import { countryCodeSchema } from "@reactive-resume/utils/region";
+
+/**
+ * The job-search markets lol prepares for, one entry per country. Europe is never one market: each European country
+ * is listed on its own. An entry holds defaults a user can override (formatting, currency, wording), never facts about
+ * a user, and never a claim of job coverage (docs/region-support.md).
+ */
+
+/**
+ * Job sources whose integration has been verified end to end, by source ID. Empty until the first permitted source
+ * passes its review and tests (docs/integration-policy.md). A market may only list sources from here, so no country
+ * can look covered by a source that hasn't been verified.
+ */
+export const VERIFIED_JOB_SOURCES: readonly string[] = [];
+
+export const marketStatusSchema = z.enum(["planned", "beta", "launched"]);
+
+export const marketSchema = z.strictObject({
+	/** ISO 3166-1 alpha-2. */
+	country: countryCodeSchema,
+	/** Rollout state of the market, not of the interface translation. */
+	status: marketStatusSchema,
+	/**
+	 * Default BCP 47 locale for dates, numbers and currency in this market. It is not the interface language, which the
+	 * user picks separately and which may not be translated for this market.
+	 */
+	formattingLocale: z.string().regex(/^[a-z]{2}-[A-Z]{2}$/),
+	/** Default ISO 4217 currency for salaries in this market. Offers and jobs keep the currency they were stated in. */
+	salaryCurrency: z.string().regex(/^[A-Z]{3}$/),
+	/** How salaries are usually stated here; a job's own period always wins. */
+	salaryPeriod: z.enum(["hour", "month", "year"]),
+	/** What the application document is usually called; the user can choose either. */
+	documentTerm: z.enum(["resume", "cv"]),
+	/** Words postings in this market use for internships and early-career programmes, for filters. */
+	internshipTerms: z.array(z.string().min(1)).min(1),
+	/** Verified job sources for this country (IDs from VERIFIED_JOB_SOURCES). Empty means no verified coverage. */
+	jobSources: z.array(z.string().min(1)),
+});
+
+export type Market = z.infer<typeof marketSchema>;
+
+const market = (entry: Market): Market => marketSchema.parse(entry);
+
+export const MARKETS: readonly Market[] = [
+	market({
+		country: "US",
+		status: "planned",
+		formattingLocale: "en-US",
+		salaryCurrency: "USD",
+		salaryPeriod: "year",
+		documentTerm: "resume",
+		internshipTerms: ["internship", "co-op"],
+		jobSources: [],
+	}),
+	market({
+		country: "GB",
+		status: "planned",
+		formattingLocale: "en-GB",
+		salaryCurrency: "GBP",
+		salaryPeriod: "year",
+		documentTerm: "cv",
+		internshipTerms: ["internship", "placement", "graduate scheme"],
+		jobSources: [],
+	}),
+	market({
+		country: "IN",
+		status: "planned",
+		formattingLocale: "en-IN",
+		salaryCurrency: "INR",
+		salaryPeriod: "year",
+		documentTerm: "resume",
+		internshipTerms: ["internship", "fresher"],
+		jobSources: [],
+	}),
+	market({
+		country: "AU",
+		status: "planned",
+		formattingLocale: "en-AU",
+		salaryCurrency: "AUD",
+		salaryPeriod: "year",
+		documentTerm: "resume",
+		internshipTerms: ["internship", "graduate program"],
+		jobSources: [],
+	}),
+	market({
+		country: "DE",
+		status: "planned",
+		formattingLocale: "de-DE",
+		salaryCurrency: "EUR",
+		salaryPeriod: "year",
+		documentTerm: "cv",
+		internshipTerms: ["Praktikum", "Werkstudent", "Traineeprogramm"],
+		jobSources: [],
+	}),
+	market({
+		country: "FR",
+		status: "planned",
+		formattingLocale: "fr-FR",
+		salaryCurrency: "EUR",
+		salaryPeriod: "year",
+		documentTerm: "cv",
+		internshipTerms: ["stage", "alternance"],
+		jobSources: [],
+	}),
+	market({
+		country: "NL",
+		status: "planned",
+		formattingLocale: "nl-NL",
+		salaryCurrency: "EUR",
+		salaryPeriod: "month",
+		documentTerm: "cv",
+		internshipTerms: ["stage", "internship", "traineeship"],
+		jobSources: [],
+	}),
+	market({
+		country: "IE",
+		status: "planned",
+		formattingLocale: "en-IE",
+		salaryCurrency: "EUR",
+		salaryPeriod: "year",
+		documentTerm: "cv",
+		internshipTerms: ["internship", "graduate programme"],
+		jobSources: [],
+	}),
+	market({
+		country: "ES",
+		status: "planned",
+		formattingLocale: "es-ES",
+		salaryCurrency: "EUR",
+		salaryPeriod: "year",
+		documentTerm: "cv",
+		internshipTerms: ["prácticas", "beca"],
+		jobSources: [],
+	}),
+];
+
+/** The market for a country, or undefined when lol has none for it (not an error: the app still works there). */
+export const marketFor = (country: string | null | undefined): Market | undefined =>
+	country ? MARKETS.find((entry) => entry.country === country) : undefined;
+
+/** Whether a country has any verified job source. False for every market today. */
+export const hasVerifiedJobCoverage = (country: string | null | undefined): boolean =>
+	(marketFor(country)?.jobSources.length ?? 0) > 0;

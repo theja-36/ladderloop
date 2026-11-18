@@ -23,17 +23,12 @@ function deviceTimeZone(timeZone: string) {
 }
 
 /** Holds the value like the Preferences draft does, so the field re-renders with what it saved. */
-function Harness(props: {
-	initial: string[] | null | undefined;
-	accountTimeZone: string;
-	onChange: (next: string[] | null) => void;
-}) {
+function Harness(props: { initial: string[] | null | undefined; onChange: (next: string[]) => void }) {
 	const [value, setValue] = useState(props.initial);
 	return (
 		<I18nProvider i18n={i18n}>
 			<SearchRegionsField
 				value={value}
-				accountTimeZone={props.accountTimeZone}
 				onChange={(next) => {
 					props.onChange(next);
 					setValue(next);
@@ -43,38 +38,28 @@ function Harness(props: {
 	);
 }
 
+// D-009: target countries are what the user chose; neither the device nor the account time zone fills them in.
 describe("SearchRegionsField", () => {
-	it("shows the account time zone's country, marked as automatic", () => {
+	it("shows nothing chosen yet, never a time zone's country, and saves nothing on mount", () => {
+		deviceTimeZone("Australia/Melbourne");
 		const onChange = vi.fn();
-		render(<Harness initial={null} accountTimeZone="Asia/Singapore" onChange={onChange} />);
-		expect(screen.getByText("Singapore")).toBeInTheDocument();
-		expect(screen.getByText(/^Singapore comes from your timezone\./)).toBeInTheDocument();
+		render(<Harness initial={undefined} onChange={onChange} />);
+		expect(screen.getByText("Not chosen yet")).toBeInTheDocument();
+		expect(screen.queryByText("Australia")).not.toBeInTheDocument();
+		expect(screen.queryByRole("button", { name: "Use my timezone" })).not.toBeInTheDocument();
 		expect(onChange).not.toHaveBeenCalled();
 	});
 
-	it("shows the device country for untouched UTC accounts without saving on mount", () => {
-		deviceTimeZone("Australia/Melbourne");
-		const onChange = vi.fn();
-		render(<Harness initial={undefined} accountTimeZone="UTC" onChange={onChange} />);
-		expect(screen.getByText("Australia")).toBeInTheDocument();
-		expect(onChange).not.toHaveBeenCalled();
-	});
-
-	it("returns to the account time zone without re-adopting the device country", async () => {
-		deviceTimeZone("Australia/Melbourne");
-		const user = userEvent.setup();
-		const onChange = vi.fn();
-		render(<Harness initial={["AU"]} accountTimeZone="UTC" onChange={onChange} />);
-		await user.click(screen.getByRole("button", { name: "Remove Australia" }));
-		await user.click(screen.getByRole("button", { name: "Use my timezone" }));
-		expect(onChange.mock.calls.map(([value]) => value)).toEqual([[], null]);
-		expect(screen.getByText("Anywhere")).toBeInTheDocument();
+	it("labels the field as where the user wants to work, separate from where they live", () => {
+		render(<Harness initial={null} onChange={vi.fn()} />);
+		expect(screen.getByText("Countries you want to work in")).toBeInTheDocument();
+		expect(screen.getByText(/separate from where you live/)).toBeInTheDocument();
 	});
 
 	it("adds a country found by searching", async () => {
 		const user = userEvent.setup();
 		const onChange = vi.fn();
-		render(<Harness initial={["DE"]} accountTimeZone="Asia/Singapore" onChange={onChange} />);
+		render(<Harness initial={["DE"]} onChange={onChange} />);
 		await user.click(screen.getByRole("combobox", { name: "Add a country" }));
 		await user.type(await screen.findByPlaceholderText("Search countries"), "fra");
 		await user.click(await screen.findByRole("option", { name: "France" }));
@@ -85,7 +70,7 @@ describe("SearchRegionsField", () => {
 	it("can't add a fourth country", async () => {
 		const user = userEvent.setup();
 		const onChange = vi.fn();
-		render(<Harness initial={["DE", "FR", "IT"]} accountTimeZone="Asia/Singapore" onChange={onChange} />);
+		render(<Harness initial={["DE", "FR", "IT"]} onChange={onChange} />);
 		await user.click(screen.getByRole("combobox", { name: "Add a country" }));
 		await user.type(await screen.findByPlaceholderText("Search countries"), "spa");
 		const spain = await screen.findByRole("option", { name: "Spain" });
@@ -97,18 +82,9 @@ describe("SearchRegionsField", () => {
 	it("removing every chip saves anywhere", async () => {
 		const user = userEvent.setup();
 		const onChange = vi.fn();
-		render(<Harness initial={null} accountTimeZone="Asia/Singapore" onChange={onChange} />);
-		await user.click(screen.getByRole("button", { name: "Remove Singapore" }));
+		render(<Harness initial={["IN"]} onChange={onChange} />);
+		await user.click(screen.getByRole("button", { name: "Remove India" }));
 		expect(onChange).toHaveBeenLastCalledWith([]);
 		expect(screen.getByText("Anywhere")).toBeInTheDocument();
-	});
-
-	it("returns to automatic with Use my time zone", async () => {
-		const user = userEvent.setup();
-		const onChange = vi.fn();
-		render(<Harness initial={["DE"]} accountTimeZone="Asia/Singapore" onChange={onChange} />);
-		await user.click(screen.getByRole("button", { name: "Use my timezone" }));
-		expect(onChange).toHaveBeenLastCalledWith(null);
-		expect(screen.getByText("Singapore")).toBeInTheDocument();
 	});
 });

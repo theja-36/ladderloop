@@ -179,7 +179,7 @@ export const aiRouter = {
 			const [connection, scope] = await Promise.all([
 				// An explicit search retry may test saved credentials already marked invalid.
 				webAccessService.resolve(context.user.id, provider !== null),
-				searchScope(context.user.id, context.reqHeaders.get("x-client-timezone") ?? undefined),
+				searchScope(context.user.id),
 			]);
 			if (!webAccessService.canSearch(connection !== null)) throw new ORPCError("SEARCH_UNAVAILABLE", { status: 503 });
 			try {

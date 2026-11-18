@@ -9,7 +9,7 @@ export const countryCodeSchema = z
 	.regex(/^[A-Z]{2}$/)
 	.refine((code) => COUNTRY_CODES.has(code), "Choose a valid country.");
 
-/** Up to three distinct countries a user's web searches should target. */
+/** Up to three distinct target employment countries, chosen by the user; searches and matching target them. */
 export const searchRegionsSchema = z
 	.array(countryCodeSchema)
 	.max(3)
@@ -37,38 +37,22 @@ export const MAX_SEARCH_REGIONS = 3;
 /** Every code `countryCodeSchema` accepts, sorted, for country pickers. */
 export const SEARCH_REGION_CODES: readonly string[] = [...COUNTRY_CODES].sort();
 
-/** What a search-regions picker shows: its chips and whether they come from a time zone. */
-export type ShownSearchRegions = { codes: string[]; automatic: boolean };
-
 /**
- * The chips follow explicit choices or the account time zone. Only an untouched UTC account shows the device
- * country, which the server adopts before its first search or discovery schedule.
+ * What a target-countries picker shows. Target employment countries are only what the user chose: never inferred
+ * from a time zone, locale or country of residence (docs/decisions.md D-009). Unset means not chosen yet.
  */
-export function shownSearchRegions(
-	value: readonly string[] | null | undefined,
-	accountTimeZone: string | null | undefined,
-	deviceTimeZone: string | null | undefined,
-): ShownSearchRegions {
-	if (value) return { codes: [...value], automatic: false };
-	if (value === null || (accountTimeZone && accountTimeZone !== "UTC")) {
-		const code = accountTimeZone ? countryForTimeZone(accountTimeZone) : null;
-		return { codes: code ? [code] : [], automatic: true };
-	}
-	const device = deviceTimeZone ? countryForTimeZone(deviceTimeZone) : null;
-	return { codes: device ? [device] : [], automatic: true };
+export type ShownSearchRegions = { codes: string[]; chosen: boolean };
+
+export function shownSearchRegions(value: readonly string[] | null | undefined): ShownSearchRegions {
+	return { codes: value ? [...value] : [], chosen: value != null };
 }
 
-/** A picker action on the shown chips: add a country, remove one, or return to automatic. */
-export type SearchRegionsAction =
-	| { type: "add"; code: string }
-	| { type: "remove"; code: string }
-	| { type: "automatic" };
+/** A picker action on the shown chips: add a country or remove one. */
+export type SearchRegionsAction = { type: "add"; code: string } | { type: "remove"; code: string };
 
 /** The `searchRegions` value to save after an action; returns `shown` itself when the action changes nothing. */
-export function nextSearchRegions(shown: string[], action: SearchRegionsAction): string[] | null {
+export function nextSearchRegions(shown: string[], action: SearchRegionsAction): string[] {
 	switch (action.type) {
-		case "automatic":
-			return null;
 		case "add":
 			if (shown.length >= MAX_SEARCH_REGIONS || shown.includes(action.code)) return shown;
 			return countryCodeSchema.safeParse(action.code).success ? [...shown, action.code] : shown;
