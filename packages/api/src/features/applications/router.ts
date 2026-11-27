@@ -2,6 +2,7 @@ import { aiRouter } from "./ai";
 import { crudRouter } from "./crud";
 import { applicationLanesRouter } from "./lane-router";
 import { packetRouter } from "./packet-router";
+import { queueRouter } from "./queue-router";
 
 export const applicationsRouter = {
 	listTrash: crudRouter.listTrash,
@@ -11,8 +12,10 @@ export const applicationsRouter = {
 	purge: crudRouter.purge,
 	emptyTrash: crudRouter.emptyTrash,
 	packet: packetRouter,
+	queue: queueRouter,
 	lanes: applicationLanesRouter,
 	findPosting: crudRouter.findPosting,
+	findDuplicates: crudRouter.findDuplicates,
 	priorNoResponse: crudRouter.priorNoResponse,
 	list: crudRouter.list,
 	listSummary: crudRouter.listSummary,
