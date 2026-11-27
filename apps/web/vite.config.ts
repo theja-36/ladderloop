@@ -37,7 +37,7 @@ async function prerenderPages() {
 	const shell = await readFile(`${webRoot}dist/index.html`, "utf8");
 	const assets = await readdir(`${webRoot}dist/assets`);
 	// These fonts paint the first screen. Discover the build's hashed URLs before CSS would request them.
-	const fontPreloads = ["figtree-latin-wght-normal-", "instrument-serif-latin-400-normal-"]
+	const fontPreloads = ["instrument-serif-latin-400-normal-"]
 		.map((prefix) => {
 			const asset = assets.find((name) => name.startsWith(prefix) && name.endsWith(".woff2"));
 			if (!asset) throw new Error(`Missing marketing font: ${prefix}`);
@@ -231,6 +231,27 @@ export default defineConfig({
 
 	plugins: [
 		phosphorWeightsPlugin(),
+		{
+			// The interface font paints the first screen: ask for it with the HTML instead of after the stylesheet.
+			name: "preload-interface-font",
+			transformIndexHtml: {
+				order: "post",
+				handler(_html, context) {
+					const font = Object.keys(context.bundle ?? {}).find((name) =>
+						/geist-latin-wght-normal-[^/]*\.woff2$/.test(name),
+					);
+					return font
+						? [
+								{
+									tag: "link",
+									attrs: { rel: "preload", as: "font", type: "font/woff2", href: `/${font}`, crossorigin: "" },
+									injectTo: "head",
+								},
+							]
+						: [];
+				},
+			},
+		},
 		{
 			name: "cloudflare-rocket-loader-bootstrap",
 			transformIndexHtml: {

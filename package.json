@@ -50,6 +50,7 @@
 		"test:coverage": "turbo run test:coverage --concurrency=1",
 		"test:ci": "turbo run test:ci --concurrency=1",
 		"test:db": "node tooling/dev/test-db.mjs",
+		"verify:v2": "node tooling/verify/v2.mjs",
 		"test:e2e": "playwright test",
 		"test:e2e:local": "node tooling/e2e/local.mjs",
 		"test:e2e:ui": "playwright test --ui",
@@ -63,6 +64,7 @@
 		"fonts:mirror": "pnpm --filter @reactive-resume/tooling exec tsx fonts/mirror.ts"
 	},
 	"devDependencies": {
+		"@axe-core/playwright": "catalog:",
 		"@commitlint/cli": "^21.2.4",
 		"@commitlint/config-conventional": "^21.2.4",
 		"@dotenvx/dotenvx": "^2.38.2",
@@ -87,7 +89,7 @@
 		"turbo": "^2.11.11",
 		"typescript": "catalog:",
 		"vite-plus": "catalog:",
-		"wrangler": "catalog:",
-		"vitest": "catalog:"
+		"vitest": "catalog:",
+		"wrangler": "catalog:"
 	}
 }

@@ -165,6 +165,8 @@ export default defineConfig({
 			functions: ["clsx", "cva", "cn"],
 		},
 		ignorePatterns: [
+			// Vendored third-party text, kept byte for byte (tooling/agent-skills/manifest.json holds its hashes).
+			"tooling/agent-skills/*/**",
 			"**/.turbo/**",
 			"**/.output/**",
 			"**/dist/**",

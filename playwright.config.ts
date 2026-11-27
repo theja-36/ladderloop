@@ -31,6 +31,9 @@ export default defineConfig({
 			name: "chromium",
 			use: { ...devices["Desktop Chrome"] },
 		},
+		// The app journeys on WebKit are opt-in (E2E_WEBKIT=1, then `--project=webkit`): they roughly double the run. The
+		// specs that launch "host WebKit" themselves (form-fill) run inside the chromium project either way.
+		...(process.env.E2E_WEBKIT === "1" ? [{ name: "webkit", use: { ...devices["Desktop Safari"] } }] : []),
 	],
 	webServer: {
 		// Run node directly: pnpm >=12.6 moves script children into their own process group,

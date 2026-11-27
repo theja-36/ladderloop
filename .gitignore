@@ -99,3 +99,9 @@ temp
 /apps/web/public/capture-helper/
 /apps/web/public/capture-helper.zip
 .vitest/
+
+# Vendored agent skills whose source has no licence file: local guidance only, never redistributed
+# (tooling/agent-skills/PROVENANCE.md).
+/tooling/agent-skills/composition-patterns/
+/tooling/agent-skills/react-best-practices/
+/tooling/agent-skills/react-view-transitions/

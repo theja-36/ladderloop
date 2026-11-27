@@ -39,8 +39,9 @@ catalog:
   "vite-plus": 1.6.0
   wrangler: ^4.162.0
   "zod": ^4.6.7
-  "@fontsource-variable/figtree": ^5.3.0
+  "@fontsource-variable/geist": 5.3.0
   "@fontsource-variable/geist-mono": ^5.3.0
+  "@fontsource-variable/noto-sans-telugu": 5.3.0
   "@fontsource/instrument-serif": ^5.3.0
   "@shadcn/react": ^0.3.1
   isbot: ^5.2.3
@@ -57,6 +58,7 @@ catalog:
   vitest: 5.1.0
   "@vitest/coverage-v8": 5.1.0
   pdf-lib: 1.17.1
+  "@axe-core/playwright": ^4.14.0
 allowBuilds:
   # jest-expo (apps/mobile) pulls it through jest-haste-map; its prebuilt binary needs no build script.
   "@parcel/watcher": false

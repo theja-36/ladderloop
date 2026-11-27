@@ -134,6 +134,8 @@ export default defineConfig({
 			vercel: "src/vercel.ts",
 			"prepare-deployment": "src/prepare-deployment.ts",
 			"migrate-legacy-styles": "src/migrate-legacy-styles.ts",
+			// The isolated PDF extraction thread, started by the API package from beside the bundle.
+			"pdf-extract-worker": "src/pdf-extract-worker.ts",
 		},
 		// Keep import.meta.url-based asset lookup adjacent to the entrypoints.
 		outputOptions: { chunkFileNames: "[name]-[hash].mjs" },
