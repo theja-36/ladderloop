@@ -15,6 +15,7 @@ import { feedbackService } from "../feedback/service";
 import { reportStorageCleanupSummary, runStorageCleanup } from "../storage/cleanup";
 import { revokeAppleAuthorization } from "./apple-revocation";
 import { exportAccountUploads } from "./export-uploads";
+import { exportWorkspaceData } from "./workspace-export";
 
 type ProviderList = Partial<Record<AuthProvider, string>>;
 
@@ -134,6 +135,7 @@ export const authService = {
 			// This existing backup section carries AI conversations; older archive clients preserve new fields here.
 			career: {
 				...(await careerService.exportData(input.userId)),
+				...(await exportWorkspaceData(input.userId)),
 				aiRequests: await db
 					.select({
 						id: schema.aiRequest.id,
@@ -143,10 +145,30 @@ export const authService = {
 						label: schema.aiRequest.label,
 						provider: schema.aiRequest.provider,
 						model: schema.aiRequest.model,
+						isLocal: schema.aiRequest.isLocal,
+						inputTokens: schema.aiRequest.inputTokens,
+						outputTokens: schema.aiRequest.outputTokens,
+						costMicros: schema.aiRequest.costMicros,
 						createdAt: schema.aiRequest.createdAt,
 					})
 					.from(schema.aiRequest)
 					.where(eq(schema.aiRequest.userId, input.userId)),
+				aiPreference: await db
+					.select({
+						privacyMode: schema.aiPreference.privacyMode,
+						monthlyCapMicros: schema.aiPreference.monthlyCapMicros,
+						updatedAt: schema.aiPreference.updatedAt,
+					})
+					.from(schema.aiPreference)
+					.where(eq(schema.aiPreference.userId, input.userId)),
+				guideDismissals: await db
+					.select({
+						scope: schema.guideDismissal.scope,
+						rule: schema.guideDismissal.rule,
+						createdAt: schema.guideDismissal.createdAt,
+					})
+					.from(schema.guideDismissal)
+					.where(eq(schema.guideDismissal.userId, input.userId)),
 				writingReviews: await db
 					.select({
 						resumeId: schema.resumeWritingReview.resumeId,

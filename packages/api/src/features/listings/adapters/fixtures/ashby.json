@@ -1,0 +1,52 @@
+{
+	"jobs": [
+		{
+			"id": "ab-1",
+			"title": "Product Designer",
+			"department": "Design",
+			"team": "Growth",
+			"location": "Sydney, Australia",
+			"secondaryLocations": [{ "location": "Melbourne, Australia" }],
+			"workplaceType": "Hybrid",
+			"employmentType": "FullTime",
+			"publishedAt": "2026-11-12T00:00:00.000+00:00",
+			"isListed": true,
+			"jobUrl": "https://jobs.example.invalid/fixtureco/ab-1",
+			"applyUrl": "https://jobs.example.invalid/fixtureco/ab-1/application",
+			"descriptionHtml": "<p>Design flows.</p><p>Sponsorship available for the right candidate.</p>",
+			"address": { "postalAddress": { "addressCountry": "Australia", "addressLocality": "Sydney" } },
+			"compensation": {
+				"compensationTiers": [
+					{
+						"components": [
+							{
+								"compensationType": "Salary",
+								"interval": "1 YEAR",
+								"currencyCode": "AUD",
+								"minValue": 110000,
+								"maxValue": 130000
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "ab-2",
+			"title": "Hidden role",
+			"isListed": false,
+			"jobUrl": "https://jobs.example.invalid/fixtureco/ab-2",
+			"descriptionPlain": "Not public."
+		},
+		{
+			"id": "ab-3",
+			"title": "Research Intern",
+			"employmentType": "Intern",
+			"isRemote": true,
+			"location": "Remote",
+			"isListed": true,
+			"jobUrl": "https://jobs.example.invalid/fixtureco/ab-3",
+			"descriptionPlain": "Help our research team."
+		}
+	]
+}

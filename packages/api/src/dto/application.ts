@@ -11,6 +11,15 @@ import {
 	interviewKindSchema,
 	postingSourceSchema,
 } from "@reactive-resume/schema/applications/data";
+import {
+	deadlineSchema,
+	employmentTypeSchema,
+	intakeSchema,
+	opportunityKindSchema,
+	salaryDetailSchema,
+	targetCountrySchema,
+	workArrangementSchema,
+} from "@reactive-resume/schema/applications/opportunity";
 import { paginationShape } from "../pagination";
 import { agentConversationSchema } from "./agent";
 
@@ -65,6 +74,21 @@ const applicationSchema = createSelectSchema(schema.application, {
 	sourceUrl: httpUrlSchema.nullable(),
 	jobDescription: z.string().max(MAX_APPLICATION_JOB_DESCRIPTION_CHARS).nullable(),
 	postingSource: postingSourceSchema.nullable(),
+	opportunityKind: opportunityKindSchema.describe("Whether this is a job or an internship."),
+	targetCountry: targetCountrySchema
+		.nullable()
+		.describe("ISO 3166-1 alpha-2 country the role is in; null when the posting doesn't say."),
+	workArrangement: workArrangementSchema.nullable().describe("On-site, hybrid or remote; null when not stated."),
+	employmentType: employmentTypeSchema.nullable().describe("Full-time, part-time…; null when not stated."),
+	deadline: deadlineSchema.nullable().describe("Application deadline as stated, YYYY-MM-DD; null when not stated."),
+	salaryDetail: salaryDetailSchema
+		.nullable()
+		.describe("Pay as stated, with its own currency and period; null when not stated. Never converted."),
+	intake: intakeSchema
+		.nullable()
+		.describe(
+			"How the record was captured, written by the server: original pasted text and whether a link was fetched.",
+		),
 	// Rendered as a link; same storage URL rule as the documents sent with the application.
 	postingFileUrl: z
 		.string()
@@ -145,6 +169,12 @@ const applicationSummarySchema = applicationSchema.pick({
 	source: true,
 	tags: true,
 	sourceUrl: true,
+	opportunityKind: true,
+	targetCountry: true,
+	workArrangement: true,
+	employmentType: true,
+	deadline: true,
+	salaryDetail: true,
 	matchScore: true,
 	followUpAt: true,
 	followUpNote: true,
@@ -176,6 +206,12 @@ const editableSchema = applicationSchema.pick({
 	sourceUrl: true,
 	jobDescription: true,
 	postingSource: true,
+	opportunityKind: true,
+	targetCountry: true,
+	workArrangement: true,
+	employmentType: true,
+	deadline: true,
+	salaryDetail: true,
 	postingFileUrl: true,
 	postingFileName: true,
 	notes: true,
@@ -213,6 +249,7 @@ export const applicationDto = {
 				status: applicationStatusSchema.optional(),
 				laneId: z.string().min(1).optional(),
 				tags: z.array(z.string()).optional(),
+				kind: opportunityKindSchema.optional(),
 			})
 			.optional()
 			.default({}),
@@ -226,11 +263,34 @@ export const applicationDto = {
 				status: applicationStatusSchema.optional(),
 				laneId: z.string().min(1).optional(),
 				tags: z.array(z.string()).optional(),
+				kind: opportunityKindSchema.optional(),
 				includeInitialDetails: z.number().int().min(0).max(6).optional(),
 			})
 			.optional()
 			.default({}),
 		output: z.array(applicationSummaryWithInitialDetailSchema),
+	},
+
+	findDuplicates: {
+		input: z.object({
+			company: z.string().trim().min(1).max(500),
+			role: z.string().trim().min(1).max(500),
+			location: z.string().trim().max(500).optional(),
+			targetCountry: targetCountrySchema.nullable().optional(),
+			sourceUrl: z.string().trim().max(2048).optional(),
+			excludeId: z.string().optional(),
+		}),
+		output: z.array(
+			z.object({
+				id: z.string(),
+				reason: z.enum(["same-link", "same-company-and-role", "similar-role-same-company"]),
+				company: z.string(),
+				role: z.string(),
+				location: z.string().nullable(),
+				targetCountry: z.string().nullable(),
+				status: applicationStatusSchema,
+			}),
+		),
 	},
 
 	getById: {

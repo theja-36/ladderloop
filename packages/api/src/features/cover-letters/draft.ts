@@ -27,6 +27,9 @@ type DraftLetterInput = (
 	  }
 ) & { userId: string; signal?: AbortSignal | undefined };
 
+const MAX_LETTER_OUTPUT_TOKENS = 2_000;
+const LETTER_DRAFT_TIMEOUT_MS = 120_000;
+
 const REQUESTS: Record<Variant, string> = {
 	draft: "Write the body of the letter.",
 	shorter: "Shorter: revise the previous draft.",
@@ -122,7 +125,11 @@ export async function draftLetterBody(
 		prompt,
 		system: letterDraftSystemPrompt,
 		maxRetries: 0,
-		...(input.signal ? { abortSignal: input.signal } : {}),
+		// A letter body is a few paragraphs: bound the length and the time a provider can spend on one request.
+		maxOutputTokens: MAX_LETTER_OUTPUT_TOKENS,
+		abortSignal: input.signal
+			? AbortSignal.any([input.signal, AbortSignal.timeout(LETTER_DRAFT_TIMEOUT_MS)])
+			: AbortSignal.timeout(LETTER_DRAFT_TIMEOUT_MS),
 	});
 
 	// The client names the provider in "Drafting stopped: … didn't respond".

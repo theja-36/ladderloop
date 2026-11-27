@@ -1,0 +1,24 @@
+[
+	{
+		"id": "11111111-aaaa-bbbb-cccc-000000000001",
+		"text": "Backend Engineer",
+		"hostedUrl": "https://jobs.example.invalid/fixtureco/11111111-aaaa-bbbb-cccc-000000000001",
+		"applyUrl": "https://jobs.example.invalid/fixtureco/11111111-aaaa-bbbb-cccc-000000000001/apply",
+		"createdAt": 1789000000000,
+		"country": "DE",
+		"workplaceType": "hybrid",
+		"categories": { "location": "Berlin", "team": "Platform", "commitment": "Full-time" },
+		"description": "<div>Build services.</div><div>We do not offer visa sponsorship.</div>",
+		"salaryRange": { "currency": "EUR", "interval": "per-year-salary", "min": 70000, "max": 90000 }
+	},
+	{
+		"id": "11111111-aaaa-bbbb-cccc-000000000002",
+		"text": "Data Science Intern",
+		"hostedUrl": "https://jobs.example.invalid/fixtureco/11111111-aaaa-bbbb-cccc-000000000002",
+		"workplaceType": "unspecified",
+		"categories": { "location": "Amsterdam, Netherlands", "commitment": "Intern" },
+		"descriptionPlain": "Six-month placement.",
+		"salaryRange": { "currency": "EUR", "interval": "one-time-bonus", "min": 1000, "max": 1000 }
+	},
+	{ "id": "x", "text": "Missing URL" }
+]

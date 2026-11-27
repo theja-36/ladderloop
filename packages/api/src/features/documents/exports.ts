@@ -11,6 +11,7 @@ import { writableResumeDataSchema } from "@reactive-resume/schema/resume/write";
 import { getDefaultFileName } from "@reactive-resume/utils/file";
 import { contentDisposition } from "@reactive-resume/utils/http";
 import { protectedProcedure } from "../../context";
+import { redactedErrorSummary } from "../../log-redaction";
 import { pdfExportRateLimit, pdfRenderRateLimit } from "../../middleware/rate-limit";
 import { coverLetterService } from "../cover-letters/service";
 import { resumeService } from "../resume/service";
@@ -87,7 +88,7 @@ export async function fileResponse(
 			}
 		}
 	} catch (error) {
-		console.error("[document export] Rendering failed", error);
+		console.error("[document export] Rendering failed", redactedErrorSummary(error));
 		throw new ORPCError("INTERNAL_SERVER_ERROR", { message: "Couldn't generate the document. Try again." });
 	}
 	return { headers: { "content-disposition": contentDisposition(filename) }, body };

@@ -34,9 +34,11 @@ import { handleWebApp, isProfilePath, isPublicResumePath, serveWebDistStatic } f
 import { handleAlias } from "./alias";
 import { handleAppleAppSiteAssociation, handleAndroidAssetLinks } from "./app-links";
 import { handleAuth, handleOAuth } from "./auth";
+import { handleBillingWebhook } from "./billing-webhook";
 import { handleCareerJobs } from "./career-jobs";
 import { handleCustomDomain, handleTraefikProvider } from "./custom-domain";
-import { handleHealth } from "./health";
+import { handleDigestUnsubscribe } from "./digest-unsubscribe";
+import { handleHealth, handleLiveness } from "./health";
 import { handlePublicResumeDownload } from "./public-resume-download";
 import { handleResumePdfDownload } from "./resume-pdf";
 
@@ -130,8 +132,11 @@ export function createApp(options: AppOptions = {}) {
 	app.get("/api/auth/oauth", (c) => handleOAuth(c.req.raw));
 	app.all("/api/auth/*", (c) => handleAuth(c.req.raw, client(c)));
 	app.get("/api/health", () => handleHealth());
+	app.get("/api/health/live", () => handleLiveness());
 	app.get("/api/internal/traefik", (c) => handleTraefikProvider(c.req.raw));
 	app.on(["GET", "POST"], "/api/career/run", (c) => handleCareerJobs(c.req.raw));
+	app.on(["GET", "POST"], "/api/digest/unsubscribe", (c) => handleDigestUnsubscribe(c.req.raw));
+	app.post("/api/billing/webhook/:provider", (c) => handleBillingWebhook(c.req.raw, c.req.param("provider")));
 	app.get("/api/resumes/:username/:slug/pdf", (c) =>
 		handlePublicResumeDownload(c.req.raw, c.req.param("username"), c.req.param("slug"), client(c)),
 	);

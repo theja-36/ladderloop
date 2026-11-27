@@ -18,7 +18,7 @@ const factIds = z.array(z.string()).max(20).catch([]);
 
 /** What the model returns per task: the saved shape minus what the user supplied, plus the facts it used. */
 const outputs = {
-	fit: shape("fit").omit({ kind: true }).extend({ factIds }),
+	fit: shape("fit").omit({ kind: true, method: true, unchecked: true }).extend({ factIds }),
 	briefing: shape("briefing")
 		.omit({ kind: true })
 		.extend({ title: z.string().trim().max(200), factIds }),
@@ -323,8 +323,11 @@ export async function generateCareer(input: GenerateInput) {
 					: { kind: task.task, ...rest },
 	);
 	if (data.kind === "fit")
-		for (const requirement of data.requirements)
+		for (const requirement of data.requirements) {
 			requirement.factIds = requirement.factIds.filter((id) => known.has(id));
+			// Only the word match fills this in; a model's own list is not used.
+			requirement.missingTerms = [];
+		}
 	if (data.kind === "briefing") {
 		data.storyIds = data.storyIds.filter((id) => stories.has(id));
 		for (const step of data.plan) {

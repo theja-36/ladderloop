@@ -124,6 +124,13 @@ export const resumeDownloadRateLimit = createRatelimitMiddleware<
 
 // Per account, not per document or thread: each new ID would otherwise get a fresh budget, and server-managed AI is
 // paid for by the operator.
+const apiAccountLimiter = createRateLimiter("apiAccountLimiter", rateLimitConfig.orpc.apiAccount);
+/** A general per-account ceiling on every authenticated procedure (D-026). */
+export const apiAccountRateLimit = createRatelimitMiddleware<ContextWithHeaders, unknown>({
+	limiter: productionLimiter(apiAccountLimiter),
+	key: ({ context }) => `api-account:${getUserKey(context)}`,
+});
+
 export const aiRequestRateLimit = createRatelimitMiddleware<ContextWithHeaders, unknown>({
 	limiter: productionLimiter(aiLimiter),
 	key: ({ context }) => `ai-request:${getUserKey(context)}`,
@@ -149,6 +156,13 @@ export const storageDeleteRateLimit = createRatelimitMiddleware<ContextWithHeade
 export const resumeMutationRateLimit = createRatelimitMiddleware<ContextWithHeaders, unknown>({
 	limiter: productionLimiter(resumeMutationLimiter),
 	key: ({ context }, input) => `resume-mutation:${getUserKey(context)}:${getInputKeyPart(input)}`,
+});
+
+// GitHub's unauthenticated limit is shared by the whole server, so one account may only take part of it.
+const githubReadLimiter = createRateLimiter("githubReadLimiter", { maxRequests: 6, window: 60 * 60 * 1000 });
+export const githubReadRateLimit = createRatelimitMiddleware<ContextWithHeaders, unknown>({
+	limiter: productionLimiter(githubReadLimiter),
+	key: ({ context }) => `github-read:${getUserKey(context)}`,
 });
 
 const pdfAnalysisLimiter = createRateLimiter("pdfAnalysisLimiter", rateLimitConfig.orpc.pdfExport);

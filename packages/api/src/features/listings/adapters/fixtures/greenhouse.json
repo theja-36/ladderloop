@@ -1,0 +1,30 @@
+{
+	"jobs": [
+		{
+			"id": 4001,
+			"title": "Data Analyst",
+			"updated_at": "2026-11-17T09:00:00-05:00",
+			"first_published": "2026-11-10T09:00:00-05:00",
+			"absolute_url": "https://boards.example.invalid/fixtureco/jobs/4001",
+			"company_name": "Fixture Co",
+			"location": { "name": "London, UK" },
+			"departments": [{ "name": "Insights" }],
+			"content": "&lt;p&gt;Analyse data with SQL.&lt;/p&gt;&lt;p&gt;Visa sponsorship is available for this role.&lt;/p&gt;&lt;script&gt;steal()&lt;/script&gt;",
+			"pay_input_ranges": [{ "min_cents": 4000000, "max_cents": 5000000, "currency_type": "GBP" }]
+		},
+		{
+			"id": 4002,
+			"title": "Marketing Intern (Summer)",
+			"updated_at": "2026-11-18T09:00:00-05:00",
+			"absolute_url": "https://boards.example.invalid/fixtureco/jobs/4002",
+			"company_name": "Fixture Co",
+			"location": { "name": "Remote - US" },
+			"content": "<p>Support the campaigns team. We cannot offer visa sponsorship.</p>"
+		},
+		{ "id": 4003, "title": "No link", "absolute_url": "javascript:alert(1)" },
+		{ "title": "No id", "absolute_url": "https://boards.example.invalid/fixtureco/jobs/x" },
+		"not an object",
+		null
+	],
+	"meta": { "total": 6 }
+}

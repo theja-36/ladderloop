@@ -9,7 +9,7 @@ import { protectedProcedure } from "../../context";
 import { applicationPackets } from "./packet";
 
 // Deliberately absent from the MCP allowlist: private profile export needs direct, explicit user review.
-const packetProcedure = protectedProcedure.use(({ context, next }) => {
+export const packetProcedure = protectedProcedure.use(({ context, next }) => {
 	if (!context.authentication?.permissions.includes("read"))
 		throw new ORPCError("FORBIDDEN", {
 			message: "Reviewing/exporting a packet requires both api:read and api:write permissions.",

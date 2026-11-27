@@ -103,6 +103,15 @@ async function sourceText(
 ): Promise<{ text: string; id: string }> {
 	// Typed or confirmed by the user in the app.
 	if (source.kind === "manual" || source.kind === "debrief") return { text: source.quote, id: source.id };
+	// The person's own words about a project, so the quote is the source. The project record has to be theirs.
+	if (source.kind === "repository") {
+		const [row] = await db
+			.select({ id: tables.evidenceRepository.id })
+			.from(tables.evidenceRepository)
+			.where(and(eq(tables.evidenceRepository.id, source.id), eq(tables.evidenceRepository.userId, userId)));
+		if (!row) throw new ORPCError("NOT_FOUND");
+		return { text: source.quote, id: row.id };
+	}
 	if (source.kind === "user-message") {
 		// The coach quotes the saved row; "Remember" on a message in the chat knows only the message's own id.
 		const rows = await db
@@ -288,37 +297,42 @@ function knowledgeSignature(
 }
 
 async function knowledgeVersion(input: Owned, reader: DbOrTx = db) {
-	const [[profile], facts, stories, [owner]] = await Promise.all([
-		reader.select().from(tables.careerProfile).where(eq(tables.careerProfile.userId, input.userId)),
-		reader
-			.select()
-			.from(tables.careerFact)
-			.where(
+	// One after another: inside a transaction these share one connection.
+	const [profile] = await reader
+		.select()
+		.from(tables.careerProfile)
+		.where(eq(tables.careerProfile.userId, input.userId));
+	const facts = await reader
+		.select()
+		.from(tables.careerFact)
+		.where(
+			and(
 				and(
-					and(
-						eq(tables.careerFact.userId, input.userId),
-						availableApplicationContext(input.userId, tables.careerFact.applicationId),
-					),
-					visible(tables.careerFact.applicationId, input.applicationId),
-					sql`${tables.careerFact.status} <> 'forgotten'`,
+					eq(tables.careerFact.userId, input.userId),
+					availableApplicationContext(input.userId, tables.careerFact.applicationId),
 				),
+				visible(tables.careerFact.applicationId, input.applicationId),
+				sql`${tables.careerFact.status} <> 'forgotten'`,
 			),
-		reader
-			.select()
-			.from(tables.careerStory)
-			.where(
+		);
+	const stories = await reader
+		.select()
+		.from(tables.careerStory)
+		.where(
+			and(
 				and(
-					and(
-						eq(tables.careerStory.userId, input.userId),
-						availableApplicationContext(input.userId, tables.careerStory.applicationId),
-					),
-					input.applicationId
-						? or(isNull(tables.careerStory.applicationId), eq(tables.careerStory.applicationId, input.applicationId))
-						: isNull(tables.careerStory.applicationId),
+					eq(tables.careerStory.userId, input.userId),
+					availableApplicationContext(input.userId, tables.careerStory.applicationId),
 				),
+				input.applicationId
+					? or(isNull(tables.careerStory.applicationId), eq(tables.careerStory.applicationId, input.applicationId))
+					: isNull(tables.careerStory.applicationId),
 			),
-		reader.select({ timezone: tables.user.timezone }).from(tables.user).where(eq(tables.user.id, input.userId)),
-	]);
+		);
+	const [owner] = await reader
+		.select({ timezone: tables.user.timezone })
+		.from(tables.user)
+		.where(eq(tables.user.id, input.userId));
 	return knowledgeSignature(
 		careerProfileDataSchema.parse(profile?.data ?? {}),
 		facts,
@@ -521,7 +535,10 @@ async function storeFact(tx: DbOrTx, userId: string, fact: FactInput) {
 				eq(tables.careerFact.userId, userId),
 				sql`${tables.careerFact.source}->>'kind' = ${source.kind}`,
 				sql`${tables.careerFact.source}->>'id' = ${source.id}`,
-				source.kind === "resume" ? eq(tables.careerFact.sourceKey, sourceKey) : undefined,
+				// One resume or project holds many separate facts: forgetting one must not block the others.
+				source.kind === "resume" || source.kind === "repository"
+					? eq(tables.careerFact.sourceKey, sourceKey)
+					: undefined,
 				or(
 					eq(tables.careerFact.status, "forgotten"),
 					eq(tables.careerFact.status, "excluded"),
@@ -1140,7 +1157,7 @@ export const careerService = {
 				)
 				.for("update");
 			if (!row || row.data.kind !== "offer") throw new ORPCError("NOT_FOUND");
-			const { kind: _kind, origin, editedAt: _editedAt, ...current } = row.data;
+			const { kind: _kind, origin, editedAt: _editedAt, negotiationNotes, ...current } = row.data;
 			if (
 				!isDeepStrictEqual(
 					{ ...offerTermsSchema.parse(current), variablePercent: current.variablePercent ?? null },
@@ -1154,6 +1171,7 @@ export const careerService = {
 				kind: "offer",
 				...nextTerms,
 				...(origin ? { origin } : {}),
+				...(negotiationNotes ? { negotiationNotes } : {}),
 				editedAt: new Date().toISOString(),
 			};
 			const company = row.title.split(" · ")[0] ?? "";
@@ -1180,6 +1198,24 @@ export const careerService = {
 				.update(tables.careerArtifact)
 				.set({ data, title: `${company} · ${terms.version === "verbal" ? "Verbal offer" : "Written offer"}` })
 				.where(eq(tables.careerArtifact.id, id))
+				.returning();
+			if (!updated) throw new ORPCError("NOT_FOUND");
+			return updated;
+		}),
+	/** The user's own notes on one offer. The terms, their origin and their versions are left as they are. */
+	saveOfferNotes: (userId: string, id: string, notes: string) =>
+		db.transaction(async (tx) => {
+			const owned = and(eq(tables.careerArtifact.id, id), eq(tables.careerArtifact.userId, userId));
+			const [row] = await tx
+				.select()
+				.from(tables.careerArtifact)
+				.where(and(owned, availableApplicationContext(userId, tables.careerArtifact.applicationId)))
+				.for("update");
+			if (!row || row.data.kind !== "offer") throw new ORPCError("NOT_FOUND");
+			const [updated] = await tx
+				.update(tables.careerArtifact)
+				.set({ data: { ...row.data, negotiationNotes: notes } })
+				.where(owned)
 				.returning();
 			if (!updated) throw new ORPCError("NOT_FOUND");
 			return updated;

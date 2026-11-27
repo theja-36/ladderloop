@@ -1,8 +1,11 @@
 import { eventIterator } from "@orpc/server";
+import { z } from "zod";
 import { protectedProcedure } from "../../context";
 import { coverLetterDraftChunkSchema, coverLetterDto } from "../../dto/cover-letter";
 import { aiRequestRateLimit, resumeMutationRateLimit } from "../../middleware/rate-limit";
 import { paginate } from "../../pagination";
+import { letterAssist } from "./assist";
+import { LETTER_LENGTHS, LETTER_TONES } from "./compose";
 import { draftLetterBody } from "./draft";
 import { coverLetterService } from "./service";
 import { deleteLetterVersion, getLetterVersion, listLetterVersions, renameLetterVersion } from "./versions";
@@ -234,6 +237,46 @@ export const coverLettersRouter = {
 		.use(resumeMutationRateLimit)
 		.output(coverLetterDto.restoreVersion.output)
 		.handler(({ context, input }) => coverLetterService.restoreVersion({ ...input, userId: context.user.id })),
+	compose: protectedProcedure
+		.route({
+			method: "POST",
+			path: "/cover-letters/{id}/compose",
+			tags: ["Cover Letters"],
+			operationId: "composeCoverLetter",
+			summary: "Build a letter body from your own facts, without a model",
+			description: "Returns text with slots to fill. Nothing is saved.",
+		})
+		.input(
+			z.strictObject({
+				id: z.string().min(1),
+				factIds: z.array(z.string().min(1)).max(4),
+				tone: z.enum(LETTER_TONES),
+				length: z.enum(LETTER_LENGTHS),
+			}),
+		)
+		.output(z.object({ html: z.string() }))
+		.use(resumeMutationRateLimit)
+		.handler(({ context, input }) => letterAssist.compose(context.user.id, input)),
+	check: protectedProcedure
+		.route({
+			method: "GET",
+			path: "/cover-letters/{id}/check",
+			tags: ["Cover Letters"],
+			operationId: "checkCoverLetter",
+			summary: "Check a letter's slots, numbers and employer names",
+		})
+		.input(z.strictObject({ id: z.string().min(1) }))
+		.output(
+			z.object({
+				findings: z.array(
+					z.object({
+						code: z.enum(["placeholder", "unsupported-number", "other-company", "company-missing", "long", "empty"]),
+						detail: z.string(),
+					}),
+				),
+			}),
+		)
+		.handler(({ context, input }) => letterAssist.check(context.user.id, input.id)),
 	draft: protectedProcedure
 		.route({
 			method: "POST",

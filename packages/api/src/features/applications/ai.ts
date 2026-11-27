@@ -5,9 +5,11 @@ import { ORPCError } from "@orpc/client";
 import z from "zod";
 import { aiModelForTask } from "@reactive-resume/ai/task-models";
 import { supportsNativeWebSearch } from "@reactive-resume/ai/types";
+import { env } from "@reactive-resume/env/server";
 import { buildMarkdown } from "@reactive-resume/resume/markdown";
 import { aiOperationIdsSchema, aiUsageSummarySchema } from "@reactive-resume/schema/ai-usage";
 import { postingSourceSchema } from "@reactive-resume/schema/applications/data";
+import { canFetchFrom } from "@reactive-resume/schema/job-sources";
 import { protectedProcedure } from "../../context";
 import { applicationDto } from "../../dto/application";
 import { aiRequestRateLimit } from "../../middleware/rate-limit";
@@ -131,6 +133,11 @@ const parsePostingOutput = z.object({
 	sourceUrl: z.string().nullable().describe("The link, when a link was given."),
 	postingSource: postingSourceSchema,
 	enrichmentWarning: z.enum(["ai-unavailable"]).nullable(),
+	linkStatus: z
+		.enum(["none", "saved-not-read"])
+		.describe(
+			"`saved-not-read`: a link was given and kept as a reference, but lol did not open it, so nothing was imported or verified from it.",
+		),
 	filledBy: z
 		.enum(["ai", "page", "none"])
 		.describe("What filled the fields: the AI provider, the page's own job data, or nothing (fill them in)."),
@@ -217,8 +224,9 @@ export const aiRouter = {
 			}
 		}),
 
-	// Reads a pasted link or posting into an application's fields. A link is fetched on the server (public https
-	// pages only). Explicit useAI:false never resolves a provider; omitted uses structured-first behavior.
+	// Reads pasted posting text into an application's fields. A lone link is saved as a reference and is not fetched
+	// unless the job-source registry permits it, which it does not today (D-020). Explicit useAI:false never resolves a
+	// provider; omitted uses structured-first behavior.
 	parsePosting: protectedProcedure
 		.route({
 			method: "POST",
@@ -226,7 +234,7 @@ export const aiRouter = {
 			operationId: "aiParseApplicationPosting",
 			summary: "Read a job posting",
 			description:
-				"Reads a job link or pasted posting text into role, company, location, salary and requirements, and returns the posting text to save with the application. Links must be public https pages. Set useAI:false to read without AI, or true to allow AI enrichment. If omitted, AI is attempted only when the page lacks a role, company or description. Without an AI provider, only a page's own job data (JSON-LD) fills the fields. Requires authentication.",
+				"Reads pasted posting text into role, company, location, salary and requirements, and returns the posting text to save with the application. A lone link is kept as a reference and is not opened (linkStatus is saved-not-read): paste the posting text to have it read. Set useAI:false to read without AI, or true to allow AI enrichment. If omitted, AI is attempted only when the page lacks a role, company or description. Without an AI provider, only a page's own job data (JSON-LD) fills the fields. Requires authentication.",
 			...reserved,
 		})
 		.input(
@@ -249,6 +257,27 @@ export const aiRouter = {
 		})
 		.handler(async ({ context, input, signal }) => {
 			const link = isPostingLink(input.input) ? input.input.trim() : null;
+			// A link is saved as a reference and never opened unless the source registry permits it (D-020). The
+			// inherited page reader stays in the codebase but is off by policy.
+			if (link && !canFetchFrom("arbitrary-url", env.FLAG_ENABLE_JOB_SOURCE_FETCH).allowed)
+				return {
+					role: "",
+					company: "",
+					location: "",
+					salary: "",
+					requirements: [],
+					jobDescription: "",
+					sourceUrl: link,
+					postingSource: {
+						method: "paste" as const,
+						format: "text" as const,
+						truncated: false,
+						completeness: "unknown" as const,
+					},
+					enrichmentWarning: null,
+					linkStatus: "saved-not-read" as const,
+					filledBy: "none" as const,
+				};
 			let text = input.input;
 			let page: Awaited<ReturnType<typeof fetchJobPosting>>["page"] = null;
 			let postingSource: z.infer<typeof postingSourceSchema> = {
@@ -296,6 +325,7 @@ export const aiRouter = {
 				sourceUrl: link,
 				postingSource: { ...postingSource, ...(pageLanguage ? { language: pageLanguage } : {}) },
 				enrichmentWarning: null,
+				linkStatus: "none" as const,
 			};
 
 			const fallback = { ...fromPage, filledBy: page ? ("page" as const) : ("none" as const) };
@@ -344,6 +374,7 @@ export const aiRouter = {
 							: {}),
 					},
 					enrichmentWarning: null,
+					linkStatus: "none" as const,
 					filledBy: "ai" as const,
 				};
 			} catch {

@@ -4,6 +4,7 @@ import { env } from "@reactive-resume/env/server";
 import { getDefaultFileName } from "@reactive-resume/utils/file";
 import { contentDisposition } from "@reactive-resume/utils/http";
 import { protectedProcedure } from "../../context";
+import { redactedErrorSummary } from "../../log-redaction";
 import { consumePdfExportLimit } from "../../middleware/rate-limit";
 import { parseStoredResumeData } from "./resume-data-validation";
 import { resumeService } from "./service";
@@ -39,7 +40,7 @@ export async function createResumePdfDownload(input: CreateResumePdfDownloadInpu
 		if (error instanceof Error && (error.cause === "pdf-text-loss" || error.cause === "pdf-font-mirror")) {
 			throw new ORPCError("BAD_REQUEST", { message: error.message });
 		}
-		console.error("[PDF API] Failed to render resume PDF", { resumeId: input.id, error });
+		console.error("[PDF API] Failed to render resume PDF", { resumeId: input.id, ...redactedErrorSummary(error) });
 		throw new ORPCError("INTERNAL_SERVER_ERROR", { message: "Couldn't generate the resume PDF. Try again." });
 	}
 }

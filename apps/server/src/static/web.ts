@@ -303,6 +303,9 @@ export const serveWebDistStatic = env.CLOUDFLARE
 					// doesn't count as waste; one replaced under the same name reaches every visitor within that month.
 					context.header("Cache-Tag", "public");
 					if (mediaFile.test(context.req.path)) context.header("Cache-Control", "public, max-age=2592000");
+					// The service worker and its offline page must be re-checked, so a release replaces them at once.
+					if (context.req.path === "/sw.js" || context.req.path === "/offline.html")
+						context.header("Cache-Control", "no-cache");
 				}
 				// `/index.html` is the app shell too; it must not be frameable either.
 				if (context.req.path.endsWith(".html"))
@@ -403,7 +406,8 @@ export async function handleWebApp(request: Request, readFile: ReadWebFile = (pa
 
 	// The inherited marketing pages still carry upstream copy, so unless an operator turns them on they send visitors
 	// into the app (sign-in when signed out). A temporary redirect, so turning them on later isn't cached away.
-	if (!marketingPagesEnabled() && MARKETING_PATHS.has(pathname))
+	// `/` is lol's own front page and is always served (D-025); the other inherited pages stay gated.
+	if (!marketingPagesEnabled() && pathname !== "/" && MARKETING_PATHS.has(pathname))
 		return new Response(null, { status: 302, headers: { Location: "/dashboard", "Cache-Control": "no-store" } });
 
 	const headers = getFallbackResponseHeaders(pathname);
@@ -418,7 +422,9 @@ export async function handleWebApp(request: Request, readFile: ReadWebFile = (pa
 
 	const html = await readFile(indexHtmlPath);
 
-	const prerendered = prerenderedPages[pathname];
+	// The prerendered `/` is the inherited upstream homepage: only with the marketing pages on. Otherwise the app shell
+	// renders lol's own page in the browser.
+	const prerendered = pathname === "/" && !marketingPagesEnabled() ? undefined : prerenderedPages[pathname];
 	if (prerendered) {
 		const { locale, requested } = getPageLocale(request) ?? { locale: defaultLocale, requested: false };
 		const origin = new URL(env.APP_URL).origin;

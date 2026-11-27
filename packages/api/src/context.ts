@@ -9,6 +9,7 @@ import { user } from "@reactive-resume/db/schema";
 import { env } from "@reactive-resume/env/server";
 import { APP_NAME } from "@reactive-resume/utils/brand";
 import { withAiDestination, withWebDestination } from "./features/ai/destination";
+import { apiAccountRateLimit } from "./middleware/rate-limit";
 
 export type RequestPermission = "read" | "write" | "delete";
 export type RequestAuthentication = {
@@ -198,4 +199,5 @@ export const protectedProcedure = publicProcedure
 				}),
 			),
 		);
-	});
+	})
+	.use(apiAccountRateLimit);

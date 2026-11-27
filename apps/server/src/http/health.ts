@@ -55,6 +55,18 @@ async function checkDatabase() {
 
 const checkStorage = () => getStorageService().healthcheck();
 
+/**
+ * Liveness: the process is up and serving. It checks no dependency on purpose, so an orchestrator that restarts on a
+ * failed liveness probe never restarts a healthy server because the database or Redis is briefly down (that is what
+ * `/api/health`, the readiness check, reports).
+ */
+export function handleLiveness() {
+	return Response.json(
+		{ service: APP_ID, status: "alive", uptime: `${process.uptime().toFixed(2)}s` },
+		{ headers: { "Cache-Control": "no-store" } },
+	);
+}
+
 /** Report dependency readiness while keeping internal failure details in server logs. */
 export async function handleHealth() {
 	const redisClient = getRedis();

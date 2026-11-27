@@ -79,7 +79,7 @@ async function update(ref: DocumentRef, resume: ResumeChanges, letter: LetterCha
 		const rows = await tx
 			.update(schema.coverLetter)
 			// Letters carry a revision for their editor's optimistic saves; any change moves it on.
-			.set({ ...letter, revision: sql`${schema.coverLetter.revision} + 1` })
+			.set({ ...letter, lastSessionId: null, revision: sql`${schema.coverLetter.revision} + 1` })
 			.where(owned(ref))
 			.returning({ id: schema.coverLetter.id });
 		if (rows.length === 0) throw new ORPCError("NOT_FOUND");
@@ -402,7 +402,7 @@ export const documentsService = {
 					? []
 					: await tx
 							.update(schema.coverLetter)
-							.set({ trashedAt: null, revision: sql`${schema.coverLetter.revision} + 1` })
+							.set({ trashedAt: null, lastSessionId: null, revision: sql`${schema.coverLetter.revision} + 1` })
 							.where(
 								and(
 									eq(schema.coverLetter.userId, input.userId),

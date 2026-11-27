@@ -7,6 +7,7 @@ import type {
 	ApplicationTimelineEntry,
 	InterviewDetails,
 } from "@reactive-resume/schema/applications/data";
+import type { OpportunityKind } from "@reactive-resume/schema/applications/opportunity";
 import { createHash } from "node:crypto";
 import { ORPCError } from "@orpc/client";
 import { and, arrayContains, asc, count, desc, eq, inArray, isNotNull, isNull, lt, sql } from "drizzle-orm";
@@ -17,6 +18,7 @@ import { copyCoverLetterStyle } from "@reactive-resume/resume/cover-letter";
 import { latestStageEntryId } from "@reactive-resume/schema/applications/data";
 import { SUBMITTED_DOCUMENT_LOCKED } from "@reactive-resume/schema/applications/errors";
 import { isDateOnlyFollowUp } from "@reactive-resume/schema/applications/follow-up";
+import { likelyDuplicates, newIntake } from "@reactive-resume/schema/applications/opportunity";
 import { canonicalOpportunityUrl } from "@reactive-resume/schema/applications/posting-url";
 import { careerWorkspaceDataSchema, EMPTY_WORKSPACE } from "@reactive-resume/schema/career";
 import { coverLetterSchema } from "@reactive-resume/schema/cover-letter/data";
@@ -66,6 +68,8 @@ export async function insertApplication(
 			id,
 			userId: input.userId,
 			...input.fields,
+			// Server-written: what was pasted, and that a saved link was never opened.
+			intake: newIntake({ description: input.fields.jobDescription, sourceUrl: input.fields.sourceUrl }),
 			followUpDateOnly:
 				input.fields.followUpDateOnly ??
 				isDateOnlyFollowUp({
@@ -667,6 +671,12 @@ const applicationSummarySelect = {
 	source: schema.application.source,
 	tags: schema.application.tags,
 	sourceUrl: schema.application.sourceUrl,
+	opportunityKind: schema.application.opportunityKind,
+	targetCountry: schema.application.targetCountry,
+	workArrangement: schema.application.workArrangement,
+	employmentType: schema.application.employmentType,
+	deadline: schema.application.deadline,
+	salaryDetail: schema.application.salaryDetail,
 	matchScore: schema.application.matchScore,
 	followUpAt: schema.application.followUpAt,
 	followUpNote: schema.application.followUpNote,
@@ -682,18 +692,69 @@ const applicationSummarySelect = {
 	laneId: schema.application.laneId,
 };
 
+const MAX_DUPLICATE_SCAN = 1_000;
+
 export const applicationService = {
 	findPosting: (input: { userId: string; sourceUrl: string }) => findTrackedPosting(db, input.userId, input.sourceUrl),
+	/** Advisory: saved jobs of this user that look like the same posting. Reads only the caller's active rows. */
+	findDuplicates: async (input: {
+		userId: string;
+		company: string;
+		role: string;
+		location?: string | undefined;
+		targetCountry?: string | null | undefined;
+		sourceUrl?: string | undefined;
+		excludeId?: string | undefined;
+	}) => {
+		const rows = await db
+			.select({
+				id: schema.application.id,
+				company: schema.application.company,
+				role: schema.application.role,
+				location: schema.application.location,
+				targetCountry: schema.application.targetCountry,
+				sourceUrl: schema.application.sourceUrl,
+				status: schema.application.status,
+			})
+			.from(schema.application)
+			.where(activeApplications(input.userId))
+			// Bounded: this runs as the person types, so it reads the most recent records only.
+			.orderBy(desc(schema.application.updatedAt))
+			.limit(MAX_DUPLICATE_SCAN);
+		const matches = likelyDuplicates(
+			{
+				company: input.company,
+				role: input.role,
+				location: input.location,
+				targetCountry: input.targetCountry,
+				canonicalUrl: input.sourceUrl ? canonicalOpportunityUrl(input.sourceUrl) : null,
+			},
+			rows
+				.filter((row) => row.id !== input.excludeId)
+				.map((row) => ({ ...row, canonicalUrl: row.sourceUrl ? canonicalOpportunityUrl(row.sourceUrl) : null })),
+		);
+		return matches.map(({ reason, candidate }) => ({
+			id: candidate.id,
+			reason,
+			company: candidate.company,
+			role: candidate.role,
+			location: candidate.location ?? null,
+			targetCountry: candidate.targetCountry ?? null,
+			status: candidate.status as ApplicationStatus,
+		}));
+	},
 	list: async (input: {
 		userId: string;
 		status?: ApplicationStatus;
 		laneId?: string;
 		tags?: string[];
+		kind?: OpportunityKind;
 		limit?: number;
 		offset?: number;
 	}) => {
 		const where = and(
 			activeApplications(input.userId),
+			input.kind ? eq(schema.application.opportunityKind, input.kind) : undefined,
 			input.status ? eq(schema.application.status, input.status) : undefined,
 			input.laneId ? eq(schema.application.laneId, input.laneId) : undefined,
 			input.tags && input.tags.length > 0 ? arrayContains(schema.application.tags, input.tags) : undefined,
@@ -718,12 +779,14 @@ export const applicationService = {
 		status?: ApplicationStatus;
 		laneId?: string;
 		tags?: string[];
+		kind?: OpportunityKind;
 		limit?: number;
 		offset?: number;
 		includeInitialDetails?: number;
 	}) => {
 		const where = and(
 			activeApplications(input.userId),
+			input.kind ? eq(schema.application.opportunityKind, input.kind) : undefined,
 			input.status ? eq(schema.application.status, input.status) : undefined,
 			input.laneId ? eq(schema.application.laneId, input.laneId) : undefined,
 			input.tags && input.tags.length > 0 ? arrayContains(schema.application.tags, input.tags) : undefined,
@@ -970,6 +1033,7 @@ export const applicationService = {
 					id: generateId(),
 					userId: input.userId,
 					...fields,
+					intake: newIntake({ description: fields.jobDescription, sourceUrl: fields.sourceUrl, imported: true }),
 					followUpDateOnly: fields.followUpDateOnly ?? isDateOnlyFollowUp({ followUpAt: fields.followUpAt ?? null }),
 					...transition.values,
 					activity,

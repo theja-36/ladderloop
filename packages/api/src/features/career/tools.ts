@@ -52,6 +52,13 @@ function boundedItems<T>(items: T[], budget: number) {
 	return { items: selected, truncated: selected.length < items.length };
 }
 
+/** Offer terms without the user's private negotiation notes, which stay out of every prompt. */
+function offerForPrompt(data: unknown) {
+	if (!data || typeof data !== "object") return data;
+	const { negotiationNotes: _notes, ...terms } = data as Record<string, unknown>;
+	return terms;
+}
+
 export function buildCareerInstructions(
 	input: Pick<CareerToolsInput, "context" | "shareApplication" | "shareMemory" | "tab" | "items" | "answers"> & {
 		offers?: Array<{ application: { company: string; role: string } | null; data: unknown }>;
@@ -88,7 +95,7 @@ export function buildCareerInstructions(
 							})),
 						8_000,
 					).items,
-					offer: offer?.data.kind === "offer" ? offer.data : null,
+					offer: offer?.data.kind === "offer" ? offerForPrompt(offer.data) : null,
 					recentReplies: replies,
 				}
 			: {}),
@@ -97,7 +104,7 @@ export function buildCareerInstructions(
 			: {}),
 		// Saved offers the user chose to compare: terms in their own currency and pay period.
 		...(input.offers?.length
-			? { offers: input.offers.map(({ application, data }) => ({ ...application, terms: data })) }
+			? { offers: input.offers.map(({ application, data }) => ({ ...application, terms: offerForPrompt(data) })) }
 			: {}),
 	};
 	// One pass with a function replacer: text inside a value (`{{CONTEXT}}`, `$&`) is never read as a placeholder.

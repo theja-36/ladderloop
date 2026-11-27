@@ -43,7 +43,7 @@ export const MARKETING_PATHS: ReadonlySet<string> = new Set(["/", "/ats-checker"
 export const marketingPagesEnabled = () => env.FLAG_ENABLE_MARKETING_PAGES;
 
 // The marketing pages, when served; resumes whose owners opted in are listed on the sitemap's other pages.
-const sitemapPaths = () => (marketingPagesEnabled() ? [...MARKETING_PATHS] : []);
+const sitemapPaths = () => (marketingPagesEnabled() ? [...MARKETING_PATHS] : ["/"]);
 
 const escapeXml = (value: string) =>
 	value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -116,9 +116,9 @@ export function handleLlms() {
 		"",
 		"## Product",
 		"",
+		`- [Homepage](${baseUrl}/)`,
 		...(marketingPagesEnabled()
 			? [
-					`- [Homepage](${baseUrl}/)`,
 					`- [Resume templates](${baseUrl}/resume-templates): ${templateSchema.options.length} templates with sample PDFs.`,
 					`- [ATS checker](${baseUrl}/ats-checker): shows the text applicant tracking systems extract from a resume PDF. It runs in the browser; the file is never uploaded.`,
 				]

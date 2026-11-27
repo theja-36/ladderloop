@@ -125,6 +125,21 @@ export const crudRouter = {
 			application: await applicationService.findPosting({ ...input, userId: context.user.id }),
 		})),
 
+	findDuplicates: protectedProcedure
+		.route({
+			method: "POST",
+			path: "/applications/duplicates",
+			tags: ["Applications"],
+			operationId: "findLikelyDuplicateApplications",
+			summary: "Find saved jobs that look like the same posting",
+			description:
+				"Compares a company, role, optional country and optional link with the caller's own saved jobs and returns likely matches with the reason. Advisory only: it never blocks a save. Reads only the authenticated user's applications.",
+			successDescription: "Likely duplicates, best match first (at most five).",
+		})
+		.input(applicationDto.findDuplicates.input)
+		.output(applicationDto.findDuplicates.output)
+		.handler(({ input, context }) => applicationService.findDuplicates({ ...input, userId: context.user.id })),
+
 	priorNoResponse: protectedProcedure
 		.route({
 			method: "GET",
@@ -173,6 +188,7 @@ export const crudRouter = {
 				...(input.status ? { status: input.status } : {}),
 				...(input.laneId ? { laneId: input.laneId } : {}),
 				...(input.tags ? { tags: input.tags } : {}),
+				...(input.kind ? { kind: input.kind } : {}),
 				...(input.limit !== undefined ? { limit: input.limit } : {}),
 				...(input.offset !== undefined ? { offset: input.offset } : {}),
 			});
@@ -203,6 +219,7 @@ export const crudRouter = {
 				...(input.status ? { status: input.status } : {}),
 				...(input.laneId ? { laneId: input.laneId } : {}),
 				...(input.tags ? { tags: input.tags } : {}),
+				...(input.kind ? { kind: input.kind } : {}),
 				...(input.limit !== undefined ? { limit: input.limit } : {}),
 				...(input.offset !== undefined ? { offset: input.offset } : {}),
 				...(input.includeInitialDetails !== undefined ? { includeInitialDetails: input.includeInitialDetails } : {}),

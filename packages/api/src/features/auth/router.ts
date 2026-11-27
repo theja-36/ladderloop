@@ -31,6 +31,7 @@ import {
 import { resumeDto } from "../../dto/resume";
 import { accountRateLimit } from "../../middleware/rate-limit";
 import { authService } from "./service";
+import { workspaceExportShape } from "./workspace-export";
 
 const accountProcedure = protectedProcedure.use(accountRateLimit).use(async ({ next }) => {
 	try {
@@ -369,7 +370,12 @@ export const authRouter = {
 				applicationPipeline: applicationPipelineSchema,
 				aiContentReports: z.array(createSelectSchema(schema.aiContentReport)),
 				career: z.object({
+					...workspaceExportShape,
 					aiRequests: z.array(createSelectSchema(schema.aiRequest).omit({ userId: true })).optional(),
+					aiPreference: z.array(createSelectSchema(schema.aiPreference).omit({ userId: true })).optional(),
+					guideDismissals: z
+						.array(createSelectSchema(schema.guideDismissal).omit({ userId: true, detailHash: true }))
+						.optional(),
 					writingReviews: z
 						.array(
 							createSelectSchema(schema.resumeWritingReview, {

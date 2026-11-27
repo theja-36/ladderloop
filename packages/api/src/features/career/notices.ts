@@ -11,6 +11,14 @@ export function noticeText(notice: CareerNotice): { title: string; body: string 
 				title: notice.count === 1 ? "1 new role to review" : `${notice.count} new roles to review`,
 				body: `Found by your search for “${notice.query}”. Review them before tracking any.`,
 			};
+		case "listings":
+			return {
+				title:
+					notice.count === 1
+						? "1 new listing matches a saved search"
+						: `${notice.count} new listings match a saved search`,
+				body: `From your saved search “${notice.name}”. Open Discover to see why each matched.`,
+			};
 		case "briefing":
 			return { title: `Your ${notice.company} briefing is ready`, body: `${notice.company} · ${notice.role}` };
 		case "followup":

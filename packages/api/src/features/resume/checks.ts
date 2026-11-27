@@ -7,7 +7,7 @@ import {
 	surfaceFormsOf,
 } from "@reactive-resume/resume/ats-pdf";
 import { buildMarkdown } from "@reactive-resume/resume/markdown";
-import { publicProcedure, protectedProcedure } from "../../context";
+import { protectedProcedure } from "../../context";
 import { jobTermSchema, pdfCheckSchema } from "../../dto/pdf-check";
 import { pdfAnalysisRateLimit } from "../../middleware/rate-limit";
 import { extractPdf } from "./pdf-analysis";
@@ -46,7 +46,7 @@ export const checkResume = protectedProcedure
 		lintResumeForAts((await resumeService.getById({ id: input.id, userId: context.user.id })).data),
 	);
 
-export const checkPdf = publicProcedure
+export const checkPdf = protectedProcedure
 	.route({
 		method: "POST",
 		path: "/pdf-checks",
@@ -54,7 +54,7 @@ export const checkPdf = publicProcedure
 		operationId: "createPdfCheck",
 		summary: "Check a PDF for ATS readability",
 		description:
-			"Multipart PDF upload, up to 25 MB. Processes at most 30 pages, reports truncation and skipped checks, and stores nothing. Rate limited per client address. No authentication required.",
+			"Multipart PDF upload, up to 25 MB. Processes at most 30 pages, reports truncation and skipped checks, and stores nothing. Rate limited per client address and per account. Requires authentication: reading a PDF is the most expensive thing this server does for a file it did not make, so it is not offered to anonymous callers (D-029).",
 	})
 	.input(z.object({ file: z.file().max(25_000_000), jobDescription: z.string().max(20_000).optional() }))
 	.output(

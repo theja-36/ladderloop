@@ -1,0 +1,55 @@
+{
+	"updatedAt": 1767225600,
+	"offset": 0,
+	"limit": 20,
+	"totalCount": 4,
+	"nextCursor": "fixture-next",
+	"jobs": [
+		{
+			"guid": "https://example.invalid/jobs/1",
+			"title": "Support Engineer",
+			"companyName": "Fixture Remote Co",
+			"employmentType": "Full Time",
+			"minSalary": 40000,
+			"maxSalary": 50000,
+			"salaryPeriod": "annual",
+			"currency": "EUR",
+			"locationRestrictions": ["Germany"],
+			"description": "<p>Help people.</p><p>We cannot offer visa sponsorship.</p>",
+			"pubDate": 1767225600,
+			"expiryDate": 1811804400,
+			"applicationLink": "https://example.invalid/jobs/1?src=feed"
+		},
+		{
+			"guid": "https://example.invalid/jobs/2",
+			"title": "Design Intern",
+			"companyName": "Fixture Remote Co",
+			"employmentType": "Intern",
+			"minSalary": null,
+			"maxSalary": null,
+			"salaryPeriod": "weekly",
+			"currency": "USD",
+			"locationRestrictions": [],
+			"description": "<p>Draw things.</p>",
+			"pubDate": 1767225600,
+			"expiryDate": 1811804400,
+			"applicationLink": "https://example.invalid/jobs/2"
+		},
+		{
+			"guid": "https://example.invalid/jobs/3",
+			"title": "Expired role",
+			"companyName": "Fixture Remote Co",
+			"employmentType": "Full Time",
+			"locationRestrictions": [],
+			"description": "",
+			"pubDate": 1767225600,
+			"expiryDate": 1767225600,
+			"applicationLink": "https://example.invalid/jobs/3"
+		},
+		{
+			"guid": "https://example.invalid/jobs/4",
+			"title": "No link",
+			"companyName": "Fixture Remote Co"
+		}
+	]
+}

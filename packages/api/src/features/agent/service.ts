@@ -76,6 +76,7 @@ import {
 	withEditStatuses,
 	supersededEdits,
 } from "./messages-persistence";
+import { assertPageReadingAllowed } from "./page-reading";
 import { acceptedEditAllowed, documentReader } from "./proposal-applications";
 import { repairAgentToolCall } from "./repair";
 import { replyErrorMessage } from "./reply-errors";
@@ -1007,6 +1008,8 @@ function createAgent(input: {
 				const key = sourceKey(url);
 				const approvedUrl = key ? allowedSources.get(key) : undefined;
 				if (!approvedUrl) throw new Error("Read only retrieved URLs or public links supplied by the user.");
+				// Even an allowed link is read only when the job-source registry permits it (D-023).
+				assertPageReadingAllowed();
 				const { html: _html, ...page } = await readPage(approvedUrl, {
 					connection: input.connection,
 					userId: input.userId,

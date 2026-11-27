@@ -35,7 +35,7 @@ import { sanitizeCoverLetterHtml } from "./html";
 import { getLetterVersion, saveLetterSessionVersion, writeLetterVersion } from "./versions";
 
 type OwnedId = { userId: string; id: string };
-type RevisionInput = OwnedId & { expectedRevision: number };
+type RevisionInput = OwnedId & { expectedRevision: number; sessionId?: string | undefined };
 const LETTER_AI_ACTIONS = ["draft-letter", "draft-message", "improve", "assistant", "career-chat"] as const;
 type CreateInput = {
 	userId: string;
@@ -237,7 +237,11 @@ async function applyReverseAliases(client: DbOrTx, userId: string, updates: Reve
 	for (const update of updates)
 		await client
 			.update(schema.coverLetter)
-			.set({ sourceApplicationId: update.sourceApplicationId, revision: sql`${schema.coverLetter.revision} + 1` })
+			.set({
+				sourceApplicationId: update.sourceApplicationId,
+				lastSessionId: null,
+				revision: sql`${schema.coverLetter.revision} + 1`,
+			})
 			.where(and(eq(schema.coverLetter.userId, userId), eq(schema.coverLetter.id, update.id)));
 }
 
@@ -488,7 +492,7 @@ async function updateRevision(
 		});
 	const [row] = await client
 		.update(schema.coverLetter)
-		.set({ ...changes, revision: sql`${schema.coverLetter.revision} + 1` })
+		.set({ ...changes, lastSessionId: input.sessionId ?? null, revision: sql`${schema.coverLetter.revision} + 1` })
 		.where(
 			and(
 				eq(schema.coverLetter.id, input.id),
@@ -510,7 +514,7 @@ async function updateRevision(
 async function refuseOlderClient(input: OwnedId) {
 	await db
 		.update(schema.coverLetter)
-		.set({ revision: sql`${schema.coverLetter.revision} + 1` })
+		.set({ lastSessionId: null, revision: sql`${schema.coverLetter.revision} + 1` })
 		.where(and(eq(schema.coverLetter.id, input.id), eq(schema.coverLetter.userId, input.userId)));
 	return new ORPCError("CONFLICT", {
 		message:
@@ -766,7 +770,7 @@ export const coverLetterService = {
 	delete: async (input: RevisionInput): Promise<void> => {
 		const rows = await db
 			.update(schema.coverLetter)
-			.set({ trashedAt: new Date(), revision: sql`${schema.coverLetter.revision} + 1` })
+			.set({ trashedAt: new Date(), lastSessionId: null, revision: sql`${schema.coverLetter.revision} + 1` })
 			.where(
 				and(
 					eq(schema.coverLetter.id, input.id),

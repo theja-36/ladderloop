@@ -29,10 +29,11 @@ import {
 	careerStorySchema,
 	savedItemSchema,
 } from "../../dto/career";
-import { aiRequestRateLimit } from "../../middleware/rate-limit";
+import { aiRequestRateLimit, resumeMutationRateLimit } from "../../middleware/rate-limit";
 import { answerRouter } from "./answer-router";
 import { generateCareer } from "./generate";
 import { careerJobs } from "./jobs";
+import { localFitCheck } from "./local-check";
 import { suggestTargetRoles } from "./role-suggestions";
 import { careerService, hasFitEvidence } from "./service";
 import { careerVoiceRouter } from "./voice";
@@ -409,6 +410,17 @@ export const careerRouter = {
 		.handler(({ context, input }) =>
 			careerService.updateOffer(context.user.id, input.id, input.terms, input.expected, input.newVersion, input.newId),
 		),
+	saveOfferNotes: protectedProcedure
+		.route({
+			method: "PUT",
+			path: "/career/offers/{id}/notes",
+			tags: ["Career"],
+			operationId: "saveCareerOfferNotes",
+			summary: "Save your negotiation notes on an offer",
+		})
+		.input(id.extend({ notes: z.string().max(4000) }))
+		.output(savedItemSchema)
+		.handler(({ context, input }) => careerService.saveOfferNotes(context.user.id, input.id, input.notes)),
 	deleteSavedItem: protectedProcedure
 		.route({
 			method: "DELETE",
@@ -508,6 +520,22 @@ export const careerRouter = {
 		.handler(async ({ context, input }) => ({
 			usable: hasFitEvidence(await careerService.context({ userId: context.user.id, ...input })),
 		})),
+
+	localFit: protectedProcedure
+		.use(resumeMutationRateLimit)
+		.route({
+			method: "POST",
+			path: "/career/fit/rules",
+			tags: ["Career"],
+			operationId: "checkRequirementsByWords",
+			summary: "Check a posting's requirements against your own words, without a model",
+		})
+		.input(applicationInput)
+		.output(z.object({ id: z.string() }).nullable())
+		.handler(async ({ context, input }) => {
+			const item = await localFitCheck(context.user.id, input.applicationId as string);
+			return item ? { id: item.id } : null;
+		}),
 
 	undoReply: protectedProcedure
 		.route({

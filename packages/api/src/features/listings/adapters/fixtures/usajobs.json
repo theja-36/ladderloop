@@ -1,0 +1,57 @@
+{
+	"LanguageCode": "EN",
+	"SearchParameters": { "HiringPath": "student" },
+	"SearchResult": {
+		"SearchResultCount": 3,
+		"SearchResultCountAll": 3,
+		"SearchResultItems": [
+			{
+				"MatchedObjectId": "900001",
+				"MatchedObjectDescriptor": {
+					"PositionID": "FIXTURE-26-0001",
+					"PositionTitle": "Student Trainee (Data Analysis)",
+					"PositionURI": "https://example.test/usajobs/900001",
+					"ApplyURI": ["https://example.test/usajobs/900001/apply"],
+					"PositionLocation": [{ "LocationName": "Fixtureville, Ohio", "CountryCode": "United States" }],
+					"OrganizationName": "Fixture Bureau of Statistics",
+					"DepartmentName": "Department of Fixtures",
+					"PositionSchedule": [{ "Name": "Full-time" }],
+					"PositionRemuneration": [
+						{ "MinimumRange": "42000.00", "MaximumRange": "56000.50", "RateIntervalCode": "PA" }
+					],
+					"PublicationStartDate": "2026-11-01",
+					"ApplicationCloseDate": "2026-12-15T23:59:59.997",
+					"QualificationSummary": "Currently enrolled in a degree programme.",
+					"UserArea": {
+						"Details": {
+							"JobSummary": "Support analysts with <b>SQL</b> reporting.",
+							"WhoMayApply": { "Name": "Current students (fixture wording)", "Code": "" }
+						}
+					}
+				}
+			},
+			{
+				"MatchedObjectDescriptor": {
+					"PositionID": "FIXTURE-26-0002",
+					"PositionTitle": "Contract Specialist",
+					"PositionURI": "https://example.test/usajobs/900002",
+					"ApplyURI": [],
+					"PositionLocation": [],
+					"PositionSchedule": [{ "Name": "Part-time" }],
+					"PositionRemuneration": [{ "MinimumRange": "20.50", "MaximumRange": "", "RateIntervalCode": "PH" }],
+					"UserArea": { "Details": { "JobSummary": "Sponsorship is not available for this position." } }
+				}
+			},
+			{
+				"MatchedObjectDescriptor": {
+					"PositionID": "FIXTURE-26-0003",
+					"PositionTitle": "Fixture Analyst",
+					"PositionURI": "javascript:alert(1)",
+					"PositionRemuneration": [{ "MinimumRange": "1", "MaximumRange": "2", "RateIntervalCode": "XX" }]
+				}
+			},
+			{ "MatchedObjectDescriptor": null },
+			"not an object"
+		]
+	}
+}

@@ -18,6 +18,7 @@ import { readOpenPosting, searchJobPostings } from "../applications/posting";
 import { applicationService } from "../applications/service";
 import { lockUser } from "../documents/ownership";
 import { documentsService } from "../documents/service";
+import { purgeStatusSignals } from "../status-signals/service";
 import { webAccessService } from "../web-access/credentials";
 import { searchScope } from "../web-access/regions";
 import { generateCareer } from "./generate";
@@ -891,6 +892,8 @@ async function sendPendingEmail() {
 
 /** One bounded scheduler tick. No work continues after this promise resolves. */
 export async function runCareerJobs() {
+	// Email suggestions are kept for a limited time, whether or not the person comes back.
+	await purgeStatusSignals();
 	const exhausted = await db
 		.update(tables.careerJob)
 		.set({

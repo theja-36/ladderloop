@@ -4,14 +4,17 @@ import { flattenError, ZodError, z } from "zod";
 import { aiModelForTask } from "@reactive-resume/ai/task-models";
 import { aiOperationIdsSchema, aiWeeklyUsageSchema, aiUsageSummarySchema } from "@reactive-resume/schema/ai-usage";
 import { resumeDataSchema } from "@reactive-resume/schema/resume/data";
+import { creditSummarySchema } from "@reactive-resume/schema/workspace";
 import { protectedProcedure } from "../../context";
 import { aiRequestRateLimit } from "../../middleware/rate-limit";
 import { aiProvidersService } from "../ai-providers/service";
 import { applicationService, assertApplicationVersion } from "../applications/service";
 import { assertDocumentVersion } from "../documents/ownership";
 import { atsReviewInputSchema, atsReviewOutputSchema, reviewResumeText } from "./ats-review";
+import { readCredits } from "./credits";
 import { improveInputSchema, improveLine, improveOutputSchema } from "./improve";
 import { reportAiContent } from "./reports";
+import { aiRoutingProcedures } from "./routing-router";
 import { aiService, fileInputSchema } from "./service";
 import { createAiUsage, readAiUsage, readWeeklyAiUsage } from "./usage";
 import { beginWritingReview, readWritingReview, saveWritingReview } from "./writing-review";
@@ -76,6 +79,18 @@ export const aiRouter = {
 		.output(aiWeeklyUsageSchema)
 		.handler(({ context, input }) => readWeeklyAiUsage(context.user.id, undefined, input.includeWebSearch)),
 	reportContent: reportAiContent,
+	routing: aiRoutingProcedures,
+	credits: protectedProcedure
+		.route({
+			method: "GET",
+			path: "/ai/credits",
+			tags: ["AI"],
+			operationId: "getAiCredits",
+			summary: "Get this month's AI credits",
+		})
+		.input(z.object({}).default({}))
+		.output(creditSummarySchema)
+		.handler(({ context }) => readCredits(context.user.id)),
 	capabilities: protectedProcedure
 		.route({
 			method: "GET",
