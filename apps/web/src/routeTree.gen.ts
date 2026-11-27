@@ -34,35 +34,52 @@ import { Route as BuilderKitRouteImport } from "./routes/builder/kit";
 import { Route as DashboardIndexRouteImport } from "./routes/dashboard/index";
 import { Route as DashboardCareerRouteRouteImport } from "./routes/dashboard/career/route";
 import { Route as DashboardCoverLettersRouteImport } from "./routes/dashboard/cover-letters";
+import { Route as DashboardDiscoverRouteImport } from "./routes/dashboard/discover";
 import { Route as DashboardDocumentsRouteImport } from "./routes/dashboard/documents";
 import { Route as DashboardSettingsRouteRouteImport } from "./routes/dashboard/settings/route";
 import { Route as DashboardTrashRouteImport } from "./routes/dashboard/trash";
+import { Route as DashboardWelcomeRouteImport } from "./routes/dashboard/welcome";
 import { Route as FeedbackTokenRouteImport } from "./routes/feedback/$token";
 import { Route as BuilderResumeIdIndexRouteImport } from "./routes/builder/$resumeId/index";
 import { Route as BuilderLetterCoverLetterIdRouteImport } from "./routes/builder/letter/$coverLetterId";
 import { Route as DashboardApplicationsIndexRouteImport } from "./routes/dashboard/applications/index";
+import { Route as DashboardApplicationsQueueRouteImport } from "./routes/dashboard/applications/queue";
+import { Route as DashboardApplicationsReadinessRouteImport } from "./routes/dashboard/applications/readiness";
 import { Route as DashboardApplicationsTrashRouteImport } from "./routes/dashboard/applications/trash";
+import { Route as DashboardApplicationsUpdatesRouteImport } from "./routes/dashboard/applications/updates";
 import { Route as DashboardCareerIndexRouteImport } from "./routes/dashboard/career/index";
+import { Route as DashboardCareerEvidenceRouteImport } from "./routes/dashboard/career/evidence";
 import { Route as DashboardCareerKnowledgeRouteRouteImport } from "./routes/dashboard/career/knowledge/route";
+import { Route as DashboardCareerLinkedinRouteImport } from "./routes/dashboard/career/linkedin";
+import { Route as DashboardCareerLinkedinCheckRouteImport } from "./routes/dashboard/career/linkedin-check";
 import { Route as DashboardCareerOffersRouteImport } from "./routes/dashboard/career/offers";
+import { Route as DashboardCareerOutreachRouteImport } from "./routes/dashboard/career/outreach";
+import { Route as DashboardCareerPortfolioRouteImport } from "./routes/dashboard/career/portfolio";
 import { Route as DashboardCareerSchedulesRouteImport } from "./routes/dashboard/career/schedules";
 import { Route as DashboardDocumentsImportRouteImport } from "./routes/dashboard/documents_.import";
 import { Route as DashboardResumesIndexRouteImport } from "./routes/dashboard/resumes/index";
 import { Route as DashboardSettingsIndexRouteImport } from "./routes/dashboard/settings/index";
 import { Route as DashboardSettingsAccountRouteImport } from "./routes/dashboard/settings/account";
 import { Route as DashboardSettingsAiRouteImport } from "./routes/dashboard/settings/ai";
+import { Route as DashboardSettingsAlertsRouteImport } from "./routes/dashboard/settings/alerts";
 import { Route as DashboardSettingsApiKeysRouteImport } from "./routes/dashboard/settings/api-keys";
 import { Route as DashboardSettingsDeveloperRouteImport } from "./routes/dashboard/settings/developer";
 import { Route as DashboardSettingsIntegrationsRouteRouteImport } from "./routes/dashboard/settings/integrations/route";
 import { Route as DashboardSettingsJobSearchRouteImport } from "./routes/dashboard/settings/job-search";
+import { Route as DashboardSettingsPlanRouteImport } from "./routes/dashboard/settings/plan";
 import { Route as DashboardSettingsPreferencesRouteImport } from "./routes/dashboard/settings/preferences";
 import { Route as DashboardSettingsProfileRouteImport } from "./routes/dashboard/settings/profile";
 import { Route as DashboardApplicationsApplicationIdChar123TabChar125RouteImport } from "./routes/dashboard/applications/$applicationId.{-$tab}";
 import { Route as DashboardCareerCoachChar123ConversationIdChar125RouteImport } from "./routes/dashboard/career/coach.{-$conversationId}";
 import { Route as DashboardCareerKnowledgeFactsRouteImport } from "./routes/dashboard/career/knowledge/facts";
 import { Route as DashboardCareerKnowledgePreferencesRouteImport } from "./routes/dashboard/career/knowledge/preferences";
+import { Route as DashboardCareerTeamsIndexRouteImport } from "./routes/dashboard/career/teams/index";
+import { Route as DashboardCareerTeamsTeamIdRouteImport } from "./routes/dashboard/career/teams/$teamId";
+import { Route as DashboardDiscoverEmployersIndexRouteImport } from "./routes/dashboard/discover_.employers.index";
+import { Route as DashboardDiscoverEmployersEmployerKeyRouteImport } from "./routes/dashboard/discover_.employers.$employerKey";
 import { Route as DashboardSettingsAuthenticationIndexRouteImport } from "./routes/dashboard/settings/authentication/index";
 import { Route as DashboardCareerKnowledgeStoriesChar123StoryIdChar125RouteImport } from "./routes/dashboard/career/knowledge/stories.{-$storyId}";
+import { Route as DashboardCareerTeamsReviewReviewIdRouteImport } from "./routes/dashboard/career/teams/review.$reviewId";
 
 const HomeRouteRoute = HomeRouteRouteImport.update({
   id: "/_home",
@@ -188,6 +205,11 @@ const DashboardCoverLettersRoute = DashboardCoverLettersRouteImport.update({
   path: "/cover-letters",
   getParentRoute: () => DashboardRouteRoute,
 } as any);
+const DashboardDiscoverRoute = DashboardDiscoverRouteImport.update({
+  id: "/discover",
+  path: "/discover",
+  getParentRoute: () => DashboardRouteRoute,
+} as any);
 const DashboardDocumentsRoute = DashboardDocumentsRouteImport.update({
   id: "/documents",
   path: "/documents",
@@ -201,6 +223,11 @@ const DashboardSettingsRouteRoute = DashboardSettingsRouteRouteImport.update({
 const DashboardTrashRoute = DashboardTrashRouteImport.update({
   id: "/trash",
   path: "/trash",
+  getParentRoute: () => DashboardRouteRoute,
+} as any);
+const DashboardWelcomeRoute = DashboardWelcomeRouteImport.update({
+  id: "/welcome",
+  path: "/welcome",
   getParentRoute: () => DashboardRouteRoute,
 } as any);
 const FeedbackTokenRoute = FeedbackTokenRouteImport.update({
@@ -225,15 +252,38 @@ const DashboardApplicationsIndexRoute =
     path: "/applications/",
     getParentRoute: () => DashboardRouteRoute,
   } as any);
+const DashboardApplicationsQueueRoute =
+  DashboardApplicationsQueueRouteImport.update({
+    id: "/applications/queue",
+    path: "/applications/queue",
+    getParentRoute: () => DashboardRouteRoute,
+  } as any);
+const DashboardApplicationsReadinessRoute =
+  DashboardApplicationsReadinessRouteImport.update({
+    id: "/applications/readiness",
+    path: "/applications/readiness",
+    getParentRoute: () => DashboardRouteRoute,
+  } as any);
 const DashboardApplicationsTrashRoute =
   DashboardApplicationsTrashRouteImport.update({
     id: "/applications/trash",
     path: "/applications/trash",
     getParentRoute: () => DashboardRouteRoute,
   } as any);
+const DashboardApplicationsUpdatesRoute =
+  DashboardApplicationsUpdatesRouteImport.update({
+    id: "/applications/updates",
+    path: "/applications/updates",
+    getParentRoute: () => DashboardRouteRoute,
+  } as any);
 const DashboardCareerIndexRoute = DashboardCareerIndexRouteImport.update({
   id: "/",
   path: "/",
+  getParentRoute: () => DashboardCareerRouteRoute,
+} as any);
+const DashboardCareerEvidenceRoute = DashboardCareerEvidenceRouteImport.update({
+  id: "/evidence",
+  path: "/evidence",
   getParentRoute: () => DashboardCareerRouteRoute,
 } as any);
 const DashboardCareerKnowledgeRouteRoute =
@@ -242,11 +292,33 @@ const DashboardCareerKnowledgeRouteRoute =
     path: "/knowledge",
     getParentRoute: () => DashboardCareerRouteRoute,
   } as any);
+const DashboardCareerLinkedinRoute = DashboardCareerLinkedinRouteImport.update({
+  id: "/linkedin",
+  path: "/linkedin",
+  getParentRoute: () => DashboardCareerRouteRoute,
+} as any);
+const DashboardCareerLinkedinCheckRoute =
+  DashboardCareerLinkedinCheckRouteImport.update({
+    id: "/linkedin-check",
+    path: "/linkedin-check",
+    getParentRoute: () => DashboardCareerRouteRoute,
+  } as any);
 const DashboardCareerOffersRoute = DashboardCareerOffersRouteImport.update({
   id: "/offers",
   path: "/offers",
   getParentRoute: () => DashboardCareerRouteRoute,
 } as any);
+const DashboardCareerOutreachRoute = DashboardCareerOutreachRouteImport.update({
+  id: "/outreach",
+  path: "/outreach",
+  getParentRoute: () => DashboardCareerRouteRoute,
+} as any);
+const DashboardCareerPortfolioRoute =
+  DashboardCareerPortfolioRouteImport.update({
+    id: "/portfolio",
+    path: "/portfolio",
+    getParentRoute: () => DashboardCareerRouteRoute,
+  } as any);
 const DashboardCareerSchedulesRoute =
   DashboardCareerSchedulesRouteImport.update({
     id: "/schedules",
@@ -280,6 +352,11 @@ const DashboardSettingsAiRoute = DashboardSettingsAiRouteImport.update({
   path: "/ai",
   getParentRoute: () => DashboardSettingsRouteRoute,
 } as any);
+const DashboardSettingsAlertsRoute = DashboardSettingsAlertsRouteImport.update({
+  id: "/alerts",
+  path: "/alerts",
+  getParentRoute: () => DashboardSettingsRouteRoute,
+} as any);
 const DashboardSettingsApiKeysRoute =
   DashboardSettingsApiKeysRouteImport.update({
     id: "/api-keys",
@@ -304,6 +381,11 @@ const DashboardSettingsJobSearchRoute =
     path: "/job-search",
     getParentRoute: () => DashboardSettingsRouteRoute,
   } as any);
+const DashboardSettingsPlanRoute = DashboardSettingsPlanRouteImport.update({
+  id: "/plan",
+  path: "/plan",
+  getParentRoute: () => DashboardSettingsRouteRoute,
+} as any);
 const DashboardSettingsPreferencesRoute =
   DashboardSettingsPreferencesRouteImport.update({
     id: "/preferences",
@@ -340,6 +422,30 @@ const DashboardCareerKnowledgePreferencesRoute =
     path: "/preferences",
     getParentRoute: () => DashboardCareerKnowledgeRouteRoute,
   } as any);
+const DashboardCareerTeamsIndexRoute =
+  DashboardCareerTeamsIndexRouteImport.update({
+    id: "/teams/",
+    path: "/teams/",
+    getParentRoute: () => DashboardCareerRouteRoute,
+  } as any);
+const DashboardCareerTeamsTeamIdRoute =
+  DashboardCareerTeamsTeamIdRouteImport.update({
+    id: "/teams/$teamId",
+    path: "/teams/$teamId",
+    getParentRoute: () => DashboardCareerRouteRoute,
+  } as any);
+const DashboardDiscoverEmployersIndexRoute =
+  DashboardDiscoverEmployersIndexRouteImport.update({
+    id: "/discover_/employers/",
+    path: "/discover/employers/",
+    getParentRoute: () => DashboardRouteRoute,
+  } as any);
+const DashboardDiscoverEmployersEmployerKeyRoute =
+  DashboardDiscoverEmployersEmployerKeyRouteImport.update({
+    id: "/discover_/employers/$employerKey",
+    path: "/discover/employers/$employerKey",
+    getParentRoute: () => DashboardRouteRoute,
+  } as any);
 const DashboardSettingsAuthenticationIndexRoute =
   DashboardSettingsAuthenticationIndexRouteImport.update({
     id: "/authentication/",
@@ -351,6 +457,12 @@ const DashboardCareerKnowledgeStoriesChar123StoryIdChar125Route =
     id: "/stories/{-$storyId}",
     path: "/stories/{-$storyId}",
     getParentRoute: () => DashboardCareerKnowledgeRouteRoute,
+  } as any);
+const DashboardCareerTeamsReviewReviewIdRoute =
+  DashboardCareerTeamsReviewReviewIdRouteImport.update({
+    id: "/teams/review/$reviewId",
+    path: "/teams/review/$reviewId",
+    getParentRoute: () => DashboardCareerRouteRoute,
   } as any);
 
 export interface FileRoutesByFullPath {
@@ -376,8 +488,10 @@ export interface FileRoutesByFullPath {
   "/auth/verify-2fa-backup": typeof AuthVerify2faBackupRoute;
   "/builder/kit": typeof BuilderKitRoute;
   "/dashboard/cover-letters": typeof DashboardCoverLettersRoute;
+  "/dashboard/discover": typeof DashboardDiscoverRoute;
   "/dashboard/documents": typeof DashboardDocumentsRoute;
   "/dashboard/trash": typeof DashboardTrashRoute;
+  "/dashboard/welcome": typeof DashboardWelcomeRoute;
   "/feedback/$token": typeof FeedbackTokenRoute;
   "/agent/": typeof AgentIndexRoute;
   "/auth/": typeof AuthIndexRoute;
@@ -385,15 +499,25 @@ export interface FileRoutesByFullPath {
   "/dashboard/career/knowledge": typeof DashboardCareerKnowledgeRouteRouteWithChildren;
   "/dashboard/settings/integrations": typeof DashboardSettingsIntegrationsRouteRoute;
   "/builder/letter/$coverLetterId": typeof BuilderLetterCoverLetterIdRoute;
+  "/dashboard/applications/queue": typeof DashboardApplicationsQueueRoute;
+  "/dashboard/applications/readiness": typeof DashboardApplicationsReadinessRoute;
   "/dashboard/applications/trash": typeof DashboardApplicationsTrashRoute;
+  "/dashboard/applications/updates": typeof DashboardApplicationsUpdatesRoute;
+  "/dashboard/career/evidence": typeof DashboardCareerEvidenceRoute;
+  "/dashboard/career/linkedin": typeof DashboardCareerLinkedinRoute;
+  "/dashboard/career/linkedin-check": typeof DashboardCareerLinkedinCheckRoute;
   "/dashboard/career/offers": typeof DashboardCareerOffersRoute;
+  "/dashboard/career/outreach": typeof DashboardCareerOutreachRoute;
+  "/dashboard/career/portfolio": typeof DashboardCareerPortfolioRoute;
   "/dashboard/career/schedules": typeof DashboardCareerSchedulesRoute;
   "/dashboard/documents/import": typeof DashboardDocumentsImportRoute;
   "/dashboard/settings/account": typeof DashboardSettingsAccountRoute;
   "/dashboard/settings/ai": typeof DashboardSettingsAiRoute;
+  "/dashboard/settings/alerts": typeof DashboardSettingsAlertsRoute;
   "/dashboard/settings/api-keys": typeof DashboardSettingsApiKeysRoute;
   "/dashboard/settings/developer": typeof DashboardSettingsDeveloperRoute;
   "/dashboard/settings/job-search": typeof DashboardSettingsJobSearchRoute;
+  "/dashboard/settings/plan": typeof DashboardSettingsPlanRoute;
   "/dashboard/settings/preferences": typeof DashboardSettingsPreferencesRoute;
   "/dashboard/settings/profile": typeof DashboardSettingsProfileRoute;
   "/builder/$resumeId/": typeof BuilderResumeIdIndexRoute;
@@ -405,8 +529,13 @@ export interface FileRoutesByFullPath {
   "/dashboard/career/coach/{-$conversationId}": typeof DashboardCareerCoachChar123ConversationIdChar125Route;
   "/dashboard/career/knowledge/facts": typeof DashboardCareerKnowledgeFactsRoute;
   "/dashboard/career/knowledge/preferences": typeof DashboardCareerKnowledgePreferencesRoute;
+  "/dashboard/career/teams/$teamId": typeof DashboardCareerTeamsTeamIdRoute;
+  "/dashboard/discover/employers/$employerKey": typeof DashboardDiscoverEmployersEmployerKeyRoute;
+  "/dashboard/career/teams/": typeof DashboardCareerTeamsIndexRoute;
+  "/dashboard/discover/employers/": typeof DashboardDiscoverEmployersIndexRoute;
   "/dashboard/settings/authentication/": typeof DashboardSettingsAuthenticationIndexRoute;
   "/dashboard/career/knowledge/stories/{-$storyId}": typeof DashboardCareerKnowledgeStoriesChar123StoryIdChar125Route;
+  "/dashboard/career/teams/review/$reviewId": typeof DashboardCareerTeamsReviewReviewIdRoute;
 }
 export interface FileRoutesByTo {
   "/ats-checker": typeof HomeAtsCheckerRoute;
@@ -424,8 +553,10 @@ export interface FileRoutesByTo {
   "/auth/verify-2fa-backup": typeof AuthVerify2faBackupRoute;
   "/builder/kit": typeof BuilderKitRoute;
   "/dashboard/cover-letters": typeof DashboardCoverLettersRoute;
+  "/dashboard/discover": typeof DashboardDiscoverRoute;
   "/dashboard/documents": typeof DashboardDocumentsRoute;
   "/dashboard/trash": typeof DashboardTrashRoute;
+  "/dashboard/welcome": typeof DashboardWelcomeRoute;
   "/feedback/$token": typeof FeedbackTokenRoute;
   "/": typeof HomeIndexRoute;
   "/agent": typeof AgentIndexRoute;
@@ -434,15 +565,25 @@ export interface FileRoutesByTo {
   "/dashboard/career/knowledge": typeof DashboardCareerKnowledgeRouteRouteWithChildren;
   "/dashboard/settings/integrations": typeof DashboardSettingsIntegrationsRouteRoute;
   "/builder/letter/$coverLetterId": typeof BuilderLetterCoverLetterIdRoute;
+  "/dashboard/applications/queue": typeof DashboardApplicationsQueueRoute;
+  "/dashboard/applications/readiness": typeof DashboardApplicationsReadinessRoute;
   "/dashboard/applications/trash": typeof DashboardApplicationsTrashRoute;
+  "/dashboard/applications/updates": typeof DashboardApplicationsUpdatesRoute;
+  "/dashboard/career/evidence": typeof DashboardCareerEvidenceRoute;
+  "/dashboard/career/linkedin": typeof DashboardCareerLinkedinRoute;
+  "/dashboard/career/linkedin-check": typeof DashboardCareerLinkedinCheckRoute;
   "/dashboard/career/offers": typeof DashboardCareerOffersRoute;
+  "/dashboard/career/outreach": typeof DashboardCareerOutreachRoute;
+  "/dashboard/career/portfolio": typeof DashboardCareerPortfolioRoute;
   "/dashboard/career/schedules": typeof DashboardCareerSchedulesRoute;
   "/dashboard/documents/import": typeof DashboardDocumentsImportRoute;
   "/dashboard/settings/account": typeof DashboardSettingsAccountRoute;
   "/dashboard/settings/ai": typeof DashboardSettingsAiRoute;
+  "/dashboard/settings/alerts": typeof DashboardSettingsAlertsRoute;
   "/dashboard/settings/api-keys": typeof DashboardSettingsApiKeysRoute;
   "/dashboard/settings/developer": typeof DashboardSettingsDeveloperRoute;
   "/dashboard/settings/job-search": typeof DashboardSettingsJobSearchRoute;
+  "/dashboard/settings/plan": typeof DashboardSettingsPlanRoute;
   "/dashboard/settings/preferences": typeof DashboardSettingsPreferencesRoute;
   "/dashboard/settings/profile": typeof DashboardSettingsProfileRoute;
   "/builder/$resumeId": typeof BuilderResumeIdIndexRoute;
@@ -454,8 +595,13 @@ export interface FileRoutesByTo {
   "/dashboard/career/coach/{-$conversationId}": typeof DashboardCareerCoachChar123ConversationIdChar125Route;
   "/dashboard/career/knowledge/facts": typeof DashboardCareerKnowledgeFactsRoute;
   "/dashboard/career/knowledge/preferences": typeof DashboardCareerKnowledgePreferencesRoute;
+  "/dashboard/career/teams/$teamId": typeof DashboardCareerTeamsTeamIdRoute;
+  "/dashboard/discover/employers/$employerKey": typeof DashboardDiscoverEmployersEmployerKeyRoute;
+  "/dashboard/career/teams": typeof DashboardCareerTeamsIndexRoute;
+  "/dashboard/discover/employers": typeof DashboardDiscoverEmployersIndexRoute;
   "/dashboard/settings/authentication": typeof DashboardSettingsAuthenticationIndexRoute;
   "/dashboard/career/knowledge/stories/{-$storyId}": typeof DashboardCareerKnowledgeStoriesChar123StoryIdChar125Route;
+  "/dashboard/career/teams/review/$reviewId": typeof DashboardCareerTeamsReviewReviewIdRoute;
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport;
@@ -481,8 +627,10 @@ export interface FileRoutesById {
   "/auth/verify-2fa-backup": typeof AuthVerify2faBackupRoute;
   "/builder/kit": typeof BuilderKitRoute;
   "/dashboard/cover-letters": typeof DashboardCoverLettersRoute;
+  "/dashboard/discover": typeof DashboardDiscoverRoute;
   "/dashboard/documents": typeof DashboardDocumentsRoute;
   "/dashboard/trash": typeof DashboardTrashRoute;
+  "/dashboard/welcome": typeof DashboardWelcomeRoute;
   "/feedback/$token": typeof FeedbackTokenRoute;
   "/_home/": typeof HomeIndexRoute;
   "/agent/": typeof AgentIndexRoute;
@@ -491,15 +639,25 @@ export interface FileRoutesById {
   "/dashboard/career/knowledge": typeof DashboardCareerKnowledgeRouteRouteWithChildren;
   "/dashboard/settings/integrations": typeof DashboardSettingsIntegrationsRouteRoute;
   "/builder/letter/$coverLetterId": typeof BuilderLetterCoverLetterIdRoute;
+  "/dashboard/applications/queue": typeof DashboardApplicationsQueueRoute;
+  "/dashboard/applications/readiness": typeof DashboardApplicationsReadinessRoute;
   "/dashboard/applications/trash": typeof DashboardApplicationsTrashRoute;
+  "/dashboard/applications/updates": typeof DashboardApplicationsUpdatesRoute;
+  "/dashboard/career/evidence": typeof DashboardCareerEvidenceRoute;
+  "/dashboard/career/linkedin": typeof DashboardCareerLinkedinRoute;
+  "/dashboard/career/linkedin-check": typeof DashboardCareerLinkedinCheckRoute;
   "/dashboard/career/offers": typeof DashboardCareerOffersRoute;
+  "/dashboard/career/outreach": typeof DashboardCareerOutreachRoute;
+  "/dashboard/career/portfolio": typeof DashboardCareerPortfolioRoute;
   "/dashboard/career/schedules": typeof DashboardCareerSchedulesRoute;
   "/dashboard/documents_/import": typeof DashboardDocumentsImportRoute;
   "/dashboard/settings/account": typeof DashboardSettingsAccountRoute;
   "/dashboard/settings/ai": typeof DashboardSettingsAiRoute;
+  "/dashboard/settings/alerts": typeof DashboardSettingsAlertsRoute;
   "/dashboard/settings/api-keys": typeof DashboardSettingsApiKeysRoute;
   "/dashboard/settings/developer": typeof DashboardSettingsDeveloperRoute;
   "/dashboard/settings/job-search": typeof DashboardSettingsJobSearchRoute;
+  "/dashboard/settings/plan": typeof DashboardSettingsPlanRoute;
   "/dashboard/settings/preferences": typeof DashboardSettingsPreferencesRoute;
   "/dashboard/settings/profile": typeof DashboardSettingsProfileRoute;
   "/builder/$resumeId/": typeof BuilderResumeIdIndexRoute;
@@ -511,8 +669,13 @@ export interface FileRoutesById {
   "/dashboard/career/coach/{-$conversationId}": typeof DashboardCareerCoachChar123ConversationIdChar125Route;
   "/dashboard/career/knowledge/facts": typeof DashboardCareerKnowledgeFactsRoute;
   "/dashboard/career/knowledge/preferences": typeof DashboardCareerKnowledgePreferencesRoute;
+  "/dashboard/career/teams/$teamId": typeof DashboardCareerTeamsTeamIdRoute;
+  "/dashboard/discover_/employers/$employerKey": typeof DashboardDiscoverEmployersEmployerKeyRoute;
+  "/dashboard/career/teams/": typeof DashboardCareerTeamsIndexRoute;
+  "/dashboard/discover_/employers/": typeof DashboardDiscoverEmployersIndexRoute;
   "/dashboard/settings/authentication/": typeof DashboardSettingsAuthenticationIndexRoute;
   "/dashboard/career/knowledge/stories/{-$storyId}": typeof DashboardCareerKnowledgeStoriesChar123StoryIdChar125Route;
+  "/dashboard/career/teams/review/$reviewId": typeof DashboardCareerTeamsReviewReviewIdRoute;
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
@@ -539,8 +702,10 @@ export interface FileRouteTypes {
     | "/auth/verify-2fa-backup"
     | "/builder/kit"
     | "/dashboard/cover-letters"
+    | "/dashboard/discover"
     | "/dashboard/documents"
     | "/dashboard/trash"
+    | "/dashboard/welcome"
     | "/feedback/$token"
     | "/agent/"
     | "/auth/"
@@ -548,15 +713,25 @@ export interface FileRouteTypes {
     | "/dashboard/career/knowledge"
     | "/dashboard/settings/integrations"
     | "/builder/letter/$coverLetterId"
+    | "/dashboard/applications/queue"
+    | "/dashboard/applications/readiness"
     | "/dashboard/applications/trash"
+    | "/dashboard/applications/updates"
+    | "/dashboard/career/evidence"
+    | "/dashboard/career/linkedin"
+    | "/dashboard/career/linkedin-check"
     | "/dashboard/career/offers"
+    | "/dashboard/career/outreach"
+    | "/dashboard/career/portfolio"
     | "/dashboard/career/schedules"
     | "/dashboard/documents/import"
     | "/dashboard/settings/account"
     | "/dashboard/settings/ai"
+    | "/dashboard/settings/alerts"
     | "/dashboard/settings/api-keys"
     | "/dashboard/settings/developer"
     | "/dashboard/settings/job-search"
+    | "/dashboard/settings/plan"
     | "/dashboard/settings/preferences"
     | "/dashboard/settings/profile"
     | "/builder/$resumeId/"
@@ -568,8 +743,13 @@ export interface FileRouteTypes {
     | "/dashboard/career/coach/{-$conversationId}"
     | "/dashboard/career/knowledge/facts"
     | "/dashboard/career/knowledge/preferences"
+    | "/dashboard/career/teams/$teamId"
+    | "/dashboard/discover/employers/$employerKey"
+    | "/dashboard/career/teams/"
+    | "/dashboard/discover/employers/"
     | "/dashboard/settings/authentication/"
-    | "/dashboard/career/knowledge/stories/{-$storyId}";
+    | "/dashboard/career/knowledge/stories/{-$storyId}"
+    | "/dashboard/career/teams/review/$reviewId";
   fileRoutesByTo: FileRoutesByTo;
   to:
     | "/ats-checker"
@@ -587,8 +767,10 @@ export interface FileRouteTypes {
     | "/auth/verify-2fa-backup"
     | "/builder/kit"
     | "/dashboard/cover-letters"
+    | "/dashboard/discover"
     | "/dashboard/documents"
     | "/dashboard/trash"
+    | "/dashboard/welcome"
     | "/feedback/$token"
     | "/"
     | "/agent"
@@ -597,15 +779,25 @@ export interface FileRouteTypes {
     | "/dashboard/career/knowledge"
     | "/dashboard/settings/integrations"
     | "/builder/letter/$coverLetterId"
+    | "/dashboard/applications/queue"
+    | "/dashboard/applications/readiness"
     | "/dashboard/applications/trash"
+    | "/dashboard/applications/updates"
+    | "/dashboard/career/evidence"
+    | "/dashboard/career/linkedin"
+    | "/dashboard/career/linkedin-check"
     | "/dashboard/career/offers"
+    | "/dashboard/career/outreach"
+    | "/dashboard/career/portfolio"
     | "/dashboard/career/schedules"
     | "/dashboard/documents/import"
     | "/dashboard/settings/account"
     | "/dashboard/settings/ai"
+    | "/dashboard/settings/alerts"
     | "/dashboard/settings/api-keys"
     | "/dashboard/settings/developer"
     | "/dashboard/settings/job-search"
+    | "/dashboard/settings/plan"
     | "/dashboard/settings/preferences"
     | "/dashboard/settings/profile"
     | "/builder/$resumeId"
@@ -617,8 +809,13 @@ export interface FileRouteTypes {
     | "/dashboard/career/coach/{-$conversationId}"
     | "/dashboard/career/knowledge/facts"
     | "/dashboard/career/knowledge/preferences"
+    | "/dashboard/career/teams/$teamId"
+    | "/dashboard/discover/employers/$employerKey"
+    | "/dashboard/career/teams"
+    | "/dashboard/discover/employers"
     | "/dashboard/settings/authentication"
-    | "/dashboard/career/knowledge/stories/{-$storyId}";
+    | "/dashboard/career/knowledge/stories/{-$storyId}"
+    | "/dashboard/career/teams/review/$reviewId";
   id:
     | "__root__"
     | "/_home"
@@ -643,8 +840,10 @@ export interface FileRouteTypes {
     | "/auth/verify-2fa-backup"
     | "/builder/kit"
     | "/dashboard/cover-letters"
+    | "/dashboard/discover"
     | "/dashboard/documents"
     | "/dashboard/trash"
+    | "/dashboard/welcome"
     | "/feedback/$token"
     | "/_home/"
     | "/agent/"
@@ -653,15 +852,25 @@ export interface FileRouteTypes {
     | "/dashboard/career/knowledge"
     | "/dashboard/settings/integrations"
     | "/builder/letter/$coverLetterId"
+    | "/dashboard/applications/queue"
+    | "/dashboard/applications/readiness"
     | "/dashboard/applications/trash"
+    | "/dashboard/applications/updates"
+    | "/dashboard/career/evidence"
+    | "/dashboard/career/linkedin"
+    | "/dashboard/career/linkedin-check"
     | "/dashboard/career/offers"
+    | "/dashboard/career/outreach"
+    | "/dashboard/career/portfolio"
     | "/dashboard/career/schedules"
     | "/dashboard/documents_/import"
     | "/dashboard/settings/account"
     | "/dashboard/settings/ai"
+    | "/dashboard/settings/alerts"
     | "/dashboard/settings/api-keys"
     | "/dashboard/settings/developer"
     | "/dashboard/settings/job-search"
+    | "/dashboard/settings/plan"
     | "/dashboard/settings/preferences"
     | "/dashboard/settings/profile"
     | "/builder/$resumeId/"
@@ -673,8 +882,13 @@ export interface FileRouteTypes {
     | "/dashboard/career/coach/{-$conversationId}"
     | "/dashboard/career/knowledge/facts"
     | "/dashboard/career/knowledge/preferences"
+    | "/dashboard/career/teams/$teamId"
+    | "/dashboard/discover_/employers/$employerKey"
+    | "/dashboard/career/teams/"
+    | "/dashboard/discover_/employers/"
     | "/dashboard/settings/authentication/"
-    | "/dashboard/career/knowledge/stories/{-$storyId}";
+    | "/dashboard/career/knowledge/stories/{-$storyId}"
+    | "/dashboard/career/teams/review/$reviewId";
   fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
@@ -865,6 +1079,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof DashboardCoverLettersRouteImport;
       parentRoute: typeof DashboardRouteRoute;
     };
+    "/dashboard/discover": {
+      id: "/dashboard/discover";
+      path: "/discover";
+      fullPath: "/dashboard/discover";
+      preLoaderRoute: typeof DashboardDiscoverRouteImport;
+      parentRoute: typeof DashboardRouteRoute;
+    };
     "/dashboard/documents": {
       id: "/dashboard/documents";
       path: "/documents";
@@ -884,6 +1105,13 @@ declare module "@tanstack/react-router" {
       path: "/trash";
       fullPath: "/dashboard/trash";
       preLoaderRoute: typeof DashboardTrashRouteImport;
+      parentRoute: typeof DashboardRouteRoute;
+    };
+    "/dashboard/welcome": {
+      id: "/dashboard/welcome";
+      path: "/welcome";
+      fullPath: "/dashboard/welcome";
+      preLoaderRoute: typeof DashboardWelcomeRouteImport;
       parentRoute: typeof DashboardRouteRoute;
     };
     "/feedback/$token": {
@@ -914,11 +1142,32 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof DashboardApplicationsIndexRouteImport;
       parentRoute: typeof DashboardRouteRoute;
     };
+    "/dashboard/applications/queue": {
+      id: "/dashboard/applications/queue";
+      path: "/applications/queue";
+      fullPath: "/dashboard/applications/queue";
+      preLoaderRoute: typeof DashboardApplicationsQueueRouteImport;
+      parentRoute: typeof DashboardRouteRoute;
+    };
+    "/dashboard/applications/readiness": {
+      id: "/dashboard/applications/readiness";
+      path: "/applications/readiness";
+      fullPath: "/dashboard/applications/readiness";
+      preLoaderRoute: typeof DashboardApplicationsReadinessRouteImport;
+      parentRoute: typeof DashboardRouteRoute;
+    };
     "/dashboard/applications/trash": {
       id: "/dashboard/applications/trash";
       path: "/applications/trash";
       fullPath: "/dashboard/applications/trash";
       preLoaderRoute: typeof DashboardApplicationsTrashRouteImport;
+      parentRoute: typeof DashboardRouteRoute;
+    };
+    "/dashboard/applications/updates": {
+      id: "/dashboard/applications/updates";
+      path: "/applications/updates";
+      fullPath: "/dashboard/applications/updates";
+      preLoaderRoute: typeof DashboardApplicationsUpdatesRouteImport;
       parentRoute: typeof DashboardRouteRoute;
     };
     "/dashboard/career/": {
@@ -928,6 +1177,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof DashboardCareerIndexRouteImport;
       parentRoute: typeof DashboardCareerRouteRoute;
     };
+    "/dashboard/career/evidence": {
+      id: "/dashboard/career/evidence";
+      path: "/evidence";
+      fullPath: "/dashboard/career/evidence";
+      preLoaderRoute: typeof DashboardCareerEvidenceRouteImport;
+      parentRoute: typeof DashboardCareerRouteRoute;
+    };
     "/dashboard/career/knowledge": {
       id: "/dashboard/career/knowledge";
       path: "/knowledge";
@@ -935,11 +1191,39 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof DashboardCareerKnowledgeRouteRouteImport;
       parentRoute: typeof DashboardCareerRouteRoute;
     };
+    "/dashboard/career/linkedin": {
+      id: "/dashboard/career/linkedin";
+      path: "/linkedin";
+      fullPath: "/dashboard/career/linkedin";
+      preLoaderRoute: typeof DashboardCareerLinkedinRouteImport;
+      parentRoute: typeof DashboardCareerRouteRoute;
+    };
+    "/dashboard/career/linkedin-check": {
+      id: "/dashboard/career/linkedin-check";
+      path: "/linkedin-check";
+      fullPath: "/dashboard/career/linkedin-check";
+      preLoaderRoute: typeof DashboardCareerLinkedinCheckRouteImport;
+      parentRoute: typeof DashboardCareerRouteRoute;
+    };
     "/dashboard/career/offers": {
       id: "/dashboard/career/offers";
       path: "/offers";
       fullPath: "/dashboard/career/offers";
       preLoaderRoute: typeof DashboardCareerOffersRouteImport;
+      parentRoute: typeof DashboardCareerRouteRoute;
+    };
+    "/dashboard/career/outreach": {
+      id: "/dashboard/career/outreach";
+      path: "/outreach";
+      fullPath: "/dashboard/career/outreach";
+      preLoaderRoute: typeof DashboardCareerOutreachRouteImport;
+      parentRoute: typeof DashboardCareerRouteRoute;
+    };
+    "/dashboard/career/portfolio": {
+      id: "/dashboard/career/portfolio";
+      path: "/portfolio";
+      fullPath: "/dashboard/career/portfolio";
+      preLoaderRoute: typeof DashboardCareerPortfolioRouteImport;
       parentRoute: typeof DashboardCareerRouteRoute;
     };
     "/dashboard/career/schedules": {
@@ -984,6 +1268,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof DashboardSettingsAiRouteImport;
       parentRoute: typeof DashboardSettingsRouteRoute;
     };
+    "/dashboard/settings/alerts": {
+      id: "/dashboard/settings/alerts";
+      path: "/alerts";
+      fullPath: "/dashboard/settings/alerts";
+      preLoaderRoute: typeof DashboardSettingsAlertsRouteImport;
+      parentRoute: typeof DashboardSettingsRouteRoute;
+    };
     "/dashboard/settings/api-keys": {
       id: "/dashboard/settings/api-keys";
       path: "/api-keys";
@@ -1010,6 +1301,13 @@ declare module "@tanstack/react-router" {
       path: "/job-search";
       fullPath: "/dashboard/settings/job-search";
       preLoaderRoute: typeof DashboardSettingsJobSearchRouteImport;
+      parentRoute: typeof DashboardSettingsRouteRoute;
+    };
+    "/dashboard/settings/plan": {
+      id: "/dashboard/settings/plan";
+      path: "/plan";
+      fullPath: "/dashboard/settings/plan";
+      preLoaderRoute: typeof DashboardSettingsPlanRouteImport;
       parentRoute: typeof DashboardSettingsRouteRoute;
     };
     "/dashboard/settings/preferences": {
@@ -1054,6 +1352,34 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof DashboardCareerKnowledgePreferencesRouteImport;
       parentRoute: typeof DashboardCareerKnowledgeRouteRoute;
     };
+    "/dashboard/career/teams/": {
+      id: "/dashboard/career/teams/";
+      path: "/teams";
+      fullPath: "/dashboard/career/teams/";
+      preLoaderRoute: typeof DashboardCareerTeamsIndexRouteImport;
+      parentRoute: typeof DashboardCareerRouteRoute;
+    };
+    "/dashboard/career/teams/$teamId": {
+      id: "/dashboard/career/teams/$teamId";
+      path: "/teams/$teamId";
+      fullPath: "/dashboard/career/teams/$teamId";
+      preLoaderRoute: typeof DashboardCareerTeamsTeamIdRouteImport;
+      parentRoute: typeof DashboardCareerRouteRoute;
+    };
+    "/dashboard/discover_/employers/": {
+      id: "/dashboard/discover_/employers/";
+      path: "/discover/employers";
+      fullPath: "/dashboard/discover/employers/";
+      preLoaderRoute: typeof DashboardDiscoverEmployersIndexRouteImport;
+      parentRoute: typeof DashboardRouteRoute;
+    };
+    "/dashboard/discover_/employers/$employerKey": {
+      id: "/dashboard/discover_/employers/$employerKey";
+      path: "/discover/employers/$employerKey";
+      fullPath: "/dashboard/discover/employers/$employerKey";
+      preLoaderRoute: typeof DashboardDiscoverEmployersEmployerKeyRouteImport;
+      parentRoute: typeof DashboardRouteRoute;
+    };
     "/dashboard/settings/authentication/": {
       id: "/dashboard/settings/authentication/";
       path: "/authentication";
@@ -1067,6 +1393,13 @@ declare module "@tanstack/react-router" {
       fullPath: "/dashboard/career/knowledge/stories/{-$storyId}";
       preLoaderRoute: typeof DashboardCareerKnowledgeStoriesChar123StoryIdChar125RouteImport;
       parentRoute: typeof DashboardCareerKnowledgeRouteRoute;
+    };
+    "/dashboard/career/teams/review/$reviewId": {
+      id: "/dashboard/career/teams/review/$reviewId";
+      path: "/teams/review/$reviewId";
+      fullPath: "/dashboard/career/teams/review/$reviewId";
+      preLoaderRoute: typeof DashboardCareerTeamsReviewReviewIdRouteImport;
+      parentRoute: typeof DashboardCareerRouteRoute;
     };
   }
 }
@@ -1155,20 +1488,37 @@ const DashboardCareerKnowledgeRouteRouteWithChildren =
 
 interface DashboardCareerRouteRouteChildren {
   DashboardCareerKnowledgeRouteRoute: typeof DashboardCareerKnowledgeRouteRouteWithChildren;
+  DashboardCareerEvidenceRoute: typeof DashboardCareerEvidenceRoute;
+  DashboardCareerLinkedinRoute: typeof DashboardCareerLinkedinRoute;
+  DashboardCareerLinkedinCheckRoute: typeof DashboardCareerLinkedinCheckRoute;
   DashboardCareerOffersRoute: typeof DashboardCareerOffersRoute;
+  DashboardCareerOutreachRoute: typeof DashboardCareerOutreachRoute;
+  DashboardCareerPortfolioRoute: typeof DashboardCareerPortfolioRoute;
   DashboardCareerSchedulesRoute: typeof DashboardCareerSchedulesRoute;
   DashboardCareerIndexRoute: typeof DashboardCareerIndexRoute;
   DashboardCareerCoachChar123ConversationIdChar125Route: typeof DashboardCareerCoachChar123ConversationIdChar125Route;
+  DashboardCareerTeamsTeamIdRoute: typeof DashboardCareerTeamsTeamIdRoute;
+  DashboardCareerTeamsIndexRoute: typeof DashboardCareerTeamsIndexRoute;
+  DashboardCareerTeamsReviewReviewIdRoute: typeof DashboardCareerTeamsReviewReviewIdRoute;
 }
 
 const DashboardCareerRouteRouteChildren: DashboardCareerRouteRouteChildren = {
   DashboardCareerKnowledgeRouteRoute:
     DashboardCareerKnowledgeRouteRouteWithChildren,
+  DashboardCareerEvidenceRoute: DashboardCareerEvidenceRoute,
+  DashboardCareerLinkedinRoute: DashboardCareerLinkedinRoute,
+  DashboardCareerLinkedinCheckRoute: DashboardCareerLinkedinCheckRoute,
   DashboardCareerOffersRoute: DashboardCareerOffersRoute,
+  DashboardCareerOutreachRoute: DashboardCareerOutreachRoute,
+  DashboardCareerPortfolioRoute: DashboardCareerPortfolioRoute,
   DashboardCareerSchedulesRoute: DashboardCareerSchedulesRoute,
   DashboardCareerIndexRoute: DashboardCareerIndexRoute,
   DashboardCareerCoachChar123ConversationIdChar125Route:
     DashboardCareerCoachChar123ConversationIdChar125Route,
+  DashboardCareerTeamsTeamIdRoute: DashboardCareerTeamsTeamIdRoute,
+  DashboardCareerTeamsIndexRoute: DashboardCareerTeamsIndexRoute,
+  DashboardCareerTeamsReviewReviewIdRoute:
+    DashboardCareerTeamsReviewReviewIdRoute,
 };
 
 const DashboardCareerRouteRouteWithChildren =
@@ -1178,9 +1528,11 @@ interface DashboardSettingsRouteRouteChildren {
   DashboardSettingsIntegrationsRouteRoute: typeof DashboardSettingsIntegrationsRouteRoute;
   DashboardSettingsAccountRoute: typeof DashboardSettingsAccountRoute;
   DashboardSettingsAiRoute: typeof DashboardSettingsAiRoute;
+  DashboardSettingsAlertsRoute: typeof DashboardSettingsAlertsRoute;
   DashboardSettingsApiKeysRoute: typeof DashboardSettingsApiKeysRoute;
   DashboardSettingsDeveloperRoute: typeof DashboardSettingsDeveloperRoute;
   DashboardSettingsJobSearchRoute: typeof DashboardSettingsJobSearchRoute;
+  DashboardSettingsPlanRoute: typeof DashboardSettingsPlanRoute;
   DashboardSettingsPreferencesRoute: typeof DashboardSettingsPreferencesRoute;
   DashboardSettingsProfileRoute: typeof DashboardSettingsProfileRoute;
   DashboardSettingsIndexRoute: typeof DashboardSettingsIndexRoute;
@@ -1193,9 +1545,11 @@ const DashboardSettingsRouteRouteChildren: DashboardSettingsRouteRouteChildren =
       DashboardSettingsIntegrationsRouteRoute,
     DashboardSettingsAccountRoute: DashboardSettingsAccountRoute,
     DashboardSettingsAiRoute: DashboardSettingsAiRoute,
+    DashboardSettingsAlertsRoute: DashboardSettingsAlertsRoute,
     DashboardSettingsApiKeysRoute: DashboardSettingsApiKeysRoute,
     DashboardSettingsDeveloperRoute: DashboardSettingsDeveloperRoute,
     DashboardSettingsJobSearchRoute: DashboardSettingsJobSearchRoute,
+    DashboardSettingsPlanRoute: DashboardSettingsPlanRoute,
     DashboardSettingsPreferencesRoute: DashboardSettingsPreferencesRoute,
     DashboardSettingsProfileRoute: DashboardSettingsProfileRoute,
     DashboardSettingsIndexRoute: DashboardSettingsIndexRoute,
@@ -1212,29 +1566,44 @@ interface DashboardRouteRouteChildren {
   DashboardCareerRouteRoute: typeof DashboardCareerRouteRouteWithChildren;
   DashboardSettingsRouteRoute: typeof DashboardSettingsRouteRouteWithChildren;
   DashboardCoverLettersRoute: typeof DashboardCoverLettersRoute;
+  DashboardDiscoverRoute: typeof DashboardDiscoverRoute;
   DashboardDocumentsRoute: typeof DashboardDocumentsRoute;
   DashboardTrashRoute: typeof DashboardTrashRoute;
+  DashboardWelcomeRoute: typeof DashboardWelcomeRoute;
   DashboardIndexRoute: typeof DashboardIndexRoute;
+  DashboardApplicationsQueueRoute: typeof DashboardApplicationsQueueRoute;
+  DashboardApplicationsReadinessRoute: typeof DashboardApplicationsReadinessRoute;
   DashboardApplicationsTrashRoute: typeof DashboardApplicationsTrashRoute;
+  DashboardApplicationsUpdatesRoute: typeof DashboardApplicationsUpdatesRoute;
   DashboardDocumentsImportRoute: typeof DashboardDocumentsImportRoute;
   DashboardApplicationsIndexRoute: typeof DashboardApplicationsIndexRoute;
   DashboardResumesIndexRoute: typeof DashboardResumesIndexRoute;
   DashboardApplicationsApplicationIdChar123TabChar125Route: typeof DashboardApplicationsApplicationIdChar123TabChar125Route;
+  DashboardDiscoverEmployersEmployerKeyRoute: typeof DashboardDiscoverEmployersEmployerKeyRoute;
+  DashboardDiscoverEmployersIndexRoute: typeof DashboardDiscoverEmployersIndexRoute;
 }
 
 const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
   DashboardCareerRouteRoute: DashboardCareerRouteRouteWithChildren,
   DashboardSettingsRouteRoute: DashboardSettingsRouteRouteWithChildren,
   DashboardCoverLettersRoute: DashboardCoverLettersRoute,
+  DashboardDiscoverRoute: DashboardDiscoverRoute,
   DashboardDocumentsRoute: DashboardDocumentsRoute,
   DashboardTrashRoute: DashboardTrashRoute,
+  DashboardWelcomeRoute: DashboardWelcomeRoute,
   DashboardIndexRoute: DashboardIndexRoute,
+  DashboardApplicationsQueueRoute: DashboardApplicationsQueueRoute,
+  DashboardApplicationsReadinessRoute: DashboardApplicationsReadinessRoute,
   DashboardApplicationsTrashRoute: DashboardApplicationsTrashRoute,
+  DashboardApplicationsUpdatesRoute: DashboardApplicationsUpdatesRoute,
   DashboardDocumentsImportRoute: DashboardDocumentsImportRoute,
   DashboardApplicationsIndexRoute: DashboardApplicationsIndexRoute,
   DashboardResumesIndexRoute: DashboardResumesIndexRoute,
   DashboardApplicationsApplicationIdChar123TabChar125Route:
     DashboardApplicationsApplicationIdChar123TabChar125Route,
+  DashboardDiscoverEmployersEmployerKeyRoute:
+    DashboardDiscoverEmployersEmployerKeyRoute,
+  DashboardDiscoverEmployersIndexRoute: DashboardDiscoverEmployersIndexRoute,
 };
 
 const DashboardRouteRouteWithChildren = DashboardRouteRoute._addFileChildren(

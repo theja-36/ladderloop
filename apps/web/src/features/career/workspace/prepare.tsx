@@ -167,8 +167,20 @@ function InterviewLine({ interview, now, go }: InterviewLineProps) {
 		<>
 			{t`${interviewTypeLabel(interview.kind)} interview`} ·{" "}
 			{time.format(interview.at, { weekday: "long", day: "numeric", month: "short" })}, {time.time(interview.at)} ·{" "}
-			{t`${interview.durationMinutes} min`} · {midSentence(interview.location)} ·{" "}
-			{time.relative(interview.at, now).toLocaleLowerCase(time.locale)}
+			{t`${interview.durationMinutes} min`} ·{" "}
+			{/^https?:\/\/\S+$/i.test(interview.location) ? (
+				<a
+					href={interview.location}
+					target="_blank"
+					rel="noopener noreferrer"
+					className="font-medium text-accent-text underline underline-offset-2"
+				>
+					<Trans>Scheduling or meeting link</Trans>
+				</a>
+			) : (
+				midSentence(interview.location)
+			)}{" "}
+			· {time.relative(interview.at, now).toLocaleLowerCase(time.locale)}
 			{go && (
 				<Button
 					variant="link"
@@ -895,7 +907,7 @@ function Soon({ application, interview, briefing, now, go }: SoonProps) {
 				<div className="flex items-center gap-3 rounded-lg bg-warn-soft px-4 py-3.5">
 					<Icon name="timer" size={28} className="shrink-0 text-warn-text" />
 					<div className="grid min-w-0">
-						<p className="font-display text-[22px] leading-7">{heading}</p>
+						<p className="t-heading">{heading}</p>
 						<p className="text-[13px] text-ink-2">
 							{[
 								interviewTypeLabel(interview.kind),
@@ -968,7 +980,7 @@ function Soon({ application, interview, briefing, now, go }: SoonProps) {
 				<div className="flex items-center gap-3.5 rounded-xl border border-warn bg-warn-soft px-5 py-[18px]">
 					<Icon name="timer" size={28} className="shrink-0 text-warn-text" />
 					<div className="grid min-w-0 gap-0.5">
-						<p className="font-display text-[22px] leading-7">{heading}</p>
+						<p className="t-heading">{heading}</p>
 						<p className="text-[13px] text-ink-2">
 							{[
 								interviewTypeLabel(interview.kind),

@@ -28,6 +28,7 @@ import { useEditorStore } from "../store";
 import { useCheckActions } from "./actions";
 import { buildIssues, getCategoryDescription, getCategoryName } from "./issues";
 import { JobMatchTab, useJobMatch } from "./job-match";
+import { RubricNote } from "./rubric-note";
 import { useCheck } from "./use-check";
 import { WritingTab } from "./writing-tab";
 import { ListRow, List } from "@/components/calm/list-row";
@@ -79,9 +80,11 @@ export function CheckPanel() {
 
 				<TabsContent value="issues">
 					<IssuesTab check={check} />
+					<RubricNote kind="parsing" />
 				</TabsContent>
 				<TabsContent value="match">
 					<JobMatchTab match={match} data={check.data} />
+					<RubricNote kind="alignment" />
 				</TabsContent>
 				<TabsContent value="writing">
 					<WritingTab data={check.data} issues={check.issues} />

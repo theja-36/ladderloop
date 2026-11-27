@@ -266,7 +266,7 @@ function Stat({ value, children }: { value: ReactNode; children: ReactNode }) {
 			<dt className="text-[13px]/[18px] text-ink-3">
 				<span>{children}</span>
 			</dt>
-			<dd className="font-display text-[34px]/10 text-ink">{value}</dd>
+			<dd className="t-big-number text-ink">{value}</dd>
 		</div>
 	);
 }

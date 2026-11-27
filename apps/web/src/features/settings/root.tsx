@@ -93,6 +93,13 @@ export function SettingsRoot() {
 						caret
 					/>
 					<ListRow
+						render={<Link to="/dashboard/settings/plan" viewTransition={pushTransition} />}
+						leading={<Icon name="identification-card" />}
+						title={<Trans>Plan</Trans>}
+						subtitle={<Trans>Allowance and billing</Trans>}
+						caret
+					/>
+					<ListRow
 						render={<Link to="/dashboard/settings/developer" viewTransition={pushTransition} />}
 						leading={<Icon name="code" />}
 						title={<Trans>Developer</Trans>}

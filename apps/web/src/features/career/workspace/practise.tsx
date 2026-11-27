@@ -25,6 +25,8 @@ import { Spinner } from "@reactive-resume/ui/components/spinner";
 import { Textarea } from "@reactive-resume/ui/components/textarea";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@reactive-resume/ui/components/tooltip";
+import { postingRequirements } from "@reactive-resume/utils/posting-requirements";
+import { answerShape } from "@reactive-resume/utils/star";
 import { cn } from "@reactive-resume/utils/style";
 import { useCoachKnowledge } from "../coach-thread";
 import { latest, useDefaultProvider, useGenerate, useSavedItems, useSessionDraft } from "../hooks";
@@ -59,14 +61,29 @@ type Mode = Practice["mode"];
 
 const isAttempt = (item: SavedItem): item is Attempt => item.data.kind === "practice";
 
-/** The briefing's practice questions for this interview, then questions recalled in Debrief; generic ones without either. */
+/** Up to three lines the posting asks for, each turned into a question that quotes it. No model. */
+function postingQuestions(posting: string) {
+	return postingRequirements(posting)
+		.slice(0, 3)
+		.map(
+			(line) =>
+				t`The posting asks for this: “${line}”. Tell me about a time that shows you meet it, or how you'd get there.`,
+		);
+}
+
+/**
+ * The briefing's practice questions for this interview (without a briefing, ones quoting the posting), then questions
+ * recalled in Debrief; generic ones without any.
+ */
 function practiceQuestions(
 	items: SavedItem[] | undefined,
 	interviewId: string | undefined,
 	company: string,
-	warmup = false,
+	warmup: boolean,
+	posting: string,
 ) {
-	const simulated = latest(items, "briefing", interviewId)?.data.practiceQuestions ?? [];
+	const briefed = latest(items, "briefing", interviewId)?.data.practiceQuestions ?? [];
+	const simulated = briefed.length > 0 ? briefed : postingQuestions(posting);
 	const recalled = (items ?? []).flatMap((item) => (item.data.kind === "debrief" ? [item.data.question] : []));
 	const questions: Question[] = [
 		...simulated.map((text) => ({ text, origin: "simulated" as const })),
@@ -146,10 +163,20 @@ export function PractiseTab({ application, version, interview, speak, story, war
 					origin: "simulated",
 				},
 			]
-		: practiceQuestions(application ? saved.data : [], interview?.id, application?.company ?? "", warmup);
+		: practiceQuestions(
+				application ? saved.data : [],
+				interview?.id,
+				application?.company ?? "",
+				warmup === true,
+				application?.jobDescription ?? "",
+			);
+	const fromPosting = postingQuestions(application?.jobDescription ?? "");
 	const briefed = latest(saved.data, "briefing", interview?.id)?.data.practiceQuestions ?? [];
 	const general =
-		!selectedStory && questions.every((item) => item.origin !== "recalled" && !briefed.includes(item.text));
+		!selectedStory &&
+		questions.every(
+			(item) => item.origin !== "recalled" && !briefed.includes(item.text) && !fromPosting.includes(item.text),
+		);
 	if (story && knowledge.isError)
 		return (
 			<Notice icon="warning-circle">
@@ -307,6 +334,41 @@ export function PractiseTab({ application, version, interview, speak, story, war
 				)}
 			</div>
 		</div>
+	);
+}
+
+/** A model-free look at an answer's shape, opened by the person. It reads structure only. */
+function AnswerShape({ answer }: { answer: string }) {
+	const [open, setOpen] = useState(false);
+	const shape = open ? answerShape(answer) : null;
+	return (
+		<details className="text-[13px]/[19px] text-ink-2" onToggle={(event) => setOpen(event.currentTarget.open)}>
+			<summary className="cursor-pointer py-1 font-medium text-accent-text">
+				<Trans>Check the structure, without AI</Trans>
+			</summary>
+			{shape && (
+				<div className="grid gap-1.5 pt-1">
+					<ul className="grid list-disc gap-1 ps-5">
+						<li>{shape.situation ? t`Sets a scene` : t`No clear situation: say when and where this happened`}</li>
+						<li>{shape.action ? t`Says what you did` : t`No clear action of your own: say what “I” did`}</li>
+						<li>{shape.result ? t`Says what came of it` : t`No clear result: say what changed or what you learned`}</li>
+						<li>
+							{shape.length === "short"
+								? t`Short for about 90 seconds spoken`
+								: shape.length === "long"
+									? t`Long for about 90 seconds spoken`
+									: t`About the right length to say aloud`}
+						</li>
+					</ul>
+					<p className="text-xs/4 text-ink-3">
+						<Trans>
+							A word check in English. It reads the shape, not whether the answer is good or true, so use your own
+							judgement.
+						</Trans>
+					</p>
+				</div>
+			)}
+		</details>
 	);
 }
 
@@ -630,7 +692,11 @@ function Session({
 									? t`Recalled`
 									: briefed.includes(question.text)
 										? t`From your briefing`
-										: t`General question`}
+										: postingRequirements(application?.jobDescription ?? "").some((line) =>
+													question.text.includes(line),
+											  )
+											? t`From the posting`
+											: t`General question`}
 					</p>
 					{!storyTitle && applicationId && (
 						<div className="absolute end-0 top-0 flex items-center gap-0.5">
@@ -889,6 +955,8 @@ function Session({
 				<p className="sr-only" aria-live="polite">
 					{announcement}
 				</p>
+
+				{!recordingNow && answer.trim().length >= 10 && <AnswerShape answer={answer} />}
 
 				{mode === "spoken" && (
 					<aside className="@3xl:absolute @3xl:end-0 @3xl:top-[80px] @3xl:w-[264px]">

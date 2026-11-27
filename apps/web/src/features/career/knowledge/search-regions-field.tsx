@@ -22,6 +22,7 @@ import {
 	SEARCH_REGION_CODES,
 	shownSearchRegions,
 } from "@reactive-resume/utils/region";
+import { CoverageNote } from "./coverage-note";
 
 type Country = { value: string; label: string };
 
@@ -146,6 +147,7 @@ export function SearchRegionsField({ value, onChange }: SearchRegionsFieldProps)
 					separate from where you live.
 				</Trans>
 			</p>
+			<CoverageNote countries={shown.codes} className="sm:col-span-2" />
 		</>
 	);
 }

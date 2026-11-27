@@ -30,6 +30,7 @@ import { NativeSelect } from "@reactive-resume/ui/components/native-select";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle } from "@reactive-resume/ui/components/sheet";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { useBreakpoint } from "@reactive-resume/ui/hooks/use-breakpoint";
+import { countryName } from "@reactive-resume/utils/region";
 import { cn } from "@reactive-resume/utils/style";
 import { isInterview, interviewKindOf } from "../interviews";
 import {
@@ -42,6 +43,7 @@ import {
 	laneMoveInput,
 } from "../lanes";
 import { daysInLane } from "../next-step";
+import { formatPay } from "../opportunity";
 import { applicationDetailQueryOptions, getInitialApplicationDetail } from "../queries";
 import { getClosedReasonLabel } from "../stages";
 import { useApplicationActions, useInvalidateApplications } from "../use-application-actions";
@@ -545,7 +547,35 @@ const factLabelClassName = "text-[13px] font-normal text-ink-3";
 
 /** Posting, Source, Salary and Tags (`.kv`). Source, salary and tags edit in place; the posting's copy opens. */
 function Facts({ application, onOpenPosting }: { application: Application; onOpenPosting: () => void }) {
+	const { i18n } = useLingui();
 	const invalidate = useInvalidateApplications();
+	const kindLabel = application.opportunityKind === "internship" ? t`Internship` : t`Job`;
+	const arrangement = {
+		onsite: t`On-site`,
+		hybrid: t`Hybrid`,
+		remote: t`Remote`,
+	}[application.workArrangement ?? "onsite"];
+	const employment = {
+		"full-time": t`Full-time`,
+		"part-time": t`Part-time`,
+		contract: t`Contract`,
+		temporary: t`Temporary`,
+		apprenticeship: t`Apprenticeship`,
+		other: t`Other`,
+	}[application.employmentType ?? "other"];
+	const kindLine = [
+		kindLabel,
+		application.employmentType ? employment : null,
+		application.workArrangement ? arrangement : null,
+	]
+		.filter(Boolean)
+		.join(" · ");
+	const pay = formatPay(application.salaryDetail, i18n.locale);
+	const deadline = application.deadline
+		? new Intl.DateTimeFormat(i18n.locale, { dateStyle: "medium", timeZone: "UTC" }).format(
+				new Date(`${application.deadline}T00:00:00Z`),
+			)
+		: null;
 	const update = useMutation({
 		...orpc.applications.update.mutationOptions(),
 		onSuccess: () => invalidate(application.id),
@@ -554,6 +584,36 @@ function Facts({ application, onOpenPosting }: { application: Application; onOpe
 
 	return (
 		<dl className="grid">
+			<div className={factRowClassName}>
+				<dt className={factLabelClassName}>
+					<Trans>Type</Trans>
+				</dt>
+				<dd data-testid="fact-kind">{kindLine}</dd>
+			</div>
+			<div className={factRowClassName}>
+				<dt className={factLabelClassName}>
+					<Trans>Country</Trans>
+				</dt>
+				<dd data-testid="fact-country" className={cn(!application.targetCountry && "text-ink-3")}>
+					{application.targetCountry ? countryName(application.targetCountry, i18n.locale) : t`Not stated`}
+				</dd>
+			</div>
+			<div className={factRowClassName}>
+				<dt className={factLabelClassName}>
+					<Trans>Deadline</Trans>
+				</dt>
+				<dd data-testid="fact-deadline" className={cn(!deadline && "text-ink-3")}>
+					{deadline ?? t`Not stated`}
+				</dd>
+			</div>
+			<div className={factRowClassName}>
+				<dt className={factLabelClassName}>
+					<Trans>Stated pay</Trans>
+				</dt>
+				<dd data-testid="fact-pay" className={cn(!pay && "text-ink-3")}>
+					{pay ?? t`Not stated`}
+				</dd>
+			</div>
 			{(application.sourceUrl || application.postingFileUrl || application.jobDescription) && (
 				<div className={factRowClassName}>
 					<dt className={factLabelClassName}>
@@ -592,7 +652,54 @@ function Facts({ application, onOpenPosting }: { application: Application; onOpe
 				onSave={(salary) => update.mutate({ id: application.id, salary })}
 			/>
 			<Tags application={application} />
+			<Provenance application={application} />
 		</dl>
+	);
+}
+
+/** How the job was saved, in plain words: what was pasted, and that a saved link was never opened or verified. */
+function Provenance({ application }: { application: Application }) {
+	const { i18n } = useLingui();
+	const intake = application.intake;
+	if (!intake) return null;
+	const when = new Intl.DateTimeFormat(i18n.locale, { dateStyle: "medium" }).format(new Date(intake.capturedAt));
+	const how =
+		intake.method === "pasted"
+			? t`Pasted text`
+			: intake.method === "imported"
+				? t`Imported from a file`
+				: t`Typed by you`;
+	const edited = Boolean(intake.originalText) && intake.originalText !== application.jobDescription;
+	return (
+		<div className={cn(factRowClassName, "items-start py-2")} data-testid="provenance">
+			<dt className={factLabelClassName}>
+				<Trans>Saved from</Trans>
+			</dt>
+			<dd className="grid min-w-0 gap-1 text-[13px]/5 text-ink-2">
+				<span>
+					{how} · {when}
+				</span>
+				{intake.urlStatus === "saved-not-fetched" && (
+					<span className="text-ink-3">
+						<Trans>The link was saved as a reference. It was not opened or verified.</Trans>
+					</span>
+				)}
+				{edited && intake.originalText && (
+					<details>
+						<summary className="cursor-pointer text-ink-3 hover:underline">
+							<Trans>Show the original text you pasted</Trans>
+						</summary>
+						{/* Plain text only: rendered as text, never as markup. */}
+						<pre
+							dir="auto"
+							className="mt-1.5 max-h-60 overflow-auto font-sans text-xs/5 break-words whitespace-pre-wrap"
+						>
+							{intake.originalText}
+						</pre>
+					</details>
+				)}
+			</dd>
+		</div>
 	);
 }
 

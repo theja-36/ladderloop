@@ -97,6 +97,25 @@ export function describeNextStep(
 				sub: t`A short follow-up is usually fine now`,
 				tone: "warn",
 			};
+		case "deadline": {
+			const when = new Intl.DateTimeFormat(locale, {
+				weekday: "short",
+				day: "numeric",
+				month: "short",
+				timeZone: "UTC",
+			}).format(step.on);
+			return {
+				icon: step.days < 0 ? "clock" : "calendar-dot",
+				title:
+					step.days < 0
+						? t`Application deadline passed`
+						: step.days === 0
+							? t`Apply by today`
+							: plural(step.days, { one: "Apply within # day", other: "Apply within # days" }),
+				sub: when,
+				tone: step.days >= 0 && step.days <= 7 ? "warn" : step.days < 0 ? "muted" : "normal",
+			};
+		}
 		case "waiting":
 			return application.status === "applied"
 				? {

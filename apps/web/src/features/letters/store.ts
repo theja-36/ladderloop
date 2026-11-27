@@ -280,6 +280,8 @@ const recoveryEditsSchema = coverLetterSchema
 	});
 
 type LetterRecovery = {
+	/** The editing session that wrote this record (the last part of its key). */
+	sessionId: string;
 	letter: CoverLetter;
 	pending: LetterEdits;
 	proposalApplications: ProposalApplications;
@@ -331,6 +333,7 @@ function readRecovery(id: string): LetterRecovery | undefined {
 					continue;
 				latest = {
 					...value,
+					sessionId: key.slice(`${RECOVERY_PREFIX}${id}:`.length),
 					key,
 					raw,
 					letter,
@@ -456,6 +459,17 @@ export const useLetterEditorStore = create<LetterEditorStore>()((set, get) => ({
 			recovery && (hasEdits(recovery.pending) || Object.keys(recovery.pendingProposalApplications).length > 0)
 				? recovery
 				: undefined;
+		// The server's newer revision is this very editor's own save when the session that wrote it is the session that
+		// kept this recovery record. Every save of a session names the revision it expects, so a save by another tab in
+		// between would have been refused: the last writer being this session means nothing else wrote since. (Comparing
+		// text instead fails when the server cleans what the editor typed.) Edits that apply assistant proposals are held
+		// to the stricter rule, since they were checked against the older text.
+		const ownSave =
+			restore !== undefined &&
+			restore.letter.revision !== letter.revision &&
+			letter.lastSessionId !== null &&
+			letter.lastSessionId === restore.sessionId &&
+			Object.keys(restore.pendingProposalApplications).length === 0;
 		clearTimeout(timer);
 		drafting?.abort();
 		drafting = null;
@@ -464,10 +478,12 @@ export const useLetterEditorStore = create<LetterEditorStore>()((set, get) => ({
 			pendingProposalApplications: recovery?.pendingProposalApplications ?? {},
 			// What an older app's recovery holds is sent on its terms (see proposalSafety).
 			proposalSafety: !restore || restore.proposalSafety === "v1" ? "v1" : undefined,
-			letter: restore ? { ...applyEdits(letter, restore.pending), revision: restore.letter.revision } : letter,
+			letter: restore
+				? { ...applyEdits(letter, restore.pending), revision: ownSave ? letter.revision : restore.letter.revision }
+				: letter,
 			savedName: letter.name,
 			status: restore
-				? restore.letter.revision !== letter.revision
+				? restore.letter.revision !== letter.revision && !ownSave
 					? "conflict"
 					: "saving"
 				: Object.keys(recovery?.pendingProposalApplications ?? {}).length

@@ -29,6 +29,12 @@ export const getHomepageMeta = () => ({
 	description: t`Create, tailor and share your resume, with PDF and Word downloads, and track your job applications.`,
 });
 
+/** lol's own front page: says what the product does, nothing about pricing or outcomes (D-016, D-025). */
+export const getLolHomeMeta = () => ({
+	title: `${t`Your job search, in one place you control`} | ${appName}`,
+	description: t`Keep a profile, write resumes and cover letters, save jobs and internships, and follow each application. Suggestions are proposals you accept or reject.`,
+});
+
 /** The ATS checker's title and description in the active locale. The prerendered page and the route share them. */
 export const getAtsCheckerMeta = () => ({
 	title: `${t`ATS resume checker`} | ${appName}`,

@@ -26,7 +26,25 @@ export function JumpItems() {
 		<>
 			<CommandItem
 				disabled={!session}
-				keywords={[t`Today`, t`Needs you`, t`Home`]}
+				keywords={[t`Jobs`, t`Internships`, t`Search`, t`Matches`]}
+				value="navigation.discover"
+				onSelect={() => go("/dashboard/discover")}
+			>
+				<Icon name="magnifying-glass" />
+				<Trans>Discover</Trans>
+			</CommandItem>
+			<CommandItem
+				disabled={!session}
+				keywords={[t`Profile`, t`Import`, t`Jobs`]}
+				value="navigation.linkedin"
+				onSelect={() => go("/dashboard/career/linkedin")}
+			>
+				<Icon name="linkedin-logo" />
+				<Trans>LinkedIn</Trans>
+			</CommandItem>
+			<CommandItem
+				disabled={!session}
+				keywords={[t`Plan`, t`Needs you`, t`Home`]}
 				value="navigation.today"
 				onSelect={() => go("/dashboard")}
 			>
@@ -192,6 +210,72 @@ export function MoreItems() {
 					>
 						<Icon name="scales" />
 						<Trans>Offers</Trans>
+					</CommandItem>
+
+					{/* The pages that sit beside a sidebar place. */}
+					<CommandItem
+						keywords={[t`Companies`, t`Startups`, t`Follow`]}
+						value="navigation.discover.employers"
+						onSelect={() => go("/dashboard/discover/employers")}
+					>
+						<Icon name="list-magnifying-glass" />
+						<Trans>Employers</Trans>
+					</CommandItem>
+					<CommandItem
+						keywords={[t`Deadlines`, t`Next step`, t`Checklist`]}
+						value="navigation.applications.readiness"
+						onSelect={() => go("/dashboard/applications/readiness")}
+					>
+						<Icon name="list-checks" />
+						<Trans>Readiness</Trans>
+					</CommandItem>
+					<CommandItem
+						keywords={[t`Apply`, t`Batch`]}
+						value="navigation.applications.queue"
+						onSelect={() => go("/dashboard/applications/queue")}
+					>
+						<Icon name="list-numbers" />
+						<Trans>Application queue</Trans>
+					</CommandItem>
+					<CommandItem
+						keywords={[t`Email`, t`Status`, t`Gmail`]}
+						value="navigation.applications.updates"
+						onSelect={() => go("/dashboard/applications/updates")}
+					>
+						<Icon name="envelope" />
+						<Trans>Email updates</Trans>
+					</CommandItem>
+					<CommandItem
+						keywords={[t`Website`, t`Projects`]}
+						value="navigation.career.portfolio"
+						onSelect={() => go("/dashboard/career/portfolio")}
+					>
+						<Icon name="layout" />
+						<Trans>Portfolio</Trans>
+					</CommandItem>
+					<CommandItem
+						keywords={[t`GitHub`, t`Repositories`, t`Skills`]}
+						value="navigation.career.evidence"
+						onSelect={() => go("/dashboard/career/evidence")}
+					>
+						<Icon name="github-logo" />
+						<Trans>Project evidence</Trans>
+					</CommandItem>
+					<CommandItem
+						keywords={[t`Recruiter`, t`Founder`, t`Referral`]}
+						value="navigation.career.outreach"
+						onSelect={() => go("/dashboard/career/outreach")}
+					>
+						<Icon name="paper-plane-tilt" />
+						<Trans>Contacts and outreach</Trans>
+					</CommandItem>
+					<CommandItem
+						keywords={[t`Review`, t`Coach`, t`Organisation`]}
+						value="navigation.career.teams"
+						onSelect={() => go("/dashboard/career/teams")}
+					>
+						<Icon name="user" />
+						<Trans>Teams and reviews</Trans>
 					</CommandItem>
 
 					{/* The Settings sections. */}

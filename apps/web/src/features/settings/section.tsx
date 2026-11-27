@@ -18,7 +18,7 @@ type SettingsSectionProps = {
 };
 
 /**
- * A settings group: a serif title and its flat rows. The settings route spaces groups 32px apart, so the title adds
+ * A settings group: a title and its rows in a card. The settings route spaces groups 32px apart, so the title adds
  * none of its own; the first group sits 8px under the page title.
  */
 export function SettingsSection({ title, description, action, children, className, id }: SettingsSectionProps) {
@@ -39,7 +39,11 @@ export function SettingsSection({ title, description, action, children, classNam
 			ref={ref}
 			id={id}
 			aria-labelledby={titleId}
-			className={cn("group/section flex scroll-mt-6 flex-col not-first:-mt-8", className)}
+			// A group's rows sit together in one card, so each group reads as one thing.
+			className={cn(
+				"group/section flex scroll-mt-6 flex-col not-first:-mt-8 [&>[data-slot=list]]:card [&>[data-slot=list]]:px-4",
+				className,
+			)}
 		>
 			<SectionHeading id={titleId} note={description} action={action} className="group-first/section:pt-2">
 				{title}

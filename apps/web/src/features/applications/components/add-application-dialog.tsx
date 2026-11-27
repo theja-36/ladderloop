@@ -1,3 +1,4 @@
+import type { OpportunityForm, OpportunityIssue } from "../opportunity";
 import type { RouterOutput } from "@/libs/orpc/client";
 import type { PostingCapture } from "@reactive-resume/schema/applications/capture";
 import type { SetStateAction } from "react";
@@ -10,6 +11,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { aiModelForTask } from "@reactive-resume/ai/task-models";
 import { supportsNativeWebSearch } from "@reactive-resume/ai/types";
 import { readPastedPostingHeader } from "@reactive-resume/import/job-posting";
+import { suggestKind } from "@reactive-resume/schema/applications/opportunity";
 import { postingReadReceipt } from "@reactive-resume/schema/applications/posting-source";
 import { Alert, AlertDescription, AlertTitle } from "@reactive-resume/ui/components/alert";
 import { Button, buttonVariants } from "@reactive-resume/ui/components/button";
@@ -21,12 +23,6 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@reactive-resume/ui/components/dialog";
-import {
-	DropdownMenu,
-	DropdownMenuContent,
-	DropdownMenuItem,
-	DropdownMenuTrigger,
-} from "@reactive-resume/ui/components/dropdown-menu";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { Input } from "@reactive-resume/ui/components/input";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@reactive-resume/ui/components/input-group";
@@ -39,9 +35,11 @@ import { toast } from "@reactive-resume/ui/components/toast";
 import { isolate } from "@reactive-resume/utils/string";
 import { cn } from "@reactive-resume/utils/style";
 import { getCategoryLane, getLaneLabel, laneMoveInput } from "../lanes";
+import { emptyOpportunityForm, opportunityPayload } from "../opportunity";
 import { useInvalidateApplications } from "../use-application-actions";
 import { useApplicationLanes } from "../use-application-lanes";
 import { DateField } from "./date-field";
+import { OpportunityFields } from "./opportunity-fields";
 import { PriorNoResponseNotice } from "./prior-no-response-notice";
 import { rowGroundClassName } from "@/components/calm/list-row";
 import { SetUpAiLine } from "@/components/calm/set-up-ai-line";
@@ -271,6 +269,9 @@ function AddApplicationForm({ onClose, onAdded, initialCapture }: AddApplication
 	const nativeSearchLabel = nativeSearchProvider?.label ?? "";
 	const readAI = readProvider ? { label: readProvider.label, model: aiModelForTask(readProvider, "fast") } : undefined;
 	const invalidate = useInvalidateApplications();
+	// Job or internship, country, arrangement, type, deadline and pay. Blank means the posting didn't say.
+	const [opportunity, setOpportunity] = useState<OpportunityForm>(emptyOpportunityForm);
+	const [opportunityIssues, setOpportunityIssues] = useState<OpportunityIssue[]>([]);
 
 	const controller = useRef<AbortController | null>(null);
 	useEffect(() => () => controller.current?.abort(), []);
@@ -311,7 +312,8 @@ function AddApplicationForm({ onClose, onAdded, initialCapture }: AddApplication
 	const sourceLink = isLink(input.trim()) ? input.trim() : null;
 	const link = !pasteOpen && Boolean(sourceLink);
 	const postingDescription = (description ?? (!link ? text : "")).slice(0, MAX_POSTING_CHARS);
-	const readable = text.length > 8 && (link || hasUsableProvider);
+	// A link is saved as a reference and never opened (D-020), so only posting text can be read.
+	const readable = text.length > 8 && !link && hasUsableProvider;
 	const parsed = reading?.text === text ? reading.result : null;
 	const receipt = postingReadReceipt(parsed?.postingSource, i18n.locale, now.getTime());
 	const readAt = receipt?.readAt;
@@ -360,6 +362,31 @@ function AddApplicationForm({ onClose, onAdded, initialCapture }: AddApplication
 		// oxlint-disable-next-line react/exhaustive-deps -- keyed by the header's content; the field values are read once
 	}, [guessKey, headerKey]);
 
+	// Likely duplicates by company and role (advisory). Debounced so typing doesn't query on every key.
+	const [lookup, setLookup] = useState({ company: "", role: "", country: "" });
+	useEffect(() => {
+		const handle = setTimeout(
+			() => setLookup({ company: company.trim(), role: role.trim(), country: opportunity.country }),
+			400,
+		);
+		return () => clearTimeout(handle);
+	}, [company, role, opportunity.country]);
+	const similar = useQuery({
+		...orpc.applications.findDuplicates.queryOptions({
+			input: {
+				company: lookup.company || "-",
+				role: lookup.role || "-",
+				...(lookup.country ? { targetCountry: lookup.country } : {}),
+				...(sourceLink ? { sourceUrl: sourceLink } : {}),
+			},
+		}),
+		enabled: Boolean(lookup.company && lookup.role),
+		retry: false,
+	});
+	// The same link is already handled by the notice above; list only the other matches.
+	const possibleDuplicates = (similar.data ?? []).filter((match) => match.reason !== "same-link");
+	const internshipHint = suggestKind(`${role} ${postingDescription}`) === "internship";
+
 	const readPosting = (useAI = false) => {
 		if (!readable || read.isPending) return;
 		const request = new AbortController();
@@ -395,7 +422,15 @@ function AddApplicationForm({ onClose, onAdded, initialCapture }: AddApplication
 
 	const add = async () => {
 		if (!ready || duplicate.data) return;
+		const details = opportunityPayload(opportunity);
+		if (!details.ok) {
+			setOpportunityIssues(details.issues);
+			toast.add({ type: "error", description: t`Check the highlighted details, or clear them.` });
+			return;
+		}
+		setOpportunityIssues([]);
 		const posting = {
+			...details.value,
 			company: company.trim(),
 			role: role.trim(),
 			...laneMoveInput(lane, mode),
@@ -449,12 +484,10 @@ function AddApplicationForm({ onClose, onAdded, initialCapture }: AddApplication
 	const updateDuplicate = async () => {
 		if (!duplicate.data || update.isPending) return;
 		try {
-			// Fields left empty keep what the saved job already says.
+			// Posting details only. The role, company and location fields are hidden here, and the person may have
+			// corrected the saved ones, so they are never sent. An empty description keeps the saved one.
 			await update.mutateAsync({
 				id: duplicate.data.id,
-				role: role.trim() || duplicate.data.role,
-				company: company.trim() || duplicate.data.company,
-				...(location.trim() ? { location: location.trim() } : {}),
 				sourceUrl: sourceLink,
 				...(postingDescription.trim() ? { jobDescription: postingDescription, postingSource } : {}),
 			});
@@ -556,8 +589,8 @@ function AddApplicationForm({ onClose, onAdded, initialCapture }: AddApplication
 								autoFocus
 							/>
 							{/* Reading needs AI: with none connected the button is left out and the line above says why. */}
-							{/* A job already saved has nothing to read: the notice below says what to do instead. */}
-							{readAI && !duplicate.data && (
+							{/* A job already saved has nothing to read. A lone link is never opened, so there is nothing to read. */}
+							{readAI && !duplicate.data && !link && (
 								<InputGroupAddon align="inline-end" className={oneLine ? "py-0" : "pt-0"}>
 									<Button
 										type="button"
@@ -570,60 +603,54 @@ function AddApplicationForm({ onClose, onAdded, initialCapture }: AddApplication
 										<Icon name="sparkle" className="text-ink-3" />
 										<Trans>Read it</Trans>
 									</Button>
-
-									{readable && link && (
-										<DropdownMenu>
-											<DropdownMenuTrigger
-												render={<Button type="button" size="icon-xs" variant="ghost" aria-label={t`Reading options`} />}
-											>
-												<Icon name="caret-down" />
-											</DropdownMenuTrigger>
-											<DropdownMenuContent align="end">
-												<DropdownMenuItem disabled={read.isPending} onClick={() => readPosting(false)}>
-													<Trans>Read the page without AI</Trans>
-												</DropdownMenuItem>
-											</DropdownMenuContent>
-										</DropdownMenu>
-									)}
 								</InputGroupAddon>
 							)}
 						</InputGroup>
-						{/* Recording an application, or a job already saved, keeps to the link (J9-01, J9-02). */}
-						{stage !== "applied" &&
-							!duplicate.data &&
-							((oneLine && !pasteOpen && !initialCapture) || (readable && link)) && (
-								<p className="text-xs/4 text-ink-3">
-									{oneLine && !pasteOpen && !initialCapture && (
-										<Trans>
-											Or{" "}
-											<button
-												type="button"
-												className="font-medium text-accent-text hover:underline"
-												onClick={() => {
-													setPasteOpen(true);
-													setDescription(null);
-													resetRead();
-												}}
-											>
-												paste the posting text
-											</button>
-										</Trans>
-									)}
-									{!readAI && readable && link && (
-										<span>
-											{oneLine && !pasteOpen && !initialCapture && " · "}
-											<button
-												type="button"
-												className="font-medium text-accent-text hover:underline disabled:opacity-45"
-												disabled={read.isPending}
-												onClick={() => readPosting(false)}
-											>
-												<Trans>Read the page without AI</Trans>
-											</button>
-										</span>
-									)}
+						{/* A link is only saved: say so plainly, and offer the way to get the details in (D-020). */}
+						{stage !== "applied" && !duplicate.data && sourceLink && !pasteOpen && !initialCapture && (
+							<div
+								role="note"
+								data-testid="link-not-read-notice"
+								className="bg-surface-2 grid justify-items-start gap-1.5 rounded-md border border-line p-3 text-xs/4 text-ink-2"
+							>
+								<p>
+									<Trans>
+										This link is saved with the job as a reference. lol doesn't open links, so nothing was imported or
+										checked from it. Paste the posting text to fill in the details.
+									</Trans>
 								</p>
-							)}
+								<Button
+									type="button"
+									size="sm"
+									variant="secondary"
+									onClick={() => {
+										setPasteOpen(true);
+										setDescription(null);
+										resetRead();
+									}}
+								>
+									<Trans>Paste the posting text</Trans>
+								</Button>
+							</div>
+						)}
+						{stage !== "applied" && !duplicate.data && !sourceLink && oneLine && !pasteOpen && !initialCapture && (
+							<p className="text-xs/4 text-ink-3">
+								<Trans>
+									Or{" "}
+									<button
+										type="button"
+										className="font-medium text-accent-text hover:underline"
+										onClick={() => {
+											setPasteOpen(true);
+											setDescription(null);
+											resetRead();
+										}}
+									>
+										paste the posting text
+									</button>
+								</Trans>
+							</p>
+						)}
 						{/* A longer paste is cut at the limit: say so, rather than drop the rest silently. */}
 						{input.length >= MAX_INPUT && (
 							<p role="status" className="text-xs/4 text-warn-text">
@@ -651,7 +678,7 @@ function AddApplicationForm({ onClose, onAdded, initialCapture }: AddApplication
 								/>
 								{sourceLink && (
 									<p className="text-xs/4 text-ink-3">
-										<Trans>The original link stays with this job.</Trans>
+										<Trans>The link is saved with this job as a reference. It was not opened.</Trans>
 									</p>
 								)}
 							</div>
@@ -661,11 +688,6 @@ function AddApplicationForm({ onClose, onAdded, initialCapture }: AddApplication
 								<Trans>
 									This description is clipped or incomplete. Review it or paste the full description before preparing.
 								</Trans>
-							</p>
-						)}
-						{parsed?.postingSource.fallbackReason && (
-							<p className="text-xs/4 text-warn-text" role="status">
-								<Trans>Enhanced reading was unavailable. The built-in reader retrieved this posting.</Trans>
 							</p>
 						)}
 						{/* Pasted text that came back unchanged (AI couldn't read it) is already in a box above: no second copy.
@@ -712,8 +734,7 @@ function AddApplicationForm({ onClose, onAdded, initialCapture }: AddApplication
 								)}
 							>
 								<Trans>
-									Read it sends this posting to {readAI.label} · {readAI.model}. Public links also go to the reader and
-									the site being read.
+									Read it sends the posting text to {readAI.label} · {readAI.model}. It never opens links.
 								</Trans>
 							</p>
 						)}
@@ -837,6 +858,50 @@ function AddApplicationForm({ onClose, onAdded, initialCapture }: AddApplication
 								/>
 							</div>
 						)}
+
+						{possibleDuplicates.length > 0 && (
+							<Alert variant="info" role="status" data-testid="possible-duplicates">
+								<Icon name="info" />
+								<AlertTitle>
+									<Trans>This may already be saved</Trans>
+								</AlertTitle>
+								<AlertDescription className="grid justify-items-start gap-2">
+									<Trans>You can still save it, for example for another location or a repost.</Trans>
+									<ul className="grid gap-1.5">
+										{possibleDuplicates.map((match) => (
+											<li key={match.id} className="flex flex-wrap items-center gap-2">
+												<span dir="auto">
+													{match.role} · {match.company}
+													{match.location ? ` · ${match.location}` : ""}
+												</span>
+												<Button
+													type="button"
+													size="sm"
+													variant="secondary"
+													onClick={() => {
+														onClose();
+														onAdded(match.id);
+													}}
+												>
+													<Trans>Open it</Trans>
+												</Button>
+											</li>
+										))}
+									</ul>
+								</AlertDescription>
+							</Alert>
+						)}
+
+						<OpportunityFields
+							value={opportunity}
+							onChange={(next) => {
+								setOpportunity(next);
+								setOpportunityIssues([]);
+							}}
+							issues={opportunityIssues}
+							suggestInternship={internshipHint}
+							disabled={create.isPending}
+						/>
 
 						<div className="grid gap-1.5">
 							<span id={`${id}-stage`} className="text-[13px]/[18px] font-medium text-ink-2">

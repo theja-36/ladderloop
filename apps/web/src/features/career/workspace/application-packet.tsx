@@ -14,6 +14,7 @@ import { Input } from "@reactive-resume/ui/components/input";
 import { Textarea } from "@reactive-resume/ui/components/textarea";
 import { downloadWithAnchor } from "@reactive-resume/utils/file";
 import { useWorkspace } from "../hooks";
+import { FillSheetPanel } from "./fill-sheet-panel";
 import { IconTile, ListRow } from "@/components/calm/list-row";
 import { createLetterWordsForLocale } from "@/features/letters/compose";
 import { getReadableErrorMessage } from "@/libs/error-message";
@@ -52,13 +53,20 @@ export function ApplicationPacketPanel({ application }: ApplicationPacketPanelPr
 	);
 }
 
-function PacketForm({ application, onClose }: ApplicationPacketPanelProps & { onClose: () => void }) {
+type PacketFormProps = ApplicationPacketPanelProps & {
+	onClose: () => void;
+	/** The queue approves the same review without creating the packet yet; `initial` is what was approved before. */
+	approveOnly?: (selection: PacketSelection, fingerprint: string) => Promise<void>;
+	initial?: PacketSelection | null;
+};
+
+export function PacketForm({ application, onClose, approveOnly, initial }: PacketFormProps) {
 	const id = useId();
 	const workspace = useWorkspace(application.id);
 	const answers = useQuery(orpc.career.answers.list.queryOptions({ input: { applicationId: application.id } }));
-	const [targetUrl, setTargetUrl] = useState(application.sourceUrl ?? "");
-	const [includeContact, setIncludeContact] = useState(false);
-	const [answerIds, setAnswerIds] = useState<string[]>([]);
+	const [targetUrl, setTargetUrl] = useState(initial?.targetUrl ?? application.sourceUrl ?? "");
+	const [includeContact, setIncludeContact] = useState(initial?.includeContact ?? false);
+	const [answerIds, setAnswerIds] = useState<string[]>(initial?.answerIds ?? []);
 	const [review, setReview] = useState<PacketReview | null>(null);
 	const [packet, setPacket] = useState<ApplicationPacket | null>(null);
 	const [reviewed, setReviewed] = useState(false);
@@ -123,6 +131,10 @@ function PacketForm({ application, onClose }: ApplicationPacketPanelProps & { on
 	const approve = () =>
 		run(async () => {
 			if (!review || !reviewed || busy) return;
+			if (approveOnly) {
+				await approveOnly(review.selection, review.fingerprint);
+				return;
+			}
 			setPacket(
 				await client.applications.packet.export({
 					selection: review.selection,
@@ -288,7 +300,7 @@ function PacketForm({ application, onClose }: ApplicationPacketPanelProps & { on
 							<Trans>Cancel</Trans>
 						</Button>
 						<Button disabled={!review || !reviewed || busy} loading={busy} onClick={() => void approve()}>
-							<Trans>Approve and create packet</Trans>
+							{approveOnly ? <Trans>Approve for the queue</Trans> : <Trans>Approve and create packet</Trans>}
 						</Button>
 					</DialogFooter>
 				</fieldset>
@@ -305,71 +317,65 @@ function PacketForm({ application, onClose }: ApplicationPacketPanelProps & { on
 					</Button>
 				</div>
 			)}
-			{packet && (
-				<div className="grid gap-3">
-					<div role="status" className="flex items-start gap-3">
-						<Icon name="check-circle" size={24} className="text-accent-text" />
-						<div>
-							<p className="t-label">
-								<Trans>Packet ready</Trans>
-							</p>
-							<p className="text-[13px]/[18px] text-ink-3">
-								<Trans>
-									Nothing was submitted or marked as sent. Downloaded copies are yours and don't change when you edit.
-								</Trans>
-							</p>
-						</div>
-					</div>
-					<div className="flex flex-wrap items-center gap-2 ps-9">
-						<Button
-							variant="secondary"
-							onClick={() =>
-								downloadWithAnchor(
-									new Blob([JSON.stringify(packet)], { type: "application/json" }),
-									"application-packet.json",
-								)
-							}
-						>
-							<Icon name="download-simple" />
-							<Trans>Download packet</Trans>
-						</Button>
-						{packet.documents.map((document) => (
-							<Button
-								key={document.kind}
-								variant="ghost"
-								onClick={() =>
-									downloadWithAnchor(
-										new Blob([Uint8Array.from(atob(document.base64), (char) => char.charCodeAt(0))], {
-											type: "application/pdf",
-										}),
-										document.filename,
-									)
-								}
-								aria-label={t`Download approved PDF: ${document.name}`}
-							>
-								{document.kind === "resume" ? <Trans>Resume PDF</Trans> : <Trans>Letter PDF</Trans>}
-							</Button>
-						))}
-					</div>
-					<p className="ps-9 text-xs/4 text-ink-3">
+			{packet && <PacketReady packet={packet} />}
+		</section>
+	);
+}
+
+/** The approved packet: the exact files, the fill sheet and the answers to copy. */
+export function PacketReady({ packet }: { packet: ApplicationPacket }) {
+	return (
+		<div className="grid gap-3">
+			<div role="status" className="flex items-start gap-3">
+				<Icon name="check-circle" size={24} className="text-accent-text" />
+				<div>
+					<p className="t-label">
+						<Trans>Packet ready</Trans>
+					</p>
+					<p className="text-[13px]/[18px] text-ink-3">
 						<Trans>
-							The browser helper can fill plain form fields from the packet file. It is experimental: sign-in steps,
-							captchas, custom controls and sensitive questions stay with you.
+							Nothing was submitted or marked as sent. Downloaded copies are yours and don't change when you edit.
 						</Trans>
 					</p>
-					{packet.review.answers.map((answer) => (
-						<label key={answer.id} className="grid gap-1">
-							{answer.question}
-							<Textarea
-								readOnly
-								aria-label={answer.question}
-								value={answer.answer}
-								className="min-h-20 rounded border border-line p-2"
-							/>
-						</label>
-					))}
 				</div>
-			)}
-		</section>
+			</div>
+			<div className="flex flex-wrap items-center gap-2 ps-9">
+				{packet.documents.map((document) => (
+					<Button
+						key={document.kind}
+						variant="secondary"
+						onClick={() =>
+							downloadWithAnchor(
+								new Blob([Uint8Array.from(atob(document.base64), (char) => char.charCodeAt(0))], {
+									type: "application/pdf",
+								}),
+								document.filename,
+							)
+						}
+						aria-label={document.kind === "resume" ? t`Resume PDF: ${document.name}` : t`Letter PDF: ${document.name}`}
+					>
+						{document.kind === "resume" ? <Trans>Resume PDF</Trans> : <Trans>Letter PDF</Trans>}
+					</Button>
+				))}
+			</div>
+			<p className="ps-9 text-xs/4 text-ink-3">
+				<Trans>
+					Fill in and send the employer's form yourself, using these documents and answers. Downloaded copies hold
+					personal details, so keep them private.
+				</Trans>
+			</p>
+			<FillSheetPanel packet={packet} />
+			{packet.review.answers.map((answer) => (
+				<label key={answer.id} className="grid gap-1">
+					{answer.question}
+					<Textarea
+						readOnly
+						aria-label={answer.question}
+						value={answer.answer}
+						className="min-h-20 rounded border border-line p-2"
+					/>
+				</label>
+			))}
+		</div>
 	);
 }

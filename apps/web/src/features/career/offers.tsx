@@ -34,11 +34,13 @@ import { CareerCrumb } from "./career-crumb";
 import { CareerLoadError } from "./load-state";
 import { formatBonus, formatMoney, matchingPlace, meetsMinimum, moneyDifference } from "./offer-compare";
 import { OfferEntry, OfferForm, OfferSheet } from "./offer-entry";
+import { NegotiationNotes } from "./offer-notes";
 import { flash, useCareerTime, useNow, withQueryUndo } from "./shared";
 import { DataTable, DataTableBody, DataTableCell, DataTableRow } from "@/components/calm/data-table";
 import { IconTile, List, ListRow } from "@/components/calm/list-row";
 import { Columns, Page, PageBody, PageHeader } from "@/components/calm/page";
 import { SectionHeading } from "@/components/calm/section-heading";
+import { SectionNav } from "@/components/calm/section-nav";
 import { PhoneHeaderActions } from "@/components/layout/phone-header-actions";
 import { Combobox } from "@/components/ui/combobox";
 import { companyInitials } from "@/features/applications/components/list-view";
@@ -297,6 +299,7 @@ export function OffersPage({ a, b, highlight }: OffersPageProps) {
 	return (
 		<Page>
 			<PageBody>
+				<SectionNav section="career" />
 				<PageHeader
 					crumb={<CareerCrumb />}
 					title={<Trans>Offers</Trans>}
@@ -582,8 +585,11 @@ function OneOffer({ offer, menu, onPair }: OneOfferProps) {
 							>
 								<dt className="w-[180px] shrink-0 text-sm/5 text-ink-3 max-sm:w-full">{row.label}</dt>
 								<dd className={cn("min-w-0 text-[15px]/[22px]", cell.strong && "font-medium")}>{cell.value}</dd>
+								{/* Only dt and dd may sit in a list of terms: each note goes in a dd that adds no box of its own. */}
 								{cell.notes.map((note) => (
-									<TermNote key={note.text} note={note} />
+									<dd key={note.text} className="contents">
+										<TermNote note={note} />
+									</dd>
 								))}
 							</div>
 						);
@@ -594,6 +600,8 @@ function OneOffer({ offer, menu, onPair }: OneOfferProps) {
 					<Versions versions={versions} shown={offer} onChoose={choose} onEdit={menu.onEdit} onDelete={menu.onDelete} />
 				)}
 				{base && <Changes head={head} base={base} />}
+
+				<NegotiationNotes key={head.id} offer={head} />
 
 				{requirements.length > 0 && (
 					<>
@@ -797,69 +805,76 @@ function Comparison({ pair, menu, onPair }: ComparisonProps) {
 
 	return (
 		<Columns className="mt-3 xl:grid-cols-[minmax(0,1fr)_320px]" aside={<Questions offers={pair} />}>
-			<DataTable columns={COMPARE_COLUMNS} aria-label={t`Offers side by side`} className={compareTable}>
-				<DataTableBody>
-					<DataTableRow className={cn(compareRow, "pt-3 pb-3.5")}>
-						<DataTableCell>
-							<Button variant="ghost" size="sm" className="-ms-2.5" onClick={() => onPair({ a: right.id, b: left.id })}>
-								<Icon name="arrows-left-right" />
-								<Trans>Swap</Trans>
-							</Button>
-						</DataTableCell>
-						{pair.map((offer, index) => {
-							const other = pair[index === 0 ? 1 : 0];
-							return (
-								<th
-									key={offer.id}
-
-									scope="col"
-									data-offer={offer.id}
-									className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3 p-0 text-start font-normal max-sm:gap-x-1"
+			<div className="card px-4 max-sm:px-3">
+				<DataTable columns={COMPARE_COLUMNS} aria-label={t`Offers side by side`} className={compareTable}>
+					<DataTableBody>
+						<DataTableRow className={cn(compareRow, "pt-3 pb-3.5")}>
+							<DataTableCell>
+								<Button
+									variant="ghost"
+									size="sm"
+									className="-ms-2.5"
+									onClick={() => onPair({ a: right.id, b: left.id })}
 								>
-									<IconTile className="max-sm:hidden">{companyInitials(companyOf(offer))}</IconTile>
-									<span className="col-start-2 flex min-w-0 flex-col gap-px">
-										<span className="truncate text-[15px]/[22px] font-semibold">{companyOf(offer)}</span>
-										{offer.application?.role && (
-											<span className="truncate t-small text-ink-3">{offer.application.role}</span>
-										)}
-										<OfferDate offer={offer} />
-									</span>
-									<OfferMenu
-										offer={offer}
-										{...menu}
-										otherId={other.id}
-										onChoose={(id) => onPair(index === 0 ? { a: id, b: other.id } : { a: other.id, b: id })}
-									/>
-									<ReplyBadge
-										offer={offer}
-										className="col-span-2 col-start-2 mt-1.5 h-auto min-h-5 justify-start whitespace-normal"
-									/>
-								</th>
-							);
-						})}
-					</DataTableRow>
-					{TERM_ROWS()
-						.filter((row) => row.key !== "other" || columns.some((column) => column.other?.plain != null))
-						.map((row) => (
-							<DataTableRow key={row.key} className={compareRow}>
-								<DataTableCell header className={compareLabel}>
-									{row.label}
-								</DataTableCell>
-								{columns.map((column, index) => {
-									const cell = column[row.key];
-									return (
-										<DataTableCell key={index} className="flex-col items-start gap-1">
-											<span className={cn("text-sm/5", cell?.strong && "font-semibold")}>{cell?.value}</span>
-											{cell?.notes.map((note) => (
-												<TermNote key={note.text} note={note} />
-											))}
-										</DataTableCell>
-									);
-								})}
-							</DataTableRow>
-						))}
-				</DataTableBody>
-			</DataTable>
+									<Icon name="arrows-left-right" />
+									<Trans>Swap</Trans>
+								</Button>
+							</DataTableCell>
+							{pair.map((offer, index) => {
+								const other = pair[index === 0 ? 1 : 0];
+								return (
+									<th
+										key={offer.id}
+
+										scope="col"
+										data-offer={offer.id}
+										className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3 p-0 text-start font-normal max-sm:gap-x-1"
+									>
+										<IconTile className="max-sm:hidden">{companyInitials(companyOf(offer))}</IconTile>
+										<span className="col-start-2 flex min-w-0 flex-col gap-px">
+											<span className="truncate text-[15px]/[22px] font-semibold">{companyOf(offer)}</span>
+											{offer.application?.role && (
+												<span className="truncate t-small text-ink-3">{offer.application.role}</span>
+											)}
+											<OfferDate offer={offer} />
+										</span>
+										<OfferMenu
+											offer={offer}
+											{...menu}
+											otherId={other.id}
+											onChoose={(id) => onPair(index === 0 ? { a: id, b: other.id } : { a: other.id, b: id })}
+										/>
+										<ReplyBadge
+											offer={offer}
+											className="col-span-2 col-start-2 mt-1.5 h-auto min-h-5 justify-start whitespace-normal"
+										/>
+									</th>
+								);
+							})}
+						</DataTableRow>
+						{TERM_ROWS()
+							.filter((row) => row.key !== "other" || columns.some((column) => column.other?.plain != null))
+							.map((row) => (
+								<DataTableRow key={row.key} className={compareRow}>
+									<DataTableCell header className={compareLabel}>
+										{row.label}
+									</DataTableCell>
+									{columns.map((column, index) => {
+										const cell = column[row.key];
+										return (
+											<DataTableCell key={index} className="flex-col items-start gap-1">
+												<span className={cn("text-sm/5", cell?.strong && "font-semibold")}>{cell?.value}</span>
+												{cell?.notes.map((note) => (
+													<TermNote key={note.text} note={note} />
+												))}
+											</DataTableCell>
+										);
+									})}
+								</DataTableRow>
+							))}
+					</DataTableBody>
+				</DataTable>
+			</div>
 
 			{requirements[0] && requirements[0].length > 0 && (
 				<>

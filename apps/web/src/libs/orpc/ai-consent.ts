@@ -33,7 +33,10 @@ export async function authorizeAiRequest(
 			path[1] !== "reportContent" &&
 			path[1] !== "capabilities" &&
 			path[1] !== "writingReview" &&
-			path[1] !== "usage"
+			path[1] !== "usage" &&
+			path[1] !== "credits" &&
+			// Reading and changing where AI runs sends nothing to a provider, and must work with none connected.
+			path[1] !== "routing"
 		) &&
 		!(path[0] === "applications" && path[1] === "ai") &&
 		operation !== "coverLetters.draft" &&

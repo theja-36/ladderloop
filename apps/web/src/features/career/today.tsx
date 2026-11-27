@@ -25,6 +25,7 @@ import { toast } from "@reactive-resume/ui/components/toast";
 import { useBreakpoint } from "@reactive-resume/ui/hooks/use-breakpoint";
 import { getInitials, isolate } from "@reactive-resume/utils/string";
 import { cn } from "@reactive-resume/utils/style";
+import { DiscoverBriefing } from "./discover-briefing";
 import { CareerLoadError } from "./load-state";
 import { useApplicationsNeedingAttention } from "./needs-you";
 import { rollForward, ScheduleSheet, scheduleKind } from "./schedule-sheet";
@@ -43,6 +44,7 @@ import { DocumentStatusBadge } from "@/features/documents/document-status";
 import { DropToImport } from "@/features/documents/documents-page";
 import { formatEdited } from "@/features/documents/filter";
 import { useStartDocument } from "@/features/documents/use-start-document";
+import { GuideNextStep } from "@/features/guide/next-step";
 import { useShortcutsPage } from "@/features/keyboard-shortcuts/store";
 import { useSaveTimezone } from "@/features/settings/use-save-timezone";
 import { getAccountGeneration } from "@/libs/auth/account-scope";
@@ -89,6 +91,7 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 	const notifications = useQuery(orpc.career.notifications.queryOptions({ input: {} }));
 	const documents = useQuery(orpc.documents.list.queryOptions({ input: { sort: "edited", limit: 2 } }));
 	const applications = useQuery(applicationsListQueryOptions());
+	const guide = useQuery(orpc.guide.next.queryOptions({ input: {} }));
 	const [showRead, setShowRead] = useState(false);
 	const [pending, setPending] = useState<string[]>([]);
 	// Deleted schedules stay hidden locally until the Undo toast closes; any mutation refetches every query.
@@ -128,7 +131,8 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 				{sheet}
 			</div>
 		);
-	if (!notifications.data || !documents.data || !applications.data)
+	// The suggestion sits at the top, so it is waited for (not required) before anything is placed under it.
+	if (!notifications.data || !documents.data || !applications.data || guide.isPending)
 		return (
 			<div className="flex flex-col gap-4 pt-5">
 				<Skeleton className="h-50 rounded-xl" />
@@ -155,6 +159,7 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 	return (
 		<>
 			{!resultsLead && <InterviewHero now={now} />}
+			<GuideNextStep />
 			{resultsLead ? (
 				<Columns
 					className="mt-1"
@@ -192,6 +197,8 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 					</div>
 				</div>
 			)}
+			{/* Below what needs the person: it loads last, so nothing above it moves when it arrives. */}
+			<DiscoverBriefing />
 			{sheet}
 		</>
 	);
@@ -1328,6 +1335,7 @@ function FirstRun() {
 					</Trans>
 				</span>
 			</HeroCard>
+			<GuideNextStep />
 			<Columns
 				aside={
 					<section aria-labelledby="coming-up">

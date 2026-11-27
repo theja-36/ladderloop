@@ -1,10 +1,11 @@
 import type { Application } from "@/features/applications/types";
 import { plural, t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { buildMarkdown } from "@reactive-resume/resume/markdown";
+import { Button } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { cn } from "@reactive-resume/utils/style";
 import { useCareerTime } from "../shared";
@@ -12,6 +13,7 @@ import { AiNotice } from "./fit";
 import { IconTile, List, ListRow } from "@/components/calm/list-row";
 import { PageHeader } from "@/components/calm/page";
 import { SectionHeading } from "@/components/calm/section-heading";
+import { toastError } from "@/libs/error-message";
 import { orpc } from "@/libs/orpc/client";
 
 // The same matcher as the builder's Job match, loaded only once there's a posting to match.
@@ -25,11 +27,22 @@ function asWritten(forms: readonly string[], posting: string) {
 	}
 }
 
+/** Checks each requirement by shared words and saves it as the application's latest check. */
+export function useWordCheck() {
+	const queryClient = useQueryClient();
+	return useMutation({
+		...orpc.career.localFit.mutationOptions(),
+		onSuccess: () => queryClient.invalidateQueries({ queryKey: orpc.career.savedItems.key() }),
+		onError: (error: Error) => toastError(error, t`Couldn't check the requirements. Try again.`),
+	});
+}
+
 const chip = "inline-flex h-7 items-center gap-1.5 rounded-sm border border-line px-2.5 text-[13px]/[18px]";
 
 /** N5: without AI, Fit matches the posting's terms against the linked resume on this device. Nothing is scored. */
 export function LocalMatch({ application }: { application: Application }) {
 	const time = useCareerTime();
+	const wordCheck = useWordCheck();
 	const posting = application.jobDescription?.trim() ?? "";
 	const resume = useQuery({
 		...orpc.resume.getById.queryOptions({ input: { id: application.resumeId ?? "" } }),
@@ -70,6 +83,17 @@ export function LocalMatch({ application }: { application: Application }) {
 				needs={<Trans>A fit check needs AI.</Trans>}
 				works={<Trans>The posting's terms, your resume and your Knowledge work without it.</Trans>}
 			/>
+			{posting && (
+				<div className="grid justify-items-start gap-1.5 pt-4">
+					<Button loading={wordCheck.isPending} onClick={() => wordCheck.mutate({ applicationId: application.id })}>
+						<Icon name="list-checks" size={18} />
+						<Trans>Check each requirement</Trans>
+					</Button>
+					<p className="text-[13px]/[18px] text-ink-3">
+						<Trans>Matches words against your Knowledge and resume. No model, and nothing leaves this server.</Trans>
+					</p>
+				</div>
+			)}
 			{terms && resume.data && (
 				<>
 					<p className="flex flex-wrap items-baseline gap-3 pt-5">

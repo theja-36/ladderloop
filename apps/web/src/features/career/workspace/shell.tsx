@@ -40,6 +40,7 @@ import { ApplicationFormSheet } from "@/features/applications/components/applica
 import { InterviewDialog } from "@/features/applications/components/interview-dialog";
 import { isInterview } from "@/features/applications/interviews";
 import { getStageLabel } from "@/features/applications/stages";
+import { PostingChecks } from "@/features/discover/posting-checks";
 import { D1, EASE } from "@/libs/motion";
 import { orpc } from "@/libs/orpc/client";
 
@@ -165,7 +166,7 @@ export function Workspace({ applicationId, tab: requested, search }: WorkspacePr
 	if (!application)
 		return (
 			<div className="grid min-h-svh place-content-center justify-items-center gap-3 p-6 text-center">
-				<p role="alert" className="font-display text-[22px] leading-7">
+				<p role="alert" className="t-heading">
 					<Trans>This application couldn't be opened.</Trans>
 				</p>
 				<Link to="/dashboard/applications" className={cn(buttonVariants({ variant: "secondary" }))}>
@@ -444,7 +445,12 @@ export function Workspace({ applicationId, tab: requested, search }: WorkspacePr
 function TabBody({ tab, ...props }: WorkspaceTabProps & { tab: WorkspaceTab }) {
 	switch (tab) {
 		case "fit":
-			return <FitTab {...props} />;
+			return (
+				<>
+					<FitTab {...props} />
+					<PostingChecks application={props.application} />
+				</>
+			);
 		case "apply":
 			return <ApplyTab {...props} />;
 		case "prepare":

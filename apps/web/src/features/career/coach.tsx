@@ -58,6 +58,7 @@ import { transcriptOf } from "@/features/assistant/chat";
 import { ChatWelcome, ModelMenu } from "@/features/assistant/chat-chrome";
 import { ConnectionNotice } from "@/features/assistant/connection-notice";
 import { SetUpAi } from "@/features/assistant/provider-setup";
+import { AskRecords } from "@/features/career/ask-records";
 import { WebAccessAttention } from "@/features/settings/ai/web-access";
 import { AiProviderLoadState } from "@/features/settings/integrations/ai-provider-load-state";
 import { useHasUsableAiProvider } from "@/features/settings/integrations/hooks/use-has-usable-ai-provider";
@@ -466,7 +467,8 @@ export function CoachPage({ conversationId, offerIds: routeOfferIds }: CoachPage
 				<>
 					{header([])}
 					<div className="min-h-0 flex-1 overflow-y-auto">
-						<div className="mx-auto max-w-[560px] px-4 py-6">
+						<div className="mx-auto grid max-w-[560px] gap-6 px-4 py-6">
+							<AskRecords />
 							<SetUpAiFor
 								needs={<Trans>The coach needs AI.</Trans>}
 								works={<Trans>Today, Knowledge, offers and schedules work without it.</Trans>}

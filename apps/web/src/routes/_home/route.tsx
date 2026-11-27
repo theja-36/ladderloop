@@ -5,8 +5,9 @@ import { MarketingLayout } from "@/features/homepage/marketing-layout";
 export const Route = createFileRoute("/_home")({
 	// The inherited marketing pages still carry upstream copy; unless the operator turns them on
 	// (FLAG_ENABLE_MARKETING_PAGES), visitors go straight into the app, which sends signed-out visitors to sign in.
-	beforeLoad: ({ context }) => {
-		if (!context.flags.marketingPages) throw redirect({ to: "/dashboard", replace: true });
+	// The public front page (`/`) is lol's own and is always served; only the inherited pages are gated.
+	beforeLoad: ({ context, location }) => {
+		if (!context.flags.marketingPages && location.pathname !== "/") throw redirect({ to: "/dashboard", replace: true });
 	},
 	component: RouteComponent,
 });

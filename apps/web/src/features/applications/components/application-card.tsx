@@ -74,6 +74,11 @@ export function ApplicationCard({ application, withMenu = false, dragging = fals
 			</span>
 			<span className="mt-1.5 truncate text-[13px]/[18px] font-medium text-ink">{next.title}</span>
 			{next.sub && <span className="truncate text-[13px]/[18px] text-ink-3">{next.sub}</span>}
+			{application.opportunityKind === "internship" && (
+				<Badge variant="outline" className="mt-1 self-start">
+					<Trans>Internship</Trans>
+				</Badge>
+			)}
 			{next.needsYou && (
 				<Badge variant="warn" className="mt-1 self-start">
 					<Trans>Needs you</Trans>

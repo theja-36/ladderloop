@@ -34,9 +34,9 @@ const shows = (id: Template, filter: Filter) => {
 
 const isTemplate = (value: string): value is Template => (all as readonly string[]).includes(value);
 
-/** Columns and ATS-safe come from the layout data, never from a template's description. */
+/** Columns and plain-layout come from the layout data, never from a template's description. */
 const columns = (id: Template) => (templateLayouts[id].columns === 1 ? t`One column` : t`Two columns`);
-const facts = (id: Template) => (templateLayouts[id].atsSafe ? `${columns(id)} · ${t`ATS-safe`}` : columns(id));
+const facts = (id: Template) => (templateLayouts[id].atsSafe ? `${columns(id)} · ${t`Plain layout`}` : columns(id));
 
 const pdfUrl = (id: Template) => `/templates/pdf/${id}.pdf`;
 
@@ -58,7 +58,7 @@ export function TemplateGallery() {
 		{ id: "all", label: t`All` },
 		{ id: "one", label: t`One column` },
 		{ id: "two", label: t`Two columns` },
-		{ id: "ats", label: t`ATS-safe` },
+		{ id: "ats", label: t`Plain layout` },
 	];
 	const shown = all.filter((id) => shows(id, filter));
 	const name = templates[selected].name;

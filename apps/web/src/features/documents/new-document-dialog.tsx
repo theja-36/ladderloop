@@ -728,7 +728,7 @@ function CopyForJob({ initialSourceId, initialJobId, onBack, onCancel, onCreated
 	return (
 		<>
 			<DialogHeader>
-				<DialogTitle className="font-display text-[22px]">
+				<DialogTitle className="t-heading">
 					<Trans>Copy a resume for a job</Trans>
 				</DialogTitle>
 			</DialogHeader>

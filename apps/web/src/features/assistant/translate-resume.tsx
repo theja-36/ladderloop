@@ -18,6 +18,7 @@ import { Icon } from "@reactive-resume/ui/components/icon";
 import { Label } from "@reactive-resume/ui/components/label";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { handToAssistant } from "./handoff";
+import { TranslationReview } from "./translation-review";
 import { Combobox } from "@/components/ui/combobox";
 import { getLocaleOptions } from "@/features/locale/locale-options";
 import { savePendingChanges, useResumeStore } from "@/features/resume/builder/draft";
@@ -43,8 +44,9 @@ export function TranslateResume({ resumeId, onClose }: TranslateResumeProps) {
 	const sourceName = useResumeStore((state) => (state.resume?.id === resumeId ? state.resume.name : ""));
 	const copyName = `${sourceName} — ${i18n._(localeMap[locale])}`;
 	const [busy, setBusy] = useState(false);
+	const [byHand, setByHand] = useState<string | null>(null);
 	const active = useRef(false);
-	const create = async () => {
+	const create = async (manual = false) => {
 		if (active.current || !sourceLocale || locale === sourceLocale) return;
 		active.current = true;
 		setBusy(true);
@@ -59,6 +61,7 @@ export function TranslateResume({ resumeId, onClose }: TranslateResumeProps) {
 				pageLocale: locale,
 			});
 			void queryClient.invalidateQueries({ queryKey: orpc.documents.key() });
+			if (manual) return setByHand(copy);
 			handToAssistant(
 				session.user.id,
 				copy,
@@ -81,58 +84,88 @@ export function TranslateResume({ resumeId, onClose }: TranslateResumeProps) {
 				if (!open && !busy) onClose();
 			}}
 		>
-			<DialogContent closeLabel={t`Close`}>
-				<DialogHeader>
-					<DialogTitle>
-						<Trans>Translate into…</Trans>
-					</DialogTitle>
-					<DialogDescription>
-						<Trans>The original stays unchanged. Hidden content stays untranslated.</Trans>
-					</DialogDescription>
-				</DialogHeader>
-				<div className="grid gap-1.5">
-					<Label htmlFor={languageId}>
-						<Trans>Language</Trans>
-					</Label>
-					<Combobox
-						render={(props) => (
-							<Button {...props} variant="secondary" className="h-10 w-full justify-start font-normal">
-								<Icon name="translate" size={18} />
-								{props.children}
+			<DialogContent closeLabel={t`Close`} className={byHand ? "max-h-[85svh] overflow-y-auto sm:max-w-[640px]" : ""}>
+				{byHand ? (
+					<>
+						<DialogHeader>
+							<DialogTitle>
+								<Trans>Translate by hand</Trans>
+							</DialogTitle>
+							<DialogDescription>
+								<Trans>Saved only to “{copyName}”. The original stays unchanged.</Trans>
+							</DialogDescription>
+						</DialogHeader>
+						<TranslationReview
+							sourceId={resumeId}
+							copyId={byHand}
+							onDone={() => {
+								void navigate({ to: "/builder/$resumeId", params: { resumeId: byHand }, search: {} });
+								onClose();
+							}}
+						/>
+					</>
+				) : (
+					<>
+						<DialogHeader>
+							<DialogTitle>
+								<Trans>Translate into…</Trans>
+							</DialogTitle>
+							<DialogDescription>
+								<Trans>The original stays unchanged. Hidden content stays untranslated.</Trans>
+							</DialogDescription>
+						</DialogHeader>
+						<div className="grid gap-1.5">
+							<Label htmlFor={languageId}>
+								<Trans>Language</Trans>
+							</Label>
+							<Combobox
+								render={(props) => (
+									<Button {...props} variant="secondary" className="h-10 w-full justify-start font-normal">
+										<Icon name="translate" size={18} />
+										{props.children}
+									</Button>
+								)}
+								id={languageId}
+								value={locale}
+								disabled={busy}
+								onValueChange={setChosenLocale}
+								options={getLocaleOptions()
+									.filter(({ value }) => value !== sourceLocale)
+									.map((option) => ({
+										...option,
+										label: i18n._(localeMap[option.value]),
+										textValue: i18n._(localeMap[option.value]),
+									}))}
+								aria-describedby={`${languageId}-hint`}
+							/>
+							<p id={`${languageId}-hint`} className="text-[13px]/[18px] text-ink-3">
+								<Trans>
+									Makes a copy named “{copyName}” and opens it with a request ready for the assistant. Nothing is sent
+									until you send it.
+								</Trans>
+							</p>
+						</div>
+						<DialogFooter>
+							<Button variant="ghost" disabled={busy} onClick={onClose}>
+								<Trans>Cancel</Trans>
 							</Button>
-						)}
-						id={languageId}
-						value={locale}
-						disabled={busy}
-						onValueChange={setChosenLocale}
-						options={getLocaleOptions()
-							.filter(({ value }) => value !== sourceLocale)
-							.map((option) => ({
-								...option,
-								label: i18n._(localeMap[option.value]),
-								textValue: i18n._(localeMap[option.value]),
-							}))}
-						aria-describedby={`${languageId}-hint`}
-					/>
-					<p id={`${languageId}-hint`} className="text-[13px]/[18px] text-ink-3">
-						<Trans>
-							Makes a copy named “{copyName}” and opens it with a request ready for the assistant. Nothing is sent until
-							you send it.
-						</Trans>
-					</p>
-				</div>
-				<DialogFooter>
-					<Button variant="ghost" disabled={busy} onClick={onClose}>
-						<Trans>Cancel</Trans>
-					</Button>
-					<Button
-						variant="secondary"
-						disabled={busy || !sourceLocale || locale === sourceLocale}
-						onClick={() => void create()}
-					>
-						<Trans>Create language copy</Trans>
-					</Button>
-				</DialogFooter>
+							<Button
+								variant="ghost"
+								disabled={busy || !sourceLocale || locale === sourceLocale}
+								onClick={() => void create(true)}
+							>
+								<Trans>Translate by hand</Trans>
+							</Button>
+							<Button
+								variant="secondary"
+								disabled={busy || !sourceLocale || locale === sourceLocale}
+								onClick={() => void create()}
+							>
+								<Trans>Create language copy</Trans>
+							</Button>
+						</DialogFooter>
+					</>
+				)}
 			</DialogContent>
 		</Dialog>
 	);

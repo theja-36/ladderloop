@@ -32,7 +32,10 @@ const matchesFilter = (id: Template, filter: Filter) =>
 			? templateLayouts[id].columns === 2
 			: templateLayouts[id].atsSafe);
 const layoutTags = (id: Template) =>
-	[templateLayouts[id].columns === 1 ? t`One column` : t`Two columns`, templateLayouts[id].atsSafe ? t`ATS-safe` : null]
+	[
+		templateLayouts[id].columns === 1 ? t`One column` : t`Two columns`,
+		templateLayouts[id].atsSafe ? t`Plain layout` : null,
+	]
 		.filter(Boolean)
 		.join(" · ");
 
@@ -87,7 +90,7 @@ export function TemplateGroup({ crumb, onUse }: TemplateGroupProps) {
 		{ id: "all", label: t`All` },
 		{ id: "one", label: t`One column` },
 		{ id: "two", label: t`Two columns` },
-		{ id: "ats", label: t`ATS-safe` },
+		{ id: "ats", label: t`Plain layout` },
 	];
 	const cancel = () => useEditorStore.setState({ previewTemplate: null });
 	const use = () => {
@@ -175,7 +178,7 @@ export function TemplateGroup({ crumb, onUse }: TemplateGroupProps) {
 					<p className="flex items-center gap-1.5 t-small text-warn-text">
 						<Icon name="warning-circle" size={16} />
 						<span>
-							<Trans>Not ATS-safe: two columns can be read out of order.</Trans>
+							<Trans>Two columns can be read out of order by some software.</Trans>
 						</span>
 					</p>
 				)}

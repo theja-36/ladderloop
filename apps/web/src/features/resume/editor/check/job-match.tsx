@@ -23,6 +23,7 @@ import { cn } from "@reactive-resume/utils/style";
 import { useEditorStore } from "../store";
 import { checkStateOf, editWithUndo } from "./actions";
 import { CheckAiLine } from "./ai-line";
+import { FromFacts } from "./from-facts";
 import { List, ListRow } from "@/components/calm/list-row";
 import { applicationsListQueryKey, applicationsListQueryOptions } from "@/features/applications/queries";
 import { openAssistantFrom } from "@/features/assistant/open";
@@ -146,7 +147,7 @@ function termAsWritten(forms: readonly string[], posting: string): string | unde
 
 type JobMatchTabProps = { match: JobMatch; data: ResumeData };
 
-export function JobMatchTab({ match }: JobMatchTabProps) {
+export function JobMatchTab({ match, data }: JobMatchTabProps) {
 	const { application, posting, result, hiddenTerms } = match;
 	const [openTerm, setOpenTerm] = useState<string | null>(null);
 	const providerState = useHasUsableAiProvider();
@@ -325,6 +326,16 @@ export function JobMatchTab({ match }: JobMatchTabProps) {
 							)}
 						</section>
 					)}
+
+					<FromFacts
+						data={data}
+						posting={posting}
+						missing={result.missing}
+						applicationId={application?.id ?? null}
+						company={application?.company}
+						role={application?.role}
+						location={application?.location ?? undefined}
+					/>
 
 					{result.found.length > 0 && (
 						<section aria-labelledby="match-found" className="grid gap-2">

@@ -18,6 +18,7 @@ import { useSaveAccountField } from "./use-save-account-field";
 import { deviceTimeZone, useSaveTimezone } from "./use-save-timezone";
 import { List, ListRow } from "@/components/calm/list-row";
 import { Combobox } from "@/components/ui/combobox";
+import { InstallSetting } from "@/features/install/install-setting";
 import { useShortcutSettings } from "@/features/keyboard-shortcuts/settings";
 import { showKeyboardShortcuts } from "@/features/keyboard-shortcuts/store";
 import { LocaleCombobox } from "@/features/locale/combobox";
@@ -73,6 +74,8 @@ export function PreferencesSettings() {
 					/>
 				</List>
 			</SettingsSection>
+
+			<InstallSetting />
 		</>
 	);
 }
@@ -260,7 +263,9 @@ function ThemeTiles() {
 							<span className="text-sm/5 font-semibold wrap-break-word hyphens-auto text-ink">
 								{i18n.t(themeMap[option.value])}
 							</span>
-							<span className="text-[13px]/[18px] text-ink-3 max-sm:hidden">{i18n.t(option.note)}</span>
+							<span className={cn("text-[13px]/[18px] max-sm:hidden", checked ? "text-ink-2" : "text-ink-3")}>
+								{i18n.t(option.note)}
+							</span>
 						</span>
 						<RadioGroupItem id={`${id}-${option.value}`} value={option.value} className="max-sm:ms-auto" />
 					</label>

@@ -661,6 +661,13 @@ function ProposalReview({ proposal, factText }: ProposalReviewProps) {
 								</li>
 							))}
 						</ul>
+						<p className="mt-1.5 text-xs">
+							<Trans>
+								This is a limited check of words and numbers against your document, not a verification. It can flag
+								things that are true, such as a reworded sentence, and it cannot tell that a statement is false. You
+								decide, and accepting is never blocked.
+							</Trans>
+						</p>
 					</div>
 				) : (
 					<details className="text-ink-3">

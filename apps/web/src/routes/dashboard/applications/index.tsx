@@ -4,7 +4,7 @@ import { Plural, Trans, useLingui } from "@lingui/react/macro";
 import { HotkeysProvider, useHotkey } from "@tanstack/react-hotkeys";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, redirect, stripSearchParams, useNavigate } from "@tanstack/react-router";
-import { useCallback, useDeferredValue, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useDeferredValue, useEffect, useId, useMemo, useRef, useState } from "react";
 import z from "zod";
 import { Button } from "@reactive-resume/ui/components/button";
 import {
@@ -16,12 +16,15 @@ import {
 } from "@reactive-resume/ui/components/dropdown-menu";
 import { EmptyState } from "@reactive-resume/ui/components/empty-state";
 import { Icon } from "@reactive-resume/ui/components/icon";
+import { NativeSelect } from "@reactive-resume/ui/components/native-select";
 import { SegmentedControl, SegmentedControlItem } from "@reactive-resume/ui/components/segmented-control";
 import { Skeleton } from "@reactive-resume/ui/components/skeleton";
 import { useBreakpoint } from "@reactive-resume/ui/hooks/use-breakpoint";
+import { sponsorshipWording } from "@reactive-resume/utils/sponsorship";
 import { cn } from "@reactive-resume/utils/style";
 import { Chip, FilterBar, FilterField } from "@/components/calm/filter-bar";
 import { Page, PageBody, RootHeader } from "@/components/calm/page";
+import { SectionNav } from "@/components/calm/section-nav";
 import { PhoneHeaderActions } from "@/components/layout/phone-header-actions";
 import { takePostingCapture } from "@/features/applications/capture";
 import { AddApplicationDialog } from "@/features/applications/components/add-application-dialog";
@@ -32,6 +35,7 @@ import { ImportApplicationsSheet } from "@/features/applications/components/impo
 import { ApplicationInsights, InsightsSkeleton } from "@/features/applications/components/insights-view";
 import { ApplicationList } from "@/features/applications/components/list-view";
 import { ManageLanesSheet } from "@/features/applications/components/manage-lanes-sheet";
+import { PipelineSummary } from "@/features/applications/components/pipeline-summary";
 import { getNextStep, needsFollowUp, needsYou as stepNeedsYou } from "@/features/applications/next-step";
 import {
 	applicationDetailQueryOptions,
@@ -58,12 +62,25 @@ const searchSchema = z.object({
 	// Only applications that owe a follow-up (the banner's Show).
 	followUp: z.boolean().default(false).catch(false),
 	needsYou: z.boolean().default(false).catch(false),
+	// Jobs, internships, or both.
+	kind: z.enum(["all", "job", "internship"]).default("all").catch("all"),
+	// What each posting's own words say about visa sponsorship.
+	visa: z.enum(["any", "offers", "denies", "silent"]).default("any").catch("any"),
 	// Deep links: open Add, or one application (which now has its own page: see `beforeLoad`).
 	create: z.boolean().default(false).catch(false),
 	applicationId: z.string().optional().catch(undefined),
 });
 type Search = z.output<typeof searchSchema>;
-const defaultSearch: Search = { q: "", view: "list", closed: false, followUp: false, needsYou: false, create: false };
+const defaultSearch: Search = {
+	q: "",
+	view: "list",
+	closed: false,
+	followUp: false,
+	needsYou: false,
+	kind: "all",
+	visa: "any",
+	create: false,
+};
 
 // How long the page waits for the list and lanes before drawing anyway (a skeleton, or rows in the default order).
 const LOADER_WAIT_MS = 1000;
@@ -121,7 +138,7 @@ function matches(application: ApplicationSummary, query: string) {
 function RouteComponent() {
 	const { t } = useLingui();
 	useShortcutsPage(t`Applications`);
-	const { q, view, closed, followUp, needsYou, create } = Route.useSearch();
+	const { q, view, closed, followUp, needsYou, kind, visa, create } = Route.useSearch();
 	const navigate = useNavigate({ from: Route.fullPath });
 	const phone = useBreakpoint() === "mobile";
 	// Typing filters at once; the URL only seeds the search.
@@ -155,7 +172,15 @@ function RouteComponent() {
 		},
 	);
 	const queryClient = useQueryClient();
-	const { data: fullApplications } = useQuery({ ...applicationsFullListQueryOptions(), enabled: exporting });
+	// The summary list has no posting text, so the full list is read only to export or to filter by what postings say.
+	const { data: fullApplications } = useQuery({
+		...applicationsFullListQueryOptions(),
+		enabled: exporting || visa !== "any",
+	});
+	const wording = useMemo(
+		() => new Map(fullApplications?.map((entry) => [entry.id, sponsorshipWording(entry.jobDescription)])),
+		[fullApplications],
+	);
 
 	const PREFETCH_LIMIT = 12;
 	const prefetchInFlight = useRef(new Set<string>());
@@ -223,7 +248,7 @@ function RouteComponent() {
 	const filterByTag = useCallback((tag: string) => setQuery(tag), []);
 	const clearFilters = () => {
 		setQuery("");
-		setSearch({ q: "", needsYou: false, followUp: false, closed: false });
+		setSearch({ q: "", needsYou: false, followUp: false, closed: false, kind: "all", visa: "any" });
 	};
 
 	useEffect(() => {
@@ -243,7 +268,14 @@ function RouteComponent() {
 		stepNeedsYou(getNextStep(application, now, timeZone, offerHintFor(offers, application.id)), now);
 	const matching = (applications ?? []).filter(
 		(application) =>
-			matches(application, text) && (!followUp || needsFollowUp(getNextStep(application, now, timeZone), now)),
+			matches(application, text) &&
+			(kind === "all" || application.opportunityKind === kind) &&
+			// A posting that says both counts as each of them. Until the text has arrived, nothing is filtered out.
+			(visa === "any" ||
+				!fullApplications ||
+				wording.get(application.id) === visa ||
+				(visa !== "silent" && wording.get(application.id) === "both")) &&
+			(!followUp || needsFollowUp(getNextStep(application, now, timeZone), now)),
 	);
 	const owedCount = matching.filter(owed).length;
 	const filtered = needsYou ? matching.filter(owed) : matching;
@@ -251,11 +283,17 @@ function RouteComponent() {
 	// Columns wrap at narrow widths, so every view stays available on phones.
 	const shown: View = view;
 	const empty = !!applications && applications.length === 0;
-	const noMatches = !!applications && !empty && text && filtered.length === 0;
+	const noMatches = !!applications && !empty && (text || kind !== "all" || visa !== "any") && filtered.length === 0;
 	const noAttentionMatches = !!applications && !empty && needsYou && filtered.length === 0;
 	// Every application is closed and closed ones are hidden: say so, as the phone app does, instead of a bare header.
 	const allClosed =
-		!!applications && !empty && !closed && !text && filtered.length > 0 && closedCount === filtered.length;
+		!!applications &&
+		!empty &&
+		!closed &&
+		!text &&
+		kind === "all" &&
+		filtered.length > 0 &&
+		closedCount === filtered.length;
 	const filteredIds = new Set(filtered.map((application) => application.id));
 	const filteredFullApplications = fullApplications?.filter((application) => filteredIds.has(application.id)) ?? [];
 	const openExport = async () => {
@@ -306,6 +344,7 @@ function RouteComponent() {
 	return (
 		<Page ref={pageRef} tabIndex={-1} className="pb-24 outline-none">
 			<PageBody className="pb-0">
+				<SectionNav section="applications" />
 				<RootHeader
 					title={<Trans>Applications</Trans>}
 					actions={
@@ -348,6 +387,10 @@ function RouteComponent() {
 					}
 				/>
 
+				{applications !== undefined && !empty && (shown === "list" || shown === "board") && (
+					<PipelineSummary applications={applications} owedCount={applications.filter(owed).length} />
+				)}
+
 				{applications !== undefined && !empty && (
 					<FilterBar className="pt-5">
 						<SegmentedControl
@@ -387,8 +430,29 @@ function RouteComponent() {
 									{...(characterShortcuts && !phone ? { shortcut: "/" } : {})}
 									value={query}
 									onChange={(event) => setQuery(event.target.value)}
-									className="max-sm:w-auto max-sm:flex-1"
+									className="max-sm:w-full max-sm:basis-full"
 								/>
+								<Chip pressed={kind === "job"} onClick={() => setSearch({ kind: kind === "job" ? "all" : "job" })}>
+									<Trans>Jobs</Trans>
+								</Chip>
+								<Chip
+									pressed={kind === "internship"}
+									onClick={() => setSearch({ kind: kind === "internship" ? "all" : "internship" })}
+								>
+									<Trans>Internships</Trans>
+								</Chip>
+								<div className="w-56 max-sm:w-full">
+									<NativeSelect
+										aria-label={t`What the posting says about visa sponsorship`}
+										value={visa}
+										onChange={(event) => setSearch({ visa: event.target.value as Search["visa"] })}
+									>
+										<option value="any">{t`Visa wording: any`}</option>
+										<option value="offers">{t`Posting offers sponsorship`}</option>
+										<option value="denies">{t`Posting refuses sponsorship`}</option>
+										<option value="silent">{t`Posting doesn't say`}</option>
+									</NativeSelect>
+								</div>
 								<Chip pressed={needsYou} onClick={() => setSearch({ needsYou: !needsYou })}>
 									<Trans>Needs you</Trans>
 									{owedCount > 0 && <span className="font-mono text-xs font-medium text-ink-3">{owedCount}</span>}
@@ -485,8 +549,10 @@ function RouteComponent() {
 						title={
 							noAttentionMatches ? (
 								<Trans>No matching applications</Trans>
-							) : (
+							) : query.trim() ? (
 								<Trans>No applications match “{query.trim()}”.</Trans>
+							) : (
+								<Trans>No matching applications</Trans>
 							)
 						}
 						description={<Trans>Try different words or clear your filters.</Trans>}
@@ -526,7 +592,7 @@ function RouteComponent() {
 								compact={phone}
 								applications={filtered.filter((application) => closed || application.status !== "closed")}
 								allApplications={applications ?? []}
-								onClearFilters={text || needsYou || followUp ? clearFilters : undefined}
+								onClearFilters={text || needsYou || followUp || visa !== "any" ? clearFilters : undefined}
 							/>
 						)}
 						{shown === "insights" && <ApplicationInsights applications={applications ?? []} />}

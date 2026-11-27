@@ -28,6 +28,7 @@ import { describeNextStep, getNextStep } from "@/features/applications/next-step
 import { offerHintFor, useOfferHints } from "@/features/applications/queries";
 import { getStageLabel, PIPELINE } from "@/features/applications/stages";
 import { useApplicationLanes } from "@/features/applications/use-application-lanes";
+import { ReadinessChecklist } from "@/features/guide/readiness";
 
 export const workspaceIcons: Record<WorkspaceTab, IconName> = {
 	fit: "target",
@@ -47,6 +48,67 @@ type Props = Pick<WorkspaceTabProps, "application" | "interview" | "now" | "go">
 	savedFailed: boolean;
 	onRetrySaved: () => void;
 };
+
+type DocumentsProps = Pick<WorkspaceTabProps, "application" | "go"> & Pick<Props, "onDetails">;
+
+/**
+ * The documents behind this one job, and, before it is applied for, what is still missing. A resume or letter that was
+ * sent is kept exactly as it was sent, and nothing here submits anything: the person applies on the employer's site.
+ */
+function JobDocuments({ application, go, onDetails }: DocumentsProps) {
+	const time = useCareerTime();
+	const sentAt = application.status === "saved" ? null : time.date(application.appliedAt);
+	const state = (sent: boolean, chosen: boolean) =>
+		sent
+			? sentAt
+				? t`Sent ${sentAt}. This exact version is kept.`
+				: t`Sent. This exact version is kept.`
+			: chosen
+				? t`Attached, not sent yet`
+				: t`Nothing attached`;
+	const resumeSent = Boolean(application.sentResumeVersionId || application.resumeFileUrl);
+	const letterSent = Boolean(application.sentCoverLetterVersionId || application.coverLetterUrl);
+	const documents = [
+		{ label: t`Resume`, sent: resumeSent, chosen: resumeSent || Boolean(application.resumeId) },
+		{ label: t`Cover letter`, sent: letterSent, chosen: letterSent || Boolean(application.coverLetterId) },
+	];
+	return (
+		<>
+			<SectionHeading className="pt-6">
+				<Trans>Documents for this job</Trans>
+			</SectionHeading>
+			<div className="grid gap-3 rounded-xl border border-line bg-raised p-4">
+				<ul className="grid gap-2.5">
+					{documents.map((document) => (
+						<li key={document.label} className="flex items-start gap-3">
+							<IconTile accent={document.sent}>
+								<Icon name="file-text" />
+							</IconTile>
+							<span className="grid min-w-0 gap-0.5">
+								<span className="text-sm font-medium text-ink">{document.label}</span>
+								<span className="text-[13px]/[18px] text-ink-3">{state(document.sent, document.chosen)}</span>
+							</span>
+						</li>
+					))}
+				</ul>
+				{application.status === "saved" && (
+					<div className="border-t border-line pt-3">
+						<ReadinessChecklist
+							application={application}
+							open={{ details: onDetails, apply: () => go("apply"), fit: () => go("fit") }}
+						/>
+					</div>
+				)}
+				<p className="text-[12px]/[16px] text-ink-3">
+					<Trans>lol never submits an application. You apply on the employer's site, then record it here.</Trans>
+				</p>
+				<Button variant="secondary" size="sm" className="w-fit" onClick={() => go("apply")}>
+					<Trans>Choose documents and answers</Trans>
+				</Button>
+			</div>
+		</>
+	);
+}
 
 /** One job's next step and its seven work areas. All summaries come from the current application. */
 export function ApplicationOverview({
@@ -251,6 +313,7 @@ export function ApplicationOverview({
 				className="gap-y-0"
 				aside={
 					<>
+						<JobDocuments application={application} go={go} onDetails={onDetails} />
 						<SectionHeading className="pt-6">
 							<Trans>Details</Trans>
 						</SectionHeading>

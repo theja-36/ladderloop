@@ -16,7 +16,7 @@ import { offerTermsSchema } from "@reactive-resume/schema/career";
 import {
 	bonusEntry,
 	offerApplications,
-	offerHintFromSalary,
+	offerHintFromJob,
 	parseOfferEntry,
 	previousOfferCurrency,
 } from "@reactive-resume/schema/career-offer";
@@ -279,7 +279,7 @@ export function OfferForm({ application, offer: initialOffer, sheet = false, onC
 	// A new offer for a job starts from the job's own salary line: its currency, its pay period, and the low end as an
 	// editable base.
 	const chosen = application ?? applications.data?.find((row) => row.id === applicationId);
-	const hint = offer ? null : offerHintFromSalary(chosen?.salary);
+	const hint = offer ? null : offerHintFromJob(chosen ?? {});
 	const [draft, setTerms] = useState(() =>
 		offer
 			? offerTerms(offer.data)
@@ -300,7 +300,7 @@ export function OfferForm({ application, offer: initialOffer, sheet = false, onC
 	const chooseApplication = (id: string) => {
 		setApplicationId(id);
 		if (offer) return;
-		const next = offerHintFromSalary(applications.data?.find((row) => row.id === id)?.salary);
+		const next = offerHintFromJob(applications.data?.find((row) => row.id === id) ?? {});
 		const nextSeed = amount(next.base);
 		if (amounts.base === seed) setAmounts((current) => ({ ...current, base: nextSeed }));
 		setSeed(nextSeed);

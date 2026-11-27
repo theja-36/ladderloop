@@ -13,9 +13,12 @@ import { Icon } from "@reactive-resume/ui/components/icon";
 import { useHasUsableAiProvider } from "../integrations/hooks/use-has-usable-ai-provider";
 import { SettingsRow, SettingsSection } from "../section";
 import { ApiKeysSection } from "./api-keys";
+import { AssistantAccessSection } from "./assistant-access";
 import { ConnectedAppsSection } from "./connected-apps";
+import { AiCostsSection } from "./costs";
 import { McpSection } from "./mcp";
 import { ProvidersSection } from "./providers";
+import { AiRoutingSection } from "./routing";
 import { AiUsageSection } from "./usage";
 import { WebAccessSection } from "./web-access";
 import { useProfile } from "@/features/career/knowledge/preferences";
@@ -28,6 +31,8 @@ export function AiSettings() {
 			<ProvidersSection />
 			{/* With no connection there is nothing to count. */}
 			{hasUsableProvider && <AiUsageSection />}
+			<AiRoutingSection />
+			<AiCostsSection />
 			<WebAccessSection />
 			<WhatAiCanUse />
 		</>
@@ -79,6 +84,7 @@ export function DeveloperSettings() {
 			<ApiKeysSection openNewKey={newKey ?? false} />
 			<ConnectedAppsSection />
 			<McpSection />
+			<AssistantAccessSection />
 		</>
 	);
 }

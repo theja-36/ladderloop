@@ -29,6 +29,7 @@ import { ContextChip, useCareerTime, useNow } from "./shared";
 import { List, ListRow } from "@/components/calm/list-row";
 import { Columns, Page, PageBody, RootHeader } from "@/components/calm/page";
 import { SectionHeading } from "@/components/calm/section-heading";
+import { SectionNav } from "@/components/calm/section-nav";
 import { PhoneHeaderActions } from "@/components/layout/phone-header-actions";
 import { SetUpAi } from "@/features/ai/set-up-ai";
 import { collectInterviews, upcomingInterviews } from "@/features/applications/interviews";
@@ -65,6 +66,7 @@ export function CareerPage({ schedule, onScheduleChange }: ScheduleUrl) {
 	return (
 		<Page>
 			<PageBody>
+				<SectionNav section="career" />
 				<RootHeader title={<Trans>Career</Trans>} actions={<PhoneHeaderActions />} />
 				{/* Stays mounted once connected, so its dialog can say AI is ready. */}
 				<SetUpAi
@@ -229,7 +231,7 @@ function CoachInvitation() {
 					}
 				/>
 			</div>
-			<List className="mt-2" aria-label={t`Questions to start from`}>
+			<List boxed className="mt-3" aria-label={t`Questions to start from`}>
 				{starters.map((starter) => (
 					<ListRow
 						key={starter.title}
@@ -388,7 +390,7 @@ function StartersWithoutAi() {
 			<p className="pt-1.5 text-sm text-ink-2">
 				<Trans>The coach's three starting questions, each answered by a page that needs no AI.</Trans>
 			</p>
-			<List className="mt-2" aria-label={t`Questions to start from`}>
+			<List boxed className="mt-3" aria-label={t`Questions to start from`}>
 				{starters.map((starter) => (
 					<ListRow
 						key={starter.title}
@@ -435,7 +437,7 @@ function RecentConversations({ noAi }: { noAi: boolean }) {
 			>
 				<Trans>Recent conversations</Trans>
 			</SectionHeading>
-			<List>
+			<List boxed>
 				{recent.map((thread) => {
 					const about = company(thread.applicationId);
 					const date = when(new Date(thread.lastMessageAt));
@@ -498,7 +500,7 @@ function CareerAside({
 			<SectionHeading first>
 				<Trans>Knowledge</Trans>
 			</SectionHeading>
-			<List>
+			<List boxed>
 				<ListRow
 					render={<Link to="/dashboard/career/knowledge/facts" />}
 					title={<Trans>Facts</Trans>}
@@ -579,7 +581,7 @@ function OffersRows() {
 			{query.isError && !query.data ? (
 				<CareerLoadError onRetry={() => void query.refetch()} />
 			) : (
-				<List>
+				<List boxed>
 					{offers.length === 0 ? (
 						<ListRow
 							render={<Link to="/dashboard/career/offers" />}

@@ -1,3 +1,4 @@
+import type { OpportunityForm, OpportunityIssue } from "../opportunity";
 import type { Application } from "../types";
 import type { FileAttachment } from "./file-attachment-field";
 import { t } from "@lingui/core/macro";
@@ -23,9 +24,11 @@ import { toast } from "@reactive-resume/ui/components/toast";
 import { fromZonedDateTime } from "@reactive-resume/utils/timezone";
 import { dayKey } from "../interviews";
 import { getCategoryLane, getDisplayLane, getLaneLabel, laneMoveInput } from "../lanes";
+import { emptyOpportunityForm, opportunityFormFrom, opportunityPayload } from "../opportunity";
 import { applicationsListQueryKey } from "../queries";
 import { useApplicationLanes } from "../use-application-lanes";
 import { FileAttachmentField } from "./file-attachment-field";
+import { OpportunityFields } from "./opportunity-fields";
 import { PriorNoResponseNotice } from "./prior-no-response-notice";
 import { Combobox } from "@/components/ui/combobox";
 import { useCareerTime } from "@/features/career/shared";
@@ -54,6 +57,7 @@ const emptyForm = () => ({
 	coverLetterId: "",
 	tags: [] as string[],
 	sourceUrl: "",
+	opportunity: emptyOpportunityForm() as OpportunityForm,
 	stageEnteredAt: todayInputValue(),
 	jobDescription: "",
 	followUpAt: "",
@@ -82,6 +86,7 @@ function toForm(app: Application, timeZone: string): FormState {
 		coverLetterId: app.coverLetterId ?? "",
 		tags: app.tags,
 		sourceUrl: app.sourceUrl ?? "",
+		opportunity: opportunityFormFrom(app),
 		stageEnteredAt: "",
 		jobDescription: app.jobDescription ?? "",
 		followUpAt: app.followUpAt ? dayKey(followUpInstant(app, timeZone) ?? new Date(app.followUpAt), timeZone) : "",
@@ -300,9 +305,17 @@ export function ApplicationFormSheet({ open, onOpenChange, application: requeste
 
 	const pending = create.isPending || update.isPending;
 
+	const [opportunityIssues, setOpportunityIssues] = useState<OpportunityIssue[]>([]);
 	const submit = () => {
 		if (!form.company.trim() || !form.role.trim()) return;
-		const payload = toPayload(form, timeZone, application);
+		const details = opportunityPayload(form.opportunity);
+		if (!details.ok) {
+			setOpportunityIssues(details.issues);
+			toast.add({ type: "error", description: t`Check the highlighted details, or clear them.` });
+			return;
+		}
+		setOpportunityIssues([]);
+		const payload = { ...toPayload(form, timeZone, application), ...details.value };
 		if (form.followUpAt && !payload.followUpAt) {
 			toast.add({
 				type: "error",
@@ -404,6 +417,16 @@ export function ApplicationFormSheet({ open, onOpenChange, application: requeste
 							{(id) => <Input id={id} value={form.salary} onChange={(event) => set("salary", event.target.value)} />}
 						</Field>
 					</div>
+
+					<OpportunityFields
+						value={form.opportunity}
+						onChange={(next) => {
+							set("opportunity", next);
+							setOpportunityIssues([]);
+						}}
+						issues={opportunityIssues}
+						disabled={pending}
+					/>
 
 					<div className="grid grid-cols-2 gap-3">
 						<Field label={t`Source`}>

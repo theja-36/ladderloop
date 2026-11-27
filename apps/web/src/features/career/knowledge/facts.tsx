@@ -534,6 +534,8 @@ function sourceLabel(fact: Fact) {
 			return t`From a document you attached`;
 		case "debrief":
 			return t`From a debrief`;
+		case "repository":
+			return t`From your project evidence`;
 	}
 }
 

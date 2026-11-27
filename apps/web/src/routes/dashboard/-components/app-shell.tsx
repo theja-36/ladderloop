@@ -17,7 +17,7 @@ import { useBreakpoint } from "@reactive-resume/ui/hooks/use-breakpoint";
 import { APP_NAME } from "@reactive-resume/utils/brand";
 import { getInitials } from "@reactive-resume/utils/string";
 import { cn } from "@reactive-resume/utils/style";
-import { MobileTabIndicator } from "@/components/layout/mobile-tab-indicator";
+import { MobileTabPill } from "@/components/layout/mobile-tab-indicator";
 import { PhoneHeaderActions } from "@/components/layout/phone-header-actions";
 import { useDialogStore } from "@/dialogs/store";
 import { GuestBanner } from "@/features/auth/components/guest-banner";
@@ -28,12 +28,19 @@ import { shortcutOverlayOpen } from "@/features/keyboard-shortcuts/blocking";
 import { LEAD_GROUP } from "@/features/keyboard-shortcuts/groups";
 import { useShortcutSettings } from "@/features/keyboard-shortcuts/settings";
 import { showKeyboardShortcuts } from "@/features/keyboard-shortcuts/store";
+import { needsOnboarding } from "@/features/onboarding/setup";
 import { isEditableElementFocused } from "@/features/resume/builder/draft";
 import { trashedApplicationsQueryOptions } from "@/features/trash/queries";
 import { orpc } from "@/libs/orpc/client";
 
 type NavItem = {
-	to: "/dashboard" | "/dashboard/documents" | "/dashboard/applications" | "/dashboard/career" | "/dashboard/trash";
+	to:
+		| "/dashboard"
+		| "/dashboard/discover"
+		| "/dashboard/documents"
+		| "/dashboard/applications"
+		| "/dashboard/career"
+		| "/dashboard/trash";
 	icon: IconName;
 	label: string;
 	/** A quiet number at the end of the row. */
@@ -42,7 +49,7 @@ type NavItem = {
 	badge?: number;
 };
 
-/** The four places, then Trash. Counts appear once loaded; a zero shows nothing. */
+/** The five places (docs/product-v2/design-system.md section 5), then Trash. Counts appear once loaded; a zero shows nothing. */
 function useNavItems() {
 	const needsYou = useNeedsYouCount();
 	const { data: counts } = useQuery(orpc.documents.counts.queryOptions());
@@ -50,13 +57,7 @@ function useNavItems() {
 	const { data: trashedApplications } = useQuery(trashedApplicationsQueryOptions());
 
 	const items: NavItem[] = [
-		{ to: "/dashboard", icon: "house-simple", label: t`Today`, ...(needsYou ? { badge: needsYou } : {}) },
-		{
-			to: "/dashboard/documents",
-			icon: "files",
-			label: t`Documents`,
-			...(counts ? { count: counts.resume + counts.letter } : {}),
-		},
+		{ to: "/dashboard/discover", icon: "magnifying-glass", label: t`Discover` },
 		{
 			to: "/dashboard/applications",
 			icon: "briefcase",
@@ -69,6 +70,13 @@ function useNavItems() {
 					}
 				: {}),
 		},
+		{
+			to: "/dashboard/documents",
+			icon: "files",
+			label: t`Documents`,
+			...(counts ? { count: counts.resume + counts.letter } : {}),
+		},
+		{ to: "/dashboard", icon: "house-simple", label: t`Today`, ...(needsYou ? { badge: needsYou } : {}) },
 		{ to: "/dashboard/career", icon: "compass", label: t`Career` },
 	];
 	// Always shown; documents and applications share it.
@@ -139,7 +147,23 @@ function useNewAction() {
  */
 type AppShellProps = { children: ReactNode };
 
+/**
+ * An account that has never been through the guided setup is offered it once, from the places people land. Skipping
+ * saves a record, so it is never offered again; Career keeps a way back in.
+ */
+function useWelcomeRedirect() {
+	const navigate = useNavigate();
+	const pathname = useRouterState({ select: (state) => state.location.pathname });
+	const { data: profile } = useQuery(orpc.career.profile.queryOptions());
+	const landing = pathname === "/dashboard" || pathname === "/dashboard/discover";
+	const offer = landing && needsOnboarding(profile);
+	useEffect(() => {
+		if (offer) void navigate({ to: "/dashboard/welcome", replace: true });
+	}, [offer, navigate]);
+}
+
 export function AppShell({ children }: AppShellProps) {
+	useWelcomeRedirect();
 	const { t } = useLingui();
 	const breakpoint = useBreakpoint();
 	const openNew = useNewAction();
@@ -153,9 +177,14 @@ export function AppShell({ children }: AppShellProps) {
 	useEffect(() => cancelNew, []);
 	const characterShortcuts = useShortcutSettings((state) => state.characterShortcuts);
 	const matchRoute = useMatchRoute();
+	// Queue, Readiness and Email updates are lists beside the pipeline, not one application's full-screen workspace.
+	const workspace = matchRoute({ to: "/dashboard/applications/$applicationId/{-$tab}", fuzzy: true });
 	const tabs =
 		breakpoint === "mobile" &&
-		!matchRoute({ to: "/dashboard/applications/$applicationId/{-$tab}", fuzzy: true }) &&
+		!(
+			workspace &&
+			!["queue", "readiness", "updates"].includes((workspace as { applicationId?: string }).applicationId ?? "")
+		) &&
 		!matchRoute({ to: "/dashboard/settings", fuzzy: true });
 
 	useHotkey(
@@ -225,7 +254,13 @@ export function AppShell({ children }: AppShellProps) {
 				<Trans>Skip to main content</Trans>
 			</a>
 			{breakpoint !== "mobile" && (breakpoint === "tablet" ? <Rail /> : <Sidebar />)}
-			<main id="main-content" data-design="main" className="group/main flex min-w-0 flex-col">
+			<main
+				id="main-content"
+				// Focusable by script, so the skip link moves focus into the content in every browser.
+				tabIndex={-1}
+				data-design="main"
+				className="group/main flex min-w-0 flex-col focus:outline-none"
+			>
 				<GuestBanner />
 				{/* calm: remove once every page with tabs places PhoneHeaderActions in its own header. */}
 				{tabs && (
@@ -246,8 +281,10 @@ const badge =
 	"h-[18px] min-w-[18px] rounded-full bg-warn px-[5px] text-center font-mono text-[11px] leading-[18px] font-semibold text-warn-ink";
 // Labels may wrap in longer locales; counts keep their own space.
 const row =
-	"flex min-h-10 items-center gap-3 rounded-md px-2.5 text-start text-sm font-medium transition-[background-color,color,scale] duration-quick ease-enter active:scale-[0.97]";
+	"relative flex min-h-9 items-center gap-2.5 rounded-md px-2.5 text-start text-[13.5px]/5 font-medium transition-[background-color,color,box-shadow,scale] duration-quick ease-enter active:scale-[0.98]";
 const idle = "text-ink-2 hover:bg-hover hover:text-ink";
+// The current place is a raised chip: it reads at a glance without a block of colour.
+const here = "bg-surface text-ink shadow-card ring-1 ring-line [&_[data-slot=icon]]:text-accent-text";
 
 function Sidebar() {
 	const { t } = useLingui();
@@ -262,9 +299,12 @@ function Sidebar() {
 		<nav
 			data-design="side"
 			aria-label={t`Main`}
-			className="sticky top-0 flex h-svh flex-col gap-1 border-e border-line bg-bg px-3 pt-4 pb-3 [view-transition-name:app-nav]"
+			className="sticky top-0 flex h-svh flex-col gap-0.5 overflow-y-auto border-e border-line bg-sunken px-3 pt-4 pb-3 [view-transition-name:app-nav]"
 		>
-			<Link to="/" className="mb-2 flex h-9 items-center gap-2.5 px-2 text-[15px] leading-5 font-semibold">
+			<Link
+				to="/"
+				className="mb-3 flex h-9 shrink-0 items-center gap-2.5 px-2 text-[15px] leading-5 font-semibold tracking-tight"
+			>
 				<BrandIcon variant="icon" alt="" className="size-6 shrink-0" />
 				{APP_NAME}
 			</Link>
@@ -274,11 +314,11 @@ function Sidebar() {
 				data-design="srch"
 				aria-keyshortcuts={ariaShortcut("⌘K")}
 				onClick={() => openPalette(true)}
-				className="mb-3 flex h-9 items-center gap-2 overflow-hidden rounded-md bg-sunken ps-2.5 pe-2 text-start text-sm text-ink-3 transition-colors duration-quick hover:text-ink-2"
+				className="mb-3 flex h-9 shrink-0 items-center gap-2 overflow-hidden rounded-md bg-surface ps-2.5 pe-2 text-start text-[13.5px] text-ink-3 ring-1 ring-line transition-[color,box-shadow] duration-quick hover:text-ink-2 hover:shadow-card"
 			>
 				<Icon name="magnifying-glass" size={18} />
 				<Trans>Search or jump to…</Trans>
-				<Kbd className="ms-auto bg-bg">{formatShortcut("⌘K")}</Kbd>
+				<Kbd className="ms-auto bg-sunken">{formatShortcut("⌘K")}</Kbd>
 			</button>
 
 			{items.map((item) => (
@@ -330,12 +370,8 @@ function AccountMark({ name, guest }: { name: string; guest: boolean }) {
 
 function NavLink({ item, current }: { item: NavItem; current: boolean }) {
 	return (
-		<Link
-			to={item.to}
-			aria-current={current ? "page" : undefined}
-			className={cn(row, current ? "bg-accent-soft text-accent-text" : idle)}
-		>
-			<Icon name={item.icon} filled={current} />
+		<Link to={item.to} aria-current={current ? "page" : undefined} className={cn(row, current ? here : idle)}>
+			<Icon name={item.icon} filled={current} size={18} />
 			{item.label}
 			{item.badge ? (
 				// The pill's padding hangs into the row's own padding, so its digit ends on the same edge as the counts.
@@ -379,7 +415,7 @@ function Rail() {
 								: item.label
 					}
 					aria-current={current ? "page" : undefined}
-					className={cn(railButton, current ? "bg-accent-soft text-accent-text" : idle)}
+					className={cn(railButton, current ? here : idle)}
 				/>
 			</RailTip>
 		);
@@ -389,7 +425,7 @@ function Rail() {
 		<nav
 			data-design="side"
 			aria-label={t`Main`}
-			className="sticky top-0 flex h-svh flex-col items-center gap-1 border-e border-line bg-bg pt-4 pb-3 [view-transition-name:app-nav]"
+			className="sticky top-0 flex h-svh flex-col items-center gap-1 border-e border-line bg-sunken pt-4 pb-3 [view-transition-name:app-nav]"
 		>
 			<Link to="/" aria-label={APP_NAME} className="mb-2 grid size-9 place-items-center rounded-md">
 				<BrandIcon variant="icon" alt="" className="size-6" />
@@ -468,7 +504,7 @@ function RailTip({ label, icon, filled = false, count: value, waiting, children 
 	);
 }
 
-/** Phones: Today · Documents · Applications · Career. Search and the account are in each page's header. */
+/** Phones: Discover · Applications · Documents · Plan · Career. Search and the account are in each page's header. */
 function MobileTabs() {
 	const { t } = useLingui();
 	const { items } = useNavItems();
@@ -477,7 +513,7 @@ function MobileTabs() {
 	return (
 		<nav
 			aria-label={t`Main`}
-			className="sticky bottom-0 z-30 grid min-h-16 grid-cols-4 border-t border-line bg-bg pb-[env(safe-area-inset-bottom)] [view-transition-name:app-nav]"
+			className="sticky bottom-0 z-30 grid min-h-[68px] grid-cols-5 border-t border-line bg-surface/95 px-1 pt-1 pb-[env(safe-area-inset-bottom)] backdrop-blur-md [view-transition-name:app-nav]"
 		>
 			{items.map(({ to, icon, label, badge: waiting }) => {
 				const current = isCurrent(to);
@@ -488,16 +524,18 @@ function MobileTabs() {
 						aria-current={current ? "page" : undefined}
 						viewTransition={false}
 						className={cn(
-							"relative flex min-h-[63px] min-w-0 flex-col items-center justify-center gap-0.5 text-center text-xs [overflow-wrap:anywhere] transition-[scale] duration-quick ease-enter active:scale-[0.97]",
+							"relative flex min-h-[64px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg text-center text-[11px]/[14px] [overflow-wrap:anywhere] transition-[scale] duration-quick ease-enter focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent active:scale-[0.97] min-[400px]:text-xs",
 							current ? "font-semibold text-accent-text" : "font-medium text-ink-2",
 						)}
 					>
-						{current && <MobileTabIndicator />}
-						<Icon name={icon} size={24} filled={current} />
+						<span className="relative grid h-8 w-14 place-items-center">
+							{current && <MobileTabPill />}
+							<Icon name={icon} size={22} filled={current} className="relative" />
+							{waiting ? (
+								<span className={cn(badge, "absolute end-1.5 -top-0.5 min-w-4")}>{i18n.number(waiting)}</span>
+							) : null}
+						</span>
 						{label}
-						{waiting ? (
-							<span className={cn(badge, "absolute start-[calc(50%+7px)] top-1.5")}>{i18n.number(waiting)}</span>
-						) : null}
 					</Link>
 				);
 			})}

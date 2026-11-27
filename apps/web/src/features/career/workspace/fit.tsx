@@ -17,7 +17,7 @@ import { toast } from "@reactive-resume/ui/components/toast";
 import { cn } from "@reactive-resume/utils/style";
 import { latest, useDefaultProvider, useGenerate, useSavedItems, useWorkspace } from "../hooks";
 import { useCareerTime, GenerateNotice, Working, workingSteps } from "../shared";
-import { LocalMatch } from "./fit-local";
+import { LocalMatch, useWordCheck } from "./fit-local";
 import { List, ListRow } from "@/components/calm/list-row";
 import { PageHeader } from "@/components/calm/page";
 import { SectionHeading } from "@/components/calm/section-heading";
@@ -105,6 +105,7 @@ export function FitTab({ application, version, now, go }: WorkspaceTabProps) {
 		}
 	};
 	const generate = useGenerate(application.id);
+	const wordCheck = useWordCheck();
 	const connection = useDefaultProvider();
 	const { provider } = connection;
 	const { data: facts } = useQuery(orpc.career.facts.queryOptions({ input: { applicationId: application.id } }));
@@ -149,10 +150,20 @@ export function FitTab({ application, version, now, go }: WorkspaceTabProps) {
 					}
 					action={
 						provider ? (
-							<Button disabled={!hasEvidence || evidenceState.isPending} loading={generate.isPending} onClick={check}>
-								<Icon name="list-checks" size={18} />
-								{generate.isPending ? <Working steps={workingSteps("fit")} /> : <Trans>Check fit</Trans>}
-							</Button>
+							<div className="flex flex-wrap justify-center gap-2">
+								<Button disabled={!hasEvidence || evidenceState.isPending} loading={generate.isPending} onClick={check}>
+									<Icon name="list-checks" size={18} />
+									{generate.isPending ? <Working steps={workingSteps("fit")} /> : <Trans>Check fit</Trans>}
+								</Button>
+								<Button
+									variant="secondary"
+									disabled={!hasEvidence || evidenceState.isPending}
+									loading={wordCheck.isPending}
+									onClick={() => wordCheck.mutate({ applicationId: application.id })}
+								>
+									<Trans>Check by words, without AI</Trans>
+								</Button>
+							</div>
 						) : undefined
 					}
 				>
@@ -230,6 +241,8 @@ export function FitTab({ application, version, now, go }: WorkspaceTabProps) {
 			</>
 		);
 
+	const byWords = item.data.method === "rules";
+	const unchecked = item.data.unchecked ?? [];
 	const evidence = readOnly ? {} : workspace.data.evidence;
 	const factText = (id: string) => facts?.find((fact) => fact.id === id)?.text;
 	// A requirement closed with "Add evidence" counts as supported while its fact exists.
@@ -307,6 +320,17 @@ export function FitTab({ application, version, now, go }: WorkspaceTabProps) {
 									<Trans>Check again</Trans>
 								</Button>
 							)}
+							{byWords && (
+								<Button
+									variant="ghost"
+									disabled={!hasEvidence || evidenceState.isPending}
+									loading={wordCheck.isPending}
+									onClick={() => wordCheck.mutate({ applicationId: application.id })}
+								>
+									<Icon name="list-checks" />
+									<Trans>Match words again</Trans>
+								</Button>
+							)}
 							{application.status === "interview" && missing > 0 && (
 								<Button onClick={() => go("prepare")}>
 									<Icon name="chalkboard-teacher" />
@@ -377,6 +401,14 @@ export function FitTab({ application, version, now, go }: WorkspaceTabProps) {
 					</div>
 				</>
 			)}
+			{byWords && (
+				<p className="pt-2 text-[13px]/[18px] text-ink-2">
+					<Trans>
+						Matched by shared words, without AI. A shared word isn't proof of a skill, and a missing one isn't proof you
+						lack it. Read each line before you rely on it.
+					</Trans>
+				</p>
+			)}
 			{!readOnly && (
 				<>
 					<AiNotice
@@ -388,37 +420,60 @@ export function FitTab({ application, version, now, go }: WorkspaceTabProps) {
 			)}
 
 			<div className={cn("grid items-start gap-10", expanded && "@3xl:grid-cols-[minmax(0,1fr)_272px]")}>
-				<div role="table" aria-label={t`Requirements and your evidence`} className="grid">
+				<div className="grid">
 					<SectionHeading className={expanded ? "pt-[22px]" : "pt-7"} note={item.data.requirements.length || undefined}>
 						<Trans>Requirements</Trans>
 					</SectionHeading>
-					{item.data.requirements.map((requirement) => {
-						const factId = added(requirement);
-						return (
-							<RequirementRow
-								key={requirement.text}
-								requirement={requirement}
-								expanded={expanded === requirement.text}
-								onExpandedChange={(on) => setExpanded(on ? requirement.text : null)}
-								status={statusOf(requirement)}
-								showOrigin={Boolean(expanded)}
-								evidence={factId ? (factText(factId) ?? requirement.evidence) : requirement.evidence}
-								readOnly={readOnly}
-								onTailor={tailor}
-								onProposeFact={provider && application.resumeId ? proposeEvidence : undefined}
-								onSaved={(id) => onSaved(requirement, id)}
-								onPropose={
-									provider &&
-									application.resumeId &&
-									factId &&
-									facts?.some((fact) => fact.id === factId && fact.status === "active")
-										? () => void proposeEvidence(factId)
-										: undefined
-								}
-								proposalPending={proposalPending}
-							/>
-						);
-					})}
+					<ul aria-label={t`Requirements and your evidence`} className="grid">
+						{item.data.requirements.map((requirement) => {
+							const factId = added(requirement);
+							return (
+								<RequirementRow
+									key={requirement.text}
+									requirement={requirement}
+									expanded={expanded === requirement.text}
+									onExpandedChange={(on) => setExpanded(on ? requirement.text : null)}
+									status={statusOf(requirement)}
+									showOrigin={Boolean(expanded)}
+									evidence={
+										factId
+											? (factText(factId) ?? requirement.evidence)
+											: requirement.evidence ||
+												(requirement.missingTerms?.length
+													? t`Not found in your resume or Knowledge: ${requirement.missingTerms.join(", ")}`
+													: byWords
+														? t`Your resume and Knowledge don't mention this yet.`
+														: "")
+									}
+									readOnly={readOnly}
+									onTailor={tailor}
+									onProposeFact={provider && application.resumeId ? proposeEvidence : undefined}
+									onSaved={(id) => onSaved(requirement, id)}
+									onPropose={
+										provider &&
+										application.resumeId &&
+										factId &&
+										facts?.some((fact) => fact.id === factId && fact.status === "active")
+											? () => void proposeEvidence(factId)
+											: undefined
+									}
+									proposalPending={proposalPending}
+								/>
+							);
+						})}
+					</ul>
+					{unchecked.length > 0 && (
+						<div className="grid gap-1.5 pt-4">
+							<p className="text-[13px]/[18px] font-medium text-ink-2">
+								<Trans>For you to judge: nothing here can be checked by words</Trans>
+							</p>
+							<ul className="grid list-disc gap-1 ps-5 text-[13px]/[18px] text-ink-2">
+								{unchecked.map((line) => (
+									<li key={line}>{line}</li>
+								))}
+							</ul>
+						</div>
+					)}
 				</div>
 				{proposalPending && (
 					<Button
@@ -519,9 +574,8 @@ function RequirementRow({
 	const canAdd = !readOnly && (status === "missing" || status === "partial");
 
 	return (
-		<div role="row" className="border-b border-line last:border-b-0">
+		<li className="border-b border-line last:border-b-0">
 			<ListRow
-				role="cell"
 				className="border-0 py-2.5"
 				leading={
 					<Icon
@@ -617,7 +671,7 @@ function RequirementRow({
 					)}
 				</div>
 			)}
-		</div>
+		</li>
 	);
 }
 

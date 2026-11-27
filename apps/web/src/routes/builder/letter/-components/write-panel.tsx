@@ -29,6 +29,7 @@ import { Switch } from "@reactive-resume/ui/components/switch";
 import { Textarea } from "@reactive-resume/ui/components/textarea";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { cn } from "@reactive-resume/utils/style";
+import { LetterAssist } from "./letter-assist";
 import { useLetterActions } from "./letter-bar";
 import { List, ListRow } from "@/components/calm/list-row";
 import { SectionHeading } from "@/components/calm/section-heading";
@@ -893,6 +894,8 @@ function BodySection({ letter, application, disabled, lengthOf }: LetterSectionP
 			)}
 
 			{(letter.aiOperationIds?.length ?? 0) > 0 && <AiResultUsage usage={letter.aiUsage} />}
+
+			<LetterAssist letter={letter} disabled={disabled} onUsed={() => setWriting(true)} />
 
 			<LengthLine content={lengthOf} />
 		</Section>

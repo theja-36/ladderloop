@@ -429,7 +429,13 @@ const ApplicationRow = memo(function ApplicationRow({
 			{application.company}
 		</Link>
 	);
-	const place = [application.role, application.location].filter(Boolean).join(" · ");
+	const place = [
+		application.role,
+		application.opportunityKind === "internship" ? t`Internship` : null,
+		application.location,
+	]
+		.filter(Boolean)
+		.join(" · ");
 
 	if (phone) {
 		return (

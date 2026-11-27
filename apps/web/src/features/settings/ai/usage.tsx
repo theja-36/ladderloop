@@ -72,7 +72,7 @@ export function AiUsageSection() {
 							{top.map(([action, requests]) => (
 								<div key={action} className="flex flex-col-reverse gap-0.5">
 									<dt className="text-[13px]/[15px] text-ink-3">{aiActionLabel(action)}</dt>
-									<dd className="font-display text-[34px]/10">{i18n.number(requests)}</dd>
+									<dd className="t-big-number">{i18n.number(requests)}</dd>
 								</div>
 							))}
 						</dl>

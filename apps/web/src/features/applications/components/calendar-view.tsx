@@ -114,7 +114,7 @@ export function ApplicationCalendar({
 		<div className="mt-4 grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_264px]">
 			<section className="flex min-w-0 flex-col" data-testid="interview-calendar">
 				<div className="flex min-h-9 flex-wrap items-center gap-1">
-					<h2 className="font-display text-[22px]/7 first-letter:uppercase">
+					<h2 className="t-heading first-letter:uppercase">
 						{compact && !monthAgenda ? <Trans>Coming up</Trans> : monthFormat.format(month)}
 					</h2>
 					<span className="flex-1" />

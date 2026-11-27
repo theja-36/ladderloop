@@ -480,7 +480,7 @@ export function InterviewDialog({
 						onChange={(event) => set("location", event.target.value)}
 					/>
 					<p id={`${id}-location-help`} className="text-xs/4 text-ink-3">
-						<Trans>A video link, an office address or a phone number.</Trans>
+						<Trans>A video or scheduling link, an office address or a phone number.</Trans>
 					</p>
 				</Field>
 
