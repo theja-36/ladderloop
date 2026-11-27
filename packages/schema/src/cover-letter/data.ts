@@ -63,6 +63,11 @@ export const coverLetterSchema = coverLetterContentSchema.extend({
 	designLinked: z.boolean().describe("The design comes live from the source resume, instead of the copy in `style`."),
 	isLocked: z.boolean().describe("Locked letters can't be edited or moved to Trash until they're unlocked."),
 	revision: z.number().int().min(1),
+	lastSessionId: z
+		.string()
+		.nullable()
+		.default(null)
+		.describe("The editing session that wrote the newest revision, or null when it wasn't a session's save."),
 	createdAt: z.date(),
 	updatedAt: z.date(),
 });

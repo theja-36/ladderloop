@@ -3,6 +3,7 @@ import { searchRegionsSchema } from "@reactive-resume/utils/region";
 import { timezoneSchema } from "@reactive-resume/utils/timezone";
 import { aiOperationIdsSchema } from "./ai-usage";
 import { applicationClosedReasonSchema, applicationStatusSchema } from "./applications/data";
+import { employmentTypeSchema, workArrangementSchema } from "./applications/opportunity";
 
 /** The workspace tabs of one application, in the order a search happens. */
 export const WORKSPACE_TABS = ["fit", "apply", "prepare", "practise", "debrief", "messages", "saved"] as const;
@@ -21,6 +22,8 @@ export const careerSourceSchema = z.object({
 		"attachment",
 		"manual",
 		"debrief",
+		// A sentence the person wrote about one of their own project repositories; the id is that evidence record.
+		"repository",
 	]),
 	id: z.string().max(255),
 	quote: z.string().max(4000),
@@ -68,9 +71,64 @@ const profileListEntrySchema = z
 		"Trimmed before validation. The 1 to 200 character limit applies after trimming; whitespace-only values are rejected.",
 	);
 
+// ---- Search setup (product v2, docs/product-v2/architecture.md section 2) ----
+// Every field below is optional and has no default: an absent value means *unknown*, never "no".
+
+export const seekingSchema = z.enum(["job", "internship", "both"]);
+export type Seeking = z.infer<typeof seekingSchema>;
+/** Self-described by the user. Never inferred from a résumé or dates. */
+export const experienceLevelSchema = z.enum(["student", "recent-graduate", "early-career", "experienced"]);
+export type ExperienceLevel = z.infer<typeof experienceLevelSchema>;
+/** What the user says they need. Used only to surface evidence; never to decide eligibility (D-034). */
+export const sponsorshipNeedSchema = z.enum(["yes", "no", "unsure", "prefer-not-to-say"]);
+export type SponsorshipNeed = z.infer<typeof sponsorshipNeedSchema>;
+/** What to do with a job that does not say (pay, arrangement, sponsorship, …). Unknown is not "no" (D-032). */
+export const unknownsPolicySchema = z.enum(["include", "exclude"]);
+export type UnknownsPolicy = z.infer<typeof unknownsPolicySchema>;
+
+/** One short country statement the user chose to share, in their own words. Never inferred. */
+export const workAuthorizationStatementSchema = z.strictObject({
+	country: z.string().regex(/^[A-Z]{2}$/),
+	text: z.string().trim().min(1).max(300),
+});
+export const workAuthorizationSchema = z.strictObject({
+	shared: z.boolean(),
+	statements: z.array(workAuthorizationStatementSchema).max(5),
+});
+export type WorkAuthorization = z.infer<typeof workAuthorizationSchema>;
+
+export const ONBOARDING_STEPS = 10;
+export const onboardingSchema = z.strictObject({
+	status: z.enum(["in-progress", "completed", "skipped"]),
+	/** Zero-based step the user stopped on. */
+	step: z.number().int().min(0).max(ONBOARDING_STEPS),
+	updatedAt: z.iso.datetime(),
+});
+export type Onboarding = z.infer<typeof onboardingSchema>;
+
+const setupListEntrySchema = z.string().trim().min(1).max(120);
+
 /** Independent Facts and Preferences writes have no defaults: an omitted field must stay omitted. */
 export const careerProfileUpdateSchema = z
 	.object({
+		seeking: seekingSchema,
+		sectors: z.array(setupListEntrySchema).max(20),
+		experienceLevel: experienceLevelSchema,
+		cities: z.array(setupListEntrySchema).max(10),
+		radiusKm: z.number().int().min(0).max(500).nullable(),
+		arrangements: z.array(workArrangementSchema).max(3),
+		employmentTypes: z.array(employmentTypeSchema).max(6),
+		/** Earliest start, as a date the user typed. */
+		startDate: z.iso.date().nullable(),
+		availability: z.string().trim().max(200),
+		/** Top of the pay range, in `minBase`'s currency and period. Never converted. */
+		maxBase: z.number().nonnegative().nullable(),
+		sponsorshipNeed: sponsorshipNeedSchema,
+		workAuthorization: workAuthorizationSchema,
+		unknownsPolicy: unknownsPolicySchema,
+		excludedCompanies: z.array(setupListEntrySchema).max(50),
+		excludedKeywords: z.array(setupListEntrySchema).max(50),
+		onboarding: onboardingSchema,
 		targetRoles: z.array(profileListEntrySchema).max(20),
 		locations: z.array(profileListEntrySchema).max(20),
 		/** "What matters to you", in the user's own words. */
@@ -199,6 +257,10 @@ const appliedFieldsSchema = z.object({
 export const savedItemDataSchema = z.discriminatedUnion("kind", [
 	z.object({
 		kind: z.literal("fit"),
+		/** "rules" is the word match made without a model; older items are all from a model. */
+		method: z.enum(["ai", "rules"]).optional(),
+		/** Posting lines with nothing a word match could check, left for the person to judge. */
+		unchecked: z.array(text(300)).max(20).optional(),
 		headline: text(200),
 		summary: text(600),
 		requirements: z
@@ -209,6 +271,8 @@ export const savedItemDataSchema = z.discriminatedUnion("kind", [
 					status: z.enum(["supported", "partial", "missing"]),
 					evidence: text(600),
 					factIds: z.array(z.string()).max(10).default([]),
+					/** Skill terms the word match didn't find. Empty for a model's check. */
+					missingTerms: z.array(z.string()).max(10).optional(),
 				}),
 			)
 			.max(20),
@@ -331,6 +395,8 @@ export const savedItemDataSchema = z.discriminatedUnion("kind", [
 			origin: z.enum(["manual", "message"]).optional(),
 			/** When the user last corrected the terms by hand. */
 			editedAt: z.iso.datetime({ offset: true }).optional(),
+			/** The user's own notes for talking the offer over. Not a term of the offer, and never sent to a model. */
+			negotiationNotes: z.string().max(4000).optional(),
 		})
 		.refine(validBonus, bonusError),
 ]);
@@ -428,6 +494,7 @@ export type GenerateTask = z.infer<typeof generateTaskSchema>;
  */
 export const careerNoticeSchema = z.discriminatedUnion("type", [
 	z.object({ type: z.literal("opportunities"), count: z.number().int().min(1), query: z.string() }),
+	z.object({ type: z.literal("listings"), count: z.number().int().min(1), name: z.string() }),
 	z.object({ type: z.literal("briefing"), company: z.string(), role: z.string() }),
 	z.object({ type: z.literal("followup"), company: z.string(), role: z.string(), note: z.string().optional() }),
 	z.object({ type: z.literal("schedule-failed"), reason: z.enum(["stopped", "failed"]) }),

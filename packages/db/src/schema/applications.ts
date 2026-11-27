@@ -6,6 +6,13 @@ import type {
 	Contact,
 	PostingSource,
 } from "@reactive-resume/schema/applications/data";
+import type {
+	EmploymentType,
+	Intake,
+	OpportunityKind,
+	SalaryDetail,
+	WorkArrangement,
+} from "@reactive-resume/schema/applications/opportunity";
 import type { AnyPgColumn } from "drizzle-orm/pg-core";
 import * as pg from "drizzle-orm/pg-core";
 import { generateId } from "@reactive-resume/utils/string";
@@ -83,6 +90,19 @@ export const application = pg.pgTable(
 		sentCoverLetterVersionId: pg
 			.text("sent_cover_letter_version_id")
 			.references((): AnyPgColumn => coverLetterVersion.id, { onDelete: "set null" }),
+		// --- Opportunity details (docs/decisions.md D-022). NULL means the posting didn't say; nothing is guessed. ---
+		// A job or an internship. Internship is a kind rather than an employment type.
+		opportunityKind: pg.text("opportunity_kind").$type<OpportunityKind>().notNull().default("job"),
+		// ISO 3166-1 alpha-2 country the role is in. Separate from the user's residence and search countries (D-009).
+		targetCountry: pg.text("target_country"),
+		workArrangement: pg.text("work_arrangement").$type<WorkArrangement>(),
+		employmentType: pg.text("employment_type").$type<EmploymentType>(),
+		// Application deadline as stated (a calendar date, no time or zone), YYYY-MM-DD.
+		deadline: pg.date("deadline", { mode: "string" }),
+		// Pay as stated: amounts with their own currency and period, never converted. `salary` stays as free text.
+		salaryDetail: pg.jsonb("salary_detail").$type<SalaryDetail>(),
+		// How it was captured (pasted or typed, original text, whether a link was fetched). Server-written at creation.
+		intake: pg.jsonb("intake").$type<Intake>(),
 		source: pg.text("source"),
 		tags: pg.text("tags").array().notNull().default([]),
 		// --- AI reservations (no working AI this pass; see feature AI roadmap) ---
@@ -127,6 +147,7 @@ export const application = pg.pgTable(
 		pg.index().on(t.userId),
 		pg.index().on(t.userId, t.updatedAt.desc()),
 		pg.index().on(t.userId, t.trashedAt),
+		pg.index().on(t.userId, t.opportunityKind),
 		pg.foreignKey({
 			name: "application_lane_owner_fk",
 			columns: [t.userId, t.laneId],

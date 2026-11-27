@@ -1,5 +1,6 @@
 import type { FormFillPlan } from "@reactive-resume/utils/form-fill";
 import z from "zod";
+import { isSensitiveQuestion } from "@reactive-resume/utils/form-fill";
 
 export const packetContactSchema = z.strictObject({
 	givenName: z.string().max(200),
@@ -95,18 +96,27 @@ export type PacketSelection = z.infer<typeof packetSelectionSchema>;
 export type PacketReview = z.infer<typeof packetReviewSchema>;
 export type ApplicationPacket = z.infer<typeof applicationPacketSchema>;
 
-/** Conservative candidate adapters. Only their synthetic native-control subset has been measured. */
+export type FillDestination = "greenhouse" | "lever" | "ashby";
+
+/** The form families lol has a field list for. Null means the person copies everything by hand. */
+export function fillDestination(address: string): FillDestination | null {
+	let url: URL;
+	try {
+		url = new URL(address);
+	} catch {
+		return null;
+	}
+	if (/^(?:boards|job-boards)(?:\.eu)?\.greenhouse\.io$/.test(url.hostname)) return "greenhouse";
+	if (/^jobs\.(?:eu\.)?lever\.co$/.test(url.hostname)) return "lever";
+	if (url.hostname === "jobs.ashbyhq.com") return "ashby";
+	if (!["127.0.0.1", "localhost", "10.0.2.2"].includes(url.hostname)) return null;
+	const part = url.pathname.split("/").find((value) => ["greenhouse", "lever", "ashby"].includes(value));
+	return (part as FillDestination | undefined) ?? null;
+}
+
+/** Conservative candidate adapters. Only their field matching has been checked on real forms. */
 export function packetFillPlan(packet: ApplicationPacket): FormFillPlan | null {
-	const url = new URL(packet.review.selection.targetUrl);
-	const kind = /^(?:boards|job-boards)(?:\.eu)?\.greenhouse\.io$/.test(url.hostname)
-		? "greenhouse"
-		: /^jobs\.(?:eu\.)?lever\.co$/.test(url.hostname)
-			? "lever"
-			: url.hostname === "jobs.ashbyhq.com"
-				? "ashby"
-				: ["127.0.0.1", "localhost", "10.0.2.2"].includes(url.hostname)
-					? url.pathname.split("/").find((part) => ["greenhouse", "lever", "ashby"].includes(part))
-					: null;
+	const kind = fillDestination(packet.review.selection.targetUrl);
 	if (!kind) return null;
 	const review = packet.review;
 	const contact = review.contact;
@@ -115,23 +125,36 @@ export function packetFillPlan(packet: ApplicationPacket): FormFillPlan | null {
 	if (contact) {
 		if (kind === "greenhouse")
 			fields.push(
-				{ selector: '#first_name,input[name="job_application[first_name]"]', value: contact.givenName, source },
-				{ selector: '#last_name,input[name="job_application[last_name]"]', value: contact.familyName, source },
+				{
+					selector: '#first_name,input[name="job_application[first_name]"]',
+					label: "First name",
+					value: contact.givenName,
+					source,
+				},
+				{
+					selector: '#last_name,input[name="job_application[last_name]"]',
+					label: "Last name",
+					value: contact.familyName,
+					source,
+				},
 			);
 		else
 			fields.push({
 				selector: kind === "lever" ? 'input[name="name"]' : 'input[name="_systemfield_name"]',
+				label: "Full name",
 				value: `${contact.givenName} ${contact.familyName}`.trim(),
 				source,
 			});
 		fields.push(
 			{
 				selector: kind === "ashby" ? 'input[name="_systemfield_email"]' : '#email,input[name="email"]',
+				label: "Email",
 				value: contact.email,
 				source,
 			},
 			{
 				selector: kind === "ashby" ? 'input[name="_systemfield_phone"]' : '#phone,input[name="phone"]',
+				label: "Phone",
 				value: contact.phone,
 				source,
 			},
@@ -139,12 +162,14 @@ export function packetFillPlan(packet: ApplicationPacket): FormFillPlan | null {
 	}
 	fields.push({
 		selector: 'textarea#experience,textarea[name="work_history"]',
+		label: "Work history",
 		value: review.experience,
 		source: `Resume ${packet.documents.find((document) => document.kind === "resume")?.versionId ?? "unavailable"}`,
 	});
 	for (const answer of review.answers)
 		fields.push({
 			question: answer.question,
+			label: answer.question,
 			value: answer.answer,
 			source: `${answer.source}; ${answer.scope}; answer ${answer.id} revision ${answer.revision}; reviewed ${answer.reviewedAt}`,
 		});
@@ -163,3 +188,89 @@ export function packetFillPlan(packet: ApplicationPacket): FormFillPlan | null {
 		})),
 	};
 }
+
+/** How long a copied fill sheet stays usable: the review it came from goes stale. */
+export const FILL_SHEET_HOURS = 24;
+
+/** The text of one approved packet, small enough to copy into the browser helper. Files are attached by hand. */
+export const fillSheetSchema = z.strictObject({
+	format: z.literal("lol-fill-sheet"),
+	version: z.literal(1),
+	approvedAt: z.iso.datetime(),
+	targetUrl: packetTargetSchema,
+	employer: z.string().max(200),
+	role: z.string().max(300),
+	fields: z
+		.array(
+			z.strictObject({
+				selector: z.string().max(500).optional(),
+				question: z.string().max(2000).optional(),
+				label: z.string().min(1).max(2000),
+				value: z.string().max(30000),
+				source: z.string().max(500),
+			}),
+		)
+		.max(30),
+});
+export type FillSheet = z.infer<typeof fillSheetSchema>;
+
+/**
+ * What the helper may fill from an approved packet. Null when lol has no field list for the destination. Sensitive
+ * questions and empty values are left out and named, so the person knows to answer them on the form.
+ */
+export function packetFillSheet(packet: ApplicationPacket): { sheet: FillSheet; leftOut: string[] } | null {
+	const plan = packetFillPlan(packet);
+	if (!plan) return null;
+	const fields: FillSheet["fields"] = [];
+	const leftOut: string[] = [];
+	for (const field of plan.fields) {
+		const label = field.label ?? field.question ?? "";
+		if (!field.value.trim()) continue;
+		if (isSensitiveQuestion(label)) leftOut.push(label);
+		else
+			fields.push({
+				...(field.selector ? { selector: field.selector } : {}),
+				...(field.question ? { question: field.question } : {}),
+				label,
+				value: field.value,
+				source: field.source.slice(0, 500),
+			});
+	}
+	return {
+		sheet: {
+			format: "lol-fill-sheet",
+			version: 1,
+			approvedAt: packet.approvedAt,
+			targetUrl: plan.targetUrl,
+			employer: packet.review.application.company.slice(0, 200),
+			role: packet.review.application.role.slice(0, 300),
+			fields,
+		},
+		leftOut,
+	};
+}
+
+export type FillSheetProblem = "unreadable" | "expired";
+
+/** Read pasted text as a fill sheet. Anything that isn't exactly one, or is older than a day, is turned away. */
+export function readFillSheet(text: string, now = Date.now()): { sheet: FillSheet } | { problem: FillSheetProblem } {
+	let value: unknown;
+	try {
+		value = JSON.parse(text);
+	} catch {
+		return { problem: "unreadable" };
+	}
+	const parsed = fillSheetSchema.safeParse(value);
+	if (!parsed.success) return { problem: "unreadable" };
+	const age = now - Date.parse(parsed.data.approvedAt);
+	// A few minutes of clock difference between the server and this browser is allowed.
+	if (age > FILL_SHEET_HOURS * 3_600_000 || age < -300_000) return { problem: "expired" };
+	return { sheet: parsed.data };
+}
+
+export const sheetFillPlan = (sheet: FillSheet, options: { dryRun: boolean; notify: boolean }): FormFillPlan => ({
+	targetUrl: sheet.targetUrl,
+	fields: sheet.fields,
+	files: [],
+	...options,
+});

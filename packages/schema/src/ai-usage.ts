@@ -24,6 +24,7 @@ export const aiActionSchema = z.enum([
 	"career-chat",
 	"transcription",
 	"speech",
+	"query-understanding",
 ]);
 export type AiAction = z.infer<typeof aiActionSchema>;
 export const aiOperationIdsSchema = z.array(z.string().min(1).max(64)).max(1000);

@@ -14,6 +14,8 @@ type NextStepSource = ApplicationStageSource & {
 	followUpAt: Date | string | null;
 	followUpNote: string | null;
 	followUpDateOnly?: boolean | undefined;
+	/** The posting's application deadline, a calendar date (YYYY-MM-DD) with no time or zone. */
+	deadline?: string | null | undefined;
 };
 
 /**
@@ -52,6 +54,8 @@ export type NextStep =
 	| { kind: "no-interview"; days: number | null }
 	/** Offer stage: the user decides. */
 	| { kind: "offer"; days: number | null; respondBy: Date | null; overdue: boolean; terms: boolean }
+	/** Saved and not yet applied, with a stated deadline: `days` is calendar days left (negative once it has passed). */
+	| { kind: "deadline"; on: Date; days: number }
 	| { kind: "not-applied" }
 	| { kind: "closed" };
 
@@ -72,6 +76,23 @@ const daysInStage = (application: ApplicationStageSource, now: Date) => {
 	const since = applicationStageSince(application);
 	return since ? daysBetween(since, now) : null;
 };
+
+/** Calendar days from today (in the person's time zone) to a `YYYY-MM-DD` date: 0 today, negative once past. */
+export function daysUntilDate(date: string, now: Date, timeZone = "UTC"): number | null {
+	if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+	let today: string;
+	try {
+		today = new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(
+			now,
+		);
+	} catch {
+		today = now.toISOString().slice(0, 10);
+	}
+	const target = Date.parse(`${date}T00:00:00Z`);
+	const here = Date.parse(`${today}T00:00:00Z`);
+	if (Number.isNaN(target) || Number.isNaN(here)) return null;
+	return Math.round((target - here) / DAY_MS);
+}
 
 export function getNextStep(
 	application: NextStepSource,
@@ -107,7 +128,12 @@ export function getNextStep(
 		return { kind: "follow-up", at, note: application.followUpNote ?? "", overdue: at.getTime() < now.getTime() };
 	}
 
-	if (application.status === "saved") return { kind: "not-applied" };
+	if (application.status === "saved") {
+		const days = application.deadline ? daysUntilDate(application.deadline, now, timeZone) : null;
+		return days === null || !application.deadline
+			? { kind: "not-applied" }
+			: { kind: "deadline", on: new Date(`${application.deadline}T00:00:00Z`), days };
+	}
 
 	const days = daysInStage(application, now);
 	const since = applicationStageSince(application)?.getTime();
@@ -167,6 +193,9 @@ export function needsAttention(step: NextStep, now = new Date()): boolean {
 			return step.at.getTime() - now.getTime() <= INTERVIEW_ATTENTION_MS;
 		case "follow-up":
 			return step.at.getTime() - now.getTime() <= DAY_MS;
+		// A deadline within a week, or today: a passed deadline can no longer be acted on, so it asks for nothing.
+		case "deadline":
+			return step.days >= 0 && step.days <= 7;
 		case "no-reply":
 		case "offer":
 			return true;
@@ -191,6 +220,7 @@ export function nextStepSortKey(
 ): [rank: number, time: number] {
 	const step = getNextStep(application, now, timeZone, offer);
 	if (step.kind === "interview" || step.kind === "follow-up") return [0, step.at.getTime()];
+	if (step.kind === "deadline" && step.days >= 0) return [0, step.on.getTime()];
 	if (step.kind === "offer" && step.respondBy) return [0, step.respondBy.getTime()];
 	return [1, applicationStageSince(application)?.getTime() ?? Infinity];
 }

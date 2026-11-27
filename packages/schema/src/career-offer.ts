@@ -130,6 +130,24 @@ const CURRENCY_SYMBOLS: Readonly<Record<string, string>> = {
  * and its pay period ("/hour", "per month"; a year when it names none). Each is null when the line doesn't say; the
  * person edits them before saving.
  */
+export function offerHintFromJob(job: {
+	salary?: string | null | undefined;
+	salaryDetail?:
+		| { min: number | null; max: number | null; currency: string | null; period: string | null }
+		| null
+		| undefined;
+}): ReturnType<typeof offerHintFromSalary> {
+	const detail = job.salaryDetail;
+	// Pay the person entered as structured fields is used as stated: its own currency, period and low end. A pay period
+	// an offer can't hold (day, week) is left empty rather than converted.
+	if (detail?.currency && (detail.min !== null || detail.max !== null)) {
+		const period =
+			detail.period === "hour" || detail.period === "month" || detail.period === "year" ? detail.period : null;
+		return { currency: detail.currency, base: detail.min ?? detail.max, period };
+	}
+	return offerHintFromSalary(job.salary);
+}
+
 export function offerHintFromSalary(salary: string | null | undefined): {
 	currency: string | null;
 	base: number | null;

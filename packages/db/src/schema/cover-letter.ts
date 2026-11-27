@@ -40,6 +40,9 @@ export const coverLetter = pg.pgTable(
 		// In Trash since this moment; purged after 30 days.
 		trashedAt: pg.timestamp("trashed_at", { withTimezone: true }),
 		revision: pg.integer("revision").notNull().default(1),
+		// The editing session that wrote the newest revision, when a client named one; null after any other change. It lets
+		// an editor tell its own save, that landed while its tab was closing, from another tab's edit (D-028).
+		lastSessionId: pg.text("last_session_id"),
 		createdAt: pg.timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 		updatedAt: pg
 			.timestamp("updated_at", { withTimezone: true })
