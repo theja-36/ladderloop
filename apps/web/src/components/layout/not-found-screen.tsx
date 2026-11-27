@@ -30,7 +30,7 @@ export function NotFoundScreen({ inLayout = false }: NotFoundScreenProps) {
 			<div className="flex flex-wrap items-center justify-center gap-2">
 				{signedIn && (
 					<Link to="/dashboard" className={buttonVariants()}>
-						<Trans>Go to Today</Trans>
+						<Trans>Go to Plan</Trans>
 					</Link>
 				)}
 

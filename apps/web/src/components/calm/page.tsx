@@ -6,7 +6,7 @@ export function Page({ className, ...props }: ComponentProps<"div">) {
 	return (
 		<div
 			data-design="page"
-			className={cn("flex min-h-0 flex-1 flex-col px-4 pt-4 sm:px-8 sm:pt-7 lg:px-10", className)}
+			className={cn("flex min-h-0 flex-1 flex-col px-4 pt-5 sm:px-8 sm:pt-8 lg:px-10", className)}
 			{...props}
 		/>
 	);
@@ -37,7 +37,7 @@ export function RootHeader({ title, subtitle, actions, className, ...props }: Ro
 				<h1 className="min-w-0 t-root-title [overflow-wrap:anywhere]">{title}</h1>
 				{actions && <div className="flex max-w-full flex-wrap items-center gap-2 max-sm:gap-0">{actions}</div>}
 			</header>
-			{subtitle && <p className="pt-0.5 text-sm text-ink-3">{subtitle}</p>}
+			{subtitle && <p className="max-w-[68ch] pt-1 text-sm/6 text-ink-3">{subtitle}</p>}
 		</>
 	);
 }

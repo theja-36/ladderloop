@@ -122,13 +122,7 @@ function DialogFooter({
 
 /** Dialog and sheet titles use the display serif at 22px. */
 function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
-	return (
-		<DialogPrimitive.Title
-			data-slot="dialog-title"
-			className={cn("font-display text-[22px] leading-7 text-ink", className)}
-			{...props}
-		/>
-	);
+	return <DialogPrimitive.Title data-slot="dialog-title" className={cn("t-heading text-ink", className)} {...props} />;
 }
 
 function DialogDescription({ className, ...props }: DialogPrimitive.Description.Props) {

@@ -43,13 +43,7 @@ export function EmptyState({
 			)}
 		>
 			<div className={cn("grid", compact ? "min-w-0 gap-px" : "justify-items-center gap-2")}>
-				<Title
-					className={cn(
-						compact ? "text-[13px] leading-[18px] text-ink-3" : "font-display text-[22px] leading-7 text-ink",
-					)}
-				>
-					{title}
-				</Title>
+				<Title className={cn(compact ? "text-[13px] leading-[18px] text-ink-3" : "t-heading text-ink")}>{title}</Title>
 				{description && (
 					<p
 						className={compact ? "text-[13px] leading-[18px] text-ink-3" : "max-w-[460px] text-sm leading-5 text-ink-2"}

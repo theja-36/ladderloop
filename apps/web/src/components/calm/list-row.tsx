@@ -30,16 +30,18 @@ type ListProps = ComponentProps<"div"> & {
 	cap?: boolean;
 	/** 44px rows with 14px titles, for panels, sheets and dialogs. */
 	tight?: boolean;
+	/** The rows sit in a card, for a group that stands on the page by itself. */
+	boxed?: boolean;
 };
 
-/** Calm flat list (`.ls`): rows sit on the page, divided by hairlines, with no outer box. */
-export function List({ cap = false, tight = false, className, ...props }: ListProps) {
+/** Calm list (`.ls`): rows divided by hairlines, flat on the page or boxed in a card. */
+export function List({ cap = false, tight = false, boxed = false, className, ...props }: ListProps) {
 	return (
 		<div
 			data-slot="list"
 			data-cap={cap || undefined}
 			data-tight={tight || undefined}
-			className={cn("group/list flex flex-col", className)}
+			className={cn("group/list flex flex-col", boxed && "card px-4", className)}
 			{...props}
 		/>
 	);
@@ -189,7 +191,7 @@ export function DateColumn({ day, label, className, ...props }: DateColumnProps)
 	return (
 		<span className={cn("flex w-10 shrink-0 flex-col items-center", className)} {...props}>
 			<span className="text-xs font-medium text-ink-3">{label}</span>
-			<span className="font-display text-[22px]/[26px]">{day}</span>
+			<span className="t-heading">{day}</span>
 		</span>
 	);
 }

@@ -131,13 +131,7 @@ function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function SheetTitle({ className, ...props }: SheetPrimitive.Title.Props) {
-	return (
-		<SheetPrimitive.Title
-			data-slot="sheet-title"
-			className={cn("font-display text-[22px] leading-7 text-ink", className)}
-			{...props}
-		/>
-	);
+	return <SheetPrimitive.Title data-slot="sheet-title" className={cn("t-heading text-ink", className)} {...props} />;
 }
 
 function SheetDescription({ className, ...props }: SheetPrimitive.Description.Props) {
