@@ -141,3 +141,14 @@ describe("health failure reporting", () => {
 		);
 	});
 });
+
+describe("liveness", () => {
+	it("answers 200 without touching the database, Redis or storage, even when they are down", async () => {
+		const { handleLiveness } = await import("./health");
+		healthcheck.mockClear();
+		const response = handleLiveness();
+		expect(response.status).toBe(200);
+		expect(await response.json()).toMatchObject({ status: "alive" });
+		expect(healthcheck).not.toHaveBeenCalled();
+	});
+});

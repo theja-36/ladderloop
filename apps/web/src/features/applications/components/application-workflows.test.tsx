@@ -16,6 +16,7 @@ const api = vi.hoisted(() => ({
 	bulkUpdate: vi.fn(),
 	parsePosting: vi.fn(),
 	findPosting: vi.fn(),
+	findDuplicates: vi.fn(),
 	create: vi.fn(),
 	getById: vi.fn(),
 	update: vi.fn(),
@@ -69,6 +70,9 @@ vi.mock("@/libs/orpc/client", () => ({
 			update: { mutationOptions: () => ({ mutationFn: api.update }) },
 			findPosting: {
 				queryOptions: () => ({ queryKey: ["posting"], queryFn: api.findPosting }),
+			},
+			findDuplicates: {
+				queryOptions: () => ({ queryKey: ["duplicates"], queryFn: api.findDuplicates }),
 			},
 			ai: {
 				parsePosting: { mutationOptions: () => ({ mutationFn: api.parsePosting }) },
@@ -139,6 +143,13 @@ const application = (id: string, status: Application["status"]): Application => 
 	resumeId: null,
 	jobDescription: null,
 	postingSource: null,
+	opportunityKind: "job",
+	targetCountry: null,
+	workArrangement: null,
+	employmentType: null,
+	deadline: null,
+	salaryDetail: null,
+	intake: null,
 	postingFileUrl: null,
 	postingFileName: null,
 	matchScore: null,
@@ -168,6 +179,7 @@ beforeEach(() => {
 	i18n.loadAndActivate({ locale: "en-US", messages: {} });
 	api.confirm.mockResolvedValue(true);
 	api.findPosting.mockResolvedValue({ application: null });
+	api.findDuplicates.mockResolvedValue([]);
 	api.bulkTrash.mockResolvedValue({ deleted: 1 });
 	api.webStatus.mockResolvedValue({ search: false });
 	api.searchPostings.mockResolvedValue([]);
@@ -283,7 +295,6 @@ it("offers one board-card link and a separate options control without a dead dra
 });
 
 it("does not report successful extraction when role and company are blank", async () => {
-	// A page read takes the same blank-fields branch before the filledBy switch.
 	const filledBy = "ai";
 	api.parsePosting.mockResolvedValue({
 		role: "",
@@ -293,13 +304,14 @@ it("does not report successful extraction when role and company are blank", asyn
 		requirements: [],
 		jobDescription: "A general careers landing page",
 		filledBy,
-		postingSource: { method: "fetch", format: "text", truncated: false, completeness: "unknown" },
+		linkStatus: "none",
+		postingSource: { method: "paste", format: "text", truncated: false, completeness: "unknown" },
 	});
 	mount(<AddApplicationDialog open onOpenChange={vi.fn()} onAdded={vi.fn()} />);
 	fireEvent.change(await screen.findByRole("textbox", { name: "Job link or posting text" }), {
-		target: { value: "https://example.test/careers" },
+		target: { value: "Careers at a fictional company. We hire many kinds of people." },
 	});
-	await readWithoutAi();
+	fireEvent.click(await screen.findByRole("button", { name: "Read it" }));
 	await screen.findByText(/Some job details couldn't be read/);
 	expect(screen.queryByText(/Found (the )?role,? (and )?company/)).toBeNull();
 	expect((screen.getByRole("button", { name: "Save job" }) as HTMLButtonElement).disabled).toBe(true);
@@ -362,6 +374,9 @@ it("updates a tracked job's posting without blanking its saved description", asy
 	fireEvent.click(screen.getByRole("button", { name: "Update posting details" }));
 	await waitFor(() => expect(api.update).toHaveBeenCalled());
 	expect(api.update.mock.lastCall?.[0]).not.toHaveProperty("jobDescription");
+	// The capture's role and company are hidden here, so they must not replace what the person saved.
+	expect(api.update.mock.lastCall?.[0]).not.toHaveProperty("role");
+	expect(api.update.mock.lastCall?.[0]).not.toHaveProperty("company");
 });
 
 it("keeps what was pasted when the dialog closes and reopens (A3-39)", async () => {
@@ -386,31 +401,44 @@ it("offers only the explicit AI read for pasted text", async () => {
 	expect(api.parsePosting).not.toHaveBeenCalled();
 });
 
-it("never dispatches a no-AI parse to a server that cannot confirm support, while explicit AI still works", async () => {
-	api.findPosting.mockRejectedValue(new Error("NOT_FOUND"));
+it("saves a pasted link as a reference without opening it, and reads only text the person pastes", async () => {
+	api.findPosting.mockResolvedValue({ application: null });
 	api.parsePosting.mockResolvedValue({
 		role: "Engineer",
 		company: "Fictional",
 		location: "",
 		salary: "",
 		requirements: [],
-		jobDescription: "Visible posting",
+		jobDescription: "Visible posting text from the person",
 		filledBy: "ai",
-		postingSource: { method: "fetch", format: "text", truncated: false, completeness: "unknown" },
+		linkStatus: "none",
+		postingSource: { method: "paste", format: "text", truncated: false, completeness: "unknown" },
 	});
+	api.create.mockResolvedValue("saved");
 	mount(<AddApplicationDialog open onOpenChange={vi.fn()} onAdded={vi.fn()} />);
 	fireEvent.change(await screen.findByRole("textbox", { name: "Job link or posting text" }), {
 		target: { value: "https://example.test/role" },
 	});
-	await readWithoutAi();
-	await screen.findByText(/Reading without AI couldn't be confirmed/);
+	// The link is kept as a reference and said not to be read: no reader is offered for it.
+	const notice = await screen.findByTestId("link-not-read-notice");
+	expect(notice.textContent).toContain("lol doesn't open links");
+	expect(screen.queryByRole("button", { name: "Read it" })).toBeNull();
+	expect(screen.queryByRole("button", { name: "Read the page without AI" })).toBeNull();
 	expect(api.parsePosting).not.toHaveBeenCalled();
+	fireEvent.click(screen.getByRole("button", { name: "Paste the posting text" }));
+	const pasted = "Engineer at Fictional. Build things. Remote in Germany.";
+	fireEvent.change(await screen.findByRole("textbox", { name: "Pasted description" }), { target: { value: pasted } });
 	fireEvent.click(screen.getByRole("button", { name: "Read it" }));
+	await waitFor(() => expect(api.parsePosting).toHaveBeenCalledWith({ input: pasted, useAI: true }, expect.anything()));
+	await waitFor(() => expect(screen.getByRole("textbox", { name: "Role" })).toHaveValue("Engineer"));
+	fireEvent.click(screen.getByRole("button", { name: "Save job" }));
 	await waitFor(() =>
-		expect(api.parsePosting).toHaveBeenCalledWith(
-			{ input: "https://example.test/role", useAI: true },
-			expect.anything(),
-		),
+		expect(api.create.mock.calls[0]?.[0]).toMatchObject({
+			sourceUrl: "https://example.test/role",
+			opportunityKind: "job",
+			targetCountry: null,
+			salaryDetail: null,
+		}),
 	);
 });
 
@@ -442,27 +470,26 @@ it("shows pasted text once when AI couldn't read it, and saves that text (J2-20)
 	await waitFor(() => expect(api.create.mock.calls[0]?.[0]).toMatchObject({ jobDescription: posting }));
 });
 
-it("shows the posting once when a link couldn't be read, its text was pasted and AI couldn't read that either (J2-20)", async () => {
+it("shows the posting once when a link was saved, its text was pasted and AI couldn't read that either (J2-20)", async () => {
 	const posting = "VP of Engineering\nFieldnote · Remote\nRun budget and vendor relationships.";
-	api.parsePosting
-		.mockRejectedValueOnce(new ORPCError("POSTING_UNREADABLE", { status: 422, message: "That link couldn't be read." }))
-		.mockResolvedValue({
-			role: "",
-			company: "",
-			location: "",
-			salary: "",
-			requirements: [],
-			jobDescription: posting,
-			filledBy: "none",
-			enrichmentWarning: true,
-			postingSource: { method: "paste", format: "text", truncated: false, completeness: "unknown" },
-		});
+	api.parsePosting.mockResolvedValue({
+		role: "",
+		company: "",
+		location: "",
+		salary: "",
+		requirements: [],
+		jobDescription: posting,
+		filledBy: "none",
+		enrichmentWarning: true,
+		linkStatus: "none",
+		postingSource: { method: "paste", format: "text", truncated: false, completeness: "unknown" },
+	});
 	api.create.mockResolvedValue("saved");
 	mount(<AddApplicationDialog open onOpenChange={vi.fn()} onAdded={vi.fn()} />);
 	fireEvent.change(await screen.findByRole("textbox", { name: "Job link or posting text" }), {
 		target: { value: "https://jobs.example.test/vp" },
 	});
-	await readWithoutAi();
+	fireEvent.click(await screen.findByRole("button", { name: "Paste the posting text" }));
 	fireEvent.change(await screen.findByRole("textbox", { name: "Pasted description" }), { target: { value: posting } });
 	fireEvent.click(screen.getByRole("button", { name: "Read it" }));
 	await screen.findByText(/AI couldn't fill the details/);
@@ -516,27 +543,18 @@ it("replaces prior posting autofill while preserving authored fields, including 
 	expect(screen.getByRole("textbox", { name: "Salary" })).toHaveValue("");
 });
 
-it("keeps the link's failure above paste recovery instead of replacing it with idle guidance", async () => {
-	api.parsePosting.mockRejectedValue(
-		new ORPCError("POSTING_UNREADABLE", {
-			status: 422,
-			message: "That link is a list of jobs. Open one posting and paste its link, or paste the posting text below.",
-		}),
-	);
+it("says a saved link was not opened until the text is pasted, then keeps saying the link was not opened", async () => {
 	mount(<AddApplicationDialog open onOpenChange={vi.fn()} onAdded={vi.fn()} />);
 	fireEvent.change(await screen.findByRole("textbox", { name: "Job link or posting text" }), {
 		target: { value: "https://jobs.lever.co/spotify" },
 	});
-	await readWithoutAi();
+	expect((await screen.findByTestId("link-not-read-notice")).textContent).toContain("nothing was imported or");
+	expect(screen.queryByText(/Reading the link/)).toBeNull();
+	fireEvent.click(screen.getByRole("button", { name: "Paste the posting text" }));
 	await screen.findByRole("textbox", { name: "Pasted description" });
-	const error = await screen.findByRole("alert");
-	expect(error.textContent).toContain("That link is a list of jobs");
-	expect(screen.queryByText(/Fill in the role and company, or use Set up AI/)).toBeNull();
-	// Changing the pasted text is an intentional new attempt; it clears the old reason.
-	fireEvent.change(screen.getByRole("textbox", { name: "Pasted description" }), {
-		target: { value: "A full posting" },
-	});
-	await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
+	expect(screen.queryByTestId("link-not-read-notice")).toBeNull();
+	expect(screen.getByText(/It was not opened\./)).toBeTruthy();
+	expect(api.parsePosting).not.toHaveBeenCalled();
 });
 
 it("keeps one failure status when optional AI enrichment fails for a captured posting", async () => {
@@ -573,13 +591,6 @@ it("keeps one failure status when optional AI enrichment fails for a captured po
 	expect(screen.queryByText(/Some job details couldn't be read/)).toBeNull();
 	expect(screen.getByRole("textbox", { name: "Saved description" })).toHaveValue(posting);
 });
-
-async function readWithoutAi() {
-	const direct = screen.queryByRole("button", { name: "Read the page without AI" });
-	if (direct) return userEvent.click(direct);
-	await userEvent.click(screen.getByRole("button", { name: "Reading options" }));
-	await userEvent.click(await screen.findByRole("menuitem", { name: "Read the page without AI" }));
-}
 
 it("edits a timeline note separately from its date without dropping either value", async () => {
 	const user = userEvent.setup();

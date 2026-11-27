@@ -20,6 +20,8 @@ vi.mock("@reactive-resume/db/schema", () => ({
 	resumeVersion: { userId: "resumeVersion.userId" },
 	coverLetterVersion: { userId: "coverLetterVersion.userId" },
 	aiRequest: { userId: "aiRequest.userId" },
+	aiPreference: { userId: "aiPreference.userId" },
+	guideDismissal: { userId: "guideDismissal.userId" },
 	resumeWritingReview: { userId: "resumeWritingReview.userId" },
 }));
 vi.mock("drizzle-orm", () => ({ eq: (column: unknown, value: unknown) => ({ column, value }) }));
@@ -30,6 +32,8 @@ vi.mock("../cover-letters/service", () => ({ coverLetterService: { getById: mock
 vi.mock("../applications/lanes", () => ({ applicationLaneService: { get: mocks.getPipeline } }));
 vi.mock("../career/service", () => ({ careerService: { exportData: mocks.exportCareer } }));
 vi.mock("../application-profile/service", () => ({ applicationProfileService: { get: mocks.getApplicationProfile } }));
+// Covered against a real database in workspace.integration.test.ts.
+vi.mock("./workspace-export", () => ({ exportWorkspaceData: vi.fn().mockResolvedValue({}), workspaceExportShape: {} }));
 vi.mock("../feedback/service", () => ({
 	feedbackService: { exportData: vi.fn().mockResolvedValue({ links: [], comments: [], events: [] }) },
 }));
@@ -94,6 +98,8 @@ describe("account backup", () => {
 			};
 			mocks.exportCareer.mockResolvedValue(career);
 			const aiRequests = [{ id: "request", operationId: "operation", action: "writing-review", model: "model" }];
+			const aiPreference = [{ privacyMode: "local-only", monthlyCapMicros: 1_000_000 }];
+			const guideDismissals = [{ scope: "account", rule: "no-resume" }];
 			const writingReviews = [{ resumeId: "resume", aiOperationId: "operation", inputText: "Owned wording" }];
 			const application = { id: "application", userId: "owner", company: "Lumen", role: "Designer" };
 			for (const rows of [
@@ -113,6 +119,8 @@ describe("account backup", () => {
 				[{ id: "approved-letter-version", userId: "owner", coverLetterId: "letter", kind: "named", data: letter }],
 				[{ id: "report", userId: "owner", content: "Reported output" }],
 				aiRequests,
+				aiPreference,
+				guideDismissals,
 				writingReviews,
 			]) {
 				mocks.select.mockReturnValueOnce({
@@ -130,7 +138,9 @@ describe("account backup", () => {
 			expect(exported.applications).toEqual([{ id: "application", company: "Lumen", role: "Designer" }]);
 			expect(mocks.predicates).toContainEqual({ column: "coverLetter.userId", value: "owner" });
 			expect(mocks.exportCareer).toHaveBeenCalledExactlyOnceWith("owner");
-			expect(exported.career).toEqual({ ...career, aiRequests, writingReviews });
+			expect(exported.career).toEqual({ ...career, aiRequests, aiPreference, guideDismissals, writingReviews });
+			expect(mocks.predicates).toContainEqual({ column: "guideDismissal.userId", value: "owner" });
+			expect(mocks.predicates).toContainEqual({ column: "aiPreference.userId", value: "owner" });
 			expect(mocks.predicates).toContainEqual({ column: "aiRequest.userId", value: "owner" });
 			expect(mocks.predicates).toContainEqual({ column: "resumeWritingReview.userId", value: "owner" });
 			expect(mocks.getApplicationProfile).toHaveBeenCalledExactlyOnceWith("owner");

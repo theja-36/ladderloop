@@ -4,6 +4,7 @@ import {
 	annualBaseHint,
 	bonusAmount,
 	bonusEntry,
+	offerHintFromJob,
 	offerHintFromSalary,
 	parseOfferEntry,
 	previousOfferCurrency,
@@ -193,4 +194,36 @@ it("derives percentages only from their own base and round trips localized editi
 	expect(annualBaseHint(old, { ...yearly, period: "hour" })).toBeNull();
 	expect(annualBaseHint({ ...old, base: null }, yearly)).toBeNull();
 	expect(annualBaseHint(yearly, yearly)).toBeNull();
+});
+
+describe("offerHintFromJob", () => {
+	it("starts an offer from structured pay as stated, in its own currency and period", () => {
+		expect(
+			offerHintFromJob({
+				salary: "ignored text",
+				salaryDetail: { min: 55000, max: 65000, currency: "EUR", period: "year" },
+			}),
+		).toEqual({ currency: "EUR", base: 55000, period: "year" });
+		expect(offerHintFromJob({ salaryDetail: { min: 30, max: null, currency: "GBP", period: "hour" } })).toEqual({
+			currency: "GBP",
+			base: 30,
+			period: "hour",
+		});
+	});
+
+	it("does not convert a period an offer can't hold", () => {
+		expect(offerHintFromJob({ salaryDetail: { min: 200, max: null, currency: "USD", period: "week" } })).toEqual({
+			currency: "USD",
+			base: 200,
+			period: null,
+		});
+	});
+
+	it("falls back to the salary text, and to nothing when there is neither", () => {
+		expect(offerHintFromJob({ salary: "£85,000 a year", salaryDetail: null })).toMatchObject({
+			currency: "GBP",
+			base: 85000,
+		});
+		expect(offerHintFromJob({})).toEqual({ currency: null, base: null, period: null });
+	});
 });

@@ -35,6 +35,7 @@ function row(id: string) {
 		company: "Example",
 		role: "Engineer",
 		status: "closed",
+		opportunityKind: "job",
 		jobDescription: "full description",
 		notes: "private note",
 		followUpDateOnly: false,
@@ -71,6 +72,12 @@ function summaryRow(id: string) {
 		"referral",
 		["engineering"],
 		"https://example.com/job",
+		"job", // opportunity kind
+		null, // target country
+		null, // work arrangement
+		null, // employment type
+		null, // deadline
+		null, // salary detail
 		88,
 		null,
 		null,
@@ -102,7 +109,8 @@ function candidateSummary(id: string, status: string, updatedAt: string) {
 	const value = summaryRow(id);
 	value[6] = status;
 	value[7] = null;
-	value[23] = updatedAt;
+	// The summary projection is positional: find updatedAt by its value so adding a column does not shift it.
+	value[value.lastIndexOf("2026-07-02T12:00:00.000Z")] = updatedAt;
 	return value;
 }
 

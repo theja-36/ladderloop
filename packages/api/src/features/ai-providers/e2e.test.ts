@@ -15,8 +15,10 @@ const { dbMock, dbState } = vi.hoisted(() => {
 	const select = () => {
 		let rows = state.rows;
 		const chain = {
-			from: (table: { id?: unknown }) => {
-				rows = table.id === "user.id" ? [{ id: "user-1", email: "kaushik@example.test" }] : state.rows;
+			from: (table: { id?: unknown; userId?: unknown }) => {
+				// No saved AI preference: the account is on the standard privacy mode with no cap of its own.
+				if (table.userId === "ai_preference.user_id") rows = [];
+				else rows = table.id === "user.id" ? [{ id: "user-1", email: "kaushik@example.test" }] : state.rows;
 				return chain;
 			},
 			where: () => chain,
@@ -56,6 +58,7 @@ vi.mock("@reactive-resume/db/schema", () => ({
 	},
 	user: { id: "user.id" },
 	aiRequest: {},
+	aiPreference: { userId: "ai_preference.user_id" },
 }));
 vi.mock("drizzle-orm", () => ({
 	and: (...conditions: unknown[]) => ({ conditions }),

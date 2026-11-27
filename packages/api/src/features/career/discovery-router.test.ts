@@ -11,6 +11,8 @@ vi.mock("../../middleware/rate-limit", async () => {
 	return {
 		aiRequestRateLimit: os.middleware(({ next }) => next()),
 		aiVoiceRateLimit: os.middleware(({ next }) => next()),
+		resumeMutationRateLimit: os.middleware(({ next }) => next()),
+		apiAccountRateLimit: os.middleware(({ next }) => next()),
 	};
 });
 const user = {

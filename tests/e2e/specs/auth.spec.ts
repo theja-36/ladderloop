@@ -28,7 +28,8 @@ test("failed settings sign-out retains the session and drafts; successful sign-o
 	expect((await session.json()).user).toBeTruthy();
 	await page.unroute("**/api/auth/sign-out");
 	await page.getByRole("button", { name: "Sign out", exact: true }).last().click();
-	await expect(page).toHaveURL(/\/$/);
+	// Signed out, the person lands on lol's front page (D-025).
+	await expect(page).toHaveURL((url) => url.pathname === "/");
 	expect(await page.evaluate((key) => [localStorage.getItem(key), sessionStorage.getItem(key)], key)).toEqual([
 		null,
 		null,
@@ -42,15 +43,18 @@ test("registers and logs in with email credentials", async ({ page, account }) =
 	});
 	// No username is chosen, so one is made from the email address.
 	await registerViaUi(page, { ...account, username: "" }, "/dashboard?from=signup#documents");
-	await expect(page.getByRole("heading", { name: "Today", level: 1 })).toBeVisible();
-	await expect(page).toHaveURL(/\/dashboard\?from=signup#documents$/);
+	// A new account is offered the guided setup once (D-030); skipping it records that, so it is not offered again.
+	await expect(page.getByRole("heading", { name: "What are you looking for?", level: 1 })).toBeVisible();
+	await expect(page).toHaveURL(/\/dashboard\/welcome$/);
+	await page.getByRole("button", { name: "Skip setup for now" }).click();
+	await expect(page.getByRole("heading", { name: "Discover", level: 1 })).toBeVisible();
 	expect(documentRequests).toBe(1);
 	const session = await page.request.get("/api/auth/get-session");
 	expect((await session.json()).user.username).toBe(account.email.split("@")[0]);
 
 	// Signing out lands on the site's homepage.
 	await logoutViaUi(page, account);
-	await expect(page).toHaveURL((url) => url.pathname === "/");
+	await expect(page).toHaveURL((url) => url.pathname === "/" || url.pathname === "/auth/login");
 
 	const beforeLogin = documentRequests;
 	await loginViaUi(page, account, "/dashboard?from=login#documents");

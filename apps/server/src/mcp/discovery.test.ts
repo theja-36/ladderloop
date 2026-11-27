@@ -11,6 +11,21 @@ const mocks = vi.hoisted(() => ({
 	call: vi.fn(),
 	execute: vi.fn(),
 	healthcheck: vi.fn(),
+	record: vi.fn(),
+}));
+// The writer's owner has allowed deleting, so the permission checks below are the credential's alone.
+vi.mock("@reactive-resume/api/features/assistant-access", () => ({
+	assistantAccess: {
+		policy: async () => ({
+			write: true,
+			destructive: true,
+			external: true,
+			hideContact: false,
+			allowedTools: [],
+			blockedTools: [],
+		}),
+		record: mocks.record,
+	},
 }));
 vi.mock("@reactive-resume/db/client", async (original) => {
 	const actual = await original<typeof import("@reactive-resume/db/client")>();

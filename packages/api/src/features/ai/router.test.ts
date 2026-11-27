@@ -14,7 +14,7 @@ const service = vi.hoisted(() => ({
 vi.mock("../../middleware/rate-limit", async () => {
 	const { os } = await import("@orpc/server");
 	const passThrough = os.middleware(({ next }) => next());
-	return { aiRequestRateLimit: passThrough, storageUploadRateLimit: passThrough };
+	return { aiRequestRateLimit: passThrough, storageUploadRateLimit: passThrough, apiAccountRateLimit: passThrough };
 });
 vi.mock("../ai-providers/service", () => ({
 	aiProvidersService: {

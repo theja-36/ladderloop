@@ -42,6 +42,7 @@ const letter: CoverLetter = {
 	designLinked: false,
 	isLocked: false,
 	revision: 1,
+	lastSessionId: null,
 	createdAt: new Date(),
 	updatedAt: new Date(),
 };

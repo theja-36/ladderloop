@@ -168,6 +168,13 @@ const application: Application = {
 	resumeId: null,
 	jobDescription: null,
 	postingSource: null,
+	opportunityKind: "job",
+	targetCountry: null,
+	workArrangement: null,
+	employmentType: null,
+	deadline: null,
+	salaryDetail: null,
+	intake: null,
 	postingFileUrl: null,
 	postingFileName: null,
 	matchScore: null,
@@ -1242,4 +1249,43 @@ it("lets a no-AI user edit the Messages reply deadline and keeps the row absent 
 		expected: { respondBy: "2026-11-13T23:59:00Z" },
 		newVersion: true,
 	});
+});
+
+it("offers the approved PDFs once a packet is ready, and no file of the packet itself", async () => {
+	const selection = {
+		applicationId: application.id,
+		targetUrl: "https://example.com/form",
+		includeContact: false,
+		answerIds: [],
+		letterWords: null,
+	};
+	const review = {
+		selection,
+		fingerprint: "a".repeat(64),
+		application: { id: application.id, company: application.company, role: application.role },
+		contact: null,
+		profileRevision: null,
+		profileReviewedAt: null,
+		experience: "Reviewed experience",
+		letterText: "",
+		answers: [],
+		documents: [{ kind: "resume", id: "resume-1", name: "My resume", revision: "v1" }],
+	};
+	api.reviewPacket.mockResolvedValue(review);
+	api.exportPacket.mockResolvedValue({
+		review,
+		documents: [{ kind: "resume", name: "My resume", filename: "resume.pdf", base64: "" }],
+	});
+	mount(
+		<ApplicationPacketPanel application={{ ...application, resumeId: "resume-1", sourceUrl: selection.targetUrl }} />,
+	);
+	fireEvent.click(screen.getByRole("button", { name: "Review packet" }));
+	const reviewed = await screen.findByRole("checkbox", {
+		name: "I reviewed these fields, answers, the address and each document.",
+	});
+	await waitFor(() => expect(reviewed).toBeEnabled());
+	await userEvent.click(reviewed);
+	fireEvent.click(screen.getByRole("button", { name: "Approve and create packet" }));
+	expect(await screen.findByRole("button", { name: "Resume PDF: My resume" })).toBeVisible();
+	expect(screen.queryByRole("button", { name: "Download packet" })).toBeNull();
 });

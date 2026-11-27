@@ -1,6 +1,12 @@
 import type { ApplicationStatus, ApplicationTimelineEntry } from "./data";
-import { expect, it } from "vite-plus/test";
-import { applicationStageSince, compareNextStepSortKeys, getNextStep, nextStepSortKey } from "./next-step";
+import { describe, expect, it } from "vite-plus/test";
+import {
+	applicationStageSince,
+	compareNextStepSortKeys,
+	getNextStep,
+	needsAttention,
+	nextStepSortKey,
+} from "./next-step";
 import { computeOutcomes } from "./outcomes";
 
 const now = new Date("2026-10-31T12:00:00Z");
@@ -258,4 +264,50 @@ it("counts interview silence from the later of its end and contact in this visit
 		kind: "technical",
 	} as ApplicationTimelineEntry);
 	expect(getNextStep(application, now)).toMatchObject({ kind: "interview", interview: { id: "upcoming" } });
+});
+
+describe("saved jobs with a deadline", () => {
+	const saved = (deadline: string | null) => ({
+		status: "saved" as const,
+		activity: [],
+		appliedAt: "2026-11-01T12:00:00Z",
+		followUpAt: null,
+		followUpNote: null,
+		deadline,
+	});
+	const now = new Date("2026-11-18T10:00:00Z");
+
+	it("counts calendar days to the deadline, 0 today and negative once passed", () => {
+		expect(getNextStep(saved("2026-11-18"), now)).toMatchObject({ kind: "deadline", days: 0 });
+		expect(getNextStep(saved("2026-11-25"), now)).toMatchObject({ kind: "deadline", days: 7 });
+		expect(getNextStep(saved("2026-11-17"), now)).toMatchObject({ kind: "deadline", days: -1 });
+	});
+
+	it("uses the person's calendar day, not UTC", () => {
+		// 23:30 UTC on the 18th is already the 19th in Sydney.
+		const late = new Date("2026-11-18T23:30:00Z");
+		expect(getNextStep(saved("2026-11-19"), late, "Australia/Sydney")).toMatchObject({ days: 0 });
+		expect(getNextStep(saved("2026-11-19"), late, "UTC")).toMatchObject({ days: 1 });
+	});
+
+	it("asks for attention within a week of the deadline, not before and not after it passed", () => {
+		expect(needsAttention(getNextStep(saved("2026-11-25"), now), now)).toBe(true);
+		expect(needsAttention(getNextStep(saved("2026-11-26"), now), now)).toBe(false);
+		expect(needsAttention(getNextStep(saved("2026-11-17"), now), now)).toBe(false);
+	});
+
+	it("leaves a saved job with no deadline as before, and ignores a malformed date", () => {
+		expect(getNextStep(saved(null), now)).toEqual({ kind: "not-applied" });
+		expect(getNextStep(saved("soon"), now)).toEqual({ kind: "not-applied" });
+	});
+
+	it("sorts an upcoming deadline among the dated steps", () => {
+		expect(nextStepSortKey(saved("2026-11-20"), now)[0]).toBe(0);
+		expect(nextStepSortKey(saved("2026-11-10"), now)[0]).toBe(1);
+	});
+
+	it("does not override an interview or a follow-up the person set", () => {
+		const withFollowUp = { ...saved("2026-11-20"), followUpAt: "2026-11-19T09:00:00Z", followUpNote: "ping" };
+		expect(getNextStep(withFollowUp, now).kind).toBe("follow-up");
+	});
 });

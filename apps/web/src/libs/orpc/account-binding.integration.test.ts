@@ -53,6 +53,10 @@ describe.skipIf(!appUrl)("account binding over the real transport", () => {
 
 	beforeAll(async () => {
 		vi.stubGlobal("window", { location: { origin: appUrl } });
+		// Load the client modules here, with this hook's generous timeout, so the first test is not charged for a cold
+		// import (it timed out at 5 s in about a third of runs; the assertions never ran).
+		await import("@/libs/auth/account-scope");
+		await import("./client");
 		alice = await signUp("alice");
 		bob = await signUp("bob");
 		expect(alice.id).not.toBe(bob.id);

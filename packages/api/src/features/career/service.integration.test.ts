@@ -1714,10 +1714,14 @@ describe.skipIf(!databaseUrl)("career knowledge, context and data lifecycle", ()
 			data: { kind: "offer", base: 125_000, origin: "manual", editedAt: expect.any(String) },
 		});
 		if (updated.data.kind !== "offer") throw new Error("Expected corrected offer terms.");
+		// Private notes belong to the offer, survive a new version, and are only the owner's to write.
+		await service.saveOfferNotes("alice", created.id, "Ask about the start date.");
+		await expect(service.saveOfferNotes("bob", created.id, "x")).rejects.toMatchObject({ code: "NOT_FOUND" });
 		const revised = offerTermsSchema.parse(updated.data);
 		const version = await service.updateOffer("alice", created.id, { ...revised, variablePercent: 10 }, revised, true);
 		expect(version.id).not.toBe(created.id);
 		expect(version.data).toMatchObject({ base: 125000, variable: null, variablePercent: 10, origin: "manual" });
+		expect(version.data).toMatchObject({ negotiationNotes: "Ask about the start date." });
 		expect(
 			(await service.savedItems({ userId: "alice", kind: "offer" })).find((row) => row.id === created.id)?.data,
 		).toMatchObject({ base: 125000, variable: null });

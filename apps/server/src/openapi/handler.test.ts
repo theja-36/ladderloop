@@ -103,15 +103,12 @@ describe("REST boundary", () => {
 			expect(await response.json()).toMatchObject({ code: "UNAUTHORIZED", status: 401 });
 		},
 	);
-	it("decodes multipart public checks and returns structured errors for invalid PDF content", async () => {
+	it("refuses an anonymous PDF upload before reading it (the parser is not exposed to anonymous callers)", async () => {
 		const form = new FormData();
 		form.set("file", new File(["not a PDF"], "resume.pdf", { type: "application/pdf" }));
 		const response = await request("/pdf-checks", { method: "POST", body: form });
-		expect(response.status).toBe(400);
-		expect(await response.json()).toMatchObject({
-			code: "BAD_REQUEST",
-			message: "Provide a PDF no larger than 25 MB.",
-		});
+		expect(response.status).toBe(401);
+		expect(await response.json()).toMatchObject({ code: "UNAUTHORIZED", status: 401 });
 	});
 	it("returns the same JSON error envelope for malformed JSON", async () => {
 		const response = await request("/resumes", {

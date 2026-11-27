@@ -552,6 +552,57 @@ describe.skipIf(!process.env.COVER_LETTER_TEST_DATABASE_URL)("cover-letter owned
 		expect((await outcomes()).find((row) => row.id === "own")).toMatchObject({ accepted: 1, status: "accepted" });
 	});
 
+	it("records which editing session wrote the newest revision, so an editor can tell its own save from another tab's", async () => {
+		const created = await service.create({ userId: "alice", name: "Lineage", content: "<p>First</p>" });
+		expect(created.lastSessionId).toBeNull();
+		// Tab A saves.
+		const a1 = await service.update({
+			userId: "alice",
+			id: created.id,
+			expectedRevision: 1,
+			content: "<p>A1</p>",
+			sessionId: "tab-a",
+		});
+		expect(a1).toMatchObject({ revision: 2, lastSessionId: "tab-a" });
+		expect((await service.getById({ userId: "alice", id: created.id })).lastSessionId).toBe("tab-a");
+		// Tab A saves again from what it knows: the chain stays its own.
+		const a2 = await service.update({
+			userId: "alice",
+			id: created.id,
+			expectedRevision: 2,
+			content: "<p>A2</p>",
+			sessionId: "tab-a",
+		});
+		expect(a2.lastSessionId).toBe("tab-a");
+		// Tab B, still on revision 1, is refused rather than overwriting: it can never leave the last writer as itself
+		// without having seen A's revisions.
+		await expect(
+			service.update({ userId: "alice", id: created.id, expectedRevision: 1, content: "<p>B</p>", sessionId: "tab-b" }),
+		).rejects.toMatchObject({ code: "CONFLICT" });
+		expect((await service.getById({ userId: "alice", id: created.id })).lastSessionId).toBe("tab-a");
+		// B reloads (revision 3) and writes: now B is the last writer, and A, if it reopens, must see a foreign change.
+		const b = await service.update({
+			userId: "alice",
+			id: created.id,
+			expectedRevision: 3,
+			content: "<p>B</p>",
+			sessionId: "tab-b",
+		});
+		expect(b).toMatchObject({ revision: 4, lastSessionId: "tab-b" });
+		// A write that names no session, or a change that isn't an edit of the text, clears it.
+		const anonymous = await service.update({ userId: "alice", id: created.id, expectedRevision: 4, name: "Renamed" });
+		expect(anonymous.lastSessionId).toBeNull();
+		const trashed = await service.update({
+			userId: "alice",
+			id: created.id,
+			expectedRevision: 5,
+			name: "Again",
+			sessionId: "tab-c",
+		});
+		expect(trashed.lastSessionId).toBe("tab-c");
+		await service.delete({ userId: "alice", id: created.id, expectedRevision: 6 });
+	});
+
 	it("persists one shared document and atomically rejects stale writers and deletes", async () => {
 		const created = await service.create({ userId: "alice", name: "Draft", content: "<p>First</p>" });
 		const saved = await service.update({

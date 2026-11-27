@@ -40,6 +40,22 @@ it("usage history reads do not need a provider or sharing approval", async () =>
 	expect(api.auth.getProfile).not.toHaveBeenCalled();
 	expect(confirmOperation).not.toHaveBeenCalled();
 });
+it("lets AI settings be read and changed with no provider connected", async () => {
+	api.aiProviders.list.mockResolvedValue([]);
+	for (const path of [
+		["ai", "routing", "get"],
+		["ai", "routing", "set"],
+	])
+		expect(await authorizeAiRequest(path, {}, consentApi)).toBeUndefined();
+	expect(api.aiProviders.list).not.toHaveBeenCalled();
+	expect(confirmOperation).not.toHaveBeenCalled();
+});
+it("lets the credit count be read with no provider connected", async () => {
+	api.aiProviders.list.mockResolvedValue([]);
+	expect(await authorizeAiRequest(["ai", "credits"], {}, consentApi)).toBeUndefined();
+	expect(api.aiProviders.list).not.toHaveBeenCalled();
+	expect(confirmOperation).not.toHaveBeenCalled();
+});
 it("does not approve a canceled operation", async () => {
 	vi.mocked(confirmOperation).mockResolvedValue(false);
 	await expect(authorizeAiRequest(["ai", "improve"], { line: "Fictional text" }, consentApi)).rejects.toMatchObject({

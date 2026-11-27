@@ -53,6 +53,10 @@ const aiProvidersServiceMock = {
 };
 
 vi.mock("../applications/service", () => ({ assertApplicationVersion: vi.fn() }));
+// The page-reading gate (D-023) has its own tests; here it is open so the allowlist behaviour is exercised as before,
+// and one case below closes it to show the handler honours it.
+const pageReading = vi.hoisted(() => ({ assert: vi.fn() }));
+vi.mock("./page-reading", () => ({ assertPageReadingAllowed: pageReading.assert }));
 
 vi.mock("@reactive-resume/db/client", () => ({ db: dbMock }));
 // Deliberately different from the defaults, so the tests prove the configured budgets are used.
@@ -502,6 +506,15 @@ describe("agentService.messages.send", () => {
 				.handlers.readPage("https://JOBS.example.com/role-42...", signal),
 		).resolves.toMatchObject({ requestedUrl: "https://jobs.example.com/role-42" });
 		expect(readPage).toHaveBeenLastCalledWith("https://jobs.example.com/role-42", expect.anything());
+		// With page reading turned off by policy, even an allowed link is not read.
+		pageReading.assert.mockImplementationOnce(() => {
+			throw new Error("Reading web pages is turned off on this server.");
+		});
+		vi.mocked(readPage).mockClear();
+		await expect(
+			vi.mocked(buildAgentTools).mock.calls.at(-1)?.[0].handlers.readPage("https://jobs.example.com/role-42", signal),
+		).rejects.toThrow("turned off");
+		expect(readPage).not.toHaveBeenCalled();
 		await expect(
 			vi.mocked(buildAgentTools).mock.calls.at(-1)?.[0].handlers.readPage("https://jobs.example.com/role-42/", signal),
 		).rejects.toThrow("Read only retrieved URLs");

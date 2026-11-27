@@ -6,7 +6,7 @@ import { openExtensionAction } from "../fixtures/extension";
 test("actual MV3 action through real extension popup and isolated Chrome injection", async ({
 	browserName,
 }, testInfo) => {
-	expect(browserName).toBe("chromium");
+	test.skip(browserName !== "chromium", "A Chromium extension: not applicable to other browsers.");
 	test.skip(process.env.RUN_CAPTURE_EXTENSION !== "1", "Run with desktop Chromium extension support enabled.");
 	const server = process.env.APP_URL ?? "http://localhost:3000";
 	const archive = testInfo.outputPath();
@@ -81,9 +81,8 @@ test("actual MV3 action through real extension popup and isolated Chrome injecti
 		await popup("document.querySelector('#capture').click()").catch(() => {});
 		review = await dest;
 		dialog = review.getByRole("dialog", { name: "Save a job", exact: true });
-		await expect(dialog.getByRole("button", { name: "Open tracked job" })).toBeVisible();
+		await expect(dialog.getByRole("button", { name: "Open the application" })).toBeVisible();
 		await expect(dialog.getByRole("button", { name: "Save job", exact: true })).toBeDisabled();
-		await dialog.getByLabel("Role", { exact: true }).fill("Updated Session Engineer");
 		await dialog.getByRole("button", { name: "Update posting details" }).click();
 		await expect(dialog).not.toBeVisible();
 		popup = await action();
@@ -97,7 +96,8 @@ test("actual MV3 action through real extension popup and isolated Chrome injecti
 		const final = await (await context.request.get(server + "/api/openapi/applications")).json();
 		expect(final).toHaveLength(1);
 		expect(final[0]).toMatchObject({
-			role: "Updated Session Engineer",
+			// Re-saving the same posting keeps the title the person corrected.
+			role: "Reviewed Session Engineer",
 			sourceUrl: "https://jobs.example.test/job/independent?jk=74",
 		});
 		expect(JSON.stringify(final)).not.toMatch(/PRIVATE|UNRELATED/);

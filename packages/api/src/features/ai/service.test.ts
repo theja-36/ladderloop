@@ -19,6 +19,12 @@ vi.mock("../documents/ownership", async (original) => ({
 	...(await original<typeof import("../documents/ownership")>()),
 	lockUser: async () => undefined,
 }));
+// Privacy mode and spending caps have their own suite against PostgreSQL (routing.integration.test.ts).
+vi.mock("./routing", async (original) => ({
+	...(await original<typeof import("./routing")>()),
+	aiPrice: () => null,
+	assertWithinAiPolicy: async () => ({ isLocal: false, costMicros: null }),
+}));
 // Provider requests still reach the stubbed global fetch; fetchPublic's own network checks are tested in utils.
 const fetchPublicMock = vi.hoisted(() => vi.fn((input: RequestInfo | URL, init?: RequestInit) => fetch(input, init)));
 vi.mock("@reactive-resume/utils/url-security.node", async (original) => ({

@@ -36,7 +36,8 @@ export async function logoutViaUi(page: Page, account: E2EAccount) {
 		.getByRole("link", { name: new RegExp(account.name) })
 		.click();
 	await page.getByRole("button", { name: "Sign out", exact: true }).first().click();
-	await page.waitForURL((url) => url.pathname === "/");
+	// `/` is the sign-in page for a signed-out visitor while the marketing pages are off (D-018).
+	await page.waitForURL((url) => url.pathname === "/" || url.pathname === "/auth/login");
 }
 
 async function registerViaApi(request: APIRequestContext, account: E2EAccount, baseURL: string) {

@@ -72,13 +72,16 @@ describe("localized sitemap", () => {
 });
 
 describe("marketing pages switched off (the default)", () => {
-	it("leaves them out of the sitemap and llms.txt", async () => {
+	it("lists only the front page in the sitemap and llms.txt", async () => {
 		mocks.env.FLAG_ENABLE_MARKETING_PAGES = false;
 		try {
 			const xml = await handlePagesSitemap().text();
-			expect(xml).not.toContain("<loc>");
+			// Only lol's own front page is listed; the inherited pages stay out.
+			expect(xml).not.toContain("resume-templates");
+			expect(xml).toContain("<loc>https://rxresu.me/</loc>");
+			expect(xml).not.toContain("ats-checker");
 			const text = await handleLlms().text();
-			expect(text).not.toContain("[Homepage]");
+			expect(text).toContain("[Homepage](https://rxresu.me/)");
 			expect(text).not.toContain("/ats-checker");
 			expect(text).not.toContain("/resume-templates");
 			expect(text).toContain("[Get started](https://rxresu.me/dashboard)");

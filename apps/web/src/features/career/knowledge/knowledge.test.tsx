@@ -67,6 +67,7 @@ vi.mock("@/libs/orpc/client", () => {
 					"correctFact",
 					"createOffer",
 					"updateOffer",
+					"saveOfferNotes",
 				].map((name) => [name, endpoint(name)]),
 			),
 		},

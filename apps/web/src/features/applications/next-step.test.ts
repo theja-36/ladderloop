@@ -214,3 +214,17 @@ it("resolves a legacy selected day at 09:00 while an explicit midnight remains e
 		getNextStep({ ...source, followUpDateOnly: false }, new Date("2030-01-03T12:00:00Z"), "Pacific/Honolulu"),
 	).toMatchObject({ kind: "follow-up", at: source.followUpAt, overdue: true });
 });
+
+describe("describeNextStep for a deadline", () => {
+	const on = new Date("2027-03-01T00:00:00Z");
+	const describeDeadline = (days: number) =>
+		describeNextStep({ kind: "deadline", on, days }, { status: "saved", closedReason: null }, "en-US", "UTC");
+
+	it("says how long is left, warns inside a week, and mutes a passed deadline", () => {
+		expect(describeDeadline(0)).toMatchObject({ title: "Apply by today", tone: "warn" });
+		expect(describeDeadline(3)).toMatchObject({ title: "Apply within 3 days", tone: "warn" });
+		expect(describeDeadline(30)).toMatchObject({ title: "Apply within 30 days", tone: "normal" });
+		expect(describeDeadline(-2)).toMatchObject({ title: "Application deadline passed", tone: "muted" });
+		expect(describeDeadline(3).sub).toContain("Mar");
+	});
+});

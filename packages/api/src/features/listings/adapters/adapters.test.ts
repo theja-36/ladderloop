@@ -1,0 +1,176 @@
+import { describe, expect, it } from "vite-plus/test";
+import { normalizedListingSchema } from "@reactive-resume/schema/listings";
+import { ashby } from "./ashby";
+import ashbyFixture from "./fixtures/ashby.json";
+import greenhouseFixture from "./fixtures/greenhouse.json";
+import himalayasFixture from "./fixtures/himalayas.json";
+import leverFixture from "./fixtures/lever.json";
+import usajobsFixture from "./fixtures/usajobs.json";
+import { greenhouse } from "./greenhouse";
+import { himalayas } from "./himalayas";
+import { lever } from "./lever";
+import { usajobs } from "./usajobs";
+
+const valid = (rows: unknown[]) => rows.map((row) => normalizedListingSchema.parse(row));
+
+describe("greenhouse adapter (fixture shape, not a live board)", () => {
+	const rows = valid(greenhouse.normalize(greenhouseFixture, { token: "fixtureco" }));
+	it("keeps well-formed jobs, skips malformed ones and never throws", () => {
+		expect(rows.map((row) => row.externalId)).toEqual(["4001", "4002"]);
+	});
+	it("turns escaped HTML into text, with no script left", () => {
+		expect(rows[0]?.description).toBe("Analyse data with SQL.\n\nVisa sponsorship is available for this role.");
+	});
+	it("reads place, arrangement, kind and team only from what is stated", () => {
+		expect(rows[0]).toMatchObject({ country: "GB", city: "London", kind: "job", team: "Insights", arrangement: null });
+		expect(rows[1]).toMatchObject({ country: "US", arrangement: "remote", kind: "internship", employmentType: null });
+	});
+	it("does not map pay whose period the vendor does not state", () => {
+		expect(rows[0]?.salary).toBeNull();
+	});
+	it("quotes sponsorship evidence from the text", () => {
+		expect(rows[0]?.sponsorship).toEqual([
+			{ state: "offers", quote: "Visa sponsorship is available for this role.", field: "posting-text" },
+		]);
+		expect(rows[1]?.sponsorship[0]?.state).toBe("denies");
+	});
+	it("never supplies an applicant count", () => {
+		expect(rows.every((row) => row.applicantCount === null)).toBe(true);
+	});
+	it("builds the documented board URL for the token", () => {
+		expect(greenhouse.boardUrl({ token: "a b" })).toBe(
+			"https://boards-api.greenhouse.io/v1/boards/a%20b/jobs?content=true",
+		);
+	});
+});
+
+describe("lever adapter (fixture shape, not a live board)", () => {
+	const rows = valid(lever.normalize(leverFixture, { token: "fixtureco" }));
+	it("keeps postings with an id, title and link", () => {
+		expect(rows.map((row) => row.title)).toEqual(["Backend Engineer", "Data Science Intern"]);
+	});
+	it("maps pay only for a supported period and keeps its own currency", () => {
+		expect(rows[0]?.salary).toEqual({ min: 70000, max: 90000, currency: "EUR", period: "year" });
+		expect(rows[1]?.salary).toBeNull();
+	});
+	it("maps documented fields", () => {
+		expect(rows[0]).toMatchObject({
+			country: "DE",
+			city: "Berlin",
+			arrangement: "hybrid",
+			employmentType: "full-time",
+			team: "Platform",
+		});
+		expect(rows[1]).toMatchObject({ country: "NL", kind: "internship", arrangement: null });
+		expect(rows[0]?.sponsorship[0]?.state).toBe("denies");
+	});
+});
+
+describe("ashby adapter (fixture shape, not a live board)", () => {
+	const rows = valid(ashby.normalize(ashbyFixture, { token: "fixtureco" }));
+	it("skips unlisted jobs", () => {
+		expect(rows.map((row) => row.externalId)).toEqual(["ab-1", "ab-3"]);
+	});
+	it("reads published pay with its currency and period", () => {
+		expect(rows[0]?.salary).toEqual({ min: 110000, max: 130000, currency: "AUD", period: "year" });
+	});
+	it("reads place and type", () => {
+		expect(rows[0]).toMatchObject({
+			country: "AU",
+			city: "Sydney",
+			arrangement: "hybrid",
+			employmentType: "full-time",
+			team: "Growth",
+		});
+		expect(rows[0]?.locations).toEqual(["Sydney, Australia", "Melbourne, Australia"]);
+		expect(rows[1]).toMatchObject({ kind: "internship", arrangement: "remote" });
+	});
+});
+
+describe("usajobs adapter (fixture shape, not the live API)", () => {
+	const rows = valid(usajobs.normalize(usajobsFixture, { token: "student" }));
+	it("keeps announcements with an id, title and https link, and skips the rest", () => {
+		expect(rows.map((row) => row.externalId)).toEqual(["FIXTURE-26-0001", "FIXTURE-26-0002"]);
+	});
+	it("maps documented fields only", () => {
+		expect(rows[0]).toMatchObject({
+			title: "Student Trainee (Data Analysis)",
+			company: "Fixture Bureau of Statistics",
+			team: "Department of Fixtures",
+			kind: "internship",
+			employmentType: "full-time",
+			deadline: "2026-12-15",
+			applyUrl: "https://example.test/usajobs/900001/apply",
+			applicantCount: null,
+		});
+		expect(rows[1]).toMatchObject({ kind: "job", employmentType: "part-time", applyUrl: rows[1]?.listingUrl });
+	});
+	it("quotes who may apply as the announcement words it and does not infer eligibility", () => {
+		expect(rows[0]?.description).toContain(
+			"Who may apply, as the announcement states it: Current students (fixture wording)",
+		);
+		expect(rows[0]?.description).toContain("Support analysts with SQL reporting.");
+		expect(rows[1]?.description).not.toContain("Who may apply");
+	});
+	it("keeps published pay in its own currency and period, and drops pay it cannot read", () => {
+		expect(rows[0]?.salary).toEqual({ min: 42000, max: 56000.5, currency: "USD", period: "year" });
+		expect(rows[1]?.salary).toEqual({ min: 20.5, max: null, currency: "USD", period: "hour" });
+	});
+	it("quotes sponsorship evidence from the text", () => {
+		expect(rows[1]?.sponsorship[0]?.state).toBe("denies");
+	});
+	it("requests only a known query, at the documented URL", () => {
+		expect(usajobs.validBoard?.("student")).toBe(true);
+		expect(usajobs.validBoard?.("graduates")).toBe(true);
+		expect(usajobs.validBoard?.("../../x")).toBe(false);
+		expect(usajobs.boardUrl({ token: "student" })).toBe(
+			"https://data.usajobs.gov/api/search?HiringPath=student&ResultsPerPage=500&Page=1",
+		);
+	});
+	it("sends credentials only when both are configured", () => {
+		expect(usajobs.requestHeaders?.({})).toBeNull();
+		expect(usajobs.requestHeaders?.({ usajobsApiKey: "k" })).toBeNull();
+		expect(usajobs.requestHeaders?.({ usajobsApiKey: "k", usajobsContactEmail: "ops@example.test" })).toEqual({
+			"user-agent": "ops@example.test",
+			"authorization-key": "k",
+		});
+	});
+	it("treats a read as complete only when the source's own total fits in what it returned", () => {
+		expect(usajobs.isComplete?.(usajobsFixture)).toBe(true);
+		expect(usajobs.isComplete?.({ SearchResult: { SearchResultCountAll: 501, SearchResultItems: [{}] } })).toBe(false);
+		expect(usajobs.isComplete?.({})).toBe(false);
+	});
+});
+
+describe("adapters on hostile input", () => {
+	it.each([null, undefined, 5, "text", [], {}, { jobs: "x" }])("returns an empty list for %j", (input) => {
+		expect(greenhouse.normalize(input, { token: "x" })).toEqual([]);
+		expect(lever.normalize(input, { token: "x" })).toEqual([]);
+		expect(ashby.normalize(input, { token: "x" })).toEqual([]);
+		expect(usajobs.normalize(input, { token: "x" })).toEqual([]);
+	});
+});
+
+describe("himalayas adapter (shape from the published specification, not the live feed)", () => {
+	const rows = valid(himalayas.normalize(himalayasFixture, { token: "browse" }));
+	it("keeps current roles with a link, and keeps that link unchanged", () => {
+		expect(rows.map((row) => row.title)).toEqual(["Support Engineer", "Design Intern"]);
+		expect(rows[0]?.applyUrl).toBe("https://example.invalid/jobs/1?src=feed");
+		expect(rows[0]?.listingUrl).toBe(rows[0]?.applyUrl);
+	});
+	it("takes one named country, leaves worldwide unknown and does not convert weekly pay", () => {
+		expect(rows[0]).toMatchObject({
+			country: "DE",
+			arrangement: "remote",
+			salary: { min: 40000, max: 50000, currency: "EUR", period: "year" },
+		});
+		expect(rows[1]).toMatchObject({ country: null, locations: ["Worldwide"], salary: null, kind: "internship" });
+	});
+	it("treats a page with more to come as incomplete, so nothing is closed from it", () => {
+		expect(himalayas.isComplete?.(himalayasFixture)).toBe(false);
+		expect(himalayas.countEntries(himalayasFixture)).toBe(4);
+		expect(himalayas.countEntries({})).toBeNull();
+		expect(himalayas.validBoard?.("browse")).toBe(true);
+		expect(himalayas.validBoard?.("other")).toBe(false);
+	});
+});

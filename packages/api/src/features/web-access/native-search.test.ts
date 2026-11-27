@@ -3,7 +3,9 @@ import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 const recorded = vi.hoisted(() => vi.fn(async (_input: unknown) => undefined));
 vi.mock("@reactive-resume/env/server", () => ({ env: { FLAG_ALLOW_UNSAFE_AI_BASE_URL: false } }));
 vi.mock("@reactive-resume/db/client", () => {
-	const database = { insert: () => ({ values: recorded }) };
+	// No saved AI preference: standard privacy mode and no cap of the person's own.
+	const noRows = { from: () => ({ where: () => ({ limit: async () => [] }) }) };
+	const database = { insert: () => ({ values: recorded }), select: () => noRows };
 	return { db: { ...database, transaction: async (run: (tx: typeof database) => Promise<void>) => run(database) } };
 });
 vi.mock("../ai-providers/identity", async (original) => ({

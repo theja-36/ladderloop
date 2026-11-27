@@ -1,0 +1,93 @@
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vite-plus/test";
+
+/**
+ * D-037: lol sends nothing to an employer and submits nothing on a person's behalf, because the exact-payload approval
+ * record and audit trail that would have to come first do not exist. This test fails when a new place that can send
+ * email or submit an application appears, so adding one is a deliberate act that must also add that mechanism (or
+ * update this list in the same change, where a reviewer will see it).
+ */
+const root = fileURLToPath(new URL("../../../", import.meta.url));
+const SKIP = new Set([
+	"node_modules",
+	"dist",
+	".git",
+	"locales",
+	"third_party",
+	"coverage",
+	"test-results",
+	"playwright-report",
+]);
+
+function walk(directory: string, files: string[] = []): string[] {
+	for (const name of readdirSync(directory)) {
+		if (SKIP.has(name)) continue;
+		const path = join(directory, name);
+		const stat = statSync(path);
+		if (stat.isDirectory()) walk(path, files);
+		else if (/\.(ts|tsx|mjs)$/.test(name) && !/\.(test|spec|integration\.test)\.(ts|tsx|mjs)$/.test(name))
+			files.push(path);
+	}
+	return files;
+}
+
+const sources = ["packages", "apps/server/src", "apps/web/src"].flatMap((dir) => walk(join(root, dir)));
+const read = (file: string) => readFileSync(file, "utf8");
+
+describe("outbound actions stay limited to what is approved", () => {
+	it("sends email only from the transport, account authentication, the person's own career reminders and opt-in digests", () => {
+		const senders = sources
+			.filter((file) =>
+				/\bsendMail\(|\bsendEmail\(|\bsendCareerNotification\(|\bsendDigestMail\(|from "nodemailer"/.test(read(file)),
+			)
+			.map((file) => relative(root, file))
+			.sort();
+		expect(senders).toEqual([
+			"packages/api/src/features/career/jobs.ts", // the person's own schedule reminders, to their verified address
+			"packages/api/src/features/listings/digest-email.ts", // opt-in saved-search digests, to the account's own address
+			"packages/auth/src/config.ts", // sign-in, verification and password emails
+			"packages/email/src/transport.ts", // the one SMTP transport
+		]);
+	});
+
+	it("has no way to send an application, follow-up or message to an employer", () => {
+		const forbidden =
+			/submitToEmployer|autoApply|auto_apply|sendFollowUp|sendFollowup|emailEmployer|messageRecruiter|sendApplication/i;
+		const hits = sources.filter((file) => forbidden.test(read(file))).map((file) => relative(root, file));
+		expect(hits).toEqual([]);
+	});
+
+	it('keeps "submitApplication" to the record of what the person says they sent themselves', () => {
+		// It writes the person's own answers and stage into their application. It does no network or mail I/O.
+		const files = sources
+			.filter((file) => /\bsubmitApplication\b/.test(read(file)))
+			.map((file) => relative(root, file))
+			.sort();
+		expect(files).toEqual([
+			"apps/web/src/features/career/workspace/apply.tsx",
+			"packages/api/src/features/career/router.ts",
+			"packages/api/src/features/career/service.ts",
+			"packages/schema/src/applications/stage-baselines.ts",
+		]);
+		const service = read(join(root, "packages/api/src/features/career/service.ts"));
+		const body = service.slice(service.indexOf("submitApplication: ("), service.indexOf("snapshotAnswers:"));
+		expect(body).not.toMatch(/fetch\(|sendMail|sendEmail|http/);
+	});
+
+	it("has no application_action or approval table yet, so nothing can claim an approved send", () => {
+		const schema = sources
+			.filter((file) => file.includes("packages/db/src/schema"))
+			.map(read)
+			.join("\n");
+		expect(schema).not.toMatch(/application_action|applicationAction|approval_ledger/);
+	});
+
+	it("never builds a recipient for outbound mail from a listing, a posting or a pasted address", () => {
+		const digest = read(join(root, "packages/api/src/features/listings/digest-email.ts"));
+		// The only address read is the account's own, joined from the user table.
+		expect(digest.match(/tables\.user\.email\b/g)?.length).toBe(1);
+		expect(digest).not.toMatch(/listing\.(email|contact)|applyUrl/);
+	});
+});

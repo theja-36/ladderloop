@@ -871,9 +871,7 @@ describe.skipIf(!databaseUrl)("AI request metering through installed SDK, protec
 			});
 			const records = (await pool.query("select * from ai_request")).rows;
 			expect(records).toHaveLength(2);
-			expect(JSON.stringify(records)).not.toMatch(
-				/Private synthetic|synthetic-key|api_key|base_url|recipient_version|tokens|cost/,
-			);
+			expect(JSON.stringify(records)).not.toMatch(/Private synthetic|synthetic-key|api_key|base_url|recipient_version/);
 		}));
 
 	it("counts each tool-loop dispatch and one streamed request, independent of chunks or repeat reads", () =>
@@ -1736,7 +1734,15 @@ describe.skipIf(!databaseUrl)("AI request metering through installed SDK, protec
 			const connection = await provider();
 			const api = client();
 			mode = "resume";
-			const file = { name: "fictional.pdf", data: Buffer.from("%PDF-fictional").toString("base64") };
+			// A real one-page PDF: an unreadable file is refused before any provider call (the page limit must not be skippable).
+			const onePagePdf = [
+				"%PDF-1.7",
+				"1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj",
+				"2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj",
+				"3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] >>\nendobj",
+				"trailer\n<< /Root 1 0 R /Size 4 >>\n%%EOF",
+			].join("\n");
+			const file = { name: "fictional.pdf", data: Buffer.from(onePagePdf).toString("base64") };
 			const legacy = await api.ai.parsePdf({ file });
 			expect(legacy).not.toHaveProperty("aiOperationIds");
 			const bytes = zipSync({

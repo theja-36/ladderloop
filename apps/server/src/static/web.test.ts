@@ -52,7 +52,18 @@ describe("marketing pages switched off (the default)", () => {
 		vi.mocked(fs.readFile).mockResolvedValue('<html><head></head><body><div id="app"></div></body></html>');
 	});
 
-	it.each(["/", "/?locale=de-DE", "/index.html", "/ats-checker", "/resume-templates"])(
+	it.each(["/", "/?locale=de-DE", "/index.html"])(
+		"serves lol's own front page at %s (the app shell, never the prerendered upstream homepage)",
+		async (path) => {
+			for (const method of ["GET", "HEAD"]) {
+				const response = await handleWebApp(new Request(`https://rxresu.me${path}`, { method }));
+				expect(response.status).toBe(200);
+				if (method === "GET") expect(await response.text()).toContain('<div id="app"></div>');
+			}
+		},
+	);
+
+	it.each(["/ats-checker", "/resume-templates"])(
 		"sends %s into the app instead of serving upstream copy",
 		async (path) => {
 			for (const method of ["GET", "HEAD"]) {

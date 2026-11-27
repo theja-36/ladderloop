@@ -62,7 +62,7 @@ it.each<[string, Record<string, unknown>, object]>([
 	expect(sent?.search).toEqual(expect.objectContaining(kept));
 });
 
-it("opens Today at /dashboard, with or without a schedule", async () => {
+it("opens Plan at /dashboard, with or without a schedule", async () => {
 	expect(await destination("today")).toBeNull();
 	expect(await destination("today", { search: { schedule: "new" } })).toBeNull();
 });
