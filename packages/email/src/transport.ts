@@ -89,3 +89,44 @@ export async function sendCareerNotification({
 		throw new Error("Career notification email could not be delivered.");
 	}
 }
+
+type SendDigestMailOptions = {
+	to: string;
+	subject: string;
+	text: string;
+	html: string;
+	/** Extra headers, such as List-Unsubscribe. */
+	headers: Record<string, string>;
+	key: string;
+};
+
+/**
+ * Saved-search digests: owner-only, through the configured SMTP account. Returns false when no SMTP account is set
+ * (so the caller records "not sent" rather than losing the message) and never puts the address, body or SMTP error
+ * text in a log or an exception.
+ */
+export async function sendDigestMail({
+	to,
+	subject,
+	text,
+	html,
+	headers,
+	key,
+}: SendDigestMailOptions): Promise<boolean> {
+	const transport = getTransport();
+	if (!transport) return false;
+	try {
+		await transport.sendMail({
+			to,
+			from: env.SMTP_FROM,
+			subject,
+			text,
+			html,
+			headers,
+			messageId: `<digest-${createHash("sha256").update(key).digest("hex")}@lol.local>`,
+		});
+		return true;
+	} catch {
+		throw new Error("Digest email could not be delivered.");
+	}
+}

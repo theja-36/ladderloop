@@ -164,3 +164,5 @@ export { HARVEST_DEFAULTS, harvestPdfDocument } from "./harvest";
 export { surfaceFormsOf } from "./jd/aliases";
 export { matchJobDescription } from "./jd/match";
 export { PDF_OPS } from "./pdf-ops";
+export { ATS_RUBRICS } from "./rubric";
+export type { AtsRubricKey } from "./rubric";

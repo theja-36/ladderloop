@@ -227,6 +227,40 @@ export const env = createEnv({
 		// The Assistant's per-step and whole-run deadlines; raise them for slow local inference. Node's fetch gives up on a
 		// provider that sends nothing for 300 seconds, and the documented proxies wait as long, so a step can't usefully exceed it.
 		AI_AGENT_STEP_TIMEOUT_MS: z.coerce.number().int().positive().max(300_000).default(120_000),
+		// An allowance of model requests per account per calendar week (the account's own time zone; Monday to Monday),
+		// enforced on the server before each request is sent. 0 means no limit. This is the foundation for plan
+		// entitlements: one predicate (`assertWithinAiAllowance`) that a plan lookup can later feed.
+		AI_REQUESTS_PER_WEEK: z.coerce.number().int().nonnegative().max(1_000_000).default(0),
+		// The same allowance for accounts on the Extended plan. Unset: Extended gets the standard number, so a plan never
+		// grants more than the operator wrote down.
+		AI_REQUESTS_PER_WEEK_EXTENDED: z.coerce.number().int().nonnegative().max(1_000_000).optional(),
+		// Monthly AI credits per account, weighted by how costly the kind of work is (D-054). 0: no credit limit.
+		AI_CREDITS_PER_MONTH: z.coerce.number().int().nonnegative().max(10_000_000).default(0),
+		// A model server the operator runs and declares local (Ollama's API, for example http://127.0.0.1:11434/api).
+		// "Local models only" allows requests to this origin and nowhere else. Unset: there is no local tier.
+		AI_LOCAL_BASE_URL: z.url({ protocol: /^https?$/ }).optional(),
+		AI_LOCAL_MODEL: z.string().trim().min(1).optional(),
+		// US dollars per million tokens, keyed "provider/model", for example
+		// {"openai/gpt-x":{"input":2.5,"output":10}}. Used only to estimate cost and enforce caps.
+		AI_MODEL_PRICES: z
+			.string()
+			.transform((value, ctx) => {
+				try {
+					return JSON.parse(value) as unknown;
+				} catch {
+					ctx.addIssue({ code: "custom", message: "AI_MODEL_PRICES must be JSON." });
+					return z.NEVER;
+				}
+			})
+			.pipe(z.record(z.string(), z.strictObject({ input: z.number().nonnegative(), output: z.number().nonnegative() })))
+			.optional(),
+		// Estimated spend one account may reach per calendar month (UTC) on requests that are not local. 0: no cap.
+		AI_MONTHLY_COST_CAP_USD: z.coerce.number().nonnegative().max(100_000).default(0),
+
+		// Billing (D-027). `none` (the default) means no payment provider is configured: nothing can be bought, the plan
+		// page says so, and webhooks return 404. `fixture` is a local test double and is refused in production.
+		BILLING_PROVIDER: z.enum(["none", "fixture"]).default("none"),
+		BILLING_WEBHOOK_SECRET: z.string().min(16).optional(),
 		AI_AGENT_RUN_TIMEOUT_MS: z.coerce.number().int().positive().max(MAX_AGENT_RUN_TIMEOUT_MS).default(240_000),
 
 		// Feature Flags
@@ -241,6 +275,29 @@ export const env = createEnv({
 		// The public marketing pages (/, /ats-checker, /resume-templates) inherited from upstream. Off until lol has its
 		// own: those paths redirect to /dashboard (sign-in when signed out) and leave the sitemap.
 		FLAG_ENABLE_MARKETING_PAGES: z.stringbool().default(false),
+		// Operator switch for fetching from a job source. It is only one of three gates: the source must also be
+		// `permitted` in the job-source registry with documented authorization, and have an adapter. Off by default.
+		FLAG_ENABLE_JOB_SOURCE_FETCH: z.stringbool().default(false),
+		// USAJOBS reads need both, from the operator's own key request (docs/product-v2/usajobs-activation.md). The contact
+		// address is sent as the User-Agent, as the API requires, so use a role address. Neither is used unless the
+		// `usajobs` registry entry is permitted and the switch above is on.
+		USAJOBS_API_KEY: z.string().trim().min(1).optional(),
+		USAJOBS_CONTACT_EMAIL: z.email().optional(),
+		// Serves the synthetic "Sample listings" used for local review (docs/decisions.md D-033). Off by default: the
+		// rows are invented, always labelled, and never counted as coverage. Not a source and needs no approval.
+		FLAG_ENABLE_SAMPLE_LISTINGS: z.stringbool().default(false),
+		// Lets a person ask this server to read one public GitHub repository (D-053). Off by default. Without a token
+		// GitHub allows 60 requests an hour for the whole server.
+		FLAG_ENABLE_GITHUB_READ: z.stringbool().default(false),
+		// Lets the switched-off Gmail reader run (docs/product-v3/email-status-design.md). Off by default. Turning it on
+		// needs the owner's approval, Google's verification of the restricted scope and a security assessment; there is
+		// also no Google sign-in flow yet, so the flag alone reads nothing.
+		FLAG_ENABLE_GMAIL: z.stringbool().default(false),
+		// Saved-search digest email (docs/product-v2/digest-email.md). `off` writes in-app notices only. `outbox` renders
+		// the email and saves it to a folder on this machine, sending nothing: for local review. `smtp` sends through the
+		// SMTP settings above and needs the owner's approval to enable (O-4). A person must also opt in.
+		DIGEST_EMAIL_MODE: z.enum(["off", "outbox", "smtp"]).default("off"),
+		DIGEST_EMAIL_OUTBOX_DIR: z.string().min(1).optional(),
 	},
 	runtimeEnv: deploymentEnvironment(process.env),
 	emptyStringAsUndefined: true,
@@ -277,6 +334,12 @@ if (process.env.NODE_ENV === "production") {
 			throw new Error(`${name} still has the example value from .env.example. Set a random one: openssl rand -hex 32`);
 	}
 }
+
+// A test double must never receive real customers' events.
+if (process.env.NODE_ENV === "production" && env.BILLING_PROVIDER === "fixture")
+	throw new Error('BILLING_PROVIDER="fixture" is a local test double and is refused in production.');
+if (env.BILLING_PROVIDER !== "none" && !env.BILLING_WEBHOOK_SECRET)
+	throw new Error("BILLING_WEBHOOK_SECRET is required when a billing provider is configured.");
 
 // The run deadline would always end a longer step first, so the step timeout would never apply.
 if (env.AI_AGENT_STEP_TIMEOUT_MS > env.AI_AGENT_RUN_TIMEOUT_MS) {

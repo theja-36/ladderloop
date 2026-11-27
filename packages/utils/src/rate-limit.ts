@@ -48,5 +48,8 @@ export const rateLimitConfig = {
 		resumeMutations: { maxRequests: 300, window: 60 * 1000 },
 		resumeUpdates: { maxRequests: 20, window: 60 * 1000 },
 		resumeUpdatesUser: { maxRequests: 60, window: 60 * 1000 },
+		// Every authenticated API call of one account, so no inherited endpoint is left without a ceiling. Sized well above
+		// what the web app does in a minute (autosave, polling, a page of lists); the specific limits above stay tighter.
+		apiAccount: { maxRequests: 1200, window: 60 * 1000 },
 	},
 } as const;

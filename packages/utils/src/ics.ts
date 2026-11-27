@@ -88,3 +88,31 @@ export function buildIcs(
 
 	return `${lines.map(fold).join("\r\n")}\r\n`;
 }
+
+/** Stated calendar dates (YYYY-MM-DD) as all-day events: the day stays the same in every time zone. */
+export function buildDatesIcs(days: { uid: string; title: string; date: string }[], now = new Date()): string {
+	const day = (date: Date) => date.toISOString().slice(0, 10).replaceAll("-", "");
+	const lines = [
+		"BEGIN:VCALENDAR",
+		"VERSION:2.0",
+		`PRODID:-//${APP_ID}//Dates//EN`,
+		"CALSCALE:GREGORIAN",
+		"METHOD:PUBLISH",
+		...days.flatMap((item) => {
+			const start = new Date(`${item.date}T00:00:00Z`);
+			return [
+				"BEGIN:VEVENT",
+				`UID:${item.uid}@reactive-resume`,
+				`SEQUENCE:${Math.floor(now.getTime() / 1000)}`,
+				`DTSTAMP:${utcStamp(now)}`,
+				`DTSTART;VALUE=DATE:${day(start)}`,
+				`DTEND;VALUE=DATE:${day(new Date(start.getTime() + 86_400_000))}`,
+				`SUMMARY:${escapeText(item.title)}`,
+				"TRANSP:TRANSPARENT",
+				"END:VEVENT",
+			];
+		}),
+		"END:VCALENDAR",
+	];
+	return `${lines.map(fold).join("\r\n")}\r\n`;
+}

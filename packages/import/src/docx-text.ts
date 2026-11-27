@@ -3,9 +3,12 @@ import { unzipEntries, ZipEntryTooLargeError } from "./zip";
 const DOCUMENT_XML_PATH = "word/document.xml";
 // Word templates often put the name and contact details in the page header; the footer can hold them too.
 const HEADER_FOOTER_PATH = /^word\/(header|footer)\d*\.xml$/;
-const MAX_PART_BYTES = 20 * 1024 * 1024;
+// A résumé is a few pages: its body is tens of kilobytes of XML, and even a hundred-page document stays under a megabyte.
+// The limit bounds the time this synchronous reader can hold the server (a 19 MB body of tiny paragraphs took about four
+// seconds to read; 8 MB takes under two), so it is far above any real résumé and far below an abusive file.
+const MAX_PART_BYTES = 8 * 1024 * 1024;
 // Headers and footers match a pattern, so a small file could hold many large ones: cap what they inflate to together.
-const MAX_TOTAL_BYTES = 40 * 1024 * 1024;
+const MAX_TOTAL_BYTES = 16 * 1024 * 1024;
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
 

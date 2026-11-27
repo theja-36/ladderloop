@@ -131,7 +131,8 @@ const SHORT_GLUE = new Set([
 const isSubject = (word: string) => !SHORT_GLUE.has(word.toLowerCase());
 // Grammar words say nothing a reader could check, so a rewrite that adds "who" or "that" isn't flagged for them.
 const FUNCTION_WORDS = new Set([
-	...SHORT_GLUE,
+	// "Led" and "ran" are short but say who was in charge, so a rewrite that introduces one is shown to the person.
+	...[...SHORT_GLUE].filter((word) => word !== "led" && word !== "ran"),
 	"about",
 	"after",
 	"all",
