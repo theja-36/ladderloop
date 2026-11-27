@@ -3,9 +3,11 @@ import type { RequestAuthentication } from "@reactive-resume/api/context";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { onError } from "@orpc/client";
 import { createRouterClient } from "@orpc/server";
+import { assistantAccess } from "@reactive-resume/api/features/assistant-access";
 import { env } from "@reactive-resume/env/server";
 import {
 	buildMcpServerInfo,
+	guardServer,
 	MCP_TOOL_NAME,
 	MCP_ROUTER,
 	registerParityTools,
@@ -63,12 +65,19 @@ export function createMcpServer(
 			`Track job applications with the application tools, starting from \`${MCP_TOOL_NAME.listApplications}\`.`,
 			`Get a short-lived PDF link with \`${MCP_TOOL_NAME.downloadResumePdf}\`; export cover letters with \`${MCP_TOOL_NAME.exportCoverLetter}\`.`,
 			`Tools named api_* expose the rest of the ${APP_NAME} API. Tools that involve passwords, API keys or AI provider keys return a link to finish in the app.`,
+			"The account owner limits what assistants may do. A refused call explains why: tell the user instead of retrying or working around it. Hidden contact details must be left as they are.",
 		].join(" "),
 	});
 
 	const client = createRequestClient(request, authentication, trustedClient, resHeaders);
 	const headers = new Headers(request.headers);
 	headers.delete("cookie");
+	// Before anything is registered, so every tool, resource and prompt is covered.
+	const userId = authentication.user.id;
+	guardServer(server, {
+		policy: () => assistantAccess.policy(userId),
+		record: (entry) => assistantAccess.record(userId, { ...entry, method: authentication.method }),
+	});
 	registerResources(server, client);
 	registerTools(server, client, headers, authentication);
 	registerParityTools(server, client, headers, {
