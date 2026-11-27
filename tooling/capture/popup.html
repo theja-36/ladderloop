@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 	<meta charset="utf-8" />
-	<title>Save job</title>
+	<title>lol helper</title>
 	<style>
 		body {
 			width: 320px;
@@ -27,15 +27,48 @@
 		p {
 			line-height: 1.5;
 		}
-		#status {
+		#status,
+		#fill-status {
 			white-space: pre-wrap;
+		}
+		textarea {
+			box-sizing: border-box;
+			width: 100%;
+			height: 64px;
+			padding: 8px;
+		}
+		summary {
+			cursor: pointer;
+			font-weight: 600;
+		}
+		label.check {
+			display: flex;
+			gap: 8px;
+			align-items: flex-start;
+		}
+		label.check input {
+			width: auto;
+			margin: 4px 0 0;
+		}
+		ul {
+			padding: 0;
+			list-style: none;
+		}
+		li {
+			padding: 8px 0;
+			border-top: 1px solid #d8d6cc;
+			overflow-wrap: anywhere;
+		}
+		small {
+			display: block;
+			color: #4d574d;
 		}
 	</style>
 	<h1>Save job</h1>
 	<p id="connection"></p>
 	<form id="connect">
-		<label for="server">Reactive Resume installation</label
-		><input id="server" type="url" placeholder="https://rxresu.me" required /><button>Connect</button>
+		<label for="server">Your lol address</label
+		><input id="server" type="url" placeholder="https://lol.example.com" required /><button>Connect</button>
 	</form>
 	<button id="capture" hidden>Capture this posting</button
 	><button id="fallback" hidden>Import URL or paste text</button
@@ -45,21 +78,23 @@
 		Unsupported page? Select the posting text, or paste its URL/text in Applications.
 	</p>
 	<p id="status" role="status"></p>
-	<section id="packet-section" hidden>
-		<h2>Fill a reviewed packet (prototype)</h2>
+	<details id="filling">
+		<summary>Fill a form you reviewed in lol</summary>
+		<label for="sheet">Paste the fill sheet copied from the application in lol</label>
+		<textarea id="sheet" autocomplete="off" spellcheck="false"></textarea>
+		<label class="check"><input id="notify" type="checkbox" /><span>Tell the page the fields changed</span></label>
 		<p>
-			Greenhouse, Lever and Ashby native-control candidates only; verified on synthetic forms. Framework/custom
-			controls, account/captcha and next pages are manual. No AI or submission. Imported copies can be stale.
+			Many forms only keep text they are told about. Telling them lets the page react, which can include saving what was
+			typed. lol blocks a form submit while it fills.
 		</p>
-		<label for="packet-file">Reviewed application packet JSON</label
-		><input id="packet-file" type="file" accept="application/json,.json" />
-		<pre id="packet-summary" style="white-space: pre-wrap; overflow-wrap: anywhere"></pre>
-		<label
-			><input id="packet-reviewed" type="checkbox" />I reviewed this file's fields, answers, documents and exact
-			destination. Fill this page only.</label
-		>
-		<button id="fill-packet" disabled>Fill this page</button>
-		<pre id="fill-report" role="status" style="white-space: pre-wrap; overflow-wrap: anywhere"></pre>
-	</section>
+		<button id="check" type="button">Check this page</button>
+		<ul id="plan" aria-label="Fields"></ul>
+		<button id="apply" type="button" hidden>Fill these fields</button>
+		<p id="fill-status" role="status"></p>
+		<p>
+			Text fields only. Attach your files yourself. Questions about work authorisation, pay, identity, health or consent
+			are never filled, and nothing is submitted.
+		</p>
+	</details>
 	<script type="module" src="popup.js"></script>
 </html>

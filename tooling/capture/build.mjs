@@ -2,7 +2,6 @@ import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { zipSync } from "fflate";
-import { FORM_FILL_SCRIPT } from "@reactive-resume/utils/form-fill";
 const here = fileURLToPath(new URL(".", import.meta.url));
 const outdir = fileURLToPath(new URL("../../apps/web/public/capture-helper/", import.meta.url));
 await mkdir(outdir, { recursive: true });
@@ -25,6 +24,14 @@ await writeFile(
 	outdir + "content.js",
 	(await readFile(outdir + "content.js", "utf8")) + "\nRRPosting.captureDocument(document, location.href);\n",
 );
+// The filling script is the exact source the browser tests exercise, written out as its own file.
+const engine = await build({
+	entryPoints: [fileURLToPath(new URL("../../packages/utils/src/form-fill.ts", import.meta.url))],
+	bundle: true,
+	format: "esm",
+	write: false,
+});
+const { FORM_FILL_SCRIPT } = await import(`data:text/javascript,${encodeURIComponent(engine.outputFiles[0].text)}`);
 await writeFile(outdir + "form-fill.js", FORM_FILL_SCRIPT);
 for (const file of ["manifest.json", "popup.html"]) await copyFile(here + file, outdir + file);
 

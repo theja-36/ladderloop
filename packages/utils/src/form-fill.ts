@@ -1,15 +1,37 @@
 /** Explicit DOM writes for the desktop active-tab helper. */
 export type FormFillPlan = {
 	targetUrl: string;
-	fields: { selector?: string; question?: string; value: string; source: string }[];
+	fields: {
+		selector?: string | undefined;
+		question?: string | undefined;
+		label?: string | undefined;
+		value: string;
+		source: string;
+	}[];
 	files: { selector: string; filename: string; base64: string; sha256: string; source: string }[];
+	/** Report what would happen and write nothing. */
+	dryRun?: boolean;
+	/** Send input and change events, so the page registers the values. Off unless the person turns it on. */
+	notify?: boolean;
 };
+
+/**
+ * Questions that are never filled: legal status, work authorisation, pay, demographic and health details, identity
+ * numbers, declarations and consent, passwords. A person answers these on the form themselves.
+ */
+export const SENSITIVE_FIELD_PATTERN =
+	"work\\s*(?:authori[sz]|permit)|authori[sz]ed\\s+to\\s+work|right[\\s_-]*to[\\s_-]*work|\\bvisa\\b|sponsor|citizen|nationality|salary|compensation|\\bpay\\b|remuneration|\\bgender\\b|\\bsex\\b|pronoun|\\brace\\b|ethnic|hispanic|latino|veteran|disabilit|religio|sexual|marital|date\\s*of\\s*birth|\\bdob\\b|birthday|\\bage\\b|criminal|convict|felony|background\\s*check|social\\s*security|\\bssn\\b|national\\s*insurance|aadhaar|passport|tax\\s*id|\\bbank\\b|\\biban\\b|password|captcha|consent|\\bagree\\b|\\bterms\\b|signature|certify|attest|declar";
+
+export const isSensitiveQuestion = (text: string) =>
+	new RegExp(SENSITIVE_FIELD_PATTERN, "i").test(text.replaceAll(/[_[\]-]+/g, " "));
 
 // The extension injects this exact source into the approved active tab.
 export const FORM_FILL_SCRIPT = String.raw`
 globalThis.RRFormFill = async function(plan) {
  const results = [];
- const result = (field,status,source,detail) => results.push({field,status,source,detail});
+ const result = (field,status,source,detail,index) => results.push({field,status,source,detail,...(index===undefined?{}:{index})});
+ const sensitive = new RegExp(${JSON.stringify(SENSITIVE_FIELD_PATTERN)},"i");
+ const described = el => [...(el.labels||[])].map(label=>label.textContent||"").concat(el.getAttribute("aria-label")||"",el.getAttribute("placeholder")||"",el.getAttribute("name")||"",el.id||"").join(" ").replace(/[_\[\]-]+/g," ");
  if (location.href !== plan.targetUrl) throw new Error("Destination changed. Review this exact page again.");
  const visible = el => {
   if (![...el.getClientRects()].some(rect=>rect.width>0&&rect.height>0) || getComputedStyle(el).visibility !== "visible" || el.closest("[hidden],[inert]")) return false;
@@ -72,19 +94,41 @@ globalThis.RRFormFill = async function(plan) {
   } catch { result(file.filename,"error",file.source,"Wrong or unavailable file/verification. Attach exact approved download manually."); }
  }
  if (location.href !== plan.targetUrl) throw new Error("Destination changed during file verification. Review again.");
- for (const field of plan.fields) {
+ let submitBlocked = false;
+ const blockSubmit = event => { event.preventDefault(); event.stopImmediatePropagation(); submitBlocked = true; };
+ const notify = plan.notify === true && plan.dryRun !== true;
+ // Held while the page reacts to what was typed: nothing may be submitted by filling.
+ if (notify) window.addEventListener("submit",blockSubmit,true);
+ const write = (control,value) => {
+  const proto = control instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+  Object.getOwnPropertyDescriptor(proto,"value").set.call(control,value);
+  if (!notify) return;
+  control.dispatchEvent(new Event("input",{bubbles:true}));
+  control.dispatchEvent(new Event("change",{bubbles:true}));
+ };
+ for (const [index,field] of plan.fields.entries()) {
   let controls;
   if (field.selector) controls = [...document.querySelectorAll(field.selector)];
   else controls = [...document.querySelectorAll("label")].filter(label=>normalize(label.textContent||"")===normalize(field.question||"")).map(label=>label.control).filter(Boolean);
   controls = [...new Set(controls)].filter(visible);
-  if (controls.length !== 1) { result(field.question||field.selector,"manual",field.source,"Missing or ambiguous field; copy answer manually."); continue; }
+  if (controls.length !== 1) { result(field.question||field.selector,"manual",field.source,"Missing or ambiguous field; copy answer manually.",index); continue; }
   const control = controls[0]; handled.add(control);
-  if (!control.matches('input[type="text"],input:not([type]),input[type="email"],input[type="tel"],input[type="url"],textarea') || control.disabled || control.readOnly || control.getAttribute("role")==="combobox" || Object.keys(control).some(key=>key.startsWith("__reactProps")||key.startsWith("__reactFiber"))) { result(control.id||field.question||field.selector,"manual",field.source,"Unsupported or framework-controlled field; type manually."); continue; }
-  if (control.value) { result(control.id||field.question||field.selector,"skipped",field.source,"Existing value retained; review it yourself."); continue; }
-  if (!field.value.trim()) { result(control.id||field.question||field.selector,"manual",field.source,"No reviewed value available."); continue; }
-  if (control.maxLength >= 0 && field.value.length > control.maxLength) { result(control.id||field.question||field.selector,"manual",field.source,"Approved answer exceeds the field limit. Shorten and review manually."); continue; }
-  control.value = field.value;
-  result(control.id||field.question||field.selector,control.value===field.value?"filled":"error",field.source,"DOM value only. Verify on the form. No input/change event sent.");
+  const name = control.id||field.question||field.selector;
+  if (sensitive.test((field.question||"").replace(/[_\[\]-]+/g," ")) || sensitive.test(described(control))) { result(name,"refused",field.source,"lol never fills this kind of question. Answer it yourself.",index); continue; }
+  // An isolated extension world cannot see a page's own properties, so the helper marks those controls first.
+  const framework = !plan.notify && (control.hasAttribute("data-lol-controlled") || Object.keys(control).some(key=>key.startsWith("__reactProps")||key.startsWith("__reactFiber")));
+  if (!control.matches('input[type="text"],input:not([type]),input[type="email"],input[type="tel"],input[type="url"],textarea') || control.disabled || control.readOnly || control.getAttribute("role")==="combobox" || framework) { result(name,"manual",field.source,framework?"This form only keeps text it is told about. Turn that option on, or type it.":"Unsupported field; type it yourself.",index); continue; }
+  const same = notify && control.value === field.value;
+  if (control.value && !same) { result(name,"skipped",field.source,"Existing value retained; review it yourself.",index); continue; }
+  if (!field.value.trim()) { result(name,"manual",field.source,"No reviewed value available.",index); continue; }
+  if (control.maxLength >= 0 && field.value.length > control.maxLength) { result(name,"manual",field.source,"Approved answer exceeds the field limit. Shorten and review manually.",index); continue; }
+  if (plan.dryRun) { result(name,"ready",field.source,"Would be filled.",index); continue; }
+  write(control,field.value);
+  result(name,control.value===field.value?"filled":"error",field.source,notify?"Filled and the page was told. Check it before you submit.":"DOM value only. Verify on the form. No input/change event sent.",index);
+ }
+ if (notify) {
+  await new Promise(done=>setTimeout(done,1500));
+  window.removeEventListener("submit",blockSubmit,true);
  }
  for (const {file,bytes} of prepared) {
   const controls = [...document.querySelectorAll(file.selector)].filter(visible);
@@ -92,6 +136,7 @@ globalThis.RRFormFill = async function(plan) {
   const control = controls[0]; handled.add(control);
   if (Object.keys(control).some(key=>key.startsWith("__reactProps")||key.startsWith("__reactFiber"))) { result(control.id||file.filename,"manual",file.source,"Framework upload control: attach the approved download manually."); continue; }
   if (control.files.length) { result(control.id||file.filename,"skipped",file.source,"Existing attachment retained; verify its identity manually."); continue; }
+  if (plan.dryRun) { result(file.filename,"ready",file.source,"Would be attached."); continue; }
   try {
    const transfer = new DataTransfer(); transfer.items.add(new File([bytes],file.filename,{type:"application/pdf"})); control.files = transfer.files;
    if (control.files.length !== 1 || control.files[0].size !== bytes.length || control.files[0].name !== file.filename) throw new Error("Rejected file.");
@@ -102,6 +147,6 @@ globalThis.RRFormFill = async function(plan) {
   if (handled.has(control)||!visible(control)||control.matches('input[type="submit"],input[type="button"]')) continue;
   result(control.id||control.name||"unknown","manual","Explicit user answer required","Unresolved/sensitive or unsupported control. No inferred answer.");
  }
- return {targetUrl:plan.targetUrl,results,handoffs:["Complete account, captcha and additional pages manually.","Review every field and attachment; submit yourself. Nothing marked as sent."]};
+ return {targetUrl:plan.targetUrl,results,submitBlocked,handoffs:["Complete account, captcha and additional pages manually.","Review every field and attachment; submit yourself. Nothing marked as sent."]};
 };
 `;
