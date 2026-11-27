@@ -1,3 +1,5 @@
+# lol: tests only. It holds no deploy or publish credential and sends no build output outside GitHub (upstream's
+# remote build cache step is removed). The smoke test calls a deployment and runs only when started by hand.
 name: CI
 run-name: ${{ inputs.live_smoke && 'Deployment smoke test' || 'CI' }} · ${{ github.head_ref || github.ref_name }}
 
@@ -21,6 +23,11 @@ concurrency:
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  # The build tools report usage to their makers unless told not to.
+  TURBO_TELEMETRY_DISABLED: "1"
+  VERCEL_TELEMETRY_DISABLED: "1"
+  WRANGLER_SEND_METRICS: "false"
+  EXPO_NO_TELEMETRY: "1"
 
 jobs:
   test:
@@ -53,7 +60,6 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
-      id-token: write
 
     services:
       postgres:
@@ -106,15 +112,6 @@ jobs:
         with:
           node-version-file: ".nvmrc"
           cache: "pnpm"
-
-      # Short-lived Vercel Remote Cache token from GitHub OIDC; without TURBO_TEAM or a matching policy, the local cache serves.
-      # Only main pushes get one, so pull requests can't write artifacts that Docker builds reuse.
-      - name: Set up Turbo remote cache
-        if: ${{ vars.TURBO_TEAM != '' && github.event_name == 'push' }}
-        continue-on-error: true
-        uses: vercel/setup-turborepo-remote-cache-action@49d7b1b46ba4c9251e1977986bfe18336feabc8f # v1.1.0
-        with:
-          team: ${{ vars.TURBO_TEAM }}
 
       - name: Restore and save Turbo cache
         uses: actions/cache@v6

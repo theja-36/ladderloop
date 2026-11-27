@@ -1,9 +1,9 @@
 name: autofix.ci
 
+# lol: manual only, and it commits nothing. Upstream ran this on every push and pull request and sent the changes to a
+# third-party service (autofix.ci) that committed them back. It now reports what would change.
 on:
-  pull_request:
-  push:
-    branches: ["main"]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -59,5 +59,7 @@ jobs:
       - name: Generate PDF translations, lint, and format
         run: pnpm check
 
-      - name: Publish autofixes
-        uses: autofix-ci/action@c5b2d67aa2274e7b5a18224e8171550871fc7e4a # v1.3.4
+      - name: Report what would change
+        run: |
+          git status --short
+          git diff --exit-code --stat

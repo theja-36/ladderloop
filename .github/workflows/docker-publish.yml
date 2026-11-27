@@ -1,6 +1,8 @@
 name: Docker publish and deploy
 run-name: Docker ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && 'nightly' || github.event_name == 'workflow_dispatch' && !inputs.release && 'canary' || 'promotion' }} · ${{ github.ref_name }}
 
+# lol: manual only. The upstream automatic trigger was removed so nothing is published without the owner asking
+# (docs/product-v4/installable-app.md). Restore it only once identifiers, accounts and targets are lol's own.
 on:
   workflow_dispatch:
     inputs:
@@ -8,11 +10,6 @@ on:
         description: Promote existing SHA image to latest and its package.json version tags, and redeploy production
         type: boolean
         default: false
-  push:
-    branches:
-      - main
-    tags:
-      - "v*"
 
 permissions: {}
 

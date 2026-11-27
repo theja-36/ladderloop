@@ -3,9 +3,9 @@ name: Mobile Android APK
 # Mirrors each Google Play production release to a GitHub release as the universal APK Play generates from the
 # uploaded bundle. Play signs it with the app-signing key, so it installs and updates alongside Play Store installs.
 # Play sends no event when a release is promoted, so this polls; a release already mirrored is skipped.
+# lol: manual only. The upstream automatic trigger was removed so nothing is published without the owner asking
+# (docs/product-v4/installable-app.md). Restore it only once identifiers, accounts and targets are lol's own.
 on:
-  schedule:
-    - cron: "7 3 * * *"
   workflow_dispatch:
 
 permissions:

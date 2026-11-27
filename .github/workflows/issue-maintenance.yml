@@ -1,10 +1,8 @@
 name: Issue maintenance
 
+# lol: manual only. Upstream labelled new issues, and every day commented on and closed inactive ones. A manual run
+# still does the comment-and-close step, so run it only when you mean that.
 on:
-  issues:
-    types: [opened]
-  schedule:
-    - cron: "23 4 * * *"
   workflow_dispatch:
 
 permissions: {}

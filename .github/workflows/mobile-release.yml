@@ -4,17 +4,9 @@ run-name: Mobile release · ${{ github.ref_name }}
 # Every push to main that can change the app builds signed iOS and Android binaries with one shared build number and
 # uploads them to TestFlight (internal testers) and Google Play Internal testing. There is no EAS and no OTA update:
 # every fix reaches users as a store build. Dispatch reruns the release.
+# lol: manual only. The upstream automatic trigger was removed so nothing is published without the owner asking
+# (docs/product-v4/installable-app.md). Restore it only once identifiers, accounts and targets are lol's own.
 on:
-  push:
-    branches: [main]
-    paths:
-      - apps/mobile/**
-      - packages/**
-      - patches/**
-      - pnpm-lock.yaml
-      - pnpm-workspace.yaml
-      - tooling/mobile/**
-      - .github/workflows/mobile-release.yml
   workflow_dispatch:
 
 permissions:
