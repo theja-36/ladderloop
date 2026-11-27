@@ -1,13 +1,371 @@
 # Progress Log
 
+## 2026-11-27: limits on connected assistants (MCP)
+
+- Owner limits, contact redaction and a call log in front of every MCP tool, resource and prompt (D-072,
+  `product-v4/assistant-access.md`): tables `assistant_policy`, `assistant_activity` (migration
+  `20261127203325_assistant_access`), routes `/assistant-access`, Settings → Developer → Assistant access.
+- Behaviour change: an existing full-access connection can no longer change, delete or publish until the owner allows it.
+- Checks: typecheck 21/21, lint, catalogs and boundaries clean; MCP 30, server MCP 5, assistant access database 5,
+  workspace export tests; `assistant-access.spec.ts` in Chromium and WebKit; OAuth consent and API key specs.
+- Not done: no third-party assistant client was connected.
+- Local AI: model re-check and response time, per-kind availability, six-month cost report with CSV, and
+  `tooling/ops/local-model-eval.mjs` (five synthetic checks). Routing database tests and AI settings browser specs pass.
+  No local model is installed here, so row 24 stays Part (O-17).
+
+## 2026-11-27: reviewed form filling and the application queue
+
+- Filling is back in the browser helper in a reviewed form (D-070, `product-v4/autofill.md`): fill sheet from an
+  approved packet, check before writing, text fields only, no clicks or submits, sensitive questions refused, page events
+  only on request. Verified with the real extension on a synthetic form, on lol's own React form, and by a read-only
+  field-matching dry run on one public Greenhouse, Lever and Ashby posting. No real form filled.
+- Application queue (D-071): `apply_queue_item`, `apply_queue_event`, `apply_queue_state` (migration
+  `20261127201602_apply_queue`), routes under `applications.queue`, `/dashboard/applications/queue`. No submit route.
+- Found and fixed: packet PDF buttons named differently from their visible text; stored packet selection lost its key
+  order in the database and failed the fingerprint on take; `knowledgeVersion` ran concurrent queries on one
+  transaction connection (pg deprecation warning).
+
+## 2026-11-27 (product-v4: posting signals, sponsorship, LinkedIn, GitHub, sources), uncommitted
+
+Nothing committed, pushed, bought, deployed, applied or emailed. Published API documentation was read; no job feed was
+requested and no source was approved. Decisions D-066 to D-069.
+
+- **Built:** posting signals on listings and saved postings; sponsorship wording, tracker filter and register lookup by
+  application; LinkedIn profile text, connection note and profile address; project files, summary and their origin;
+  Himalayas parser with registry entry (unreviewed) and source attribution on listings.
+- **Checks:** typecheck 21/21; lint clean; catalogs in sync; listings, schema, utils and web unit tests; listings
+  database test 12/12; Chromium discovery, intake, guide, operator and workspace specs with sample listings: 32 passed,
+  2 skipped by design, 1 test assumption fixed and re-run in both modes.
+
+## 2026-11-27 (product-v4: contacts and document features), uncommitted
+
+Nothing committed, pushed, bought, deployed, applied or emailed. No live source, model or mailbox was called. Matrix:
+`product-v4/feature-parity-matrix.md`; decisions D-060 to D-065.
+
+- **Contacts:** one contact book with referral status, follow-ups and notes; saved `.eml` intake; Gmail reader behind a
+  flag that is off.
+- **Without a model:** requirement check, cover letter from the person's own sentences, resume lines from confirmed
+  facts, posting-quoting practice questions with a structure check, record-citing coach, gap actions, hand translation.
+- **Fixed on the way:** letter buttons lost their click when the editor toolbar closed; the Fit table failed an
+  accessibility rule; a hand translation silently dropped a line whose paragraph appeared twice.
+- **Checks:** typecheck 21/21; lint clean; catalogs in sync; `workspace.spec.ts` on Chromium 12 passed plus the
+  sample-listing test run separately; unit and database tests 20 of 21 packages. `mobile#test` fails because
+  `.agents/handoff/mobile-final/design/layout` is not in this copy (upstream material). WebKit not yet run.
+- **Seen, not yet traced:** a `pg` warning about concurrent queries on one client during browser tests.
+
+## 2026-11-27 (product-v3: integration slices and visual system), uncommitted
+
+Nothing committed, pushed, bought, deployed, applied or emailed. No live source, model, mailbox, GitHub reading, hosting
+or billing was switched on or tested. Scope, scores and acceptance: `product-v3/roadmap.md`; decisions D-050 to D-059.
+
+- **Visual system:** new colour, type, radius, elevation and motion tokens; Geist, Geist Mono, Instrument Serif and Noto
+  Sans Telugu self-hosted (`product-v3/design-system.md`); Figtree removed; "Plan" navigation place renamed Today.
+- **Built:** employer pages with follow, note and own startup tag; status suggestions from pasted messages; outreach
+  contacts, drafts and approval with no send path; private portfolio with file export; project evidence, with facts that
+  stay linked to their project; readiness
+  centre (dates, gaps, own links); monthly credits; section tabs and command-menu entries; export and deletion cover
+  the new tables.
+- **Checks:** see `product-v3/verification.md`.
+
+## 2026-11-27 (form filling removed from the browser helper), uncommitted
+
+Owner decision (D-049). The downloadable helper now only captures postings: the popup section, the packet-file import and
+`form-fill.js` are gone from the source and the zip, the build deletes a stale copy, and the version is 1.3.0. The packet
+screen and guides now say the person completes the form themselves. The engine and `packetFillPlan` stay in source,
+unshipped. The packet screen's **Download packet** button (a JSON file nothing read) was then removed at the owner's request; approved PDFs and copyable answers remain. Guide claims about a native packet screen were removed from the edited sections, because `apps/mobile` has none in this tree. The guide's out-of-date packet
+screenshot is no longer shown. Upstream release notes in `changelog/` are left as history. Anyone who already loaded an
+earlier zip keeps filling until they replace it. Checks: `product-v2/verification.md`.
+
+## 2026-11-27 (competitor study, AI boundary, guide, evaluation), uncommitted
+
+Nothing committed, pushed, bought, deployed, applied or emailed. No live source switched on and no model called. Summary
+by evidence level: `strategy/status-report.md`.
+
+- **Study:** 52 products read at page level, 103 names not read; backlog, automation model, AI architecture
+  (`strategy/`).
+- **Built:** local-only mode, monthly cap, token metering, per-task time limits; sentence-to-filters with undo; guide and
+  readiness rules with set aside; per-source stale and closed counts; capture helper renamed; 78-case evaluation set.
+- **Defects found and fixed:** updating a duplicate overwrote the person's corrected role and company; AI settings could
+  not load without a connected provider (the client consent check blocked the read, which component tests bypass); new
+  strings showed as message IDs before extraction; sponsorship refusals with a typographic apostrophe were missed;
+  "not remote" set the remote filter; "led" passed the claim check; local search reading counted against the weekly
+  allowance; phone Plan titles squeezed to a few letters; two older tests' fake databases lacked the new preference read.
+- **Hardening:** the local model request refuses redirects; "next step" reads the application list once.
+- **Docs corrected:** `integration-policy.md` said the capture helper was not distributed; the app links it (O-19).
+- **Checks:** `product-v2/verification.md`.
+- **Environment note:** the first full run of this pass happened with load averages above 100 while other projects'
+  containers were busy; two timing failures in web unit tests and two browser failures from that run did not recur.
+
+## 2026-11-19 (M1 to M8 and core-screen redesign completion pass), uncommitted
+
+Nothing committed, pushed, bought, deployed, applied or emailed. **All-market discovery is not complete: live coverage is
+zero.** Every listing shown is a labelled sample. The redesign covers the screens listed below and not the rest of the app.
+
+- **Redesigned (structure, hierarchy, interaction and responsive behaviour, one system, no new library):** guided
+  onboarding (sections, progress, "your search so far", sticky phone footer); Plan with a personalised "From Discover"
+  briefing; Discover (toolbar, quick views, master-detail, filters sheet, phone bottom sheet); listing detail; coverage;
+  application workspace with a "Documents for this job" panel; application pipeline summary; Settings → Alerts; phone tab
+  bar. **Not redone:** Documents, Career, other Settings pages, the resume builder.
+- **Behaviour added and documented** (`product-v2/discover-preferences.md`): follow (reorders the person's own lists only,
+  **no alerts, no monitoring**), hide, not relevant with an optional private reason, undo and clear. Private and owner
+  filtered; two-account browser test.
+- **Ingestion:** failed reads now record a short operator reason code (`unavailable`, `rate-limited`, `http-<n>`,
+  `too-large`, `not-json`, `timeout`, `network-error`); three new tests (failed read leaves listings open and is not
+  retried at once; three complete misses close, closed stays stored, return reopens; two simultaneous ticks read once).
+  Evidence is fixture-only and the doc separates it from real-source evidence (`ingestion-architecture.md`).
+- **Source blockers** per shortlisted source with the exact owner decision (`product-v2/source-blockers.md`, O-12 to O-16).
+  No source activated, no request made to any live job source.
+- **Defects found by running it and fixed:** new Alerts strings showed as raw message IDs (catalogue not extracted); two
+  of my own new specs used a wrong API path or ignored the setup redirect; phone pipeline tiles truncated stage labels;
+  onboarding progress was squeezed beside the skip button.
+- **Results** (`product-v2/verification.md`, "current tree"): lint, typecheck, boundaries, catalogs pass; all package
+  tests pass (20 of 20 tasks, API 3,144) on an idle machine; Chrome browser suite 70 passed, 4 skipped, 13 failed, the 13
+  being WebKit-only specs that cannot start. **WebKit not run on this tree; `verify:v2` was not completed end to end.**
+  Both need Playwright's browsers (`pnpm exec playwright install chromium webkit`, a download that needs your approval).
+- **Review environment:** http://localhost:3100 on this build; screenshots in `product-v2/screens/after` (12 files).
+
+## 2026-11-19 (USAJOBS adapter, switched off)
+
+Owner chose USAJOBS as the first live source to pursue. Built the adapter, a synthetic fixture, the registry entry and the
+poller wiring (optional request headers from operator env, a known-query check, completeness so an incomplete read closes
+nothing, a `not-configured` skip). Registry status stays `unreviewed`; no request was made to USAJOBS and no key exists.
+Checks: listings tests 105 passed, registry tests 8 passed, typecheck 21 of 21 (uncached) and the API package
+re-checked after the last edit, lint clean, boundaries clean. Then `pnpm verify:v2` on the tree with this change: 12 of 12 steps passed (tests 6,742 passed, 9 skipped; build uncached; Chromium 76 passed, 4 skipped; Discover with sample listings 4 passed, 1 skipped). Typecheck in that run was 17 of 21 cached; the uncached 21 of 21 above covers it. WebKit was **not** re-run after this change. Details: `product-v2/usajobs-activation.md`, D-041.
+
+## 2026-11-19 (final correction pass): honest layers, browser coverage, capacity, uncommitted
+
+An earlier report called v2 "complete" and named one barrier. It overstated. This pass corrected that and closed the
+buildable gaps. Nothing committed, pushed, bought, deployed, applied or emailed.
+
+- **Reconciliation rewritten** (`product-v2/acceptance-reconciliation.md`) into five layers: implemented experience;
+  fixture and synthetic validation; verified live integrations (**none**); unavailable capabilities (automatic submission,
+  employer follow-up sends, LinkedIn connection, applicant counts, combined or per-employer ATS score); production operating
+  requirements (source, scheduler, email, model, sponsor data, deployment, legal). Continuous discovery is not operational
+  until deployed and configured.
+- **Browser coverage reconciled** (`product-v2/verification.md`): the config had one Chromium project all along; "and
+  WebKit" in older reports meant two form-fill specs that launch host WebKit. Added an opt-in `webkit` project. Final tree:
+  Chromium 76 passed / 4 skipped / 0 failed; WebKit 76 / 4 / 0 (both at two workers). Older browser results are not carried
+  forward.
+- **Concurrency diagnosed** (`product-v2/e2e-capacity.md`): no connection leak, pool exhaustion or application defect
+  found; host load was 4 to 9 times the core count in every failing run; four test defects of mine fixed (fixed delays, a
+  locator clash). One 19 to 20 second transaction at five workers is unexplained and recorded open. Supported
+  configuration: `--workers=2` on a shared laptop (`verify:v2` default, `E2E_WORKERS` overrides). Not a performance claim.
+- **Two e2e gaps closed:** operator pause and resume (isolated test database, synthetic source, ordinary accounts refused),
+  and the onboarding resume step (review, correction, persistence, unsupported and damaged files). No model is called, so
+  real extraction quality is **not** verified.
+- **First-source research** (`product-v2/first-source-options.md`): exact source, terms, fields, credentials, cost and the
+  owner action per source. Recommended: USAJOBS to prove the pipeline; written answers from Greenhouse, Lever, Ashby for
+  the audience that matters. Nothing activated. A licence is needed only where a source's own terms require one.
+- Full `pnpm verify:v2`: 12 of 12 steps pass; 6,729 tests passed (9 skipped); forced typecheck 21 of 21 and forced build.
+
+## 2026-11-19: product-v2 completion pass, uncommitted
+
+Closed the locally executable remainder of product v2 and reconciled it against the acceptance criteria
+(`product-v2/acceptance-reconciliation.md`). Nothing committed, pushed, deployed, applied or emailed.
+
+- **Digest email** (V-6): opt-in per account, one a day, retries (3, 10 minutes apart, 24-hour window), unsubscribe link and
+  one-click header, local outbox transport. `DIGEST_EMAIL_MODE` is `off` by default; `smtp` needs owner approval and
+  credentials (O-4). No real email was sent. `product-v2/digest-email.md`, D-039.
+- **Resume and LinkedIn consistency check** (V-12): browser-side, from the person's own export or pasted text, nothing stored,
+  nothing read from LinkedIn. `product-v2/linkedin-consistency.md`, D-040.
+- **D-037 reassessed**: ledger stays deferred; guard test added (`outbound-actions.guard.test.ts`); release impact written in
+  `product-v2/external-actions-and-approval.md`.
+- **Pause semantics**: pausing stops future reads only; an in-flight read finishes and stores; resume no longer clears the
+  lease (a bug found by writing the test); API-key and OAuth-bearer denial each asserted separately.
+  `product-v2/source-pause-resume.md`.
+- **Integrated verification**: `pnpm verify:v2` (`tooling/verify/v2.mjs`). Results and what failed first are in
+  `product-v2/verification.md`: 6,729 tests passed (9 skipped) on real PostgreSQL and Redis including the server contract
+  suite; boundaries failed at first (8 test imports of `vitest`, an undeclared dependency in `packages/mcp`) and were fixed;
+  browser suite 67 passed, 4 skipped, 0 failed at two workers; under default parallelism on this machine it failed 8 and 3 tests
+  with database connection timeouts and two of my own new specs were fragile, both addressed.
+- Found in the browser: new Discover and LinkedIn-check strings showed raw message ids until `lingui:extract` ran.
+- New browser coverage: the ten onboarding questions answered end to end, digest switch default state, axe and keyboard walk
+  for the welcome and LinkedIn-check screens.
+- (Superseded by the entry above: browser coverage and the two e2e gaps are now closed and described there.)
+
+## 2026-11-19 (later): per-source pause and resume (V-11), uncommitted
+
+- Sources are shared by every account, so pausing one is **operator-only**: `discover.sources.setPaused` requires the `admin` role (read from the database, not the session payload) and a cookie session; an API key or OAuth grant is refused even for an admin. `discover.coverage` now returns `canManageSources`, and "What's covered" shows Pause reading / Resume reading on each live source only to operators. The sample source and unknown ids return NOT_FOUND. Resuming only clears the pause and failure backoff; the registry permission and operator switch are still checked on every read, so resume cannot enable an unapproved source.
+- Verified: new integration test (ordinary account FORBIDDEN, API key FORBIDDEN, operator pause then resume, sample and missing ids NOT_FOUND); API 3,078 passed on real PostgreSQL; web 1,207 and server 237 passed; typecheck and lint clean; OpenAPI regenerated. In the browser, as an operator the button paused and resumed a fictional unapproved source row (since removed, and the demo account returned to the ordinary role); as an ordinary account the source is listed with no button. Discover and axe e2e specs pass on a fresh build.
+- Found and fixed on the way: three Discover endpoints (`markVisit`, `coverage`, `savedSearches.list`) had no explicit input contract, which the server's OpenAPI contract test requires; it was failing. They now take an empty object.
+- To make an operator: set `role = 'admin'` on the account in the database (no in-app way to grant it, deliberately).
+
+## 2026-11-19: product direction v2 (student-first discovery), implemented and verified locally (uncommitted)
+
+lol is now a **discovery and application workspace**, built on the verified release candidate (D-030 to D-038). Docs: `docs/product-v2/` (research, skills-and-tools, gap-analysis, architecture, design-system, screen-flows, roadmap-v2, ats-analysis, owner-actions). **No live job source is approved or enabled, no AI provider, no deployment; every listing in the product is a labelled sample.**
+
+**Built**
+
+- Guided, skippable, editable onboarding (job or internship, roles, level, places, arrangement, pay, sponsorship need, start, resume) that lands in Discover; work authorization is stored only if the person shares it and is never inferred.
+- Navigation: Discover, Applications, Documents, Plan, Career. Old routes redirect.
+- Discovery: shared source-attributed listings and per-user state, filters with match / mismatch / unknown for every criterion and an "N hidden" count, saved searches, saved / applied / set-aside lists, new since last visit, sample listings isolated by `is_sample` and a flag.
+- Source machinery (registry with three gates, polling with backoff, dedupe with provenance, expiry, health, in-app digests, scheduler hook), tested against synthetic fixtures only.
+- Sponsorship evidence with four separate states; sponsor-register CSV importer (`pnpm --filter server register:import`); UK, India, Australia, US and European countries kept apart.
+- Listing to application hand-off: "Start an application" creates a `saved` application with provenance and opens its Fit tab (it first opened Interview prep; fixed in this pass after seeing it in the browser).
+- Resume analysis: two rubrics kept apart, 14 synthetic validation cases, "Plain layout" wording (`ats-analysis.md`).
+- LinkedIn capability page: no connector, no scraping, user-provided data only.
+
+**Not built (deliberately or pending)**: approval ledger and Authorized automation (D-037); per-source pause and resume screen; LinkedIn consistency check; email delivery; any live source.
+
+**Verification on this tree**
+
+- API suites against real PostgreSQL through the test-DB wrapper: 3,077 passed. API unit 2,484, web 1,207, schema 247 (earlier in this pass); typecheck and lint clean for api, web, schema, server and resume.
+- Playwright against a fresh production build (Chromium and WebKit): 63 passed, 3 skipped (font-mirror, capture extension, screenshot capture), **1 failed once, then passed twice on rerun**: the keyboard-walk step of `accessibility-extended` saw focus on the body at `settings-preferences` during the full run (a screen this work did not change). Not diagnosed beyond the reruns; treat as a possible flake.
+- New: `discover.spec.ts` (flag off: nothing invented; flag on: sample labelling, axe on list and detail, listing to application) and Discover and LinkedIn added to the axe screens. Both pass.
+- Browser, local review environment: Discover list and detail, practice application, LinkedIn page, coverage sheet checked on desktop; phone 375 px (five-item bottom bar, wrapping tabs) and 320 px (no sideways scroll, bottom-sheet detail) checked. A real screen-reader pass was **not** done.
+- Migration `20261119052251_discovery_listings` applies from scratch on the review database and the per-checkout test databases. It creates six new tables, indexes and foreign keys only (no changes to existing tables), so it cannot alter existing rows; it was not run against a copy of production-like data.
+
+**Known limits**: the seeded demo profile has the role "Data analyst (sample)", so "For you" shows nothing there until the role is edited (the evidence line explains the mismatch); sponsor registers hold sample rows only until the owner imports a licensed file; applicant counts are shown only if a source supplies one (none does).
+
+## 2026-11-18 (fourth pass): release-candidate closeout (verified on one final tree, uncommitted)
+
+The product is a **locally verified release candidate, not launch-ready**. No scope was added. Decisions D-028 (cover-letter save lineage) and D-029 (parser boundaries). New: `security-parsing.md`, `review/owner-review` (see `owner-review.md`) and `review/walkthrough.md` with twelve screenshots.
+
+**Fixed**
+
+- B-3.5 cover-letter false "changed in another tab": reproduced (4 of 40 runs), diagnosed (the editor's own save landed before the editor heard back and was read as another tab), fixed with a server-recorded last-writer session (`cover_letter.last_session_id`, migration `20261118134530_cover_letter_last_session`). Deterministic regression: 11 store tests with controlled timing, a real-database lineage test, and four browser tests (a save whose response is still on its way when the page is left, a real edit from another tab that is reported without overwriting that tab's text, a failed save, leaving straight after typing and returning). The unit and browser tests fail without the fix. The `test.fixme` is gone.
+- Hostile PDF: pdf.js runs on the main thread in Node, so a crafted PDF could starve the whole server (measured: an event loop stalled for more than 15 minutes). Extraction now runs in a worker thread with a 30 s hard deadline, a memory cap and an empty environment; three at once per process, then an immediate 429. Measured on the built server: a hostile file answered 400 after 30.0 s while liveness answered in 8 ms, no CPU kept running afterwards, a normal PDF still read. A worker thread is **not a sandbox**: process privileges, filesystem and network confinement are deployment gates (`security-parsing.md`, `launch-checklist.md`).
+- The anonymous PDF check route is closed (401); a PDF the reader cannot parse is refused before an AI provider is called; Word extraction is limited to 8 MB per part and 16 MB in total.
+- Two older tests assumed the previous behaviour (anonymous `pdf-checks` returning 400; a fake `%PDF-` stub passing to the provider). They were updated to the intended behaviour, not weakened: the anonymous case now asserts 401, and the metering test uses a real one-page PDF.
+- Two lint findings in this pass's own code (an unused variable in the load check; a redundant `async`).
+
+**Boundaries of earlier security claims, checked** (`security-parsing.md`, threat model, launch checklist)
+
+- PDF concurrency is per process, with no queue; N instances allow 3 x N. The request limiter uses Redis when configured (shared), otherwise memory per instance; health, liveness, the webhook route, session reads and password recovery are not throttled by the per-account ceiling (probed on the built server). Client address depends on `TRUSTED_PROXIES`.
+- Billing: provider-independent event and state handling is tested with a fixture double; **real provider signature, replay and delivery semantics are unverified**.
+
+**Verification, one final tree**
+
+- `pnpm lint` and `pnpm typecheck`: pass. Translation catalogs in sync; OpenAPI spec regenerated.
+- `turbo run test typecheck --force --filter='!mobile'` against real PostgreSQL 18 and Redis 7: **40 of 40 tasks.** API 3,007; web 1,193 (9 skipped, see below); schema 247; email 228; server 250; auth 67; resume 336; pdf 492; import 160; utils 239; docx 79; tooling 80; env 73; ai 39; fonts 34; mcp 24; ui 18; db 6; dsh plugin 6; odt 5. (An earlier run on this tree failed two tests for the reason above; fixed, then the whole suite was rerun.)
+- Playwright, whole suite, fresh production build, Chromium and WebKit: **64 passed, 3 skipped, 0 failed.** Genuine skips: `font-mirror` (needs `FONT_MIRROR_URL`), the capture-extension spec (needs `RUN_CAPTURE_EXTENSION=1`), the screenshot capture (`CAPTURE_WALKTHROUGH=1`). No `test.fixme`. Other opt-in specs (guest login, unsafe AI base URL) are gated by flags that are off in this build.
+- Web skipped tests (9): the upstream real-transport account-binding suite, which only runs against a live server (`RX106_BINDING_APP_URL`). I ran it against the production build, a disposable database and Redis. It first failed intermittently (3 of 11 runs): always its first test, with a 5 s timeout caused by a cold dynamic `import()` of the web client, before any assertion ran. I moved those imports into the setup hook, which has a 60 s timeout, with no assertion changed; afterwards **9 of 9 passed in 8 of 8 consecutive runs**. The suite stays skipped by default (it needs a live server), and the sign-up limit of 3 a minute per address means a run needs a minute between attempts.
+- Backup and restore drill: 72 migrations, 55 tables, 0 mismatches, constraints still enforced. Load and boundary check: pass (40 concurrent saves of one link: exactly one succeeded; per-account ceiling 429 after budget; other account unaffected; memory 348 MB to 301 MB). Both are **local, synthetic**, and not a production validation.
+- Excluded: `mobile` (its storyboard test needs a git-ignored upstream folder).
+
+**Not verified (external)**: any live AI provider, any job source, a payment provider, email delivery, deployment, cloud backups and alerting, load at scale, a screen-reader pass, legal and privacy review.
+
+## 2026-11-18 (third pass): security follow-ups, billing foundation, verification of inherited areas, local operations (verified, uncommitted)
+
+Decisions D-026 (safeguards), D-027 (billing). New documents: `data-flows.md`, `operations.md`, `accessibility.md` (extended); `external-dependencies.md`, `roadmap.md` (release reconciliation), `threat-model.md`, `acceptance-criteria.md`, `launch-checklist.md`, `backlog.md` updated. The product name **lol** is decided and is no longer an external dependency; Adzuna is optional and blocks nothing.
+
+**Security**
+
+- AI allowance reviewed and corrected: the week is UTC (a per-time-zone week let a time-zone change open a fresh window); enforcement is one atomic reservation under the account lock (20 concurrent requests, allowance 5: exactly 5 pass); reserved requests count even if the call fails; provider tests exempt; `0` means no limit and is documented as an operator safeguard, not an entitlement.
+- Redacted logs no longer keep the error **message** (provider messages can echo prompts or keys): class, status and a short code only; tests prove prompts, keys, bodies, causes and URLs stay out.
+- Per-account ceiling of 1,200 requests a minute on every authenticated call; three concurrent PDF extractions at most. Verified on the built server (429 after the budget; another account unaffected).
+- Parser exposure assessed risk-based (`roadmap.md`): limits and concurrency cap now; a separate worker process deliberately not added; revisit before any feature that parses another party's file. pdf.js 6 has no eval-based font loader (pinned by a test).
+- Data-flow and subprocessor inventory written; every recipient is off unless a person or operator turns it on. Third-party terms not reviewed.
+
+**Built**
+
+- Billing and plans, provider-independent: plan registry (labels only, no prices or terms), pure entitlements, subscription state machine, `subscription` and `billing_event` tables (migration `20261118121735_billing_foundation`), adapter interface, verified-webhook route (404 unless configured, 256 KB cap, idempotent), `billing.status` and a checkout that refuses with `BILLING_NOT_CONFIGURED`, Settings → Plan page that says billing is not set up and offers no way to buy. Entitlements drive the AI allowance. Tested with a fixture double only: **no real provider is verified**.
+- Liveness (`/api/health/live`) split from readiness (`/api/health`).
+- Fixes from checks: skip link now moves focus into the page content in every browser (`main` is focusable); offer notes were invalid children of a definition list; a selected theme tile's note was 4.47:1 contrast.
+
+**Verification on this revision**
+
+- Lint and typecheck pass. `turbo run test typecheck --force --filter='!mobile'` (real PostgreSQL and Redis): **40 of 40 tasks**. API 2,996; web 1,182 (9 skipped); schema 247; email 228 (every account email in every shipped locale renders locally with no placeholder or upstream name, and nothing was sent); server 250; auth 67; resume 336; pdf 492.
+- Playwright, whole suite, production build, Chromium and WebKit: **60 passed, 3 skipped, 0 failed.** Skipped: `font-mirror` (needs a prepared mirror), the capture-extension spec (needs `RUN_CAPTURE_EXTENSION=1`), and one deliberate `test.fixme` for the known editor race below. **Superseded: the race is fixed (D-028) and the whole suite was rerun, see the newest entry.**
+- Inherited screens exercised in a browser without an AI provider: all eight application workspace tabs render with no console error or 5xx and show nothing to another account; debrief saves to notes and survives reload; an interview recorded on an application appears in prep and as the next step; offers keep EUR and GBP separate and unconverted and another account cannot attach one; the cover-letter editor saves and reopens. What a model would write is untested.
+- Accessibility: axe (WCAG 2.0/2.1 A and AA) found no violations on 17 screens plus the front page; no keyboard traps on those screens; skip link works; twelve pages fit 375 px without sideways scrolling. **No screen-reader pass was possible here.**
+- Local drills: backup and restore (71 migrations, 55 tables, 0 mismatches), and a bounded load run (no 5xx; exactly one of 40 concurrent saves of one link; memory 310 MB to 348 MB). Not a production validation.
+- Mobile excluded; its storyboard test needs a git-ignored upstream folder.
+
+**Known issues**
+
+- Inherited cover-letter editor: reopening a letter right after typing occasionally (about 1 in 16 in a stress loop) shows "This letter changed in another tab" with one tab; text is saved; cause not diagnosed (B-3.5, `test.fixme`). **Superseded: diagnosed and fixed (D-028).**
+- Translations: new strings are extracted, English only.
+- Not verified: any live AI provider, any job source, any payment provider, email delivery, deployment, cloud backups, load at scale.
+
+## 2026-11-18 (later): security trace, hardening and remaining unblocked scope (verified, uncommitted)
+
+Decisions D-023 (hardening), D-024 (AI allowance), D-025 (front page). External blockers are in `external-dependencies.md`; none was faked or worked around.
+
+**Security findings fixed (tests in parentheses)**
+
+- Model-call failures logged the whole error, whose request body holds the résumé text. Now `{name, status, message}` only; export render failures likewise (`import-hardening` log test, proven to fail on the old line).
+- AI résumé import trusted the claimed file type and had no page or text limit: signature check, 20-page and 100,000-character caps before any provider call; Word text now between data markers (8 tests). Zip entry limits and the PDF extractor's size, time and page budgets were already in place.
+- The assistant's `read_page` tool fetched user-supplied links on the server. It already had a URL allowlist (so injected text cannot send data out in a URL); it is now also gated by the job-source registry (`page-reading.test.ts`, `agent/service.test.ts`).
+- Cover-letter drafts had no output cap or time limit: 2,000 tokens, 120 s.
+- `findDuplicates` bounded to the 1,000 most recent rows. Claim warning now says it is a limited heuristic that can flag true statements and cannot prove falsehood; accepting is never blocked.
+- Credentials: no secret-like strings in the `lol` tree or in any of its Git revisions; `.env.local` ignored; placeholders refused in production. Exposed items in the audited sibling folders are listed in `external-dependencies.md` (E-5); nothing was deleted or rotated, and no rotation is claimed.
+- Still open: browser-side parsers and an isolated parser worker, a line-by-line review of inherited log statements, rate-limit coverage of every inherited read endpoint, subprocessor list.
+
+**Built**
+
+- Deadlines in next-step and attention logic (a saved job with a deadline appears as "Apply within N days", warns inside a week, goes quiet once passed). Offers start from structured job pay in its own currency and period. Server-side AI allowance (`AI_REQUESTS_PER_WEEK`). Original lol front page at `/`, with the inherited marketing pages still off. Account export test for the new fields and account-deletion test.
+
+**Verification on this revision**
+
+- Lint (`--deny-warnings`) and typecheck: pass. `pnpm build`: passes (inside the e2e run).
+- `turbo run test typecheck --force --filter='!mobile'` against disposable Postgres and Redis: 40 tasks; the one failure in the first pass (three positional-fixture tests in `pagination.test.ts`, caused by a column I added) was fixed and the API package rerun: **2,978 of 2,978**. Other packages: schema 232, resume 336, web 1,174 (9 skipped), server 243, auth 67, pdf 492, import 157, docx 79.
+- Playwright, whole suite, production build, Chromium and WebKit: **51 passed, 2 skipped, 0 failed**. WebKit was installed (`playwright install webkit`, a browser download) and the 13 earlier WebKit failures now pass. Skipped by their own guards: `font-mirror` (needs a prepared `FONT_MIRROR_URL`) and the capture-extension spec (`RUN_CAPTURE_EXTENSION=1`, desktop Chromium).
+- Accessibility (`docs/accessibility.md`): axe-core, WCAG 2.0/2.1 A and AA, on front page, sign-in, applications list, Save a job dialog, application detail and career preferences: no violations; keyboard-only intake journey passes; Save a job dialog fits 375 px. **No screen-reader pass was possible here.**
+- Mobile (`apps/mobile`) tests excluded and not described as passing; the same storyboard test needs a git-ignored upstream folder.
+
+**Existing tests changed, and why:** one agent test now closes the new page-reading gate in a separate case (the upstream allowlist assertions are untouched); web and server tests for `/` expect the new front page; `auth.spec.ts` expects `/` after sign-out; positional fixtures in `pagination.test.ts` were made position-independent.
+
+**Not verified:** any live AI provider behavior (no provider configured); any job source (none approved); email; deployment; backup restore; load; legal and privacy review; non-English translations of new strings (extracted, not translated).
+
+## 2026-11-18: Job and internship intake slice (verified, uncommitted)
+
+Phase 4 of the roadmap (`docs/roadmap.md`). Decisions D-020, D-021, D-022; policy in `docs/integration-policy.md`.
+
+**What changed**
+
+- **One record, no second system.** A job or internship is an `application` in the Saved stage. New nullable columns (migration `20261118061232_opportunity_intake`): kind (job or internship), target country, work arrangement, employment type, deadline, pay as stated (min/max with its own currency and period), and a server-written `intake` (pasted or typed, the original text, and whether a link was fetched). Unknown stays NULL. Shared validation in `packages/schema/src/applications/opportunity.ts`.
+- **A saved link is a reference.** The inherited link reader in `applications.ai.parsePosting` is switched off through the new source registry (`packages/schema/src/job-sources.ts`): all three gates (approval, adapter, operator switch `FLAG_ENABLE_JOB_SOURCE_FETCH`) must pass, and no source is `permitted`. The dialog says so ("lol doesn't open links, so nothing was imported or checked from it") and offers "Paste the posting text".
+- **UI.** Save-a-job dialog: Job/Internship, country, arrangement, type, deadline, pay (currency and period required with an amount), internship hint from the text, advisory possible-duplicates list, coverage note per country. Edit form and detail view show and edit the same fields; the detail view shows "Saved from" provenance and the original pasted text if it was later edited. Applications list: Jobs and Internships filters and an Internship marker.
+- **API.** `applications.create/update` accept the fields; `applications.findDuplicates` (advisory, own records only); `kind` filter on `list` and `listSummary`.
+- **Coverage honesty (backlog B-6.1).** `CoverageNote` under the countries you want to work in and under the role's country: "No job feed is connected for X yet" for every country, since `VERIFIED_JOB_SOURCES` is empty.
+- **Docs.** `integration-policy.md`, `roadmap.md`, `backlog.md`; `data-model.md` section on intake.
+
+**Checks (this revision, run on 2026-11-18)**
+
+- Typecheck, lint (`--deny-warnings`) and `pnpm build`: pass.
+- `turbo run test typecheck --force --filter='!mobile'` against a disposable Postgres 18 and Redis 7: **40 of 40 tasks pass**. API 2,962 tests (118 files, includes the new real-database suite), web 1,170 (9 skipped), schema 223, server 243, auth 67.
+- New tests: schema `opportunity.test.ts` (14) and `job-sources.test.ts` (8); web `opportunity.test.ts` (7) and `coverage-note.test.tsx` (3); real PostgreSQL `intake.integration.test.ts` (9: save and reopen intact, unknown stays unknown, impossible details refused, provenance not client-writable, kind filter, duplicates, resume link then Applied, cross-user denial on reads and writes, "never opens a link even with the operator switch on").
+- The link-policy test was shown to fail when the gate is removed (it then tried to read the page).
+- Browser (Playwright, production build, disposable database): `tests/e2e/specs/job-intake.spec.ts` 3 of 3 pass: pasted internship with details through to Applied, a link saved without being opened (no request to the link, none to the parse endpoint), duplicate warning plus a second account that sees nothing.
+- Full Playwright suite: 33 passed, 2 skipped, 13 failed. All 13 failures are "host WebKit" specs that cannot launch (`Executable doesn't exist ... webkit`): the WebKit browser is not installed here, which I did not download.
+- Migration on existing data: applied to a database holding a pre-migration application row; the row became `job` with every other new column empty.
+
+**Existing tests changed, and why (none weakened)**
+
+- Six web tests and three API unit tests that exercised reading a _link_ now assert the new policy (a link is saved and not read, no provider is asked, no fetch). Pasted-text reading tests are unchanged.
+- `pagination.test.ts` fixtures and six web fixtures gained the new fields (output validation).
+- `auth.spec.ts` and `fixtures/auth.ts` expected `/` after sign-out; since D-018 a signed-out visitor to `/` lands on the sign-in page. That test had been left stale by the earlier marketing-page change.
+- `docs/spec.json` regenerated by `pnpm docs:gen`; it also picks up the earlier rebrand, so its diff is large.
+
+**Known issues and not verified**
+
+- `mobile` tests were not part of the green run: `src/dev/storyboard/edges.test.ts` reads `.agents/handoff/mobile-final/design/layout`, a git-ignored upstream folder that doesn't exist in this import, so it fails the same way at the baseline. Mobile is out of MVP scope (D-012).
+- One auth test (`config-lifecycle.test.ts`, first test) timed out at 5 s while the machine was busy running other work, and passed on rerun and in the final full run. Treated as load-sensitive, not diagnosed further.
+- Not exercised: reading a pasted posting with a real AI provider (no provider is configured here; the unit tests cover the prompt isolation), email, the capture helper extension spec (skipped by the suite), screen readers and keyboard-only passes of the new form fields, translations of the new strings (catalogs extracted; non-English entries are empty).
+- The inherited `searchPostings` (web search provider) and the agent's page-reading tools are not covered by the link gate (backlog B-4.6).
+- The page-based branches in `parsePosting` are now unreachable for links and untested; remove or re-test when a permitted source exists.
+
+**Phase 5 groundwork (same day, tests only plus a review document)**
+
+- `docs/ai-evaluation.md`: static review of the guardrail layers (safety system prompt, data blocks, proposals, the unsupported-claim check, tool approval) and the 11 files that call a model. No model was run (no provider configured), so model behavior is untested.
+- `packages/resume/src/claims-evaluation.test.ts`: 14 fixtures with a synthetic persona and traps (invented figure, date, employer, school, skill, title, work authorization); the traps are flagged, honest restatements pass, and the checker's limits are asserted (it is cautious about rewording, flags harmless unknown words, and cannot judge truth). All 14 pass; the full resume package run passes.
+- Finding recorded, not changed: resume import by AI puts the uploaded document's text in the user message without a data block; only the safety prompt stands in front of it (B-5.1).
+
+**Phase 1 documents (same day):** wrote `product-requirements.md`, `architecture.md`, `threat-model.md`, `acceptance-criteria.md`, `launch-checklist.md`. They are first versions from the evidence in this repository; the owner has not reviewed them, and the threat-model rows marked open have no test.
+
+**Next:** finish B-5.1 (cover-letter draft, agent tool loop, import parser), then the open threat-model items (parser limits T-9, log review T-11, rate-limit coverage T-13). Model-in-the-loop fixtures need an owner-approved AI provider.
+
 ## 2026-11-18: Audit completion and job-source terms check (docs only, uncommitted)
 
 **What changed (documentation only; no code, no external calls with user data):**
+
 - Wrote the 20-field, status-labelled audit for the 24 repositories that lacked one: `docs/audit/*.md`. Reactive Resume and JobSync stay in `repository-audit.md`. `repository-audit.md` now has an index and says the per-repository file wins where it differs from an older condensed row.
 - Checked the candidate job sources at the vendors' own pages: `docs/audit/source-terms-verification.md`. Greenhouse GET endpoints are public and unauthenticated, Lever lists published postings publicly, and Ashby documents a public board endpoint. None of the three states a licence for third-party reuse. Greenhouse and Ashby publish no rate limits; Lever publishes one only for application POSTs. Adzuna's terms summary says a revenue-generating product needs a licence after a 14-day trial; its country list was not found on the pages fetched.
 - Updated `reuse-matrix.md`, `license-review.md`, `security-risks.md`; added D-020 (source registry with terms status) and D-021 (hold Adzuna), and annotated D-010.
 
 **Not verified:**
+
 - Vendor terms were read through a fetch tool that returns summaries. They must be re-read at source, and the three ATS vendors' full terms (site footers) were not located.
 - Adzuna country list and rate limit; "19 countries" and "250 calls a day" from Dossier remain unverified.
 - Nothing was built or run for this step, so no test results change. `VERIFIED_JOB_SOURCES` is still empty.
@@ -19,6 +377,7 @@
 Scope from `docs/rebrand-closeout.md` §7.
 
 **What changed:**
+
 - **D-007, sent snapshots survive deletion.**
   - Resumes and letters an application was sent with can no longer be deleted for good: "Delete now" fails with `DOCUMENT_SENT`, bulk deletes and Empty Trash report `kept`, and Trash expiry never selects them.
   - Implemented in `packages/api/src/features/documents/sent-records.ts`, `documents/service.ts` and `resume/service.ts`; the UI toasts explain kept documents.
@@ -32,12 +391,14 @@ Scope from `docs/rebrand-closeout.md` §7.
 - **Docs:** `docs/data-model.md` and `docs/region-support.md` (partial Phase 1); decisions D-017 to D-019.
 
 **Final verification (one revision, `md5(git diff)` = `e75e7c006bc141023617231a43af0836` before and after):**
+
 - The one failing API test from the earlier run (`account.integration.test.ts`, profile shape) was a contract change: the profile now returns `residenceCountry`. I updated the expectation and added a test for residence (`persists the country of residence on its own…`): it validates codes (XX, gb, EU and Europe are refused), checks nothing else changes, and billing values supplied through the profile are ignored.
 - Typecheck 21/21 (uncached). Lint `--deny-warnings` and format clean on 43 changed TS files. Catalogs synced.
 - Production build (web + server) 2/2.
 - **Full uncached suite with DB suites: in scope 20/20 tasks, 6,206 passed, 0 failed, 9 skipped** (upstream's own skips). Mobile, separately: 149/149 tests, 1 suite blocked by the private upstream file (`docs/rebrand-closeout.md` §3.4).
 
 **Browser walk-through against the production build (synthetic account, local throwaway DB):**
+
 - `/` redirects to the "lol" sign-in page; `/ats-checker` and `/resume-templates` return 302 to `/dashboard` with `no-store`; sitemap and `llms.txt` list no marketing pages; `/api/health` reports `lol`.
 - Sign up, then Settings → Preferences: "Country you live in" starts empty even though the timezone is Europe/London (nothing inferred). Choosing India saved with `POST /api/auth/update-user` and survived a reload. In the database only `residence_country` changed (timezone, locale and billing stayed as before).
 - Career → Preferences: "Countries you want to work in" reads "Not chosen yet" (not India, not the UK).
@@ -47,15 +408,17 @@ Scope from `docs/rebrand-closeout.md` §7.
 - **Found and fixed:** the Empty Trash and Delete-permanently confirmations promised the document would be deleted for good. They now add "A document sent with a job application stays, as the record of what you sent."
 
 **Not verified:**
+
 - The new migration against a database holding pre-existing rows (this container was fresh). It only adds three nullable columns; integration tests apply all migrations in order.
 - That Better Auth's `input: false` blocks billing fields at the auth layer; only the router's input schema (which drops unknown keys) was tested.
 - The contents of the downloaded PDF file in the browser. PDF bytes were checked in the spike, and the DOCX build is covered by the journey test.
-- Editing the resume in the browser *after* applying (covered by the DB journey test through the API).
+- Editing the resume in the browser _after_ applying (covered by the DB journey test through the API).
 - Playwright end-to-end tests, AI features, and email delivery.
 
 ## 2026-11-17: Rebrand slice closeout (verification)
 
 Full report: `docs/rebrand-closeout.md`.
+
 - Poppler installed (Homebrew); the 16 PDF `pdftotext` tests now pass.
 - Frame-parser defect fixed (`apps/server/src/http/error-log.ts`): frames from install paths with spaces or `%`-encoding were dropped. Regression tests were shown to fail on the old code at a no-space path.
 - Production build 2/2. `/third-party-notices.txt` served by the production server: 200, `text/plain`, byte-identical to the source.
@@ -67,10 +430,10 @@ Full report: `docs/rebrand-closeout.md`.
   - Target countries inferred from the time zone.
   - Nothing committed, pending owner approval.
 
-
 ## 2026-11-17: Rebrand slice (complete)
 
 **What changed:**
+
 - Brand constant `packages/utils/src/brand.ts` (`APP_NAME`, `APP_ID`, `BRAND_MARK_PATH`). Static places that can't import it are listed in its header comment.
 - **Security:**
   - Removed the hard-coded upstream OAuth callback (`https://rxresu.me/auth/native-callback`), which let any client registered with it skip consent on our instance. It's now the optional `OAUTH_FIRST_PARTY_CALLBACK_URL` (`packages/env/src/server.ts`, `turbo.json`, `.env.example`); unset means no client skips consent.
@@ -92,6 +455,7 @@ Full report: `docs/rebrand-closeout.md`.
 - **Upstream test bugs fixed:** two tests built file paths with `URL.pathname`, which breaks on paths containing spaces; they now use `fileURLToPath`.
 
 **Checks (actual results):**
+
 - Typecheck 21/21.
 - Lint `--deny-warnings` and format check clean on all 59 changed TS files.
 - Full suite with DB suites, against throwaway Postgres 18 and Redis 7: 6,172 vitest tests passed, 9 skipped, 21 failed; mobile Jest 149 passed. Every failure afterwards was either fixed (email, ICS, title, error-message, download-tab, font-hook, docker-publishing tests, re-run green per file) or is one of these environmental cases:
@@ -105,6 +469,7 @@ Full report: `docs/rebrand-closeout.md`.
   - `/api/health` reports `service: "lol"`; `llms.txt` and the manifest are rebranded.
 
 **Known leftovers (next slices):**
+
 - Marketing homepage (`apps/web/src/features/homepage`, GitHub-stars endpoint), the docs site (`docs/` .mdx and `spec.json`), mobile app, `plugins/`, `.claude-plugin/`, `cloudron/`, `packages/dsh-plugin`, upstream CI/publish workflows (`.github/workflows`, which still check `service == "reactive-resume"` and push to the upstream registry), `server.json`, `crowdin.yml`.
 - Template renames.
 - Product version still shows the upstream 6.1.1.
@@ -114,6 +479,7 @@ Full report: `docs/rebrand-closeout.md`.
 ## 2026-11-17: Foundation imported into `lol` (Phase 2 start)
 
 **Done:**
+
 - Copied Reactive Resume 6.1.1 source into `lol/` with `rsync --ignore-existing`, excluding `node_modules` and the root `AGENTS.md`/`CLAUDE.md`. The existing `docs/` files were preserved.
 - `diff -rq` against `../reactive-resume-main` shows only the intended differences (see `UPSTREAM.md`).
 - Upstream root agent guide **not** imported as live instructions because it carries upstream-only policies. It's preserved verbatim at `third_party/reactive-resume/AGENTS.upstream.md`. Wrote `lol`'s own `AGENTS.md` (4.4 KB, with a `CLAUDE.md` symlink). Every repo path it names exists.
@@ -121,14 +487,17 @@ Full report: `docs/rebrand-closeout.md`.
 - `git init -b main`. **Nothing committed yet.** About 3,630 files would be tracked. Env files and `node_modules` are ignored; `.env.example` is tracked.
 
 **Verified in `lol` (actual results):**
+
 - `pnpm install --frozen-lockfile --ignore-scripts`: exit 0 in 5.1 s (store-linked; negligible extra disk).
 - `pnpm typecheck`: 21/21 successful.
 - `turbo run test` for schema, resume, import, docx, utils: 5/5 tasks, 995 tests passed. The full DB-backed suite was verified in the spike copy, not re-run here.
 
 **Observed:**
+
 - pnpm 12 links agent "skills" shipped inside dependencies (drizzle-kit, TanStack Router/Hotkeys/Devtools, expo-sqlite) into `.agents/skills/` as gitignored symlinks during install, with no package script involved. They are third-party agent instructions; see D-013.
 
 **Next:**
+
 1. Baseline commit of the unmodified import (awaiting approval).
 2. Rebrand slice: product name, logos, sponsor and upstream links; rename templates.
 3. Flag off out-of-scope surfaces (D-012) behind env flags, with tests.
@@ -139,6 +508,7 @@ Full report: `docs/rebrand-closeout.md`.
 **Gate:** the user approved Option A and the verification spike.
 
 **Spike result: passed.** Full details are in `spike-reactive-resume.md`.
+
 - Install: `--ignore-scripts`, exit 0. Typecheck: 21/21.
 - Tests: 6,325 passed, 9 skipped, 16 failed, 1 suite not started. All failures are environment gaps: `pdftotext` is not installed, and the copy has no `.git` for the mobile test.
 - Manual smoke test: sign up → create → edit → reload → data persisted with versions. Server PDF has extractable text; DOCX is valid.
@@ -147,18 +517,21 @@ Full report: `docs/rebrand-closeout.md`.
 - Cleanup: spike dev servers stopped and spike containers removed. The scratch copy is kept for reference (about 2.5 GB, removable).
 
 **Next (pending user go-ahead):**
+
 - Bring the Reactive Resume source into `lol` as the foundation, without `node_modules`, with an upstream-provenance note and `THIRD_PARTY_NOTICES.md`.
 - Run `git init`.
 - Rebrand, and feature-flag the out-of-scope surfaces (D-012).
 - Write the Phase 1 docs.
 
 **Blocked / needs approval:**
+
 - Installing Poppler (`brew install poppler`) to re-run the 16 PDF text-extraction tests.
 - Disk space: 5.7 GiB free after the spike. A second `node_modules` inside `lol` needs about 2.3 GB.
 
 ## 2026-11-17: Phase 0 (evidence and audit)
 
 **Done:**
+
 - Resolved all 27 folder names. All are present with exact spelling, and `lol` was empty.
 - Confirmed `job-tracker-main 2` is a different upstream project from `job-tracker-main`, not a duplicate.
 - Static audit of all 26 source repositories: manifests, licenses, READMEs, pattern scans, and deep reads of the shortlisted modules.
@@ -166,16 +539,49 @@ Full report: `docs/rebrand-closeout.md`.
 - Wrote `repository-inventory.md`, `repository-audit.md`, `reuse-matrix.md`, `license-review.md`, `security-risks.md`, `decisions.md` and this file.
 
 **Actual results:**
+
 - Builds/tests executed: **none** (by design).
 - Commands run were read-only: `ls`, `find`, `grep`, `du`, `diff -q`, `unzip -l` (listing only), `--version` checks, plus read-only Python inventory scripts kept in a scratch directory outside the workspace.
 
 **Blocked / waiting:**
+
 - **Phase 0 gate:** your review of the audit and approval of the foundation option (D-004) before any external code enters `lol`.
 - The verification spike needs approval to download npm packages (network) and to start local Docker containers for Postgres/Redis.
 
 **Not yet started (Phase 1 docs):** `product-requirements.md`, `architecture.md`, `data-model.md`, `region-support.md`, `integration-policy.md`, `threat-model.md`, `roadmap.md`, `backlog.md`, `acceptance-criteria.md`, `launch-checklist.md`.
 
 **Known limits of the audit:**
+
 - No Git history exists, so maintenance signals are file-based only.
 - Large repos were classified from manifests, READMEs and greps, not full reads.
 - Dependency licenses were not audited.
+
+## 2026-11-27: Teams and expert review
+
+Schema, tables and migration `20261127204742_teams`, API (10 database tests), workspace export and account deletion
+(auth and export tests 58 pass), pages under `/dashboard/career/teams`, component test (3), `teams-review.spec.ts` with
+two accounts passing in Chromium and WebKit including axe and 375 px. Matrix row 27 = Yes, row 28 = Part (D-073,
+T-22, `product-v4/teams.md`).
+
+An earlier note here said `--ink-3` fails contrast at 4.39:1. That was wrong: axe ran during the page fade-in. The
+token is 5.36:1 and the test now waits for animations.
+
+## 2026-11-27: Installable app, offer notes, calendar dates
+
+Service worker storing only `offline.html`, install help in Preferences (`installable-app.spec.ts`, Chromium); inherited
+publishing workflows made manual only (tooling workflow tests 22 pass); `apps/mobile` untouched, roadmap written (D-074,
+`product-v4/installable-app.md`). Private negotiation notes on offers, excluded from AI prompts (career tests 118 pass,
+`offer-notes.spec.ts` 3/3). Readiness dates download as `.ics` (unit test). Extras scored in `product-v4/leadership.md`.
+
+## 2026-11-27: Integrated run, first attempt
+
+Package tests failed in `db`: four new foreign keys (`apply_queue_event` and `apply_queue_item` on `application_id`,
+`team_event.user_id`, `team_shared_application.application_id`) had no index. Per-feature runs had not included the `db`
+package. Added the indexes and migration `20261127213836_queue_team_fk_indexes`; `db` tests then passed (6).
+
+## 2026-11-27: Final checks for product-v4
+
+12 of 12 integrated steps pass; WebKit, sample-listing and real-extension journeys pass (`product-v4/verification.md`).
+Fixed on the way: offers test mock, translation extract, missing phone navigation on the application queue (with a
+journey). The screenshot script now waits for text and stays under the 60-a-minute session-check limit; earlier spinner
+captures were that limit, not slow loading. Review environment restarted on http://localhost:3100. Nothing committed.

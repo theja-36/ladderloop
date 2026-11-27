@@ -1,0 +1,1598 @@
+{
+	"evidence_date": "2026-11-27",
+	"method": "One or two official pages per product read by a fetch tool. No sign-up, install or use. Strengths, weaknesses, risks and adopt/improve/avoid are analyst judgement. Vendor figures are unverified.",
+	"counts": {
+		"page_level": 52,
+		"attempted_not_analysed": 25,
+		"candidates_not_read": 103
+	},
+	"products": [
+		{
+			"product": "Rezi",
+			"category": "ats-resume",
+			"market": "not stated; USD",
+			"features": "AI writer; 23-metric score; keyword targeting; chat agent; mock interview; swipe app",
+			"pricing": "Free; $29/mo; $19/mo billed quarterly; $149 lifetime",
+			"evidence_url": "https://www.rezi.ai/pricing",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "One place from writing to practice; lifetime option",
+			"weaknesses": "Single composite score whose weighting is not on the page",
+			"legal_policy_risks": "Interview-rate marketing could mislead",
+			"adopt": "Per-bullet help next to the editor",
+			"improve": "Show every finding with its source text, not a composite",
+			"avoid": "Success-rate claims",
+			"vendor_claims_unverified": "62% land an interview; 4.7M users"
+		},
+		{
+			"product": "Enhancv",
+			"category": "ats-resume",
+			"market": "14 locales",
+			"features": "Builder; ATS score; tailoring with match score; tracker; extension; translation",
+			"pricing": "Free 7 days; paid price did not render",
+			"evidence_url": "https://enhancv.com/pricing",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Broad locales; translation keeps layout",
+			"weaknesses": "Time-limited free tier; price unclear on the page",
+			"legal_policy_risks": "Refund only on vendor error",
+			"adopt": "Locale-aware templates",
+			"improve": "Free tier that does not expire",
+			"avoid": "Opaque pricing",
+			"vendor_claims_unverified": "Hires at named companies"
+		},
+		{
+			"product": "Kickresume",
+			"category": "ats-resume",
+			"market": "EU-based; EUR; student discount via ID",
+			"features": "Builder; AI writer; ATS check; career map; LinkedIn import",
+			"pricing": "EUR 24/mo list (10.32 promo); 18/mo quarterly; 8/mo yearly",
+			"evidence_url": "https://www.kickresume.com/en/pricing/",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Free for verified students",
+			"weaknesses": "Upfront period charges; large promo anchoring",
+			"legal_policy_risks": "Ad cookies",
+			"adopt": "Student verification discount",
+			"improve": "Plain price without countdown discounts",
+			"avoid": "Promotional anchoring",
+			"vendor_claims_unverified": "9M job seekers"
+		},
+		{
+			"product": "SkillSyncer",
+			"category": "ats-resume",
+			"market": "US; .edu free year",
+			"features": "Free ATS check; keyword match score; AI optimise metered by credits; tracker",
+			"pricing": "Free (2 scans/week); $14.95/mo; $34.86 quarterly",
+			"evidence_url": "https://skillsyncer.com/pricing",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Clear weekly credit metering",
+			"weaknesses": "Match score invites keyword stuffing",
+			"legal_policy_risks": "Unsourced screening statistics",
+			"adopt": "Visible usage meter per period",
+			"improve": "Meter with the real cost of each action",
+			"avoid": "Unsourced '90% screened by software'",
+			"vendor_claims_unverified": "thousands landed interviews"
+		},
+		{
+			"product": "Resume.io",
+			"category": "ats-resume",
+			"market": "~25 country sites; GBP shown",
+			"features": "Builder; templates; AI builder; ATS scorer; job search",
+			"pricing": "Free (TXT only); GBP 2.95 trial renewing at 19.95/4 weeks; 49.95 quarterly",
+			"evidence_url": "https://resume.io/pricing",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Localised sites",
+			"weaknesses": "Free export is plain text only",
+			"legal_policy_risks": "Trial-to-subscription conversion; ad-network sharing",
+			"adopt": "Nothing",
+			"improve": "Never hide export behind a trial",
+			"avoid": "Auto-converting paid trials",
+			"vendor_claims_unverified": ""
+		},
+		{
+			"product": "Novoresume",
+			"category": "ats-resume",
+			"market": "Denmark; GDPR",
+			"features": "Builder with text-layer PDF; free ATS check; AI tools; job matcher",
+			"pricing": "Free; Pro and one-month pass (amounts did not render)",
+			"evidence_url": "https://novoresume.com/pricing",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Non-renewing month pass; names its model vendor",
+			"weaknesses": "Free export carries branding",
+			"legal_policy_risks": "Self-run outcome study used as marketing",
+			"adopt": "Non-renewing pass; name the model provider in-product",
+			"improve": "State what each AI action sends and to whom",
+			"avoid": "Self-reported outcome statistics",
+			"vendor_claims_unverified": "46% offer within a month (own study)"
+		},
+		{
+			"product": "Resume Worded",
+			"category": "ats-resume",
+			"market": "English only",
+			"features": "Score out of 100 with 30+ checks; AutoFix with per-change approval; targeted match; LinkedIn review",
+			"pricing": "Free; Pro $49/mo, $99 quarterly, $229 yearly",
+			"evidence_url": "https://resumeworded.com/get-pro",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Per-change approval of AI rewrites",
+			"weaknesses": "Score presented as predictive",
+			"legal_policy_risks": "Claims tie score to interview rate",
+			"adopt": "Per-change accept/reject (lol already does)",
+			"improve": "Explain each check and let the person dismiss it",
+			"avoid": "Score-to-interview claims",
+			"vendor_claims_unverified": "90+ scores get 3x interviews"
+		},
+		{
+			"product": "ResyMatch",
+			"category": "ats-resume",
+			"market": "not stated",
+			"features": "Scan against a posting; formatting, keyword and value checks; free sample",
+			"pricing": "Limited free; $7/week unlimited",
+			"evidence_url": "https://cultivatedculture.com/resume-scanner/",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Checks beyond keywords",
+			"weaknesses": "Weekly billing; target-score framing",
+			"legal_policy_risks": "Unsourced funnel statistics",
+			"adopt": "Impact-evidence check ('is there a measurable result?')",
+			"improve": "Ask for the missing metric, never invent it",
+			"avoid": "Weekly auto-billing",
+			"vendor_claims_unverified": "1.6M scans; 2% land interviews"
+		},
+		{
+			"product": "FlowCV",
+			"category": "ats-resume",
+			"market": "worldwide",
+			"features": "Free resume and letter without watermark; Pro unlimited, AI, tracker",
+			"pricing": "Free; $5/mo or $60/yr",
+			"evidence_url": "https://flowcv.com/pricing",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Generous free tier; cheap",
+			"weaknesses": "AI only on paid",
+			"legal_policy_risks": "Low",
+			"adopt": "Watermark-free free export",
+			"improve": "Free local AI for low-risk tasks",
+			"avoid": "Nothing notable",
+			"vendor_claims_unverified": ""
+		},
+		{
+			"product": "Reactive Resume (lol's upstream)",
+			"category": "ats-resume",
+			"market": "55 UI languages",
+			"features": "Free builder and exports; browser ATS readability check; letters; tracker; interview prep; bring-your-own AI key; self-host",
+			"pricing": "Free; MIT",
+			"evidence_url": "https://rxresu.me/",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Free and open, covers much of the document base",
+			"weaknesses": "No discovery, sponsorship or guided readiness seen",
+			"legal_policy_risks": "MIT notices must stay with forks",
+			"adopt": "Keep tracking upstream fixes",
+			"improve": "Differentiate on discovery, evidence and guidance, not on building resumes",
+			"avoid": "Charging for what upstream gives away",
+			"vendor_claims_unverified": ""
+		},
+		{
+			"product": "Resume Genius",
+			"category": "ats-resume",
+			"market": "US focus; UK, FR sites",
+			"features": "Builder; phrase library; ATS check; letter builder; AI assistant; job board",
+			"pricing": "Free TXT; $2.95 trial renewing at $23.95/4 weeks; $95.40/yr",
+			"evidence_url": "https://resumegenius.com/",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Phrase library lowers blank-page cost",
+			"weaknesses": "Trial auto-renewal",
+			"legal_policy_risks": "Renewal complaints risk",
+			"adopt": "Nothing",
+			"improve": "Examples grounded in the person's own facts",
+			"avoid": "Auto-converting trials",
+			"vendor_claims_unverified": "71% of companies screen with ATS (own report)"
+		},
+		{
+			"product": "Jobalytics",
+			"category": "ats-resume",
+			"market": "extension",
+			"features": "Match rate between resume and posting; keyword suggestions",
+			"pricing": "Free extension",
+			"evidence_url": "https://www.jobalytics.co/",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "In-context check while reading a posting",
+			"weaknesses": "Footer dated 2019-2021: possibly stale",
+			"legal_policy_risks": "Extension reads job sites",
+			"adopt": "Check-while-reading in an extension",
+			"improve": "Run the check only on pages the person chooses",
+			"avoid": "Always-on reading of job sites",
+			"vendor_claims_unverified": "75% auto-rejected"
+		},
+		{
+			"product": "Huntr",
+			"category": "tracker-crm",
+			"market": "not stated; $",
+			"features": "Kanban tracker; contacts; interviews; metrics; tailored resumes; clipper; autofill",
+			"pricing": "Free (100 jobs); $40/mo; $90 quarterly; $160 half-yearly",
+			"evidence_url": "https://huntr.co/pricing",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Mature tracker plus clipper",
+			"weaknesses": "Free cap on jobs",
+			"legal_policy_risks": "Extension permissions",
+			"adopt": "Job clipper; funnel metrics from own records",
+			"improve": "No cap on the person's own records",
+			"avoid": "Capping core tracking",
+			"vendor_claims_unverified": ""
+		},
+		{
+			"product": "Careerflow",
+			"category": "tracker-crm",
+			"market": "global claim",
+			"features": "Resume builder; tracker; letters; LinkedIn optimiser; autofill; mock interview",
+			"pricing": "Free; $23.99/mo; $44.99/mo (homepage)",
+			"evidence_url": "https://www.careerflow.ai/",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Breadth",
+			"weaknesses": "Pricing page 404; figures inconsistent",
+			"legal_policy_risks": "LinkedIn-profile tooling",
+			"adopt": "Networking notes beside applications",
+			"improve": "One consistent price page",
+			"avoid": "Unverified speed claims",
+			"vendor_claims_unverified": "2x offers"
+		},
+		{
+			"product": "Eztrackr",
+			"category": "tracker-crm",
+			"market": "not stated",
+			"features": "Kanban and timeline; save-from-page extension; AI answers; skill match; import",
+			"pricing": "Free unlimited; $8.99/week",
+			"evidence_url": "https://www.eztrackr.app/pro",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Unlimited free tracking; spreadsheet import",
+			"weaknesses": "Weekly billing only",
+			"legal_policy_risks": "Extension parses third-party job sites",
+			"adopt": "Spreadsheet import into the tracker",
+			"improve": "Parse only what is on screen when asked",
+			"avoid": "Weekly billing",
+			"vendor_claims_unverified": ""
+		},
+		{
+			"product": "Prentus",
+			"category": "tracker-crm",
+			"market": "US institutions",
+			"features": "Tracker and extension; resume rubrics; networking sync; outcome tracking; advisor views",
+			"pricing": "Institution fee; not public",
+			"evidence_url": "https://prentus.com/",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Advisor view and outcomes for universities",
+			"weaknesses": "Not for individuals",
+			"legal_policy_risks": "Gmail and LinkedIn sync; placement checks via LinkedIn",
+			"adopt": "Later: consented advisor sharing",
+			"improve": "Opt-in per record sharing",
+			"avoid": "Scanning LinkedIn",
+			"vendor_claims_unverified": "3x engagement"
+		},
+		{
+			"product": "Trackr",
+			"category": "tracker-crm",
+			"market": "UK, US, FR, DE, IT, HK early careers",
+			"features": "Opening trackers by sector; paid instant alerts; re-open alerts; CV review",
+			"pricing": "Free browse; from GBP 30 / $50 / EUR 30",
+			"evidence_url": "https://the-trackr.com/",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Application-window tracking for graduate schemes",
+			"weaknesses": "Alerts via WhatsApp; billing period unclear",
+			"legal_policy_risks": "Messaging-channel consent",
+			"adopt": "Opening/closing windows for programmes",
+			"improve": "Alerts with stated source and check time",
+			"avoid": "Unverified offer-rate comparisons",
+			"vendor_claims_unverified": "1.30 vs 0.74 offers"
+		},
+		{
+			"product": "Seekario",
+			"category": "tracker-crm",
+			"market": "Australia-based",
+			"features": "Builder; tracker; letters; mock interview; LinkedIn tools; selection-criteria writer",
+			"pricing": "Free; $12/mo; $39/mo; $79 quarterly",
+			"evidence_url": "https://seekario.ai/pricing",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Credit-based tiers; unlimited tracking free",
+			"weaknesses": "Currency unstated",
+			"legal_policy_risks": "Low",
+			"adopt": "Selection-criteria answers from confirmed facts",
+			"improve": "Show currency and tax",
+			"avoid": "Nothing notable",
+			"vendor_claims_unverified": ""
+		},
+		{
+			"product": "Jobseeker.com",
+			"category": "tracker-crm",
+			"market": "~25 languages",
+			"features": "Resume and letter builder; job search; application list",
+			"pricing": "$0.99 14-day trial then $19.99/mo",
+			"evidence_url": "https://www.jobseeker.com/en/pricing",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Many languages",
+			"weaknesses": "Trial converts to subscription",
+			"legal_policy_risks": "Renewal complaints",
+			"adopt": "Nothing",
+			"improve": "Cancel and export in one place",
+			"avoid": "Auto-converting trials",
+			"vendor_claims_unverified": ""
+		},
+		{
+			"product": "Simplify Copilot",
+			"category": "autofill-autoapply",
+			"market": "100+ portals",
+			"features": "Autofill for review (Copilot); unattended submit (Autopilot); tracker; keyword gaps",
+			"pricing": "Copilot free; Autopilot price not stated",
+			"evidence_url": "https://simplify.jobs/copilot",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Free autofill with user submit; saves what was sent",
+			"weaknesses": "Autopilot submits unattended",
+			"legal_policy_risks": "ATS and job-board terms",
+			"adopt": "Review-then-submit autofill; keep exactly what was sent",
+			"improve": "Show the full payload before the person submits",
+			"avoid": "Unattended submission",
+			"vendor_claims_unverified": "2M+ users"
+		},
+		{
+			"product": "SpeedyApply",
+			"category": "autofill-autoapply",
+			"market": "25+ ATS",
+			"features": "Autofill; auto-pilot submit; saved answers; tracker",
+			"pricing": "25 free then from $10/mo",
+			"evidence_url": "https://www.speedyapply.com/",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Local-first storage by default",
+			"weaknesses": "Auto-pilot",
+			"legal_policy_risks": "ATS terms",
+			"adopt": "Local-first answer storage",
+			"improve": "Answers only from confirmed facts",
+			"avoid": "Unattended submission",
+			"vendor_claims_unverified": "18M applications"
+		},
+		{
+			"product": "LazyApply",
+			"category": "autofill-autoapply",
+			"market": "Greenhouse, Dice, Indeed, ZipRecruiter named",
+			"features": "Auto-apply up to 1,500/day; autofill; referral emails",
+			"pricing": "$99-$999/yr",
+			"evidence_url": "https://lazyapply.com/",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "None to copy",
+			"weaknesses": "Bulk volume; page says scripts avoid blocking",
+			"legal_policy_risks": "HIGH: anti-blocking claims; unsolicited emails; board terms",
+			"adopt": "Nothing",
+			"improve": "Nothing",
+			"avoid": "Bulk apply, block evasion, mass email",
+			"vendor_claims_unverified": "50k users"
+		},
+		{
+			"product": "LoopCV",
+			"category": "autofill-autoapply",
+			"market": "Greece; 30+ boards claim",
+			"features": "Auto-apply; one-click; tracker; follow-up templates; email finder; filters",
+			"pricing": "Free; from EUR 9.99/mo",
+			"evidence_url": "https://www.loopcv.pro/pricing/",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Exclude-company filter",
+			"weaknesses": "Says employer will not know; email finder",
+			"legal_policy_risks": "HIGH: unattended sends; email harvesting; GDPR",
+			"adopt": "Exclude employers (lol has hide)",
+			"improve": "Follow-ups drafted for the person to send",
+			"avoid": "Unattended sends",
+			"vendor_claims_unverified": "hundreds of applications/week"
+		},
+		{
+			"product": "JobCopilot",
+			"category": "autofill-autoapply",
+			"market": "multi-language",
+			"features": "Auto-apply with optional review; hiring-manager emails; tracker; tailoring",
+			"pricing": "from about $0.93-$1.05/day",
+			"evidence_url": "https://jobcopilot.com/pricing/",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Optional review queue",
+			"weaknesses": "Default behaviour unstated",
+			"legal_policy_risks": "HIGH: unattended sends; contact harvesting",
+			"adopt": "A review queue as the only mode",
+			"improve": "Approval per application with exact payload",
+			"avoid": "Optional review",
+			"vendor_claims_unverified": "hundreds of jobs"
+		},
+		{
+			"product": "AIApply",
+			"category": "autofill-autoapply",
+			"market": "13+ languages",
+			"features": "Auto-apply by credits; builder; mock interview; live answer suggestions; job board",
+			"pricing": "Subscription plus credit packs; amounts not captured",
+			"evidence_url": "https://aiapply.co/pricing",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Breadth",
+			"weaknesses": "Markets avoiding AI detection; live interview help",
+			"legal_policy_risks": "HIGH: deception of employers; unverified outcome numbers",
+			"adopt": "Nothing",
+			"improve": "Honest AI use guidance",
+			"avoid": "Detection avoidance and covert help",
+			"vendor_claims_unverified": "76% interview in 10 days"
+		},
+		{
+			"product": "Welcome to the Jungle",
+			"category": "job-board",
+			"market": "FR, UK, US",
+			"features": "Matching; filters; saved jobs; application dashboard; company profiles",
+			"pricing": "Free to candidates (terms)",
+			"evidence_url": "https://www.welcometothejungle.com/en/pages/terms",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Rich employer pages",
+			"weaknesses": "Profile visible by default",
+			"legal_policy_risks": "Terms ban scraping and commercial reuse",
+			"adopt": "Employer context beside a listing",
+			"improve": "Private by default",
+			"avoid": "Reading their data without licence",
+			"vendor_claims_unverified": "6,000+ companies"
+		},
+		{
+			"product": "Wellfound",
+			"category": "job-board",
+			"market": "US and remote examples",
+			"features": "Startup jobs; direct apply; saved roles; recruiter discovery",
+			"pricing": "Free to candidates",
+			"evidence_url": "https://wellfound.com/terms",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Direct founder contact",
+			"weaknesses": "Discoverable profiles feed AI sourcing",
+			"legal_policy_risks": "Terms ban automated harvesting",
+			"adopt": "Nothing",
+			"improve": "No candidate profile resale",
+			"avoid": "Scraping",
+			"vendor_claims_unverified": "27k startups"
+		},
+		{
+			"product": "Handshake",
+			"category": "job-board",
+			"market": "students; US examples; GDPR referenced",
+			"features": "Matching; visibility control; employer lists; courses",
+			"pricing": "Employer-paid",
+			"evidence_url": "https://joinhandshake.com/legal/tos/",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "University channel",
+			"weaknesses": "Account tied to institution",
+			"legal_policy_risks": "Terms ban bulk collection by third parties",
+			"adopt": "Per-profile visibility control",
+			"improve": "Nothing",
+			"avoid": "Any automated access",
+			"vendor_claims_unverified": "1M+ companies"
+		},
+		{
+			"product": "Jooble",
+			"category": "job-board",
+			"market": "66 countries",
+			"features": "Aggregation; subscriptions; favourites; salary search",
+			"pricing": "Not stated; employers pay per click",
+			"evidence_url": "https://jooble.org/info/terms",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Coverage and alerts",
+			"weaknesses": "Counts on the site disagree with each other",
+			"legal_policy_risks": "Terms ban bots and republication",
+			"adopt": "Saved-search alerts",
+			"improve": "Show counts only that we can verify",
+			"avoid": "Using their content without a partnership",
+			"vendor_claims_unverified": "2.6M vacancies"
+		},
+		{
+			"product": "Internshala",
+			"category": "job-board",
+			"market": "India",
+			"features": "Internships and fresher jobs by city; resume builder; courses; alerts",
+			"pricing": "Not stated",
+			"evidence_url": "https://internshala.com/",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "India early-career depth",
+			"weaknesses": "Course upsell",
+			"legal_policy_risks": "Terms not read",
+			"adopt": "India city and stipend filters",
+			"improve": "Show stipend currency and period",
+			"avoid": "Assuming reuse is allowed",
+			"vendor_claims_unverified": "3.2 crore candidates"
+		},
+		{
+			"product": "StepStone",
+			"category": "job-board",
+			"market": "Germany",
+			"features": "Keyword and natural-language search; categories; advice",
+			"pricing": "Not stated",
+			"evidence_url": "https://www.stepstone.de/",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Natural-language search",
+			"weaknesses": "Not read beyond homepage",
+			"legal_policy_risks": "Terms not read",
+			"adopt": "Natural-language query parsing (local model candidate)",
+			"improve": "Show the parsed filters for correction",
+			"avoid": "Assuming reuse is allowed",
+			"vendor_claims_unverified": "150k jobs"
+		},
+		{
+			"product": "EURES",
+			"category": "job-board",
+			"market": "EU, IS, NO",
+			"features": "Cross-Europe search; new-jobs map; country living and work guides; Europass",
+			"pricing": "Free public service (not priced)",
+			"evidence_url": "https://eures.europa.eu/index_en",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Official country guidance",
+			"weaknesses": "Portal search not read",
+			"legal_policy_risks": "Reuse terms not read",
+			"adopt": "Link to official country guidance",
+			"improve": "Cite and date guidance",
+			"avoid": "Presenting guidance as advice",
+			"vendor_claims_unverified": ""
+		},
+		{
+			"product": "Prospects",
+			"category": "job-board",
+			"market": "UK graduate",
+			"features": "Graduate jobs; 400+ job profiles; career quiz; courses; advice",
+			"pricing": "Not stated for seekers",
+			"evidence_url": "https://www.prospects.ac.uk/",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Trusted graduate guidance",
+			"weaknesses": "Not read beyond homepage",
+			"legal_policy_risks": "Terms not read",
+			"adopt": "Job-profile explanations",
+			"improve": "Link, do not copy",
+			"avoid": "Copying profile text",
+			"vendor_claims_unverified": "millions of students"
+		},
+		{
+			"product": "TARGETjobs",
+			"category": "job-board",
+			"market": "UK early career",
+			"features": "Schemes, internships, placements; trackers; AI CV review; video practice",
+			"pricing": "Not stated",
+			"evidence_url": "https://targetjobs.co.uk/",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Live trackers by sector and employer",
+			"weaknesses": "No sponsorship feature seen",
+			"legal_policy_risks": "Student terms not read",
+			"adopt": "Early-career role types (placement, vacation scheme)",
+			"improve": "Add sponsorship evidence, which they lack",
+			"avoid": "Copying listings",
+			"vendor_claims_unverified": "50k employers"
+		},
+		{
+			"product": "CV-Library",
+			"category": "job-board",
+			"market": "UK",
+			"features": "Search with salary and type filters; alerts; one-click apply; CV database",
+			"pricing": "Not stated",
+			"evidence_url": "https://www.cv-library.co.uk/",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Alerts and scale",
+			"weaknesses": "CV exposed to recruiters",
+			"legal_policy_risks": "Terms not read",
+			"adopt": "Nothing new",
+			"improve": "Private CV by default",
+			"avoid": "Assuming reuse",
+			"vendor_claims_unverified": "150k vacancies"
+		},
+		{
+			"product": "USAJOBS",
+			"category": "job-board",
+			"market": "US federal",
+			"features": "Profile, saved searches, filters, hiring paths",
+			"pricing": "Free government service",
+			"evidence_url": "https://www.usajobs.gov/",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Clear eligibility paths",
+			"weaknesses": "US federal only",
+			"legal_policy_risks": "API terms covered in source-research.md",
+			"adopt": "Eligibility path labels",
+			"improve": "Plain-language eligibility with source",
+			"avoid": "Guessing citizenship eligibility",
+			"vendor_claims_unverified": "16M accounts"
+		},
+		{
+			"product": "Relocate.me",
+			"category": "job-board",
+			"market": "19 destinations; tech",
+			"features": "Relocation job board; visa and cost guides; employer directory",
+			"pricing": "Not stated for seekers",
+			"evidence_url": "https://relocate.me/",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Relocation context",
+			"weaknesses": "No site-level sponsorship filter seen",
+			"legal_policy_risks": "Third-party paid sponsorship listing",
+			"adopt": "Country guides linked to listings",
+			"improve": "Keep guides dated and sourced",
+			"avoid": "Unqualified sponsorship claims",
+			"vendor_claims_unverified": "1M users"
+		},
+		{
+			"product": "Himalayas",
+			"category": "job-board",
+			"market": "remote worldwide",
+			"features": "AI matching; tracker; resume; letters; mock interview",
+			"pricing": "Free; $9/mo; $29/mo",
+			"evidence_url": "https://himalayas.app/pricing",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Low-priced all-in-one remote",
+			"weaknesses": "Remote only",
+			"legal_policy_risks": "API terms covered in source-research.md",
+			"adopt": "Daily alert tiering",
+			"improve": "Say which remote regions are allowed",
+			"avoid": "Nothing notable",
+			"vendor_claims_unverified": "100k remote jobs"
+		},
+		{
+			"product": "Remotive",
+			"category": "job-board",
+			"market": "remote; region tags",
+			"features": "Filters; paid early access; public API and RSS",
+			"pricing": "EUR 21/mo; EUR 89/yr",
+			"evidence_url": "https://remotive.com/terms-of-use",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Stated API with attribution rule",
+			"weaknesses": "API listings delayed 24h",
+			"legal_policy_risks": "Terms: link back and cite; no resubmission; no signup collection from listings",
+			"adopt": "Attribution rules as data in the source registry",
+			"improve": "Show source and delay on screen",
+			"avoid": "Using their listings to gate signups",
+			"vendor_claims_unverified": "135k jobs"
+		},
+		{
+			"product": "Cutshort",
+			"category": "job-board",
+			"market": "India tech",
+			"features": "Resume upload then employer invites; city and category pages; apps",
+			"pricing": "Free to candidates",
+			"evidence_url": "https://cutshort.io/pricing",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Invite model",
+			"weaknesses": "API is for hiring teams",
+			"legal_policy_risks": "Terms not read",
+			"adopt": "India city taxonomy",
+			"improve": "Nothing",
+			"avoid": "Assuming reuse",
+			"vendor_claims_unverified": "every 3rd product engineer"
+		},
+		{
+			"product": "Hirist",
+			"category": "job-board",
+			"market": "India tech cities",
+			"features": "Tech listings; alerts; status tracking; recruiter chat",
+			"pricing": "Not stated",
+			"evidence_url": "https://www.hirist.tech/",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Status visibility",
+			"weaknesses": "Homepage only",
+			"legal_policy_risks": "Terms not read",
+			"adopt": "Application status clarity",
+			"improve": "Status from the person's own records",
+			"avoid": "Assuming reuse",
+			"vendor_claims_unverified": "50k recruiters"
+		},
+		{
+			"product": "Yoodli",
+			"category": "interview-prep",
+			"market": "individuals and teams",
+			"features": "Roleplays; recording feedback; team tools",
+			"pricing": "Free (5 sessions); $8/mo; $20/mo annual",
+			"evidence_url": "https://yoodli.ai/pricing",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Practice with feedback",
+			"weaknesses": "Lower tiers may feed training",
+			"legal_policy_risks": "Training on user data by default on lower tiers",
+			"adopt": "Delivery feedback",
+			"improve": "No training on user data at any tier",
+			"avoid": "Tiered privacy",
+			"vendor_claims_unverified": "SOC 2"
+		},
+		{
+			"product": "Big Interview",
+			"category": "interview-prep",
+			"market": "individuals; institutions",
+			"features": "Course; simulator; video feedback; answer builder",
+			"pricing": "$39/mo; $99/3mo; $299 lifetime",
+			"evidence_url": "https://www.biginterview.com/pricing",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Structured curriculum",
+			"weaknesses": "Video capture",
+			"legal_policy_risks": "Retention terms not read",
+			"adopt": "Structured answer builder",
+			"improve": "Typed-first practice, no camera required",
+			"avoid": "Nothing",
+			"vendor_claims_unverified": "2M users"
+		},
+		{
+			"product": "interviewing.io",
+			"category": "interview-prep",
+			"market": "software engineers",
+			"features": "Anonymous human mocks; AI interviewer; written feedback; free problems",
+			"pricing": "Not stated",
+			"evidence_url": "https://interviewing.io/",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Human feedback and anonymity",
+			"weaknesses": "Engineering only",
+			"legal_policy_risks": "Recording terms not read",
+			"adopt": "Written, specific feedback format",
+			"improve": "Cover non-engineering roles",
+			"avoid": "Nothing",
+			"vendor_claims_unverified": "$50B offers"
+		},
+		{
+			"product": "Huru",
+			"category": "interview-prep",
+			"market": "242 roles; 5 languages",
+			"features": "AI mock; scoring with rewrite; resume; extension from job posts",
+			"pricing": "Free to job seekers",
+			"evidence_url": "https://huru.ai/",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Free practice from a posting",
+			"weaknesses": "Numeric answer score",
+			"legal_policy_risks": "Recording retention not stated",
+			"adopt": "Questions generated from the actual posting",
+			"improve": "Criteria feedback instead of 0-100",
+			"avoid": "Opaque scores",
+			"vendor_claims_unverified": "50k questions"
+		},
+		{
+			"product": "Pramp",
+			"category": "interview-prep",
+			"market": "tech roles",
+			"features": "Free peer mock interviews with feedback",
+			"pricing": "Free",
+			"evidence_url": "https://www.pramp.com/",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Peer practice",
+			"weaknesses": "Availability-dependent",
+			"legal_policy_risks": "Low",
+			"adopt": "Nothing now",
+			"improve": "Nothing",
+			"avoid": "Nothing",
+			"vendor_claims_unverified": "offers at large firms"
+		},
+		{
+			"product": "Final Round AI",
+			"category": "interview-prep",
+			"market": "general and coding",
+			"features": "Live in-interview answers; stealth mode; mocks; debrief",
+			"pricing": "Free; Pro from $25/mo",
+			"evidence_url": "https://www.finalroundai.com/pricing",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Debrief after sessions",
+			"weaknesses": "Covert live assistance",
+			"legal_policy_risks": "HIGH: deception, assessment cheating",
+			"adopt": "Post-interview debrief (lol has it)",
+			"improve": "Debrief tied to next preparation",
+			"avoid": "Covert live answers",
+			"vendor_claims_unverified": "10M users"
+		},
+		{
+			"product": "LockedIn AI",
+			"category": "interview-prep",
+			"market": "live and coding",
+			"features": "Live answers; stealth desktop; online assessment helper",
+			"pricing": "Plans named; prices not loaded",
+			"evidence_url": "https://www.lockedinai.com/pricing",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "None to copy",
+			"weaknesses": "Assessment cheating",
+			"legal_policy_risks": "HIGH: fraud and academic-integrity exposure",
+			"adopt": "Nothing",
+			"improve": "Nothing",
+			"avoid": "Entire category",
+			"vendor_claims_unverified": ""
+		},
+		{
+			"product": "Interview Sidekick",
+			"category": "interview-prep",
+			"market": "broad",
+			"features": "Live answers; hides from screen share and process list; mocks",
+			"pricing": "Free; $80/mo ($40 with code)",
+			"evidence_url": "https://interviewsidekick.com/",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "None to copy",
+			"weaknesses": "Markets evasion of proctoring",
+			"legal_policy_risks": "HIGH: detection evasion",
+			"adopt": "Nothing",
+			"improve": "Nothing",
+			"avoid": "Evasion of any kind",
+			"vendor_claims_unverified": "737k users"
+		},
+		{
+			"product": "Wobo",
+			"category": "autofill-autoapply",
+			"market": "US, EU, CA, AU",
+			"features": "Matching; applies on company portals with tailored documents; review before or after",
+			"pricing": "Free (5/day); $34.99/mo; $44.99/mo",
+			"evidence_url": "https://www.wobo.ai/pricing/",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Company-portal focus",
+			"weaknesses": "Review may happen after sending",
+			"legal_policy_risks": "HIGH: sends before review",
+			"adopt": "Nothing",
+			"improve": "Review strictly before",
+			"avoid": "Post-send review",
+			"vendor_claims_unverified": "131k users"
+		},
+		{
+			"product": "Interstride",
+			"category": "sponsorship-international",
+			"market": "US F-1/J-1 via schools",
+			"features": "Visa-friendly board; country guides; sponsorship-finder extension",
+			"pricing": "Institution-provided",
+			"evidence_url": "https://www.interstride.com/students/",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Serves international students",
+			"weaknesses": "No disclaimer seen on pages read",
+			"legal_policy_risks": "Sponsorship claims without qualification",
+			"adopt": "Sponsorship finder beside any posting",
+			"improve": "State evidence, date and limits per employer",
+			"avoid": "Unqualified 'visa friendly' labels",
+			"vendor_claims_unverified": "500 institutions"
+		},
+		{
+			"product": "MyVisaJobs",
+			"category": "sponsorship-international",
+			"market": "US visas",
+			"features": "Employer lists from filing data; premium HR contacts and CSV; earlier alerts",
+			"pricing": "Free tier; premium price not read",
+			"evidence_url": "https://www.myvisajobs.com/about/membership-benefit.aspx",
+			"evidence_date": "2026-11-27",
+			"depth": "page-level",
+			"strengths": "Filing-based employer history",
+			"weaknesses": "Sells HR contact details; no accuracy disclaimer",
+			"legal_policy_risks": "Personal-data resale; history presented as availability",
+			"adopt": "Employer sponsorship history from official data",
+			"improve": "Say history is not a promise for this role",
+			"avoid": "Contact selling",
+			"vendor_claims_unverified": "569k users"
+		},
+		{
+			"product": "Rezi AI Agent",
+			"category": "ai-assistant",
+			"market": "see Rezi",
+			"features": "Chat that improves score and tailors",
+			"pricing": "see Rezi",
+			"evidence_url": "https://www.rezi.ai/pricing",
+			"evidence_date": "2026-11-27",
+			"depth": "same page as Rezi, not counted separately",
+			"strengths": "Conversational help",
+			"weaknesses": "Chat-only guidance is easy to miss",
+			"legal_policy_risks": "Model errors",
+			"adopt": "Contextual entry points",
+			"improve": "Rules first, model second",
+			"avoid": "Chat as the only guide",
+			"vendor_claims_unverified": ""
+		},
+		{
+			"product": "Prentus career agents",
+			"category": "ai-assistant",
+			"market": "US institutions",
+			"features": "AI career agents alongside advisor dashboards",
+			"pricing": "Institution fee",
+			"evidence_url": "https://prentus.com/",
+			"evidence_date": "2026-11-27",
+			"depth": "same page as Prentus, not counted separately",
+			"strengths": "Human-advisor loop",
+			"weaknesses": "Details not public",
+			"legal_policy_risks": "Unknown",
+			"adopt": "Human override",
+			"improve": "Explainable steps",
+			"avoid": "Black-box actions",
+			"vendor_claims_unverified": ""
+		}
+	],
+	"attempted": [
+		{
+			"product": "Jobscan",
+			"category": "ats-resume",
+			"status": "attempted, not analysed",
+			"reason": "plan page client-rendered"
+		},
+		{
+			"product": "Zety",
+			"category": "ats-resume",
+			"status": "attempted, not analysed",
+			"reason": "timed out twice"
+		},
+		{
+			"product": "VMock",
+			"category": "ats-resume",
+			"status": "attempted, not analysed",
+			"reason": "client-rendered shell"
+		},
+		{
+			"product": "Teal",
+			"category": "tracker-crm",
+			"status": "attempted, not analysed",
+			"reason": "HTTP 403"
+		},
+		{
+			"product": "JibberJobber",
+			"category": "tracker-crm",
+			"status": "attempted, not analysed",
+			"reason": "DNS failure"
+		},
+		{
+			"product": "Simplify (site)",
+			"category": "tracker-crm",
+			"status": "attempted, not analysed",
+			"reason": "no pricing page; Copilot read separately"
+		},
+		{
+			"product": "Sonara",
+			"category": "autofill-autoapply",
+			"status": "attempted, not analysed",
+			"reason": "timed out twice"
+		},
+		{
+			"product": "BulkApply",
+			"category": "autofill-autoapply",
+			"status": "attempted, not analysed",
+			"reason": "DNS failure"
+		},
+		{
+			"product": "Jobright",
+			"category": "autofill-autoapply",
+			"status": "attempted, not analysed",
+			"reason": "homepage only, summary-level"
+		},
+		{
+			"product": "Massive",
+			"category": "autofill-autoapply",
+			"status": "attempted, not analysed",
+			"reason": "URL was a different product"
+		},
+		{
+			"product": "Adzuna job search",
+			"category": "job-board",
+			"status": "attempted, not analysed",
+			"reason": "HTTP 403; developer pages only"
+		},
+		{
+			"product": "Reed",
+			"category": "job-board",
+			"status": "attempted, not analysed",
+			"reason": "HTTP 403"
+		},
+		{
+			"product": "Hiring Cafe",
+			"category": "job-board",
+			"status": "attempted, not analysed",
+			"reason": "HTTP 403"
+		},
+		{
+			"product": "Naukri",
+			"category": "job-board",
+			"status": "attempted, not analysed",
+			"reason": "HTTP 403"
+		},
+		{
+			"product": "Instahyre",
+			"category": "job-board",
+			"status": "attempted, not analysed",
+			"reason": "HTTP 403"
+		},
+		{
+			"product": "Unstop",
+			"category": "job-board",
+			"status": "attempted, not analysed",
+			"reason": "cookie notice only"
+		},
+		{
+			"product": "Bright Network",
+			"category": "job-board",
+			"status": "attempted, not analysed",
+			"reason": "HTTP 403"
+		},
+		{
+			"product": "Gradcracker",
+			"category": "job-board",
+			"status": "attempted, not analysed",
+			"reason": "HTTP 403"
+		},
+		{
+			"product": "Exponent",
+			"category": "interview-prep",
+			"status": "attempted, not analysed",
+			"reason": "redirect to a 404"
+		},
+		{
+			"product": "Google Interview Warmup",
+			"category": "interview-prep",
+			"status": "attempted, not analysed",
+			"reason": "page did not describe the product"
+		},
+		{
+			"product": "LinkedIn Premium Career",
+			"category": "job-board",
+			"status": "attempted, not analysed",
+			"reason": "HTTP 403"
+		},
+		{
+			"product": "Careerjet",
+			"category": "job-board",
+			"status": "attempted, not analysed",
+			"reason": "bot check"
+		},
+		{
+			"product": "Student Circus",
+			"category": "sponsorship-international",
+			"status": "attempted, not analysed",
+			"reason": "HTTP 403"
+		},
+		{
+			"product": "Foundit",
+			"category": "job-board",
+			"status": "attempted, not analysed",
+			"reason": "HTTP 403"
+		},
+		{
+			"product": "Arbeitnow",
+			"category": "job-board",
+			"status": "attempted, not analysed",
+			"reason": "partly summary-only; terms and API page read"
+		}
+	],
+	"candidates": [
+		{
+			"product": "Teal Resume",
+			"category": "ats-resume",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Zety",
+			"category": "ats-resume",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "MyPerfectResume",
+			"category": "ats-resume",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "LiveCareer",
+			"category": "ats-resume",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Resume.com",
+			"category": "ats-resume",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "CVMaker",
+			"category": "ats-resume",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "VisualCV",
+			"category": "ats-resume",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Standard Resume",
+			"category": "ats-resume",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "CakeResume",
+			"category": "ats-resume",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Visme",
+			"category": "ats-resume",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Canva Resume",
+			"category": "ats-resume",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "TopResume",
+			"category": "ats-resume",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Targeted Resume",
+			"category": "ats-resume",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "TargetResume",
+			"category": "ats-resume",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Hiration",
+			"category": "ats-resume",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Skillroads",
+			"category": "ats-resume",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Resumatic",
+			"category": "ats-resume",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Wozber",
+			"category": "ats-resume",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "ResumeNerd",
+			"category": "ats-resume",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Resume Now",
+			"category": "ats-resume",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Careerhound",
+			"category": "tracker-crm",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Jobhero",
+			"category": "tracker-crm",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Sprout",
+			"category": "tracker-crm",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Notion templates",
+			"category": "tracker-crm",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Airtable templates",
+			"category": "tracker-crm",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Streak",
+			"category": "tracker-crm",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "JobTrack",
+			"category": "tracker-crm",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Applio",
+			"category": "tracker-crm",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Job Application Tracker extensions",
+			"category": "tracker-crm",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Hunter CRM",
+			"category": "tracker-crm",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Kamara",
+			"category": "autofill-autoapply",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Jobsolv",
+			"category": "autofill-autoapply",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Tsenta",
+			"category": "autofill-autoapply",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Fastapply",
+			"category": "autofill-autoapply",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Talentprise",
+			"category": "autofill-autoapply",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Auto Apply Max",
+			"category": "autofill-autoapply",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Careerflow Autofill",
+			"category": "autofill-autoapply",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Magical",
+			"category": "autofill-autoapply",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Weekday",
+			"category": "autofill-autoapply",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Jack & Jill",
+			"category": "autofill-autoapply",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Indeed",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Glassdoor",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "ZipRecruiter",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Monster",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Totaljobs",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Guardian Jobs",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Milkround",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "RateMyPlacement",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "GradSimple",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Shine",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Apna",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Hirect",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Xing",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Meinestadt",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "France Travail",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Apec",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "HelloWork",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "InfoJobs",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Pracuj",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Jobs.ie",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "IrishJobs",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Seek",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "BDJobs",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Bayt",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Dice",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Built In",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Working Nomads",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "We Work Remotely",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Remote OK",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "JustRemote",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "NoDesk",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Google job search",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Simplyhired",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Neuvoo/Talent.com",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Jobrapido",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Trovit",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Mitula",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Job Market Finland",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Bundesagentur Jobsuche",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "NHS Jobs",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Civil Service Jobs",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "jobs.ac.uk",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "CharityJob",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Escape the City",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Climatebase",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "80000 Hours",
+			"category": "job-board",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "InterviewBuddy",
+			"category": "interview-prep",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Mockmate",
+			"category": "interview-prep",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Interviews.chat",
+			"category": "interview-prep",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Verve AI",
+			"category": "interview-prep",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Parakeet AI",
+			"category": "interview-prep",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Hirevue practice",
+			"category": "interview-prep",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "LeetCode",
+			"category": "interview-prep",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "HackerRank",
+			"category": "interview-prep",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "AlgoExpert",
+			"category": "interview-prep",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "CareerVillage",
+			"category": "interview-prep",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "UKVisaJobs",
+			"category": "sponsorship-international",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "H1BGrader",
+			"category": "sponsorship-international",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "H1BData",
+			"category": "sponsorship-international",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Sponsorship Finder UK",
+			"category": "sponsorship-international",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "VisaSponsor.jobs",
+			"category": "sponsorship-international",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Migrate Mate",
+			"category": "sponsorship-international",
+			"status": "candidate only, not read"
+		},
+		{
+			"product": "Jobbatical",
+			"category": "sponsorship-international",
+			"status": "candidate only, not read"
+		}
+	]
+}
