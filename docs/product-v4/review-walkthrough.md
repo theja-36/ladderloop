@@ -43,7 +43,7 @@ kill "$(cat ~/.lol-review/server.pid)"
 To see the review round trip in step 13 you need a second account: register one in a private window, open the
 invitation link there, ask for a review from it, and answer it from the demo account.
 
-If a page stays on a spinner after many quick reloads, wait a minute: that is the sign-in rate limit.
+After many quick reloads a page may say "Too many requests": that is the sign-in rate limit. Wait a minute, then press Try again.
 
 ## What you cannot try here
 

@@ -53,6 +53,11 @@ is not open chat. Row 27 is team workspaces; no plan can be bought.
 | 26  | An installable web app with an offline page          | A native app. `apps/mobile` is upstream and unbuilt | You (O-25)      |
 | 28  | Ask, assign, comment, approve, deliver inside a team | Experts. lol has none and supplies nobody to review | You (O-24)      |
 
+The plan for these five, with gates and what earns each Yes, is `part-to-yes.md`.
+
+**Fixed after this report's checks:** a refused or failed session check on page load now shows a message with a retry
+button instead of an endless spinner (`verification.md`).
+
 ## Where lol goes further than the matrix shows rivals stating
 
 This compares lol's tested behaviour with homepage statements only. It does not show that a rival lacks these.
@@ -98,8 +103,6 @@ Full list: `../product-v2/owner-actions.md`. New or newly pressing:
 - Teams: deleting the owner's account deletes their teams; contact details typed into body text are copied into a
   review; no comment moderation; no notifications.
 - Skill matching is word matching and can miss or over-report.
-- Inherited from upstream: if the session check is refused by the rate limit (60 a minute per person), a page reload
-  stays on a spinner with no message. Normal use is unlikely to reach it; the screenshot script did.
 - No screen-reader pass, no user testing, and the visual design has not been judged by anyone but its author.
 
 ## Review it

@@ -50,7 +50,14 @@ people.
 | Screenshot capture | Spinners were saved as screenshots                              | Script waits for text and paces itself |
 
 The last one was the sign-in rate limit (60 session checks a minute per person), which the script exceeded. The app then
-shows its spinner with no message; see the defects in `report.md`.
+showed its spinner with no message. That was fixed afterwards; see below.
+
+## After this run: session check failure on load (2026-11-28)
+
+The fix for the endless spinner was checked on its own: typecheck, lint, catalogs and boundaries pass; web tests 1246
+passed, 9 skipped; Chromium journeys 108 passed, 12 skipped; `session-check-failure.spec.ts` passes in Chromium and
+WebKit, and both its cases fail in Chromium with the fix removed. The full integrated run, the sample-listing journeys,
+the extension journeys and the other WebKit journeys were not repeated.
 
 ## Load measurements
 

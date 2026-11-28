@@ -1,5 +1,18 @@
 # Progress Log
 
+## 2026-11-28: session check failure on load; plan for the five Part rows
+
+- Fixed: when the session or flag request failed on page load, `main.tsx` rejected before React mounted and the HTML
+  spinner stayed. A rate limit (429) now says "Too many requests" and to wait; other failures offer a reload
+  (`components/layout/startup-error.tsx`, `error-screen.tsx`, `libs/auth/session.ts`). A 401 still means signed out.
+  The server's prerendered homepage is left in place.
+- Checks: typecheck 21/21, lint, catalogs and boundaries clean; web tests 1246 passed, 9 skipped; Chromium journeys 108
+  passed, 12 skipped; `session-check-failure.spec.ts` also passes in WebKit and fails in Chromium without the fix.
+- `product-v4/part-to-yes.md`: gates and exit criteria for rows 8, 9, 24, 26 and 28. A plan only; no row changed.
+- The 2026-11-27 work is committed locally. Typecheck passes at the first two and last three of those 14 commits and
+  fails at the nine between, because the split by boundary separates code from the code and tests it needs.
+  Final-state typecheck and lint pass. Nothing is pushed.
+
 ## 2026-11-27: limits on connected assistants (MCP)
 
 - Owner limits, contact redaction and a call log in front of every MCP tool, resource and prompt (D-072,
