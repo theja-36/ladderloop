@@ -26234,6 +26234,10 @@ msgstr "For lys til overskrifter på hvid. Det kan være svært at læse og udsk
 msgid "Too many attempts. Wait a moment, then try again."
 msgstr "For mange forsøg. Vent et øjeblik, og prøv igen."
 
+#: src/components/layout/error-screen.tsx
+msgid "Too many requests"
+msgstr ""
+
 #: src/features/settings/ai/web-access.tsx
 msgid "Too many requests. Try again later."
 msgstr "For mange anmodninger. Prøv igen senere."
@@ -26388,6 +26392,7 @@ msgstr "Prøv {0}"
 msgid "Try a sample"
 msgstr "Prøv en prøve"
 
+#: src/components/layout/error-screen.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/coach-chat.tsx
 #: src/features/career/knowledge/resume-facts.tsx
@@ -27517,6 +27522,10 @@ msgstr "Stemmetransskription"
 #: src/libs/resume/section.tsx
 msgid "Volunteer"
 msgstr "Frivillig"
+
+#: src/components/layout/error-screen.tsx
+msgid "Wait a minute, then try again."
+msgstr ""
 
 #: src/features/teams/labels.ts
 msgid "Waiting for a reviewer"

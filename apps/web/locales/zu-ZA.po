@@ -26231,6 +26231,10 @@ msgstr ""
 msgid "Too many attempts. Wait a moment, then try again."
 msgstr ""
 
+#: src/components/layout/error-screen.tsx
+msgid "Too many requests"
+msgstr ""
+
 #: src/features/settings/ai/web-access.tsx
 msgid "Too many requests. Try again later."
 msgstr ""
@@ -26385,6 +26389,7 @@ msgstr ""
 msgid "Try a sample"
 msgstr ""
 
+#: src/components/layout/error-screen.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/coach-chat.tsx
 #: src/features/career/knowledge/resume-facts.tsx
@@ -27513,6 +27518,10 @@ msgstr ""
 
 #: src/libs/resume/section.tsx
 msgid "Volunteer"
+msgstr ""
+
+#: src/components/layout/error-screen.tsx
+msgid "Wait a minute, then try again."
 msgstr ""
 
 #: src/features/teams/labels.ts

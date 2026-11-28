@@ -26234,6 +26234,10 @@ msgstr "Oq rangdagi sarlavhalar uchun juda yorug‘. O'qish va chop etish qiyin 
 msgid "Too many attempts. Wait a moment, then try again."
 msgstr "Urinishlar juda ko‘p. Biroz kuting va qayta urinib ko‘ring."
 
+#: src/components/layout/error-screen.tsx
+msgid "Too many requests"
+msgstr ""
+
 #: src/features/settings/ai/web-access.tsx
 msgid "Too many requests. Try again later."
 msgstr "Juda koʻp soʻrovlar. Keyinroq qayta urinib ko‘ring."
@@ -26388,6 +26392,7 @@ msgstr "{0}-ni sinab ko'ring"
 msgid "Try a sample"
 msgstr "Namunani sinab ko'ring"
 
+#: src/components/layout/error-screen.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/coach-chat.tsx
 #: src/features/career/knowledge/resume-facts.tsx
@@ -27517,6 +27522,10 @@ msgstr "Nutqni matnga o‘girish"
 #: src/libs/resume/section.tsx
 msgid "Volunteer"
 msgstr "Ko‘ngillilar"
+
+#: src/components/layout/error-screen.tsx
+msgid "Wait a minute, then try again."
+msgstr ""
 
 #: src/features/teams/labels.ts
 msgid "Waiting for a reviewer"

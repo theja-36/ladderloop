@@ -1,5 +1,6 @@
 import { RouterProvider } from "@tanstack/react-router";
 import ReactDOM from "react-dom/client";
+import { showStartupError } from "./components/layout/startup-error";
 import { receivePostingCapture } from "./features/applications/capture";
 import { setUpInstall } from "./features/install/install";
 import { trackInputModality } from "./libs/input-modality";
@@ -12,16 +13,21 @@ if (!rootElement) throw new Error("Root element not found");
 trackInputModality();
 receivePostingCapture();
 setUpInstall(import.meta.env.PROD);
-const router = await getRouter();
-
-// The router owns the title, description and robots tags from here on (see libs/seo.ts), so the copies in the served
-// HTML go; everything else the server wrote into <head> (canonical, hreflang, social cards, structured data) stays.
-document.head.querySelectorAll('title, meta[name="description"], meta[name="robots"]').forEach((element) => {
-	element.remove();
+const router = await getRouter().catch(async (error: unknown) => {
+	await showStartupError(rootElement, error);
+	return null;
 });
 
-// The server may send the homepage prerendered into #app. React replaces it on its first render, so that render waits
-// for the route to load; otherwise the prerendered page would give way to a loading screen before coming back.
-if (rootElement.hasChildNodes()) await router.load();
+if (router) {
+	// The router owns the title, description and robots tags from here on (see libs/seo.ts), so the copies in the served
+	// HTML go; everything else the server wrote into <head> (canonical, hreflang, social cards, structured data) stays.
+	document.head.querySelectorAll('title, meta[name="description"], meta[name="robots"]').forEach((element) => {
+		element.remove();
+	});
 
-ReactDOM.createRoot(rootElement).render(<RouterProvider router={router} />);
+	// The server may send the homepage prerendered into #app. React replaces it on its first render, so that render waits
+	// for the route to load; otherwise the prerendered page would give way to a loading screen before coming back.
+	if (rootElement.hasChildNodes()) await router.load();
+
+	ReactDOM.createRoot(rootElement).render(<RouterProvider router={router} />);
+}

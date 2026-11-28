@@ -26234,6 +26234,10 @@ msgstr "برای سرفصل های روی سفید خیلی سبک است. مم�
 msgid "Too many attempts. Wait a moment, then try again."
 msgstr "تلاش‌های بیش از حد. کمی صبر کنید و دوباره تلاش کنید."
 
+#: src/components/layout/error-screen.tsx
+msgid "Too many requests"
+msgstr ""
+
 #: src/features/settings/ai/web-access.tsx
 msgid "Too many requests. Try again later."
 msgstr "درخواست های خیلی زیاد بعداً دوباره امتحان کنید."
@@ -26388,6 +26392,7 @@ msgstr "{0} را امتحان کنید"
 msgid "Try a sample"
 msgstr "یک نمونه را امتحان کنید"
 
+#: src/components/layout/error-screen.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/coach-chat.tsx
 #: src/features/career/knowledge/resume-facts.tsx
@@ -27517,6 +27522,10 @@ msgstr "رونویسی صدا"
 #: src/libs/resume/section.tsx
 msgid "Volunteer"
 msgstr "داوطلبانه"
+
+#: src/components/layout/error-screen.tsx
+msgid "Wait a minute, then try again."
+msgstr ""
 
 #: src/features/teams/labels.ts
 msgid "Waiting for a reviewer"

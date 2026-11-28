@@ -26234,6 +26234,10 @@ msgstr "Ağ başlıqlar üçün çox yüngül. Zəif oxumaq və çap etmək çə
 msgid "Too many attempts. Wait a moment, then try again."
 msgstr "Həddən çox cəhd. Bir az gözləyib yenidən cəhd edin."
 
+#: src/components/layout/error-screen.tsx
+msgid "Too many requests"
+msgstr ""
+
 #: src/features/settings/ai/web-access.tsx
 msgid "Too many requests. Try again later."
 msgstr "Həddindən artıq sorğu. Daha sonra yenidən cəhd edin."
@@ -26388,6 +26392,7 @@ msgstr "{0} cəhd edin"
 msgid "Try a sample"
 msgstr "Nümunəni sınayın"
 
+#: src/components/layout/error-screen.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/coach-chat.tsx
 #: src/features/career/knowledge/resume-facts.tsx
@@ -27517,6 +27522,10 @@ msgstr "Səs transkripsiyası"
 #: src/libs/resume/section.tsx
 msgid "Volunteer"
 msgstr "Könüllü"
+
+#: src/components/layout/error-screen.tsx
+msgid "Wait a minute, then try again."
+msgstr ""
 
 #: src/features/teams/labels.ts
 msgid "Waiting for a reviewer"

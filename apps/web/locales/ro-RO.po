@@ -26234,6 +26234,10 @@ msgstr "Prea deschis pentru titluri pe alb. Poate fi greu de citit și de tipăr
 msgid "Too many attempts. Wait a moment, then try again."
 msgstr "Prea multe încercări. Așteaptă puțin și reîncearcă."
 
+#: src/components/layout/error-screen.tsx
+msgid "Too many requests"
+msgstr ""
+
 #: src/features/settings/ai/web-access.tsx
 msgid "Too many requests. Try again later."
 msgstr "Prea multe cereri. Încercați din nou mai târziu."
@@ -26388,6 +26392,7 @@ msgstr "Încercați {0}"
 msgid "Try a sample"
 msgstr "Încercați o mostră"
 
+#: src/components/layout/error-screen.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/coach-chat.tsx
 #: src/features/career/knowledge/resume-facts.tsx
@@ -27517,6 +27522,10 @@ msgstr "Transcriere vocală"
 #: src/libs/resume/section.tsx
 msgid "Volunteer"
 msgstr "Voluntariat"
+
+#: src/components/layout/error-screen.tsx
+msgid "Wait a minute, then try again."
+msgstr ""
 
 #: src/features/teams/labels.ts
 msgid "Waiting for a reviewer"

@@ -26234,6 +26234,10 @@ msgstr "對於白色標題來說太亮了。微弱地閱讀和列印可能會很
 msgid "Too many attempts. Wait a moment, then try again."
 msgstr "嘗試次數過多。請稍候再試。"
 
+#: src/components/layout/error-screen.tsx
+msgid "Too many requests"
+msgstr ""
+
 #: src/features/settings/ai/web-access.tsx
 msgid "Too many requests. Try again later."
 msgstr "請求太多。稍後再試。"
@@ -26388,6 +26392,7 @@ msgstr "試試{0}"
 msgid "Try a sample"
 msgstr "嘗試樣品"
 
+#: src/components/layout/error-screen.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/coach-chat.tsx
 #: src/features/career/knowledge/resume-facts.tsx
@@ -27517,6 +27522,10 @@ msgstr "語音轉錄"
 #: src/libs/resume/section.tsx
 msgid "Volunteer"
 msgstr "志工服務"
+
+#: src/components/layout/error-screen.tsx
+msgid "Wait a minute, then try again."
+msgstr ""
 
 #: src/features/teams/labels.ts
 msgid "Waiting for a reviewer"

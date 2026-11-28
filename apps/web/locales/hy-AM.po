@@ -26234,6 +26234,10 @@ msgstr "Չափազանց թեթև սպիտակ վերնագրերի համար: 
 msgid "Too many attempts. Wait a moment, then try again."
 msgstr "Չափազանց շատ փորձեր: Սպասեք մի պահ, ապա նորից փորձեք:"
 
+#: src/components/layout/error-screen.tsx
+msgid "Too many requests"
+msgstr ""
+
 #: src/features/settings/ai/web-access.tsx
 msgid "Too many requests. Try again later."
 msgstr "Չափազանց շատ խնդրանքներ: Փորձեք ավելի ուշ:"
@@ -26388,6 +26392,7 @@ msgstr "Փորձեք {0}"
 msgid "Try a sample"
 msgstr "Փորձեք նմուշ"
 
+#: src/components/layout/error-screen.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/coach-chat.tsx
 #: src/features/career/knowledge/resume-facts.tsx
@@ -27517,6 +27522,10 @@ msgstr "Ձայնի արտագրում"
 #: src/libs/resume/section.tsx
 msgid "Volunteer"
 msgstr "Կամավորություն"
+
+#: src/components/layout/error-screen.tsx
+msgid "Wait a minute, then try again."
+msgstr ""
 
 #: src/features/teams/labels.ts
 msgid "Waiting for a reviewer"

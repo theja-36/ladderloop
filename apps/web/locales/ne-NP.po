@@ -26234,6 +26234,10 @@ msgstr "सेतोमा शीर्षकहरूका लागि धे
 msgid "Too many attempts. Wait a moment, then try again."
 msgstr "धेरै प्रयास भए। केही बेर पर्खेर फेरि प्रयास गर्नुहोस्।"
 
+#: src/components/layout/error-screen.tsx
+msgid "Too many requests"
+msgstr ""
+
 #: src/features/settings/ai/web-access.tsx
 msgid "Too many requests. Try again later."
 msgstr "धेरै अनुरोधहरू। पछि फेरि प्रयास गर्नुहोस्।"
@@ -26388,6 +26392,7 @@ msgstr "{0} प्रयास गर्नुहोस्"
 msgid "Try a sample"
 msgstr "एउटा नमूना प्रयास गर्नुहोस्"
 
+#: src/components/layout/error-screen.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/coach-chat.tsx
 #: src/features/career/knowledge/resume-facts.tsx
@@ -27517,6 +27522,10 @@ msgstr "आवाजको लिप्यन्तरण"
 #: src/libs/resume/section.tsx
 msgid "Volunteer"
 msgstr "स्वयंसेवक"
+
+#: src/components/layout/error-screen.tsx
+msgid "Wait a minute, then try again."
+msgstr ""
 
 #: src/features/teams/labels.ts
 msgid "Waiting for a reviewer"

@@ -26234,6 +26234,10 @@ msgstr "በነጭ ላይ ላሉ ርእሶች በጣም ቀላል። በቀላሉ
 msgid "Too many attempts. Wait a moment, then try again."
 msgstr "በጣም ብዙ ሙከራዎች። ትንሽ ይጠብቁና እንደገና ይሞክሩ።"
 
+#: src/components/layout/error-screen.tsx
+msgid "Too many requests"
+msgstr ""
+
 #: src/features/settings/ai/web-access.tsx
 msgid "Too many requests. Try again later."
 msgstr "በጣም ብዙ ጥያቄዎች። ቆይተው እንደገና ይሞክሩ።"
@@ -26388,6 +26392,7 @@ msgstr "{0} ይሞክሩ"
 msgid "Try a sample"
 msgstr "ናሙና ይሞክሩ"
 
+#: src/components/layout/error-screen.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/coach-chat.tsx
 #: src/features/career/knowledge/resume-facts.tsx
@@ -27517,6 +27522,10 @@ msgstr "ድምጽን ወደ ጽሑፍ መቀየር"
 #: src/libs/resume/section.tsx
 msgid "Volunteer"
 msgstr "በጎ ፈቃደኝነት"
+
+#: src/components/layout/error-screen.tsx
+msgid "Wait a minute, then try again."
+msgstr ""
 
 #: src/features/teams/labels.ts
 msgid "Waiting for a reviewer"

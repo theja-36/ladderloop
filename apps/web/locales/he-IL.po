@@ -26234,6 +26234,10 @@ msgstr "בהיר מדי עבור כותרות על גבי לבן. זה עשוי 
 msgid "Too many attempts. Wait a moment, then try again."
 msgstr "יותר מדי ניסיונות. יש להמתין רגע ולנסות שוב."
 
+#: src/components/layout/error-screen.tsx
+msgid "Too many requests"
+msgstr ""
+
 #: src/features/settings/ai/web-access.tsx
 msgid "Too many requests. Try again later."
 msgstr "יותר מדי בקשות. נסה שוב מאוחר יותר."
@@ -26388,6 +26392,7 @@ msgstr "נסה את {0}"
 msgid "Try a sample"
 msgstr "נסה דוגמה"
 
+#: src/components/layout/error-screen.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/coach-chat.tsx
 #: src/features/career/knowledge/resume-facts.tsx
@@ -27517,6 +27522,10 @@ msgstr "תמלול קול"
 #: src/libs/resume/section.tsx
 msgid "Volunteer"
 msgstr "התנדבות"
+
+#: src/components/layout/error-screen.tsx
+msgid "Wait a minute, then try again."
+msgstr ""
 
 #: src/features/teams/labels.ts
 msgid "Waiting for a reviewer"

@@ -26234,6 +26234,10 @@ msgstr "Te licht voor koppen op wit. Het kan moeilijk zijn om vaag te lezen en a
 msgid "Too many attempts. Wait a moment, then try again."
 msgstr "Te veel pogingen. Wacht even en probeer opnieuw."
 
+#: src/components/layout/error-screen.tsx
+msgid "Too many requests"
+msgstr ""
+
 #: src/features/settings/ai/web-access.tsx
 msgid "Too many requests. Try again later."
 msgstr "Te veel verzoeken. Probeer het later opnieuw."
@@ -26388,6 +26392,7 @@ msgstr "Probeer {0}"
 msgid "Try a sample"
 msgstr "Probeer een monster"
 
+#: src/components/layout/error-screen.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/coach-chat.tsx
 #: src/features/career/knowledge/resume-facts.tsx
@@ -27517,6 +27522,10 @@ msgstr "Spraaktranscriptie"
 #: src/libs/resume/section.tsx
 msgid "Volunteer"
 msgstr "Vrijwilliger"
+
+#: src/components/layout/error-screen.tsx
+msgid "Wait a minute, then try again."
+msgstr ""
 
 #: src/features/teams/labels.ts
 msgid "Waiting for a reviewer"

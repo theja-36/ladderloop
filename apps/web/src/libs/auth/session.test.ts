@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vite-plus/test";
-import { getSession } from "./session";
+import { getSession, isRateLimited, SessionCheckError } from "./session";
 
 const getSessionMock = vi.hoisted(() => vi.fn());
 
@@ -34,5 +34,17 @@ describe("getSession", () => {
 		getSessionMock.mockResolvedValueOnce({ data: null, error });
 
 		await expect(getSession()).rejects.toThrow(error.message);
+	});
+
+	it("keeps the status, so a rate limit can be told apart from other failures", async () => {
+		getSessionMock.mockResolvedValueOnce({ data: null, error: { status: 429, message: "Too many requests" } });
+		const limited = await getSession().catch((error: unknown) => error);
+		getSessionMock.mockResolvedValueOnce({ data: null, error: { status: 500, message: "Internal server error" } });
+		const broken = await getSession().catch((error: unknown) => error);
+
+		expect(limited).toBeInstanceOf(SessionCheckError);
+		expect(isRateLimited(limited)).toBe(true);
+		expect(isRateLimited(broken)).toBe(false);
+		expect(isRateLimited(null)).toBe(false);
 	});
 });

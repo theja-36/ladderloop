@@ -26234,6 +26234,10 @@ msgstr "ស្រាលពេកសម្រាប់ក្បាលពណ៌ស
 msgid "Too many attempts. Wait a moment, then try again."
 msgstr "ព្យាយាមច្រើនពេក។ សូមរង់ចាំបន្តិចហើយសាកល្បងម្ដងទៀត។"
 
+#: src/components/layout/error-screen.tsx
+msgid "Too many requests"
+msgstr ""
+
 #: src/features/settings/ai/web-access.tsx
 msgid "Too many requests. Try again later."
 msgstr "សំណើច្រើនពេក។ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។"
@@ -26388,6 +26392,7 @@ msgstr "សាកល្បង {0}"
 msgid "Try a sample"
 msgstr "សាកល្បងគំរូមួយ។"
 
+#: src/components/layout/error-screen.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/coach-chat.tsx
 #: src/features/career/knowledge/resume-facts.tsx
@@ -27517,6 +27522,10 @@ msgstr "ចម្លងសំឡេងជាអក្សរ"
 #: src/libs/resume/section.tsx
 msgid "Volunteer"
 msgstr "ស្ម័គ្រចិត្ត"
+
+#: src/components/layout/error-screen.tsx
+msgid "Wait a minute, then try again."
+msgstr ""
 
 #: src/features/teams/labels.ts
 msgid "Waiting for a reviewer"

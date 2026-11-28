@@ -26234,6 +26234,10 @@ msgstr "Beyaz başlıklar için fazla hafif. Hafifçe okunması ve yazdırılmas
 msgid "Too many attempts. Wait a moment, then try again."
 msgstr "Çok fazla deneme. Biraz bekleyip yeniden deneyin."
 
+#: src/components/layout/error-screen.tsx
+msgid "Too many requests"
+msgstr ""
+
 #: src/features/settings/ai/web-access.tsx
 msgid "Too many requests. Try again later."
 msgstr "Çok fazla istek var. Daha sonra tekrar deneyin."
@@ -26388,6 +26392,7 @@ msgstr "{0}'yu deneyin"
 msgid "Try a sample"
 msgstr "Bir örnek deneyin"
 
+#: src/components/layout/error-screen.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/coach-chat.tsx
 #: src/features/career/knowledge/resume-facts.tsx
@@ -27517,6 +27522,10 @@ msgstr "Konuşmayı yazıya dökme"
 #: src/libs/resume/section.tsx
 msgid "Volunteer"
 msgstr "Gönüllü"
+
+#: src/components/layout/error-screen.tsx
+msgid "Wait a minute, then try again."
+msgstr ""
 
 #: src/features/teams/labels.ts
 msgid "Waiting for a reviewer"

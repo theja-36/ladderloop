@@ -26234,6 +26234,10 @@ msgstr "Troppo chiaro per i titoli su bianco. Potrebbe essere difficile da legge
 msgid "Too many attempts. Wait a moment, then try again."
 msgstr "Troppi tentativi. Attendi un momento, poi riprova."
 
+#: src/components/layout/error-screen.tsx
+msgid "Too many requests"
+msgstr ""
+
 #: src/features/settings/ai/web-access.tsx
 msgid "Too many requests. Try again later."
 msgstr "Troppe richieste. Riprova più tardi."
@@ -26388,6 +26392,7 @@ msgstr "Prova {0}"
 msgid "Try a sample"
 msgstr "Prova un campione"
 
+#: src/components/layout/error-screen.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/coach-chat.tsx
 #: src/features/career/knowledge/resume-facts.tsx
@@ -27517,6 +27522,10 @@ msgstr "Trascrizione vocale"
 #: src/libs/resume/section.tsx
 msgid "Volunteer"
 msgstr "Volontariato"
+
+#: src/components/layout/error-screen.tsx
+msgid "Wait a minute, then try again."
+msgstr ""
 
 #: src/features/teams/labels.ts
 msgid "Waiting for a reviewer"
