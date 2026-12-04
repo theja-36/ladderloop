@@ -103,7 +103,7 @@ export function AddressField({ url, username, update, className, actions }: Addr
 						"flex h-10 min-w-0 flex-1 items-center overflow-hidden rounded-md border bg-raised transition-colors duration-quick focus-within:ring-3",
 						invalid
 							? "border-danger focus-within:border-danger focus-within:ring-danger/15"
-							: "border-control-border focus-within:border-accent focus-within:ring-accent-soft",
+							: "border-control-border focus-within:border-outline focus-within:ring-accent",
 						!isPublic && "text-ink-3",
 					)}
 				>

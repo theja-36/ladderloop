@@ -296,7 +296,7 @@ function NewKeyDialog({ open, onOpenChange, onCreated }: NewKeyDialogProps) {
 							<Icon name="key" size={20} />
 							<Trans>Copy it now. For your security, it won't be shown again.</Trans>
 						</p>
-						<div className="flex h-[42px] items-center gap-2 rounded-lg border border-line-2 bg-bg ps-3 pe-1.5 font-mono text-[13px]">
+						<div className="flex h-[42px] items-center gap-2 rounded-lg border-[1.5px] border-outline bg-bg ps-3 pe-1.5 font-mono text-[13px]">
 							<span className="min-w-0 flex-1 truncate">{key}</span>
 							<Button
 								size="sm"

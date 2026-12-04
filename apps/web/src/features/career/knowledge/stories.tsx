@@ -35,6 +35,7 @@ import { CollapseRow, useCareerTime, useNow, withQueryUndo } from "../shared";
 import { StoryPractice } from "../workspace/practise";
 import { KnowledgeFrame } from "./frame";
 import { ChipField } from "./preferences";
+import { Doodle } from "@/components/art/doodle";
 import { List, ListRow } from "@/components/calm/list-row";
 import { Page, PageBody } from "@/components/calm/page";
 import { SectionHeading } from "@/components/calm/section-heading";
@@ -194,6 +195,7 @@ export function StoriesPage({ storyId, edit, practice = false, start: planStart 
 		<KnowledgeFrame current="stories" actions={list.length > 0 ? addStory : undefined}>
 			{list.length === 0 && !storyId ? (
 				<EmptyState
+					art={<Doodle name="note" width={104} />}
 					className="mt-8"
 					title={<Trans>No stories yet</Trans>}
 					action={addStory}
@@ -297,47 +299,50 @@ function StoryReader({ story, facts, onEdit }: StoryReaderProps) {
 	const backing = story.data.factIds.flatMap((id) => facts.get(id) ?? []);
 
 	return (
-		<article aria-labelledby={titleId} className="flex min-w-0 flex-col">
-			<header className="flex flex-wrap items-start gap-2 pt-6">
-				<div className="flex min-w-0 flex-1 basis-60 flex-col">
-					<h2 id={titleId} className="t-section-title text-pretty">
-						{story.data.title}
-					</h2>
-					<p className="pt-0.5 t-small text-ink-3">{story.data.tags.join(" · ") || t`No tags yet`}</p>
-				</div>
-				<Button variant="ghost" onClick={onEdit}>
-					<Icon name="pencil-simple" />
-					<Trans>Edit</Trans>
-				</Button>
-				<PractiseButton storyId={story.id} />
-			</header>
+		<article aria-labelledby={titleId} className="flex min-w-0 flex-col pt-3">
+			{/* The story on its own sheet of paper, five parts down the page. */}
+			<div className="rounded-2xl border-[1.5px] border-outline bg-raised px-5 pt-5 pb-2 shadow-card sm:px-6 dark:bg-surface">
+				<header className="flex flex-wrap items-start gap-2">
+					<div className="flex min-w-0 flex-1 basis-60 flex-col">
+						<h2 id={titleId} className="font-display text-[24px]/[30px] font-bold tracking-[-0.02em] text-pretty">
+							{story.data.title}
+						</h2>
+						<p className="pt-0.5 t-small text-ink-3">{story.data.tags.join(" · ") || t`No tags yet`}</p>
+					</div>
+					<Button variant="ghost" onClick={onEdit}>
+						<Icon name="pencil-simple" />
+						<Trans>Edit</Trans>
+					</Button>
+					<PractiseButton storyId={story.id} />
+				</header>
 
-			<div className="mt-4 border-t border-line">
-				{parts().map((part) => {
-					const text = story.data[part.key].trim();
-					return (
-						<div key={part.key} className="flex items-start gap-4 border-b border-line py-3">
-							<h3 className="w-[104px] flex-none text-[13px]/6 font-medium text-ink-3 max-sm:w-20">{part.label}</h3>
-							{text ? (
-								<p className="min-w-0 flex-1 t-body text-pretty whitespace-pre-line">{text}</p>
-							) : (
-								<>
-									<p className="min-w-0 flex-1 text-sm/6 text-ink-3">
-										<Trans>Not recorded yet. Leave it blank until you can support it.</Trans>
-									</p>
-									<button
-										type="button"
-										aria-label={t`Add ${part.label}`}
-										onClick={onEdit}
-										className="rounded-xs text-sm/5 font-medium text-accent-text hover:underline"
-									>
-										<Trans>Add</Trans>
-									</button>
-								</>
-							)}
-						</div>
-					);
-				})}
+				<div className="mt-4 border-t border-line">
+					{parts().map((part) => {
+						const text = story.data[part.key].trim();
+						return (
+							<div key={part.key} className="flex items-start gap-4 border-b border-line py-3 last:border-b-0">
+								<h3 className="w-[104px] flex-none text-[13px]/6 font-medium text-ink-3 max-sm:w-20">{part.label}</h3>
+								{text ? (
+									<p className="min-w-0 flex-1 t-body text-pretty whitespace-pre-line">{text}</p>
+								) : (
+									<>
+										<p className="min-w-0 flex-1 text-sm/6 text-ink-3">
+											<Trans>Not recorded yet. Leave it blank until you can support it.</Trans>
+										</p>
+										<button
+											type="button"
+											aria-label={t`Add ${part.label}`}
+											onClick={onEdit}
+											className="rounded-xs text-sm/5 font-medium text-accent-text hover:underline"
+										>
+											<Trans>Add</Trans>
+										</button>
+									</>
+								)}
+							</div>
+						);
+					})}
+				</div>
 			</div>
 
 			<SectionHeading

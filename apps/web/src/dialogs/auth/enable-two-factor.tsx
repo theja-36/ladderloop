@@ -195,7 +195,7 @@ export function EnableTwoFactorDialog(_: DialogProps<"auth.two-factor.enable">) 
 							<span
 								key={part}
 								className={cn(
-									"h-1 w-7 rounded-full",
+									"h-1.5 w-7 rounded-full transition-colors duration-(--d2) ease-(--ease)",
 									index <= ["enable", "verify", "backup"].indexOf(step) ? "bg-accent" : "bg-line",
 								)}
 							/>
@@ -261,7 +261,7 @@ export function EnableTwoFactorDialog(_: DialogProps<"auth.two-factor.enable">) 
 						<div className="space-y-4">
 							{totpUri && secret && (
 								<div className="flex items-start gap-5 max-[400px]:flex-col">
-									<div className="shrink-0 rounded-md border border-line bg-paper p-2.5">
+									<div className="shrink-0 -rotate-2 rounded-xl border-[1.5px] border-outline bg-paper p-2.5 shadow-[0_0_0_1.5px_var(--outline),2px_2px_0_var(--sticker)]">
 										<TwoFactorQRCode totpUri={totpUri} />
 									</div>
 									<div className="grid min-w-0 gap-2 t-ui text-ink-2">
@@ -272,7 +272,7 @@ export function EnableTwoFactorDialog(_: DialogProps<"auth.two-factor.enable">) 
 											<Trans>Can't scan? Enter this key in the app:</Trans>
 										</p>
 										<div className="flex items-start gap-2">
-											<code className="min-w-0 flex-1 rounded-md bg-sunken px-2.5 py-2 font-mono text-xs leading-5">
+											<code className="min-w-0 flex-1 rounded-xl bg-sunken px-3 py-2 font-mono text-xs leading-5">
 												{secret.match(/.{1,4}/g)?.map((group, index) => (
 													<Fragment key={index}>
 														{index > 0 && " "}
@@ -353,7 +353,7 @@ export function EnableTwoFactorDialog(_: DialogProps<"auth.two-factor.enable">) 
 									{backupCodes.map((code) => (
 										<div
 											key={code}
-											className="flex min-h-[50px] items-center justify-center rounded-md border border-line p-2 text-center font-mono text-sm"
+											className="flex min-h-[50px] items-center justify-center rounded-xl border border-dashed border-line-2 bg-sunken/50 p-2 text-center font-mono text-sm tracking-wide"
 										>
 											{code}
 										</div>

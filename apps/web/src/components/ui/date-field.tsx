@@ -67,7 +67,7 @@ export function DateField({
 		<span
 			className={cn(
 				inputBaseClassName,
-				"relative flex h-10 items-center gap-2 px-[11px] has-[input:focus-visible]:border-accent has-[input:focus-visible]:shadow-[0_0_0_3px_var(--accent-soft)] has-[input[aria-invalid=true]]:border-danger pointer-coarse:h-11",
+				"relative flex h-10 items-center gap-2 px-[11px] has-[input:focus-visible]:border-outline has-[input:focus-visible]:shadow-[0_0_0_3px_var(--accent-soft)] has-[input[aria-invalid=true]]:border-danger pointer-coarse:h-11",
 				className,
 			)}
 		>

@@ -341,7 +341,7 @@ export function ZoomBar({ fitScale }: ZoomBarProps) {
 	return (
 		<div
 			ref={paused ? undefined : ref}
-			className="absolute end-5 bottom-5 flex h-10 items-center gap-0.5 rounded-lg border border-line bg-raised px-1 shadow-e2 pointer-coarse:gap-1.5"
+			className="absolute end-5 bottom-5 flex h-10 items-center gap-0.5 rounded-lg border-[1.5px] border-outline bg-raised px-1 shadow-e2 pointer-coarse:gap-1.5"
 		>
 			<IconButton
 				icon="minus"

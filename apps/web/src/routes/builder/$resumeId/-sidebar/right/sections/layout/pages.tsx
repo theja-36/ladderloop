@@ -744,7 +744,7 @@ function LayoutItemContent({
 			data-overlay={isOverlay ? "true" : undefined}
 			data-dragging={isDragging ? "true" : undefined}
 			className={cn(
-				"group/item flex h-10 cursor-grab touch-none items-center gap-1.5 rounded-md border border-line bg-raised ps-2 pe-1 text-sm/5 font-medium transition-colors duration-quick select-none",
+				"group/item flex h-10 cursor-grab touch-none items-center gap-1.5 rounded-md border-[1.5px] border-outline bg-raised ps-2 pe-1 text-sm/5 font-medium transition-colors duration-quick select-none",
 				"active:cursor-grabbing has-[[data-popup-open]]:border-line-2 has-[[data-popup-open]]:shadow-e1",
 				"data-[overlay=true]:cursor-grabbing data-[overlay=true]:border-line-2 data-[overlay=true]:shadow-e2",
 				"data-[dragging=true]:cursor-grabbing data-[dragging=true]:opacity-40",

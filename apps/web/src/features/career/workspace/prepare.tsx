@@ -32,6 +32,7 @@ import {
 	workingSteps,
 } from "../shared";
 import { AiNotice } from "./fit";
+import { Doodle } from "@/components/art/doodle";
 import { DocumentThumb } from "@/components/calm/document-thumb";
 import { List, ListRow } from "@/components/calm/list-row";
 import { PageHeader } from "@/components/calm/page";
@@ -57,6 +58,7 @@ export function PrepareTab({ application, version, interview, now, go }: Workspa
 			<>
 				<PageHeader title={t`Interview prep`} />
 				<EmptyState
+					art={<Doodle name="note" width={104} />}
 					title={t`Add an interview to plan for it`}
 					description={
 						<Trans>
@@ -81,6 +83,7 @@ export function PrepareTab({ application, version, interview, now, go }: Workspa
 		if (now.getTime() > end)
 			return (
 				<EmptyState
+					art={<Doodle name="pencil" width={104} />}
 					title={t`How did it go?`}
 					description={
 						<Trans>
@@ -378,6 +381,7 @@ function PlanEmpty({ application, interview }: PlanEmptyProps) {
 	const plan = () => void generate.run({ task: "briefing", interviewId: interview.id }).catch(() => undefined);
 	return (
 		<EmptyState
+			art={<Doodle name="curve" width={104} />}
 			title={t`A focused plan for this round`}
 			description={
 				<Trans>
@@ -994,7 +998,7 @@ function Soon({ application, interview, briefing, now, go }: SoonProps) {
 					</div>
 				</div>
 
-				<div className="grid gap-3 rounded-xl border border-line bg-surface px-[18px] py-4">
+				<div className="grid gap-3 rounded-xl border-[1.5px] border-outline bg-surface px-[18px] py-4">
 					<div className="flex flex-wrap items-center gap-x-2 gap-y-1">
 						<h2 className="flex-1 text-[15px] font-semibold">
 							<Trans>Right now</Trans>
@@ -1046,7 +1050,7 @@ function Soon({ application, interview, briefing, now, go }: SoonProps) {
 			</div>
 
 			{briefing && (
-				<div className="grid gap-3.5 rounded-xl border border-line bg-surface px-[18px] py-4">
+				<div className="grid gap-3.5 rounded-xl border-[1.5px] border-outline bg-surface px-[18px] py-4">
 					<Eyebrow>
 						<Trans>Your briefing</Trans>
 					</Eyebrow>

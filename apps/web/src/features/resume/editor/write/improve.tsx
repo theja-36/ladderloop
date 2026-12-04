@@ -277,7 +277,7 @@ export function ImprovePanel({ editor, line, where, onClose, onAccept, kind }: I
 									// oxlint-disable-next-line jsx-a11y/no-autofocus -- the menu opens from the Improve button.
 									autoFocus={index === 0}
 									onClick={() => pick(option.action)}
-									className="flex h-7 items-center gap-1.5 rounded-sm border border-line-2 px-2 text-start t-small transition-colors duration-quick hover:bg-hover"
+									className="flex h-7 items-center gap-1.5 rounded-sm border-[1.5px] border-outline px-2 text-start t-small transition-colors duration-quick hover:bg-hover"
 								>
 									<Icon name={option.icon} size={18} className="text-ink-2" />
 									{option.label}
@@ -286,7 +286,7 @@ export function ImprovePanel({ editor, line, where, onClose, onAccept, kind }: I
 							<button
 								type="button"
 								onClick={() => setAsking("custom")}
-								className="flex h-7 items-center gap-1.5 rounded-sm border border-line-2 px-2 text-start t-small transition-colors duration-quick hover:bg-hover"
+								className="flex h-7 items-center gap-1.5 rounded-sm border-[1.5px] border-outline px-2 text-start t-small transition-colors duration-quick hover:bg-hover"
 							>
 								<Icon name="chat-text" size={18} className="text-ink-2" />
 								<Trans>Ask for something else…</Trans>

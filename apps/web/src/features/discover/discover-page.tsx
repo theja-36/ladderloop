@@ -1,4 +1,4 @@
-import type { ListingQuery, ListingSearchResult } from "@reactive-resume/schema/listings";
+import type { ListingQuery, ListingSearchResult, SavedSearchNotify } from "@reactive-resume/schema/listings";
 import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { Plural, Trans } from "@lingui/react/macro";
@@ -23,8 +23,10 @@ import { activeFilterCount, cleanQuery, describeQuery } from "./format";
 import { activeLens, LENS_IDS, lensAvailable, lensLabel, lensQuery, type LensId } from "./lenses";
 import { ListingDetail } from "./listing-detail";
 import { ResultRow } from "./result-row";
+import { Doodle } from "@/components/art/doodle";
 import { Page, PageBody, RootHeader } from "@/components/calm/page";
 import { SectionNav } from "@/components/calm/section-nav";
+import { InstantAlertNote } from "@/features/autopilot/instant-note";
 import { useProfile } from "@/features/career/knowledge/preferences";
 import { CareerLoadError, CareerLoading } from "@/features/career/load-state";
 import { useNow } from "@/features/career/shared";
@@ -127,7 +129,7 @@ function SavedSearches({ query, onApply }: { query: ListingQuery; onApply: (quer
 			) : list.data && list.data.length > 0 ? (
 				<ul className="grid gap-2">
 					{list.data.map((search) => (
-						<li key={search.id} className="grid gap-1.5 rounded-lg border border-line p-3">
+						<li key={search.id} className="grid gap-1.5 rounded-lg border-[1.5px] border-outline p-3">
 							<div className="flex items-center justify-between gap-2">
 								<button
 									type="button"
@@ -151,10 +153,11 @@ function SavedSearches({ query, onApply }: { query: ListingQuery; onApply: (quer
 									className="h-8 text-[13px]"
 									value={search.notify}
 									onChange={(event) =>
-										update.mutate({ id: search.id, notify: event.target.value as "off" | "daily" | "weekly" })
+										update.mutate({ id: search.id, notify: event.target.value as SavedSearchNotify })
 									}
 								>
 									<option value="off">{t`No digest`}</option>
+									<option value="instant">{t`Instant alert`}</option>
 									<option value="daily">{t`Daily digest`}</option>
 									<option value="weekly">{t`Weekly digest`}</option>
 								</NativeSelect>
@@ -180,6 +183,7 @@ function SavedSearches({ query, onApply }: { query: ListingQuery; onApply: (quer
 			<p className="text-[13px]/[18px] text-ink-3">
 				<Trans>Digests are written for you inside the app when something new matches.</Trans>
 			</p>
+			<InstantAlertNote />
 			<DigestEmail />
 		</section>
 	);
@@ -224,7 +228,8 @@ export function EmployerPreferences() {
 /** Shown beside the list when nothing is selected, so the layout never looks empty and the freshness rules are stated once. */
 function DetailPlaceholder() {
 	return (
-		<div className="grid gap-3 rounded-xl border border-dashed border-line-2 p-6 text-sm/6 text-ink-2">
+		<div className="grid gap-3 rounded-2xl border-[1.5px] border-outline bg-surface/70 p-6 text-sm/6 text-ink-2">
+			<Doodle name="magnifier" width={88} className="-mt-1 mb-1 -rotate-6" />
 			<p className="t-section-title">
 				<Trans>Pick a listing</Trans>
 			</p>
@@ -268,6 +273,22 @@ function Results({
 		const personal = tab === "saved" || tab === "dismissed" || tab === "applied";
 		return (
 			<EmptyState
+				art={
+					<Doodle
+						name={
+							personal
+								? tab === "saved"
+									? "paperclip"
+									: tab === "applied"
+										? "plane"
+										: "eraser"
+								: noCoverage
+									? "globe"
+									: "magnifier"
+						}
+						width={personal ? 112 : 96}
+					/>
+				}
 				title={
 					personal
 						? tab === "saved"
@@ -301,7 +322,7 @@ function Results({
 	const pages = Math.max(1, Math.ceil(data.total / data.pageSize));
 	return (
 		<div className="grid gap-3">
-			<ul className="grid gap-2.5" aria-label={t`Listings`}>
+			<ul data-stagger className="grid gap-3" aria-label={t`Listings`}>
 				{data.items.map((listing) => (
 					<ResultRow
 						key={listing.id}
@@ -408,6 +429,7 @@ export function DiscoverPage() {
 			<PageBody className="max-w-none">
 				<SectionNav section="discover" />
 				<RootHeader
+					art={<Doodle name="globe" width={56} />}
 					title={<Trans>Discover</Trans>}
 					subtitle={
 						result ? (
@@ -557,9 +579,9 @@ export function DiscoverPage() {
 										}
 										onClick={() => chooseLens(id)}
 										className={cn(
-											"h-8 shrink-0 rounded-full border px-3 text-[13px] font-medium whitespace-nowrap transition-colors duration-(--d1) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50",
+											"h-8 shrink-0 rounded-full border px-3 text-[13px] font-medium whitespace-nowrap transition-colors duration-(--d1) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-50",
 											lens === id
-												? "border-accent bg-accent-soft text-accent-text"
+												? "border-outline bg-accent-soft text-accent-text"
 												: "border-line bg-surface text-ink-2 hover:border-line-2 hover:text-ink",
 										)}
 									>
@@ -637,7 +659,7 @@ export function DiscoverPage() {
 					{wide && (
 						<aside className="sticky top-4 max-h-[calc(100vh-8rem)] overflow-y-auto" aria-label={t`Listing details`}>
 							{selected ? (
-								<div className="rounded-xl border border-line bg-raised p-5">
+								<div className="rounded-xl border-[1.5px] border-outline bg-raised p-5">
 									<ListingDetail listing={selected} />
 								</div>
 							) : (

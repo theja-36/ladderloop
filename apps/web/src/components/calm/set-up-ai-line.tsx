@@ -21,7 +21,7 @@ export function SetUpAiLine({ lead, onSetUp, className, children, ...props }: Se
 			role="note"
 			data-design="ailine"
 			className={cn(
-				"@container flex items-center gap-3 rounded-lg bg-sunken py-2.5 ps-3.5 pe-2.5 text-[13px]/[18px] text-ink-2",
+				"@container flex items-center gap-3 rounded-lg border-[1.5px] border-outline bg-sunken py-2.5 ps-3.5 pe-2.5 text-[13px]/[18px] text-ink-2",
 				className,
 			)}
 			{...props}

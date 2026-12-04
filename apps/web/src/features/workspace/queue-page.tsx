@@ -17,14 +17,18 @@ import { Checkbox } from "@reactive-resume/ui/components/checkbox";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@reactive-resume/ui/components/dialog";
 import { EmptyState } from "@reactive-resume/ui/components/empty-state";
 import { toast } from "@reactive-resume/ui/components/toast";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
 import { instantDate } from "./format";
 import { Boundary } from "./parts";
+import { Doodle } from "@/components/art/doodle";
+import { Stamp } from "@/components/art/stamp";
 import { Page, PageBody, RootHeader } from "@/components/calm/page";
 import { SectionHeading } from "@/components/calm/section-heading";
 import { SectionNav } from "@/components/calm/section-nav";
 import { applicationDetailQueryOptions, applicationsListQueryOptions } from "@/features/applications/queries";
 import { CareerLoadError, CareerLoading } from "@/features/career/load-state";
 import { PacketForm, PacketReady } from "@/features/career/workspace/application-packet";
+import { monogram } from "@/features/discover/format";
 import { toastError } from "@/libs/error-message";
 import { client, orpc } from "@/libs/orpc/client";
 
@@ -197,7 +201,12 @@ function Card({ item, paused, onReview, onTake, taking }: CardProps) {
 	return (
 		<li aria-label={name} className="grid gap-2.5 card p-4">
 			<div className="flex flex-wrap items-center justify-between gap-2">
-				<p className="min-w-0 t-heading [overflow-wrap:anywhere] text-ink">{name}</p>
+				<div className="flex min-w-0 items-center gap-3">
+					<Stamp seed={item.company} size={36}>
+						{monogram(item.company)}
+					</Stamp>
+					<p className="min-w-0 t-heading [overflow-wrap:anywhere] text-ink">{name}</p>
+				</div>
 				<Badge variant={stopped ? "warn" : "neutral"}>{states[item.state]}</Badge>
 			</div>
 			{item.targetUrl && <p className="text-xs/4 [overflow-wrap:anywhere] text-ink-3">{host(item.targetUrl)}</p>}
@@ -324,12 +333,13 @@ export function ApplicationQueuePage() {
 			<PageBody>
 				<SectionNav section="applications" />
 				<RootHeader
+					art={<Doodle name="paperclip" width={64} />}
 					title={<Trans>Application queue</Trans>}
 					subtitle={<Trans>Line applications up, approve each one, then fill them yourself.</Trans>}
 				/>
 				<Boundary className="mt-4">
 					<Trans>
-						lol submits nothing: no site has permitted it to. You approve each packet, take it, fill the form (the
+						{appName} submits nothing: no site has permitted it to. You approve each packet, take it, fill the form (the
 						browser helper can fill Greenhouse, Lever and Ashby fields) and press submit yourself.
 					</Trans>
 				</Boundary>
@@ -367,7 +377,7 @@ export function ApplicationQueuePage() {
 						{open.length === 0 ? (
 							<EmptyState variant="compact" title={<Trans>Nothing is queued.</Trans>} />
 						) : (
-							<ul aria-label={t`In the queue`} className="grid gap-3">
+							<ul data-stagger aria-label={t`In the queue`} className="grid gap-3">
 								{open.map(card)}
 							</ul>
 						)}
@@ -376,7 +386,7 @@ export function ApplicationQueuePage() {
 								<SectionHeading>
 									<Trans>Done</Trans>
 								</SectionHeading>
-								<ul aria-label={t`Done`} className="grid gap-3">
+								<ul data-stagger aria-label={t`Done`} className="grid gap-3">
 									{done.map(card)}
 								</ul>
 							</>

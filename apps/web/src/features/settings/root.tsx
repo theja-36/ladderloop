@@ -10,6 +10,8 @@ import { APP_NAME as appName } from "@reactive-resume/utils/brand";
 import { getLanguageName } from "@reactive-resume/utils/locale";
 import { getInitials } from "@reactive-resume/utils/string";
 import { getProjectLinks } from "./project-links";
+import { SettingsIconTile } from "./section";
+import { Doodle } from "@/components/art/doodle";
 import { List, ListRow } from "@/components/calm/list-row";
 import { RootHeader } from "@/components/calm/page";
 import { useTheme } from "@/features/theme/provider";
@@ -46,9 +48,9 @@ export function SettingsRoot() {
 				<Icon name="caret-left" size={20} />
 				<Trans>Back</Trans>
 			</Link>
-			<RootHeader title={<Trans>Settings</Trans>} />
-			<div className="flex items-center gap-3">
-				<Avatar className="size-12">
+			<RootHeader art={<Doodle name="curve" width={64} />} title={<Trans>Settings</Trans>} />
+			<div className="flex items-center gap-3.5 card p-4">
+				<Avatar className="size-12 ring-2 ring-raised">
 					<AvatarImage src={session.user.image ?? undefined} alt="" />
 					<AvatarFallback className="bg-accent-soft font-semibold text-accent-text">
 						{getInitials(session.user.name)}
@@ -63,55 +65,55 @@ export function SettingsRoot() {
 			</div>
 
 			<nav aria-label={t`Settings`}>
-				<List cap>
+				<List boxed data-stagger>
 					<ListRow
 						render={<Link to="/dashboard/settings/account" viewTransition={pushTransition} />}
-						leading={<Icon name="user" />}
+						leading={<SettingsIconTile icon="user" />}
 						title={<Trans>Account</Trans>}
 						subtitle={<Trans>Name, email, password, passkeys, your data</Trans>}
 						caret
 					/>
 					<ListRow
 						render={<Link to="/dashboard/settings/profile" viewTransition={pushTransition} />}
-						leading={<Icon name="identification-card" />}
+						leading={<SettingsIconTile icon="identification-card" />}
 						title={<Trans>Application profile</Trans>}
 						subtitle={<Trans>Details for job forms</Trans>}
 						caret
 					/>
 					<ListRow
 						render={<Link to="/dashboard/settings/preferences" viewTransition={pushTransition} />}
-						leading={<Icon name="sliders-horizontal" />}
+						leading={<SettingsIconTile icon="sliders-horizontal" />}
 						title={<Trans>Preferences</Trans>}
 						subtitle={`${i18n.t(themeMap[theme])} · ${getLanguageName(i18n.locale, i18n.locale)}`}
 						caret
 					/>
 					<ListRow
 						render={<Link to="/dashboard/settings/ai" viewTransition={pushTransition} />}
-						leading={<Icon name="sparkle" />}
+						leading={<SettingsIconTile icon="sparkle" />}
 						title={<Trans>AI</Trans>}
 						subtitle={provider ? `${provider.label} · ${provider.model}` : <Trans>Not set up</Trans>}
 						caret
 					/>
 					<ListRow
 						render={<Link to="/dashboard/settings/plan" viewTransition={pushTransition} />}
-						leading={<Icon name="identification-card" />}
+						leading={<SettingsIconTile icon="identification-card" />}
 						title={<Trans>Plan</Trans>}
 						subtitle={<Trans>Allowance and billing</Trans>}
 						caret
 					/>
 					<ListRow
 						render={<Link to="/dashboard/settings/developer" viewTransition={pushTransition} />}
-						leading={<Icon name="code" />}
+						leading={<SettingsIconTile icon="code" />}
 						title={<Trans>Developer</Trans>}
 						subtitle={<Trans>API keys and MCP</Trans>}
 						caret
 					/>
 				</List>
 			</nav>
-			<List cap>
+			<List boxed>
 				<ListRow
 					render={<Link to="/dashboard/trash" />}
-					leading={<Icon name="trash" />}
+					leading={<SettingsIconTile icon="trash" />}
 					title={<Trans>Trash</Trans>}
 					subtitle={
 						trashCount ? (

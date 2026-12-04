@@ -552,72 +552,13 @@
 	}
 }
 
-/*
- * The footer's desk. scroll.ts writes --dp, 0 as the desk's top enters the screen and 1 when the page ends, and the
- * drawing paints itself in from the window down, just ahead of the fold, while it rises and settles into place. It blends into the
- * page (multiply on light, lighten on dark), and its far edges fade out so the desk has no hard ends on wide screens.
- */
+/* The end of the page: a flat comic band that rises a little into the footer's content. */
 @utility footer-desk {
-	--dp: 1;
-	/* The edge of the paint-in, a soft wash just above the fold: the window paints first, the desk as it arrives. */
-	--wash: calc(var(--dp) * 130%);
 	position: relative;
 	width: 100%;
-	max-width: 1800px;
+	max-width: 1200px;
 	margin: clamp(8px, 2vw, 32px) auto 0;
-	aspect-ratio: 2172 / 724;
-
-	/* Phones show the middle of the desk (window, resume and calendar) larger instead of the whole width. */
-	@media (width < 700px) {
-		aspect-ratio: 16 / 10;
-	}
-
-	/* Desktop: the desk rises into the footer's content, its top fading into the page so the two read as one. */
-	@media (width >= 1000px) {
-		margin-top: clamp(-150px, -7vw, -64px);
-	}
-}
-
-@utility footer-desk-art {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	pointer-events: none;
-	user-select: none;
-	mask-image:
-		linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent),
-		linear-gradient(to bottom, #000 calc(var(--wash) - 30%), transparent var(--wash));
-	mask-composite: intersect;
-
-	@media (width >= 1000px) {
-		mask-image:
-			linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent),
-			linear-gradient(to bottom, transparent 8%, #000 34%),
-			linear-gradient(to bottom, #000 calc(var(--wash) - 30%), transparent var(--wash));
-		mask-composite: intersect;
-	}
-	/* On the drawing itself, not the desk: a translated parent would isolate it from the page it blends into. */
-	translate: 0 calc((1 - var(--dp)) * 12%);
-	scale: calc(1.04 - var(--dp) * 0.04);
-	transform-origin: 50% 100%;
-}
-
-/* Morning light from the window, on the wall around it. Light theme only: at night the lamp lights the desk. */
-@utility footer-dawn {
-	position: absolute;
-	left: 50%;
-	top: 0;
-	width: 60%;
-	height: 90%;
-	translate: -50% calc((1 - var(--dp)) * 30%);
-	opacity: var(--dp);
-	background: radial-gradient(closest-side, oklch(0.95 0.06 120 / 0.7), transparent);
-
-	.dark & {
-		display: none;
-	}
+	padding-inline: 16px;
 }
 
 /*

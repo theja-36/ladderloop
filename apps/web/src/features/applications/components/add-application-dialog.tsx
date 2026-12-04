@@ -32,6 +32,7 @@ import { SegmentedControl, SegmentedControlItem } from "@reactive-resume/ui/comp
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@reactive-resume/ui/components/tabs";
 import { Textarea } from "@reactive-resume/ui/components/textarea";
 import { toast } from "@reactive-resume/ui/components/toast";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
 import { isolate } from "@reactive-resume/utils/string";
 import { cn } from "@reactive-resume/utils/style";
 import { getCategoryLane, getLaneLabel, laneMoveInput } from "../lanes";
@@ -41,6 +42,7 @@ import { useApplicationLanes } from "../use-application-lanes";
 import { DateField } from "./date-field";
 import { OpportunityFields } from "./opportunity-fields";
 import { PriorNoResponseNotice } from "./prior-no-response-notice";
+import { Doodle } from "@/components/art/doodle";
 import { rowGroundClassName } from "@/components/calm/list-row";
 import { SetUpAiLine } from "@/components/calm/set-up-ai-line";
 import { StageDot } from "@/components/calm/stage-dot";
@@ -509,7 +511,9 @@ function AddApplicationForm({ onClose, onAdded, initialCapture }: AddApplication
 			}}
 		>
 			<DialogHeader className="pe-9">
-				<DialogTitle>
+				<DialogTitle className="flex items-center gap-3">
+					{/* A paper plane: the job you save is one you post into the world. */}
+					<Doodle name="plane" width={40} motion="land" className="-my-2" />
 					<Trans>Save a job</Trans>
 				</DialogTitle>
 				<DialogDescription className="sr-only">
@@ -611,12 +615,12 @@ function AddApplicationForm({ onClose, onAdded, initialCapture }: AddApplication
 							<div
 								role="note"
 								data-testid="link-not-read-notice"
-								className="bg-surface-2 grid justify-items-start gap-1.5 rounded-md border border-line p-3 text-xs/4 text-ink-2"
+								className="grid justify-items-start gap-1.5 rounded-xl border-[1.5px] border-outline bg-sunken/50 p-3 text-xs/4 text-ink-2"
 							>
 								<p>
 									<Trans>
-										This link is saved with the job as a reference. lol doesn't open links, so nothing was imported or
-										checked from it. Paste the posting text to fill in the details.
+										This link is saved with the job as a reference. {appName} doesn't open links, so nothing was
+										imported or checked from it. Paste the posting text to fill in the details.
 									</Trans>
 								</p>
 								<Button
@@ -1225,7 +1229,10 @@ function ReadStatus({ link, pending, error, parsed, guessed = false }: ReadStatu
 						</summary>
 						<ul className="mt-1.5 flex flex-wrap gap-1.5">
 							{parsed.requirements.map((requirement) => (
-								<li key={requirement} className="rounded-md bg-sunken px-2 py-1">
+								<li
+									key={requirement}
+									className="rounded-full bg-sunken px-2.5 py-1 shadow-[inset_0_0_0_1px_var(--line)]"
+								>
 									{requirement}
 								</li>
 							))}

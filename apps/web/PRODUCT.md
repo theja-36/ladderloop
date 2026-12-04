@@ -36,7 +36,7 @@ lol is a commercial career workspace built on a fork of Reactive Resume (see `..
 
 ## Brand Commitments
 
-The product name is a single constant (`APP_NAME` in `../../packages/utils/src/brand.ts`); interface strings take it as an `{appName}` placeholder. Brand assets in `public/` are placeholders drawn from `BRAND_MARK_PATH` until a designed identity exists. The visual system is documented in `DESIGN.md`. Resume templates retain their own identities independently of app styling.
+The product name is a single constant (`APP_NAME` in `../../packages/utils/src/brand.ts`); interface strings take it as an `{appName}` placeholder. Brand assets in `public/` are drawn from the coral postage-stamp mark (`public/favicon.svg`; one-colour version `BRAND_MARK_PATH`). The visual system is documented in `DESIGN.md`. Resume templates retain their own identities independently of app styling.
 
 ## Evidence on Hand
 

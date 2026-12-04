@@ -471,7 +471,7 @@ export function Closing() {
 					))}
 				</div>
 				<div className="mt-2.5 grid grid-cols-4 gap-2 text-start">
-					<span className="flex h-11 items-center justify-center rounded-lg border-[1.5px] border-dashed border-accent font-display text-[15px] text-accent-text italic">
+					<span className="flex h-11 items-center justify-center rounded-lg border-[1.5px] border-dashed border-outline font-display text-[15px] text-accent-text italic">
 						{t`Yours`}
 					</span>
 					<span className="col-start-3 flex h-11 min-w-0 flex-col justify-center rounded-lg border border-line bg-raised px-2 font-ui text-[11.5px] leading-[1.2] font-semibold text-ink shadow-e2">

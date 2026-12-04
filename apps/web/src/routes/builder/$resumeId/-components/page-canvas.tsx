@@ -167,7 +167,7 @@ function ResumePageCanvas() {
 				}}
 				className={cn(
 					// The region takes focus to scroll from the keyboard: it shows the ring, inset since it fills its container.
-					"absolute inset-0 overflow-auto pb-24 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent",
+					"absolute inset-0 overflow-auto pb-24 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink",
 					// Check keeps room above the page for the page-view toggle.
 					viewing ? "pt-[88px]" : mode === "check" ? "pt-[68px]" : "pt-3.5",
 					isPhone ? "px-4" : "px-10",

@@ -94,7 +94,7 @@ export function ReadinessList({
 	const setAside = dismissed.length;
 	return (
 		<section aria-labelledby="readiness-title" className="grid gap-2">
-			<h3 id="readiness-title" className="text-[13px]/[18px] font-medium text-ink-2">
+			<h3 id="readiness-title" className="t-section-title text-ink">
 				<Trans>Before you apply</Trans>
 			</h3>
 			<p className="text-[13px]/[18px] text-ink-3" aria-live="polite">
@@ -104,17 +104,27 @@ export function ReadinessList({
 					<Plural value={toLookAt} one="# thing to look at. You decide." other="# things to look at. You decide." />
 				)}
 			</p>
-			<ul className="grid gap-2">
+			<ul data-stagger className="grid gap-2">
 				{findings.map((finding) => {
 					const copy = guideCopy(finding, i18n.locale);
 					const title = copy.title;
 					return (
-						<li key={finding.rule} className="grid gap-0.5 rounded-lg border border-line bg-surface p-3">
+						<li
+							key={finding.rule}
+							className={cn(
+								"grid gap-1 rounded-xl border border-s-[3px] border-line bg-raised px-3.5 py-3 shadow-card dark:bg-surface",
+								finding.level === "fix"
+									? "border-s-danger-fill"
+									: finding.level === "note"
+										? "border-s-line-2"
+										: "border-s-warn-mark",
+							)}
+						>
 							<p className="text-[13px]/[18px] font-medium text-ink">
 								<span
 									className={cn(
-										"me-1.5 text-[11px]/[16px] font-semibold uppercase",
-										finding.level === "fix" ? "text-danger-text" : "text-ink-3",
+										"me-2 inline-flex h-5 items-center rounded-full px-2 align-[1px] text-[11px]/[16px] font-semibold",
+										finding.level === "fix" ? "bg-danger-soft text-danger-text" : "bg-sunken text-ink-2",
 									)}
 								>
 									{guideLevelLabel(finding.level)}

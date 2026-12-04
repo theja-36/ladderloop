@@ -586,9 +586,12 @@ function KindCard({ id, value, title, description }: KindCardProps) {
 	return (
 		<label
 			htmlFor={id}
-			className="flex min-w-0 cursor-pointer items-center gap-3.5 rounded-lg bg-raised py-3.5 ps-3.5 pe-4 shadow-[inset_0_0_0_1px_var(--line-2)] transition-[background-color,box-shadow] duration-quick has-data-checked:bg-accent-soft has-data-checked:shadow-[inset_0_0_0_2px_var(--accent)]"
+			className="group/kind flex min-w-0 cursor-pointer items-center gap-3.5 rounded-xl bg-raised py-3.5 ps-3.5 pe-4 shadow-[inset_0_0_0_1px_var(--line-2)] transition-[background-color,box-shadow,translate] duration-(--d2) ease-(--ease) hover:-translate-y-px hover:shadow-[inset_0_0_0_1px_var(--line-2),var(--shadow-2)] has-data-checked:bg-accent-soft has-data-checked:shadow-[inset_0_0_0_2px_var(--accent)] motion-reduce:hover:translate-y-0 dark:bg-surface"
 		>
-			<DocumentThumb kind={value} className="h-14 w-10" />
+			<DocumentThumb
+				kind={value}
+				className="h-14 w-10 -rotate-3 transition-[rotate] duration-(--d2) ease-(--ease-spring) group-hover/kind:rotate-0 group-has-data-checked/kind:rotate-0"
+			/>
 			<span className="flex min-w-0 flex-1 flex-col">
 				<span className="t-label">{title}</span>
 				<span className="text-[13px]/[18px] text-ink-3">{description}</span>
@@ -763,8 +766,8 @@ function CopyForJob({ initialSourceId, initialJobId, onBack, onCancel, onCreated
 							<label
 								key={resume.id}
 								className={cn(
-									"relative flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2.5 transition-colors duration-quick",
-									resume.id === source?.id ? "border-accent bg-accent-soft" : "border-line hover:bg-hover",
+									"relative flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-2.5 transition-colors duration-(--d1) has-focus-visible:outline-2 has-focus-visible:outline-ink",
+									resume.id === source?.id ? "border-outline bg-accent-soft" : "border-line hover:bg-hover",
 								)}
 							>
 								<input
@@ -777,19 +780,19 @@ function CopyForJob({ initialSourceId, initialJobId, onBack, onCancel, onCreated
 										setName(null);
 									}}
 								/>
-								<Icon name="file-text" className="text-ink-2" />
+								<DocumentThumb kind="resume" />
 								<span className="grid min-w-0 flex-1 gap-0.5">
 									<span className="truncate text-sm font-medium">{resume.name}</span>
 									<span className="flex min-w-0 flex-wrap items-center gap-1.5 text-xs text-ink-3">
 										{resume.application ? (
-											<span className="inline-flex max-w-full items-center gap-1 truncate rounded-sm bg-sunken px-1.5 py-0.5 text-ink-2">
+											<span className="inline-flex max-w-full items-center gap-1 truncate rounded-full bg-sunken px-2 py-0.5 text-ink-2">
 												<Icon name="briefcase" size={12} />
 												<span className="truncate">
 													<Trans>Copy for {resume.application.company}</Trans>
 												</span>
 											</span>
 										) : (
-											<span className="rounded-sm bg-sunken px-1.5 py-0.5 text-ink-2">
+											<span className="rounded-full bg-sunken px-2 py-0.5 text-ink-2">
 												<Trans>Not linked to a job</Trans>
 											</span>
 										)}
@@ -869,7 +872,7 @@ function CopyForJob({ initialSourceId, initialJobId, onBack, onCancel, onCreated
 					</List>
 				</RadioGroup>
 				{adding ? (
-					<div className={cn(ENTER_CLASS, "grid gap-2 rounded-lg border border-line p-3")}>
+					<div className={cn(ENTER_CLASS, "grid gap-2 rounded-xl border-[1.5px] border-outline bg-sunken/50 p-3")}>
 						<div className="grid gap-2 sm:grid-cols-2">
 							<div className="grid gap-1">
 								<label htmlFor={`${nameId}-company`} className="text-xs font-medium text-ink-2">

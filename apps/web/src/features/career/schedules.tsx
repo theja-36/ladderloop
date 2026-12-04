@@ -227,7 +227,7 @@ export function ScheduleRows({ schedules, onOpen, full = false, hide = [] }: Sch
 	if (schedules.isError) return <CareerLoadError onRetry={schedules.retry} />;
 	if (!rows)
 		return (
-			<List cap={full}>
+			<List data-stagger cap={full}>
 				{KIND_ORDER.map((kind) => (
 					<ListRow key={kind} className={rowClassName}>
 						<Skeleton className="h-10 flex-1" />
@@ -237,7 +237,7 @@ export function ScheduleRows({ schedules, onOpen, full = false, hide = [] }: Sch
 		);
 	if (rows.length === 0)
 		return (
-			<List cap={full}>
+			<List data-stagger cap={full}>
 				{kinds()
 					.filter(({ kind }) => !hide.includes(kind))
 					.map(({ kind, note }) => (
@@ -259,7 +259,7 @@ export function ScheduleRows({ schedules, onOpen, full = false, hide = [] }: Sch
 		);
 
 	return (
-		<List cap={full}>
+		<List data-stagger cap={full}>
 			{rows.map((row) => {
 				const { title } = scheduleKind(row.kind);
 				const finished = schedules.done(row);

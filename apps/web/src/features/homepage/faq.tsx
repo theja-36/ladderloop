@@ -89,7 +89,7 @@ function FaqItem({ item, index }: FaqItemProps) {
 
 	return (
 		<details name="faq" className="faq-item border-b border-line">
-			<summary className="flex cursor-pointer list-none items-start gap-5 rounded-sm py-6 outline-offset-4 focus-visible:outline-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+			<summary className="flex cursor-pointer list-none items-start gap-5 rounded-sm py-6 outline-offset-4 focus-visible:outline-2 focus-visible:outline-ink [&::-webkit-details-marker]:hidden">
 				<span className={cn(labelClass, "relative mt-[.7em] w-8 shrink-0 text-center text-ink-3")}>
 					{number}
 					<svg

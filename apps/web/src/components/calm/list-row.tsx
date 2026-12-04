@@ -170,8 +170,8 @@ export function IconTile({ accent = false, className, ...props }: IconTileProps)
 	return (
 		<span
 			className={cn(
-				"flex size-10 shrink-0 items-center justify-center rounded-md text-sm/4 font-semibold",
-				accent ? "bg-accent-soft text-accent-text" : "bg-sunken text-ink-2",
+				"flex size-10 shrink-0 items-center justify-center rounded-md border-[1.5px] border-outline text-sm/4 font-semibold",
+				accent ? "bg-accent text-on-accent" : "bg-sunken text-ink",
 				className,
 			)}
 			{...props}

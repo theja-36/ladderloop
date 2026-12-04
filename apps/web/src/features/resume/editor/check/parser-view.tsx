@@ -81,7 +81,7 @@ export function ParserView() {
 		<div
 			role="document"
 			aria-label={t`What a parser reads`}
-			className="mx-auto w-[700px] max-w-full shrink-0 self-start rounded-md border border-line bg-surface px-8 pt-[26px] pb-10 font-mono text-[12px] leading-[19px] text-ink-2 max-sm:px-4"
+			className="mx-auto w-[700px] max-w-full shrink-0 self-start rounded-md border-[1.5px] border-outline bg-surface px-8 pt-[26px] pb-10 font-mono text-[12px] leading-[19px] text-ink-2 max-sm:px-4"
 		>
 			{isError ? (
 				<p className="font-sans text-sm text-danger-text">

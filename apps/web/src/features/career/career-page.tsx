@@ -26,12 +26,15 @@ import { CareerLoadError } from "./load-state";
 import { useApplicationsNeedingAttention } from "./needs-you";
 import { ScheduleRows, ScheduleSheetFor, useSchedules } from "./schedules";
 import { ContextChip, useCareerTime, useNow } from "./shared";
+import { Doodle } from "@/components/art/doodle";
+import { Stamp } from "@/components/art/stamp";
 import { List, ListRow } from "@/components/calm/list-row";
 import { Columns, Page, PageBody, RootHeader } from "@/components/calm/page";
 import { SectionHeading } from "@/components/calm/section-heading";
 import { SectionNav } from "@/components/calm/section-nav";
 import { PhoneHeaderActions } from "@/components/layout/phone-header-actions";
 import { SetUpAi } from "@/features/ai/set-up-ai";
+import { companyInitials } from "@/features/applications/components/list-view";
 import { collectInterviews, upcomingInterviews } from "@/features/applications/interviews";
 import { applicationsListQueryOptions } from "@/features/applications/queries";
 import { ModelMenu } from "@/features/assistant/chat-chrome";
@@ -67,7 +70,11 @@ export function CareerPage({ schedule, onScheduleChange }: ScheduleUrl) {
 		<Page>
 			<PageBody>
 				<SectionNav section="career" />
-				<RootHeader title={<Trans>Career</Trans>} actions={<PhoneHeaderActions />} />
+				<RootHeader
+					art={<Doodle name="note" width={64} />}
+					title={<Trans>Career</Trans>}
+					actions={<PhoneHeaderActions />}
+				/>
 				{/* Stays mounted once connected, so its dialog can say AI is ready. */}
 				<SetUpAi
 					className="mt-3"
@@ -77,6 +84,7 @@ export function CareerPage({ schedule, onScheduleChange }: ScheduleUrl) {
 				/>
 				{empty ? (
 					<EmptyState
+						art={<Doodle name="globe" width={104} />}
 						className="mt-5"
 						title={<Trans>Say what you are looking for</Trans>}
 						description={
@@ -170,10 +178,19 @@ function CoachInvitation() {
 	const facts = knowledge.kept;
 
 	return (
-		<section aria-labelledby="career-coach-title">
-			<h2 id="career-coach-title" className="pt-2 t-section-title">
-				<Trans>What's on your mind about your search?</Trans>
-			</h2>
+		<section
+			aria-labelledby="career-coach-title"
+			className="rounded-2xl border-[1.5px] border-outline bg-raised p-5 shadow-e2 sm:p-6 dark:bg-surface"
+		>
+			<div className="flex items-start gap-4">
+				<h2
+					id="career-coach-title"
+					className="min-w-0 flex-1 font-display text-[24px]/[30px] font-bold tracking-[-0.02em] text-pretty"
+				>
+					<Trans>What's on your mind about your search?</Trans>
+				</h2>
+				<Doodle name="pencil" width={56} className="art-land -me-1 -mt-2 max-sm:hidden" />
+			</div>
 			<p className="pt-1.5 text-sm text-ink-2">
 				{chips.memory
 					? plural(facts, {
@@ -231,7 +248,7 @@ function CoachInvitation() {
 					}
 				/>
 			</div>
-			<List boxed className="mt-3" aria-label={t`Questions to start from`}>
+			<List data-stagger className="mt-4 border-t border-line" aria-label={t`Questions to start from`}>
 				{starters.map((starter) => (
 					<ListRow
 						key={starter.title}
@@ -384,13 +401,13 @@ function StartersWithoutAi() {
 	const starters = useStarters();
 	return (
 		<section aria-labelledby="career-starters-title">
-			<h2 id="career-starters-title" className="pt-2 t-section-title">
+			<h2 id="career-starters-title" className="pt-2 t-heading">
 				<Trans>What you might have asked</Trans>
 			</h2>
 			<p className="pt-1.5 text-sm text-ink-2">
 				<Trans>The coach's three starting questions, each answered by a page that needs no AI.</Trans>
 			</p>
-			<List boxed className="mt-3" aria-label={t`Questions to start from`}>
+			<List data-stagger boxed className="mt-3" aria-label={t`Questions to start from`}>
 				{starters.map((starter) => (
 					<ListRow
 						key={starter.title}
@@ -472,7 +489,9 @@ function CareerAside({
 	const { profile } = useProfile();
 	const factCount = facts.data?.filter((fact) => fact.status !== "forgotten").length;
 	const count = (value: number | undefined) =>
-		!value ? undefined : <span className="t-mono text-ink-3">{i18n.number(value)}</span>;
+		!value ? undefined : (
+			<span className="font-display text-[15px]/5 font-bold text-ink-2 tabular-nums">{i18n.number(value)}</span>
+		);
 
 	const money =
 		profile?.minBase.amount == null
@@ -598,7 +617,11 @@ function OffersRows() {
 								<ListRow
 									key={offer.id}
 									render={<Link to="/dashboard/career/offers" search={{ a: offer.id }} />}
-									leading={<span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-stage-offer" />}
+									leading={
+										<Stamp seed={offer.application?.company ?? offer.id} size={30}>
+											{companyInitials(offer.application?.company ?? "?")}
+										</Stamp>
+									}
 									title={offer.application?.company ?? t`Deleted application`}
 									subtitle={[offer.application?.role, reply].filter(Boolean).join(" · ")}
 									caret

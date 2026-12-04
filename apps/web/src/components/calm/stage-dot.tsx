@@ -4,12 +4,12 @@ import { cn } from "@reactive-resume/utils/style";
 import { getStageLabel } from "@/features/applications/stages";
 
 const DOT_COLOR: Record<ApplicationStatus, string> = {
-	saved: "bg-stage-saved",
-	applied: "bg-stage-applied",
-	screening: "bg-stage-screening",
-	interview: "bg-stage-interview",
-	offer: "bg-stage-offer",
-	closed: "bg-stage-closed",
+	saved: "bg-stage-saved outline-stage-saved/20",
+	applied: "bg-stage-applied outline-stage-applied/20",
+	screening: "bg-stage-screening outline-stage-screening/20",
+	interview: "bg-stage-interview outline-stage-interview/20",
+	offer: "bg-stage-offer outline-stage-offer/20",
+	closed: "bg-stage-closed outline-stage-closed/20",
 };
 
 type StageDotProps = ComponentProps<"span"> & {
@@ -27,8 +27,10 @@ export function StageDot({ status, color, className, children, ...props }: Stage
 		<span className={cn("inline-flex items-center gap-1.5", className)} {...props}>
 			<span
 				aria-hidden="true"
-				className={cn("size-2 shrink-0 rounded-full", !color && DOT_COLOR[status])}
-				style={color ? { backgroundColor: color } : undefined}
+				className={cn("size-2 shrink-0 rounded-full outline-[3px]", !color && DOT_COLOR[status])}
+				style={
+					color ? { backgroundColor: color, outlineColor: `color-mix(in oklab, ${color} 20%, transparent)` } : undefined
+				}
 			/>
 			{children === undefined ? getStageLabel(status) : children}
 		</span>

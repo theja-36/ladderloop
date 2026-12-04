@@ -255,8 +255,10 @@ export function ImportApplicationsSheet({ open, onOpenChange }: ImportSheetProps
 
 				<div className="flex flex-1 flex-col gap-[18px] overflow-y-auto px-6 pb-4">
 					{/* The file: chosen, replaced, or its rows pasted instead. */}
-					<div className="flex items-center gap-x-3 gap-y-2 rounded-lg px-3 py-2.5 outline-1 -outline-offset-1 outline-line-2 outline-dashed max-sm:flex-wrap">
-						<Icon name="file-csv" size={20} className="shrink-0 text-ink-2" />
+					<div className="flex items-center gap-x-3 gap-y-2 rounded-xl bg-sunken/40 px-3 py-3 outline-1 -outline-offset-1 outline-line-2 outline-dashed max-sm:flex-wrap">
+						<span className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-raised text-ink-2 shadow-card dark:bg-surface">
+							<Icon name="file-csv" size={20} />
+						</span>
 						<span className="flex min-w-0 flex-1 flex-col max-sm:basis-32">
 							<span className="truncate text-sm/5 font-medium">
 								{table ? (fileName ?? <Trans>Pasted rows</Trans>) : <Trans>Choose a .csv file</Trans>}

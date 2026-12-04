@@ -7,9 +7,12 @@ import { Checkbox } from "@reactive-resume/ui/components/checkbox";
 import { EmptyState } from "@reactive-resume/ui/components/empty-state";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { Input } from "@reactive-resume/ui/components/input";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
 import { countryName } from "@reactive-resume/utils/region";
 import { instantDate } from "./format";
 import { Boundary } from "./parts";
+import { Doodle } from "@/components/art/doodle";
+import { Stamp } from "@/components/art/stamp";
 import { Page, PageBody, RootHeader } from "@/components/calm/page";
 import { SectionNav } from "@/components/calm/section-nav";
 import { CareerLoadError, CareerLoading } from "@/features/career/load-state";
@@ -41,12 +44,13 @@ export function EmployersPage() {
 			<PageBody>
 				<SectionNav section="discover" />
 				<RootHeader
+					art={<Doodle name="magnifier" width={64} />}
 					title={<Trans>Employers</Trans>}
 					subtitle={<Trans>Built from the listings this server has read. Follow one, or keep a private note.</Trans>}
 				/>
 				<Boundary className="mt-4">
 					<Trans>
-						A count here is the listings lol holds, not every job an employer has. No source says how big or old a
+						A count here is the listings {appName} holds, not every job an employer has. No source says how big or old a
 						company is, so "startup" is your own tag.
 					</Trans>
 				</Boundary>
@@ -78,6 +82,7 @@ export function EmployersPage() {
 						<CareerLoadError onRetry={() => void list.refetch()} />
 					) : list.data.employers.length === 0 ? (
 						<EmptyState
+							art={<Doodle name="globe" width={104} />}
 							title={filtered ? <Trans>No employer matches these filters</Trans> : <Trans>No employers yet</Trans>}
 							description={
 								filtered ? (
@@ -91,20 +96,17 @@ export function EmployersPage() {
 							}
 						/>
 					) : (
-						<ul aria-label={t`Employers`} className="grid gap-3 md:grid-cols-2">
+						<ul data-stagger aria-label={t`Employers`} className="grid gap-3 md:grid-cols-2">
 							{list.data.employers.map((employer) => (
 								<li key={employer.key} className="min-w-0">
 									<Link
 										to="/dashboard/discover/employers/$employerKey"
 										params={{ employerKey: employer.key }}
-										className="flex h-full min-w-0 items-start gap-3 card card-link p-4"
+										className="flex h-full min-w-0 card-link items-start gap-3 card p-4"
 									>
-										<span
-											aria-hidden="true"
-											className="grid size-10 shrink-0 place-items-center rounded-lg bg-sunken text-[13px] font-semibold text-ink-2"
-										>
+										<Stamp seed={employer.name} size={44} tilt>
 											{monogram(employer.name)}
-										</span>
+										</Stamp>
 										<span className="grid min-w-0 flex-1 gap-1">
 											<span className="t-heading [overflow-wrap:anywhere] text-ink">{employer.name}</span>
 											<span className="text-[13px]/[18px] text-ink-3">

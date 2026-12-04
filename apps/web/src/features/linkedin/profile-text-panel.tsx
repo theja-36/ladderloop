@@ -11,6 +11,7 @@ import { Input } from "@reactive-resume/ui/components/input";
 import { NativeSelect } from "@reactive-resume/ui/components/native-select";
 import { Textarea } from "@reactive-resume/ui/components/textarea";
 import { toast } from "@reactive-resume/ui/components/toast";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
 import { linkedInProfileUrl, PROFILE_LIMITS, profileText } from "./profile-text";
 import { SectionHeading } from "@/components/calm/section-heading";
 import { CareerLoadError, CareerLoading } from "@/features/career/load-state";
@@ -101,7 +102,7 @@ function ProfileAddress() {
 				{value.trim() && !url ? (
 					<Trans>That isn't a LinkedIn profile address. It looks like linkedin.com/in/your-name.</Trans>
 				) : (
-					<Trans>Kept for your application answers. lol doesn't open or read it.</Trans>
+					<Trans>Kept for your application answers. {appName} doesn't open or read it.</Trans>
 				)}
 			</p>
 		</form>

@@ -18,6 +18,7 @@ import { cn } from "@reactive-resume/utils/style";
 import { latest, useDefaultProvider, useGenerate, useSavedItems, useWorkspace } from "../hooks";
 import { useCareerTime, GenerateNotice, Working, workingSteps } from "../shared";
 import { LocalMatch, useWordCheck } from "./fit-local";
+import { Doodle } from "@/components/art/doodle";
 import { List, ListRow } from "@/components/calm/list-row";
 import { PageHeader } from "@/components/calm/page";
 import { SectionHeading } from "@/components/calm/section-heading";
@@ -141,6 +142,7 @@ export function FitTab({ application, version, now, go }: WorkspaceTabProps) {
 			<>
 				<PageHeader title={t`Fit`} />
 				<EmptyState
+					art={<Doodle name="magnifier" width={104} />}
 					title={<Trans>Check this role against your evidence</Trans>}
 					description={
 						<Trans>
@@ -197,7 +199,7 @@ export function FitTab({ application, version, now, go }: WorkspaceTabProps) {
 							</label>
 							<select
 								id="fit-evidence"
-								className="rounded border border-line bg-surface p-2"
+								className="rounded border-[1.5px] border-outline bg-surface p-2"
 								value={resumeChoice}
 								onChange={(event) => setResumeChoice(event.target.value)}
 							>
@@ -424,7 +426,7 @@ export function FitTab({ application, version, now, go }: WorkspaceTabProps) {
 					<SectionHeading className={expanded ? "pt-[22px]" : "pt-7"} note={item.data.requirements.length || undefined}>
 						<Trans>Requirements</Trans>
 					</SectionHeading>
-					<ul aria-label={t`Requirements and your evidence`} className="grid">
+					<ul data-stagger aria-label={t`Requirements and your evidence`} className="grid">
 						{item.data.requirements.map((requirement) => {
 							const factId = added(requirement);
 							return (
@@ -724,7 +726,7 @@ function EvidenceEditor({ requirement, onCancel, onSaved, onPropose }: EvidenceE
 				onKeyDown={(event) => {
 					if (event.key === "Escape") onCancel();
 				}}
-				className="min-h-[68px] resize-none border-accent text-sm shadow-[0_0_0_3px_var(--accent-soft)]"
+				className="min-h-[68px] resize-none border-outline text-sm shadow-[0_0_0_3px_var(--accent-soft)]"
 			/>
 			<p className="text-xs/4 text-ink-3">
 				<Trans>

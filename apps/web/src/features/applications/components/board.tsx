@@ -30,7 +30,7 @@ import {
 import { IconButton } from "@reactive-resume/ui/components/icon-button";
 import { cn } from "@reactive-resume/utils/style";
 import { getDisplayLane, getLaneLabel, laneDotColor } from "../lanes";
-import { CLOSED_REASONS, getClosedReasonLabel } from "../stages";
+import { CLOSED_REASONS, getClosedReasonLabel, getStageColor } from "../stages";
 import { useApplicationActions } from "../use-application-actions";
 import { useApplicationLanes } from "../use-application-lanes";
 import { ApplicationCard } from "./application-card";
@@ -196,9 +196,12 @@ function Column({ lane, applications, onSaveJob }: ColumnProps) {
 			aria-label={`${label}, ${i18n.number(applications.length)}`}
 			// Five open lanes share the page's width; more lanes, or a narrower window, scroll sideways.
 			className={cn(
-				"flex min-h-24 min-w-0 flex-col gap-2 rounded-lg bg-sunken p-2 dark:shadow-[inset_0_0_0_1px_var(--line)]",
+				"flex min-h-24 min-w-0 flex-col gap-2 rounded-2xl p-2 shadow-[inset_0_0_0_1.5px_var(--line-2)] transition-[background-color] duration-standard",
 				active && "pb-10",
 			)}
+			style={{
+				background: `color-mix(in oklab, ${laneDotColor(lane) ?? getStageColor(lane.category)} ${isOver ? 16 : 7}%, var(--sunken))`,
+			}}
 		>
 			<h2
 				title={label}
@@ -225,6 +228,11 @@ function Column({ lane, applications, onSaveJob }: ColumnProps) {
 			{shown.map((application) => (
 				<DraggableCard key={application.id} application={application} />
 			))}
+			{applications.length === 0 && !landing && (
+				<p className="mx-1 grid min-h-20 place-items-center rounded-xl border border-dashed border-line-2/80 px-2 text-center text-[12px]/4 text-ink-2">
+					{t`Drop a card here`}
+				</p>
+			)}
 			{remaining > 0 && (
 				<button
 					type="button"
@@ -237,7 +245,7 @@ function Column({ lane, applications, onSaveJob }: ColumnProps) {
 			{landing && (
 				<div
 					aria-hidden="true"
-					className={cn(slotClassName, "bg-accent-soft outline-accent")}
+					className={cn(slotClassName, "bg-accent-soft outline-ink")}
 					style={{ height: active.rect.current.initial?.height ?? 118 }}
 				/>
 			)}

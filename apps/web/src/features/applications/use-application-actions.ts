@@ -12,6 +12,7 @@ import { applicationDetailQueryKey, applicationsListQueryKey } from "./queries";
 import { applicationLanesQueryKey, useApplicationLanes } from "./use-application-lanes";
 import { withUndo } from "@/features/career/shared";
 import { getAccountGeneration } from "@/libs/auth/account-scope";
+import { celebrate } from "@/libs/celebrate";
 import { toastError } from "@/libs/error-message";
 import { client, orpc, prepareRpc } from "@/libs/orpc/client";
 
@@ -283,6 +284,7 @@ export function useApplicationActions() {
 			const reason = input.closedReason ?? lane.closedReason;
 
 			if (lane.category === "offer") {
+				celebrate();
 				toast.add({
 					description: t`Moved to ${label}`,
 					actionProps: {
@@ -299,6 +301,7 @@ export function useApplicationActions() {
 			}
 
 			if (lane.category === "closed" && reason === "accepted") {
+				celebrate();
 				const others = (queryClient.getQueryData<ApplicationSummary[]>(listKey) ?? []).filter(
 					(row) => row.id !== input.id && row.status !== "closed",
 				);

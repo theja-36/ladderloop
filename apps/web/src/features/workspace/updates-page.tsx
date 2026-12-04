@@ -12,14 +12,17 @@ import { Input } from "@reactive-resume/ui/components/input";
 import { NativeSelect } from "@reactive-resume/ui/components/native-select";
 import { Textarea } from "@reactive-resume/ui/components/textarea";
 import { toast } from "@reactive-resume/ui/components/toast";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
 import { emlAsPaste, MAX_EML_BYTES } from "@reactive-resume/utils/eml";
 import { instantDate } from "./format";
 import { Boundary, Field } from "./parts";
+import { Doodle } from "@/components/art/doodle";
 import { Page, PageBody, RootHeader } from "@/components/calm/page";
 import { SectionHeading } from "@/components/calm/section-heading";
 import { SectionNav } from "@/components/calm/section-nav";
+import { StageDot } from "@/components/calm/stage-dot";
 import { applicationsListQueryOptions } from "@/features/applications/queries";
-import { getStageLabel } from "@/features/applications/stages";
+import { getStageColor, getStageLabel } from "@/features/applications/stages";
 import { CareerLoadError, CareerLoading } from "@/features/career/load-state";
 import { useConfirm } from "@/hooks/use-confirm";
 import { toastError } from "@/libs/error-message";
@@ -34,15 +37,20 @@ function Pending({ signal, applications }: { signal: StatusSignal; applications:
 	const dismiss = useMutation({ ...orpc.applicationUpdates.dismiss.mutationOptions(), onError: failed });
 	const suggested = getStageLabel(signal.suggestedStatus);
 	return (
-		<li className="grid gap-3 card p-4">
+		<li
+			className="grid gap-3 card p-4 sm:p-5"
+			// Tinted by the stage it suggests, so the card already says where the application would move.
+			style={{ background: `color-mix(in oklab, ${getStageColor(signal.suggestedStatus)} 7%, var(--raised))` }}
+		>
 			<div className="grid gap-1.5">
 				<p className="flex flex-wrap items-center gap-2 t-heading text-ink">
+					<StageDot status={signal.suggestedStatus}>{null}</StageDot>
 					<Trans>Looks like: {suggested}</Trans>
 					<Badge variant="warn">
 						<Trans>Waiting for you</Trans>
 					</Badge>
 				</p>
-				<blockquote className="border-s-2 border-line-2 ps-3 text-sm/6 [overflow-wrap:anywhere] text-ink-2">
+				<blockquote className="rounded-e-lg border-s-[3px] border-line-2 bg-raised/70 py-1.5 ps-3 pe-3 text-sm/6 [overflow-wrap:anywhere] text-ink-2 dark:bg-surface/70">
 					{signal.evidence}
 				</blockquote>
 				<p className="text-[12px]/[16px] [overflow-wrap:anywhere] text-ink-3">
@@ -53,7 +61,7 @@ function Pending({ signal, applications }: { signal: StatusSignal; applications:
 				<Field
 					id={`application-${signal.id}`}
 					label={<Trans>Application</Trans>}
-					hint={signal.application ? undefined : <Trans>lol couldn't tell which one. Choose it.</Trans>}
+					hint={signal.application ? undefined : <Trans>{appName} couldn't tell which one. Choose it.</Trans>}
 				>
 					<NativeSelect
 						id={`application-${signal.id}`}
@@ -149,12 +157,13 @@ export function ApplicationUpdatesPage() {
 			<PageBody>
 				<SectionNav section="applications" />
 				<RootHeader
+					art={<Doodle name="note" width={64} />}
 					title={<Trans>Email updates</Trans>}
-					subtitle={<Trans>Paste or open an employer's message. lol suggests a status; you decide.</Trans>}
+					subtitle={<Trans>Paste or open an employer's message. {appName} suggests a status; you decide.</Trans>}
 				/>
 				<Boundary className="mt-4">
 					<Trans>
-						lol is not connected to your mailbox and asks for no email permission. The pasted text is read once by
+						{appName} is not connected to your mailbox and asks for no email permission. The pasted text is read once by
 						simple English word rules, not a model, and is not stored. Kept for a suggestion: one sentence, the subject
 						and the sender's domain, removed after 30 days if undecided, 180 days if decided.
 					</Trans>
@@ -229,7 +238,7 @@ export function ApplicationUpdatesPage() {
 				) : pending.length === 0 ? (
 					<EmptyState variant="compact" title={<Trans>No suggestion is waiting.</Trans>} />
 				) : (
-					<ul className="grid gap-3" aria-label={t`Suggestions waiting for you`}>
+					<ul data-stagger className="grid gap-3" aria-label={t`Suggestions waiting for you`}>
 						{pending.map((signal) => (
 							<Pending key={signal.id} signal={signal} applications={options} />
 						))}

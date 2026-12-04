@@ -1,14 +1,14 @@
 {
-	"name": "lol",
-	"short_name": "lol",
+	"name": "LadderLoop",
+	"short_name": "LadderLoop",
 	"description": "A career workspace for resumes, cover letters and job applications.",
 	"id": "/?source=pwa",
 	"start_url": "/dashboard",
 	"scope": "/",
 	"lang": "en",
 	"display": "standalone",
-	"theme_color": "#F5F7F4",
-	"background_color": "#F5F7F4",
+	"theme_color": "#fbf8f1",
+	"background_color": "#fbf8f1",
 	"icons": [
 		{
 			"src": "pwa-64x64.png",
@@ -37,7 +37,7 @@
 		{
 			"name": "Documents",
 			"description": "Your resumes and cover letters",
-			"url": "/dashboard"
+			"url": "/dashboard/documents"
 		},
 		{
 			"name": "Applications",
@@ -50,9 +50,5 @@
 			"url": "/dashboard/career"
 		}
 	],
-	"categories": [
-		"productivity",
-		"business",
-		"utilities"
-	]
+	"categories": ["productivity", "business", "utilities"]
 }

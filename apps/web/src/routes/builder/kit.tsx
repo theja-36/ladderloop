@@ -212,7 +212,7 @@ function Group({
 const Quiet = ({ children }: { children: ReactNode }) => <p className="t-small text-ink-3">{children}</p>;
 
 const Frame = ({ className, children }: { className?: string; children: ReactNode }) => (
-	<div className={cn("overflow-hidden rounded-lg border border-line", className)}>{children}</div>
+	<div className={cn("overflow-hidden rounded-lg border-[1.5px] border-outline", className)}>{children}</div>
 );
 
 const Row = ({ className, children }: { className?: string; children: ReactNode }) => (
@@ -530,7 +530,7 @@ function KitPage() {
 									<Input
 										id="kit-role"
 										defaultValue="Senior product designer"
-										className="border-accent shadow-[0_0_0_3px_var(--accent-soft)]"
+										className="border-outline shadow-[0_0_0_3px_var(--accent-soft)]"
 									/>
 								</div>
 								<div className="flex flex-col gap-1.5">
@@ -602,7 +602,7 @@ function KitPage() {
 							<div
 								role="presentation"
 								data-design="menu"
-								className={cn(menuPopupClassName, "z-0 w-[232px] border border-line")}
+								className={cn(menuPopupClassName, "z-0 w-[232px] border-[1.5px] border-outline")}
 							>
 								<div data-highlighted="" className={menuItemClassName}>
 									<Icon name="arrow-square-out" size={18} />
@@ -923,7 +923,7 @@ function KitPage() {
 								<code className="font-mono text-[11px]/4 font-medium text-ink-3">{note}</code>
 								<div
 									data-design="ebar"
-									className="flex h-[50px] items-center gap-2 rounded-lg border border-line bg-bg px-3"
+									className="flex h-[50px] items-center gap-2 rounded-lg border-[1.5px] border-outline bg-bg px-3"
 								>
 									<span className="flex size-9 items-center justify-center text-ink-2">
 										<Icon name="caret-left" />

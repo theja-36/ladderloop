@@ -180,7 +180,7 @@ function PictureGeometryFields({ form, onAutoSave }: PictureFieldProps) {
 										onAutoSave();
 									}}
 								>
-									<div className="aspect-square min-h-3 min-w-3 border border-accent" />
+									<div className="aspect-square min-h-3 min-w-3 border border-outline" />
 								</Button>
 								<Button
 									size="icon"
@@ -194,7 +194,7 @@ function PictureGeometryFields({ form, onAutoSave }: PictureFieldProps) {
 										onAutoSave();
 									}}
 								>
-									<div className="aspect-1.5/1 min-h-3 min-w-3 border border-accent" />
+									<div className="aspect-1.5/1 min-h-3 min-w-3 border border-outline" />
 								</Button>
 								<Button
 									size="icon"
@@ -208,7 +208,7 @@ function PictureGeometryFields({ form, onAutoSave }: PictureFieldProps) {
 										onAutoSave();
 									}}
 								>
-									<div className="aspect-1/1.5 min-h-3 min-w-3 border border-accent" />
+									<div className="aspect-1/1.5 min-h-3 min-w-3 border border-outline" />
 								</Button>
 							</ButtonGroup>
 						</div>
@@ -253,7 +253,7 @@ function PictureGeometryFields({ form, onAutoSave }: PictureFieldProps) {
 										onAutoSave();
 									}}
 								>
-									<div className="size-3 rounded-none border border-accent" />
+									<div className="size-3 rounded-none border border-outline" />
 								</Button>
 								<Button
 									size="icon"
@@ -264,7 +264,7 @@ function PictureGeometryFields({ form, onAutoSave }: PictureFieldProps) {
 										onAutoSave();
 									}}
 								>
-									<div className="size-3 rounded-sm border border-accent" />
+									<div className="size-3 rounded-sm border border-outline" />
 								</Button>
 								<Button
 									size="icon"
@@ -275,7 +275,7 @@ function PictureGeometryFields({ form, onAutoSave }: PictureFieldProps) {
 										onAutoSave();
 									}}
 								>
-									<div className="size-3 rounded-sm border border-accent" />
+									<div className="size-3 rounded-sm border border-outline" />
 								</Button>
 							</ButtonGroup>
 						</div>
@@ -438,7 +438,7 @@ function PictureCropDialog({ cropState, aspect, onClose, onUpload }: PictureCrop
 				</DialogHeader>
 
 				{shownCrop && (
-					<div className="relative h-50 w-full overflow-hidden rounded-md bg-sunken ring-1 ring-line ring-inset">
+					<div className="relative h-50 w-full overflow-hidden rounded-md border-[1.5px] border-outline bg-sunken ring-inset">
 						<Cropper
 							image={shownCrop.imageSrc}
 							crop={crop}

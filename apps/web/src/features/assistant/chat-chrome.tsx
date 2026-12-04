@@ -44,7 +44,7 @@ export function ChatWelcome({ description, starters }: ChatWelcomeProps) {
 							type="button"
 							disabled={starter.disabled}
 							onClick={starter.onPick}
-							className="flex min-h-[46px] w-full items-center gap-3 rounded-lg border border-line bg-raised px-[14px] py-1.5 text-start transition-[background-color,scale] duration-quick ease-enter hover:bg-hover enabled:active:scale-[0.98] disabled:opacity-60"
+							className="flex min-h-[46px] w-full items-center gap-3 rounded-lg border-[1.5px] border-outline bg-raised px-[14px] py-1.5 text-start transition-[background-color,scale] duration-quick ease-enter hover:bg-hover enabled:active:scale-[0.98] disabled:opacity-60"
 						>
 							<Icon name={starter.icon} size={20} className="shrink-0 text-ink-2" />
 							<span className="grid min-w-0 flex-1">
@@ -139,7 +139,7 @@ export function ChatComposer(props: ChatComposerProps) {
 			// Board padding 12 10 10 14, less the 1px border.
 			className={cn(
 				props.disabled && "opacity-45",
-				"flex flex-col gap-2.5 rounded-xl border border-control-border bg-raised ps-[13px] pe-[9px] pt-[11px] pb-[9px] transition-[border-color,box-shadow] focus-within:border-accent focus-within:ring-3 focus-within:ring-accent-soft",
+				"flex flex-col gap-2.5 rounded-xl border-[1.5px] border-control-border bg-raised ps-[13px] pe-[9px] pt-[11px] pb-[9px] transition-[border-color,box-shadow] focus-within:border-outline focus-within:ring-3 focus-within:ring-accent",
 			)}
 		>
 			{props.chipsBelow ? (

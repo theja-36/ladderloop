@@ -1,5 +1,5 @@
 import type { Coverage, SourceHealth } from "@reactive-resume/schema/listings";
-import { plural, t } from "@lingui/core/macro";
+import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -8,7 +8,9 @@ import { Badge } from "@reactive-resume/ui/components/badge";
 import { Button } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle } from "@reactive-resume/ui/components/sheet";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
 import { countryName } from "@reactive-resume/utils/region";
+import { SponsorRegisterStatus } from "@/features/autopilot/sponsor-check";
 import { CareerLoadError, CareerLoading } from "@/features/career/load-state";
 import { toastError } from "@/libs/error-message";
 import { orpc } from "@/libs/orpc/client";
@@ -122,7 +124,7 @@ function Body({ coverage }: { coverage: Coverage }) {
 				) : (
 					<ul className="grid gap-2">
 						{live.map((source) => (
-							<li key={source.id} className="grid gap-1 rounded-lg border border-line p-3">
+							<li key={source.id} className="grid gap-1 rounded-lg border-[1.5px] border-outline p-3">
 								<div className="flex flex-wrap items-center justify-between gap-2">
 									<span className="font-medium text-ink">{source.label}</span>
 									<Badge variant={source.gate === "allowed" ? "accent" : "neutral"}>{gateText(source.gate)}</Badge>
@@ -156,44 +158,21 @@ function Body({ coverage }: { coverage: Coverage }) {
 					</ul>
 				)}
 			</section>
-			<section className="grid gap-1.5">
-				<h3 className="font-semibold text-ink">
-					<Trans>Sponsor registers</Trans>
-				</h3>
-				{coverage.registers.length === 0 ? (
-					<p className="text-ink-2">
-						<Trans>
-							No register is imported yet, so "employer on a register" always shows as unknown. Registers will cover
-							only the countries that publish one.
-						</Trans>
-					</p>
-				) : (
-					<ul className="grid gap-1">
-						{coverage.registers.map((register) => (
-							<li key={register.market} className="flex justify-between gap-3">
-								<span>{countryName(register.market, i18n.locale)}</span>
-								<span className="text-ink-3">
-									{plural(register.entries, { one: "# employer", other: "# employers" })}
-								</span>
-							</li>
-						))}
-					</ul>
-				)}
-			</section>
+			<SponsorRegisterStatus />
 			<section className="grid gap-1.5">
 				<h3 className="font-semibold text-ink">
 					<Trans>LinkedIn and other sites we can't read</Trans>
 				</h3>
 				<p className="text-ink-2">
 					<Trans>
-						lol doesn't read LinkedIn, Indeed or similar sites. They don't offer a way for apps like this to search
-						their jobs, and scraping them is against their rules.
+						{appName} doesn't read LinkedIn, Indeed or similar sites. They don't offer a way for apps like this to
+						search their jobs, and scraping them is against their rules.
 					</Trans>{" "}
 					<Link
 						to="/dashboard/career/linkedin"
 						className="font-medium text-accent-text underline-offset-2 hover:underline"
 					>
-						<Trans>What lol can do with LinkedIn</Trans>
+						<Trans>What {appName} can do with LinkedIn</Trans>
 					</Link>
 				</p>
 			</section>

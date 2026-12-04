@@ -8,15 +8,19 @@ import { Button } from "@reactive-resume/ui/components/button";
 import { Checkbox } from "@reactive-resume/ui/components/checkbox";
 import { EmptyState } from "@reactive-resume/ui/components/empty-state";
 import { Input } from "@reactive-resume/ui/components/input";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
 import { downloadWithAnchor } from "@reactive-resume/utils/file";
 import { buildDatesIcs } from "@reactive-resume/utils/ics";
 import { cn } from "@reactive-resume/utils/style";
 import { calendarDate } from "./format";
 import { Boundary } from "./parts";
+import { Doodle } from "@/components/art/doodle";
+import { Stamp } from "@/components/art/stamp";
 import { Page, PageBody, RootHeader } from "@/components/calm/page";
 import { SectionHeading } from "@/components/calm/section-heading";
 import { SectionNav } from "@/components/calm/section-nav";
 import { CareerLoadError, CareerLoading } from "@/features/career/load-state";
+import { monogram } from "@/features/discover/format";
 import { guideCopy } from "@/features/guide/copy";
 import { toastError } from "@/libs/error-message";
 import { orpc } from "@/libs/orpc/client";
@@ -160,6 +164,7 @@ export function ReadinessCentrePage() {
 			<PageBody>
 				<SectionNav section="applications" />
 				<RootHeader
+					art={<Doodle name="curve" width={64} />}
 					title={<Trans>Readiness</Trans>}
 					subtitle={<Trans>What your own records say is left to do. Every line links to where it came from.</Trans>}
 				/>
@@ -182,12 +187,15 @@ export function ReadinessCentrePage() {
 								title={<Trans>No saved application. Save a role to see what it needs.</Trans>}
 							/>
 						) : (
-							<ul className="grid divide-y divide-line card">
+							<ul data-stagger className="grid divide-y divide-line card">
 								{data.applications.map((application) => {
 									const copy = application.top ? guideCopy(application.top, i18n.locale) : null;
 									return (
 										<li key={application.id} className="flex flex-wrap items-start gap-x-4 gap-y-1.5 px-4 py-3">
-											<span className="grid min-w-0 flex-1 basis-64 gap-0.5">
+											<Stamp seed={application.company} size={32} className="mt-0.5">
+												{monogram(application.company)}
+											</Stamp>
+											<span className="grid min-w-0 flex-1 basis-56 gap-0.5">
 												<ApplicationLink
 													id={application.id}
 													className="text-sm font-medium [overflow-wrap:anywhere] text-ink"
@@ -248,13 +256,16 @@ export function ReadinessCentrePage() {
 								title={<Trans>No stated date ahead. Many postings give none, so check each one.</Trans>}
 							/>
 						) : (
-							<ol className="grid divide-y divide-line card">
+							<ol data-stagger className="grid divide-y divide-line card">
 								{dates.map((entry) => (
 									<li
 										key={`${entry.kind}-${entry.id}`}
 										className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3"
 									>
-										<time dateTime={entry.date} className="w-28 shrink-0 text-sm font-semibold text-ink tabular-nums">
+										<time
+											dateTime={entry.date}
+											className="w-28 shrink-0 font-display text-[15px]/5 font-bold tracking-[-0.01em] text-ink tabular-nums"
+										>
 											{calendarDate(entry.date, i18n.locale)}
 										</time>
 										<span className="min-w-0 flex-1 basis-52 text-sm [overflow-wrap:anywhere] text-ink">
@@ -287,8 +298,8 @@ export function ReadinessCentrePage() {
 						</SectionHeading>
 						<Boundary className="mb-3">
 							<Trans>
-								These come from your saved fit checks. lol suggests no courses and checks no links: keep the ones you
-								choose yourself.
+								These come from your saved fit checks. {appName} suggests no courses and checks no links: keep the ones
+								you choose yourself.
 							</Trans>
 						</Boundary>
 						{data.gaps.length === 0 ? (
@@ -297,7 +308,7 @@ export function ReadinessCentrePage() {
 								title={<Trans>No gap recorded. Run a fit check on an application to find any.</Trans>}
 							/>
 						) : (
-							<ul className="grid gap-3 lg:grid-cols-2">
+							<ul data-stagger className="grid gap-3 lg:grid-cols-2">
 								{data.gaps.map((gap) => (
 									<Gap key={gap.skill} gap={gap} />
 								))}

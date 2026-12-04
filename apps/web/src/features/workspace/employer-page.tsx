@@ -9,12 +9,16 @@ import { EmptyState } from "@reactive-resume/ui/components/empty-state";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { Textarea } from "@reactive-resume/ui/components/textarea";
 import { toast } from "@reactive-resume/ui/components/toast";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
 import { countryName } from "@reactive-resume/utils/region";
 import { calendarDate, instantDate } from "./format";
+import { Doodle } from "@/components/art/doodle";
+import { Stamp } from "@/components/art/stamp";
 import { Columns, Page, PageBody, PageHeader } from "@/components/calm/page";
 import { SectionHeading } from "@/components/calm/section-heading";
 import { getStageLabel } from "@/features/applications/stages";
 import { CareerLoadError, CareerLoading } from "@/features/career/load-state";
+import { monogram } from "@/features/discover/format";
 import { toastError } from "@/libs/error-message";
 import { orpc } from "@/libs/orpc/client";
 
@@ -89,8 +93,9 @@ export function EmployerPage({ employerKey }: { employerKey: string }) {
 						<CareerLoading />
 					) : (query.error as { code?: string }).code === "NOT_FOUND" ? (
 						<EmptyState
+							art={<Doodle name="magnifier" width={104} />}
 							title={<Trans>No record of this employer</Trans>}
-							description={<Trans>lol holds no listing, note or application for this name.</Trans>}
+							description={<Trans>{appName} holds no listing, note or application for this name.</Trans>}
 						/>
 					) : (
 						<CareerLoadError onRetry={() => void query.refetch()} />
@@ -105,7 +110,14 @@ export function EmployerPage({ employerKey }: { employerKey: string }) {
 			<PageBody>
 				<PageHeader
 					crumb={crumb}
-					title={employer.name}
+					title={
+						<span className="flex min-w-0 items-center gap-3.5">
+							<Stamp seed={employer.name} size={48} tilt className="art-land">
+								{monogram(employer.name)}
+							</Stamp>
+							<span className="min-w-0 [overflow-wrap:anywhere]">{employer.name}</span>
+						</span>
+					}
 					subtitle={
 						<>
 							{employer.lastCheckedAt ? (
@@ -136,10 +148,10 @@ export function EmployerPage({ employerKey }: { employerKey: string }) {
 						{employer.roles.length === 0 ? (
 							<EmptyState
 								variant="compact"
-								title={<Trans>Nothing open that lol has read. Check the employer's own site.</Trans>}
+								title={<Trans>Nothing open that {appName} has read. Check the employer's own site.</Trans>}
 							/>
 						) : (
-							<ul className="grid divide-y divide-line card">
+							<ul data-stagger className="grid divide-y divide-line card">
 								{employer.roles.map((role) => (
 									<li key={role.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3">
 										<span className="grid min-w-0 flex-1 basis-60 gap-0.5">
@@ -177,7 +189,7 @@ export function EmployerPage({ employerKey }: { employerKey: string }) {
 						{employer.applications.length === 0 ? (
 							<EmptyState variant="compact" title={<Trans>None yet.</Trans>} />
 						) : (
-							<ul className="grid divide-y divide-line card">
+							<ul data-stagger className="grid divide-y divide-line card">
 								{employer.applications.map((application) => (
 									<li key={application.id}>
 										<Link

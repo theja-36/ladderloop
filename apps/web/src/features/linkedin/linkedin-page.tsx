@@ -3,6 +3,8 @@ import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
 import { Badge } from "@reactive-resume/ui/components/badge";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
+import { LinkedInCoach } from "./coach";
 import { ProfileTextPanel } from "./profile-text-panel";
 import { PageHeader, Page, PageBody } from "@/components/calm/page";
 import { SectionHeading } from "@/components/calm/section-heading";
@@ -46,8 +48,8 @@ export function LinkedInPage() {
 			status: "works",
 			note: (
 				<Trans>
-					Give lol your LinkedIn export or text you copied, and it lists where it differs from a resume of yours. It is
-					read in your browser, never stored, and nothing is changed on either side.{" "}
+					Give {appName} your LinkedIn export or text you copied, and it lists where it differs from a resume of yours.
+					It is read in your browser, never stored, and nothing is changed on either side.{" "}
 					<Link
 						to="/dashboard/career/linkedin-check"
 						className="font-medium text-accent-text underline-offset-2 hover:underline"
@@ -62,8 +64,8 @@ export function LinkedInPage() {
 			status: "works",
 			note: (
 				<Trans>
-					You download your export from LinkedIn and give it to lol. You review every parsed field before anything is
-					saved.{" "}
+					You download your export from LinkedIn and give it to {appName}. You review every parsed field before anything
+					is saved.{" "}
 					<Link
 						to="/dashboard/documents/import"
 						className="font-medium text-accent-text underline-offset-2 hover:underline"
@@ -78,8 +80,8 @@ export function LinkedInPage() {
 			status: "works",
 			note: (
 				<Trans>
-					Copy a posting from any site into an application. lol compares it with your confirmed facts and keeps the
-					original link with the application.
+					Copy a posting from any site into an application. {appName} compares it with your confirmed facts and keeps
+					the original link with the application.
 				</Trans>
 			),
 		},
@@ -88,7 +90,7 @@ export function LinkedInPage() {
 			status: "works",
 			note: (
 				<Trans>
-					Built above from your resume, without AI. lol never posts to LinkedIn and never messages anyone for you.
+					Built above from your resume, without AI. {appName} never posts to LinkedIn and never messages anyone for you.
 				</Trans>
 			),
 		},
@@ -118,7 +120,7 @@ export function LinkedInPage() {
 			note: (
 				<Trans>
 					LinkedIn's job APIs are for employers and applicant-tracking vendors to post jobs, not for apps to read them.
-					There is no way for lol to list LinkedIn jobs, so it doesn't pretend to.
+					There is no way for {appName} to list LinkedIn jobs, so it doesn't pretend to.
 				</Trans>
 			),
 		},
@@ -137,8 +139,8 @@ export function LinkedInPage() {
 			status: "never",
 			note: (
 				<Trans>
-					LinkedIn's User Agreement forbids it and it could put your account at risk. lol never asks for your LinkedIn
-					password, session or cookies.
+					LinkedIn's User Agreement forbids it and it could put your account at risk. {appName} never asks for your
+					LinkedIn password, session or cookies.
 				</Trans>
 			),
 		},
@@ -147,24 +149,26 @@ export function LinkedInPage() {
 		<Page>
 			<PageBody>
 				<PageHeader
-					title={<Trans>LinkedIn</Trans>}
-					subtitle={<Trans>What lol can do with LinkedIn, and what it can't.</Trans>}
+					title={<Trans>LinkedIn coach</Trans>}
+					subtitle={<Trans>Check your profile, tighten it, and keep it in step with your resume.</Trans>}
 				/>
 				<p className="max-w-prose pt-4 text-[15px]/[22px] text-ink-2">
 					<Trans>
-						lol is not connected to LinkedIn. Everything here works on information you give it yourself, and nothing is
-						sent to LinkedIn. This page says so plainly, so you know where the limits are.
+						{appName} is not connected to LinkedIn. You give it your profile text or the data export you downloaded; it
+						never logs in, reads, posts or messages anyone for you. Everything below is for you to read and copy across
+						yourself, and the capabilities list at the end says where the limits are.
 					</Trans>
 				</p>
+				<LinkedInCoach />
 				<ProfileTextPanel />
 				<SectionHeading first={false}>
 					<Trans>Capabilities</Trans>
 				</SectionHeading>
-				<ul className="grid gap-0 border-t border-line" aria-label={t`LinkedIn capabilities`}>
+				<ul data-stagger className="grid gap-0 card px-4" aria-label={t`LinkedIn capabilities`}>
 					{rows.map((row, index) => (
 						<li
 							key={index}
-							className="grid gap-1 border-b border-line py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-x-4"
+							className="grid gap-1 border-b border-line py-3 last:border-b-0 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-x-4"
 						>
 							<div className="min-w-0">
 								<p className="text-[15px]/[22px] font-medium text-ink">{row.what}</p>

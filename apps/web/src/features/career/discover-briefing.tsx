@@ -9,6 +9,8 @@ import { Icon } from "@reactive-resume/ui/components/icon";
 import { Skeleton } from "@reactive-resume/ui/components/skeleton";
 import { cn } from "@reactive-resume/utils/style";
 import { useNow } from "./shared";
+import { Doodle } from "@/components/art/doodle";
+import { Stamp } from "@/components/art/stamp";
 import { daysUntil, deadlineText, monogram, relativeDays, salaryText } from "@/features/discover/format";
 import { placeText } from "@/features/discover/listing-detail";
 import { orpc } from "@/libs/orpc/client";
@@ -39,9 +41,13 @@ export function DiscoverBriefing() {
 		{ label: t`Closing within a week`, value: closingSoon, note: t`on this page of results` },
 	];
 	return (
-		<section aria-labelledby="plan-discover" className="mt-6 grid gap-4 rounded-xl border border-line bg-raised p-5">
+		<section
+			aria-labelledby="plan-discover"
+			className="relative mt-8 grid gap-4 overflow-hidden rounded-2xl border-[1.5px] border-outline bg-raised p-5 shadow-card sm:p-6 dark:bg-surface"
+		>
 			<div className="flex flex-wrap items-start justify-between gap-3">
-				<div className="grid gap-0.5">
+				<Doodle name="globe" width={44} className="-my-1 -rotate-6 max-sm:hidden" />
+				<div className="me-auto grid gap-0.5">
 					<h2 id="plan-discover" className="t-section-title">
 						<Trans>From Discover</Trans>
 					</h2>
@@ -69,7 +75,7 @@ export function DiscoverBriefing() {
 							<Trans>These are sample listings made up for review, not real jobs.</Trans>
 						</p>
 					)}
-					<dl className="grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-line bg-line">
+					<dl className="grid grid-cols-3 gap-px overflow-hidden rounded-lg border-[1.5px] border-outline bg-line">
 						{stats.map((stat) => (
 							<div key={stat.label} className="grid gap-0.5 bg-surface px-3 py-2.5">
 								<dd className="t-big-number text-ink">{i18n.number(stat.value)}</dd>
@@ -91,14 +97,11 @@ export function DiscoverBriefing() {
 									<li key={listing.id}>
 										<Link
 											to="/dashboard/discover"
-											className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-transparent px-2 py-2 transition-colors duration-(--d1) hover:border-line hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent sm:flex-nowrap"
+											className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-transparent px-2 py-2 transition-colors duration-(--d1) hover:border-line hover:bg-surface focus-visible:outline-2 focus-visible:outline-ink sm:flex-nowrap"
 										>
-											<span
-												aria-hidden="true"
-												className="grid size-9 shrink-0 place-items-center rounded-md bg-sunken text-[12px] font-semibold text-ink-2"
-											>
+											<Stamp seed={listing.company} size={36}>
 												{monogram(listing.company)}
-											</span>
+											</Stamp>
 											<span className="grid min-w-0 flex-1 gap-0.5">
 												<span className="truncate text-sm font-medium text-ink">{listing.title}</span>
 												<span className="truncate text-[13px]/[18px] text-ink-3">

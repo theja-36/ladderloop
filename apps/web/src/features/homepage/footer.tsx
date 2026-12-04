@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { i18n } from "@lingui/core";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
@@ -8,6 +8,7 @@ import { getHeadline } from "./hero";
 import { SCENE } from "./scroll";
 import { LanguageDoorway } from "./sections";
 import { labelClass } from "./ui";
+import { Doodle } from "@/components/art/doodle";
 import { useTheme } from "@/features/theme/provider";
 
 const githubUrl = "https://github.com/reactive-resume/reactive-resume";
@@ -186,26 +187,12 @@ const getDeskSpots = (): DeskSpot[] => [
 	{ box: [30.3, 15, 36.9, 53], number: "07", label: t`Remember`, href: "#remember" },
 ];
 
-const spotStyle = ([left, top, width, height]: DeskSpot["box"]): CSSProperties => ({
-	left: `${left}%`,
-	top: `${top}%`,
-	width: `${width}%`,
-	height: `${height}%`,
-});
-
-const spotClass = "group/spot absolute rounded-lg outline-none max-[700px]:hidden";
-const spotWashClass =
-	"absolute inset-0 rounded-lg outline-[1.5px] outline-transparent transition-[background-color,outline-color] duration-standard outline-solid group-hover/spot:bg-[oklch(0.5_0.1_150/0.08)] group-hover/spot:outline-accent group-focus-visible/spot:bg-[oklch(0.5_0.1_150/0.08)] group-focus-visible/spot:outline-accent";
-const spotLabelClass =
-	"pointer-events-none absolute bottom-[calc(100%+8px)] left-1/2 flex -translate-x-1/2 translate-y-1 items-center gap-1.5 rounded-sm bg-ink px-2 py-1 font-ui text-xs font-medium whitespace-nowrap text-bg opacity-0 shadow-e2 transition-[opacity,translate] duration-standard ease-enter group-hover/spot:translate-y-0 group-hover/spot:opacity-100 group-focus-visible/spot:translate-y-0 group-focus-visible/spot:opacity-100";
-
-// Phones crop the 3:1 drawing to a 16:10 box (object-fit: cover), so it renders at 1.875× the viewport width there.
-const deskSizes = "(max-width: 699px) 188vw, (min-width: 1800px) 1800px, 100vw";
+const spotClass =
+	"inline-flex h-9 items-center gap-2 rounded-lg border-[1.5px] border-outline bg-raised px-3 font-ui text-sm font-medium text-ink shadow-[2px_2px_0_var(--sticker)] transition-[translate,box-shadow] duration-quick ease-(--ease-spring) hover:-translate-x-px hover:-translate-y-px hover:shadow-[3px_3px_0_var(--sticker)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0_var(--sticker)]";
 
 /**
- * The desk at the end of the page: a resume, letters, a calendar, glasses and a lamp in front of an open window. Day
- * in the light theme, night in the dark one. Each drawing is blended into the page (white vanishes into the light
- * page, black into the dark one), so the desk seems to stand on the footer itself.
+ * The end of the page: a flat comic band with a few halftone dots, a ladder, a rocket and a speech bubble, the links
+ * to the page's sections as sticker buttons, and the theme switch.
  */
 function FooterDesk() {
 	const { resolvedTheme, toggleTheme } = useTheme();
@@ -213,56 +200,22 @@ function FooterDesk() {
 
 	return (
 		<div className="footer-desk">
-			<div aria-hidden="true" className="footer-dawn" />
-			<img
-				src="/illustrations/footer-desk-light.webp"
-				srcSet="/illustrations/footer-desk-light-1600.webp 1600w, /illustrations/footer-desk-light-2400.webp 2400w, /illustrations/footer-desk-light.webp 3200w"
-				sizes={deskSizes}
-				alt=""
-				width={2172}
-				height={724}
-				loading="lazy"
-				decoding="async"
-				draggable={false}
-				className="footer-desk-art mix-blend-multiply dark:hidden"
-			/>
-			<img
-				src="/illustrations/footer-desk-dark.webp"
-				srcSet="/illustrations/footer-desk-dark-1600.webp 1600w, /illustrations/footer-desk-dark-2400.webp 2400w, /illustrations/footer-desk-dark.webp 3200w"
-				sizes={deskSizes}
-				alt=""
-				width={2172}
-				height={724}
-				loading="lazy"
-				decoding="async"
-				draggable={false}
-				className="footer-desk-art hidden mix-blend-lighten dark:block"
-			/>
-
-			{getDeskSpots().map((spot) => (
-				<a key={spot.href} href={spot.href} className={spotClass} style={spotStyle(spot.box)}>
-					<span aria-hidden="true" className={spotWashClass} />
-					<span className={spotLabelClass}>
+			<div className="relative flex flex-wrap items-center justify-center gap-3 overflow-hidden rounded-3xl border-[1.5px] border-outline bg-sunken px-6 py-10">
+				<span aria-hidden="true" className="absolute -inset-e-4 -top-4 h-48 w-64 halftone text-ink/25" />
+				<Doodle name="ladder" width={72} className="-rotate-12 max-[700px]:hidden" />
+				{getDeskSpots().map((spot) => (
+					<a key={spot.href} href={spot.href} className={spotClass}>
 						<span aria-hidden="true" className="font-mono text-[10px] opacity-60">
 							{i18n.number(Number(spot.number), { minimumIntegerDigits: 2 })}
 						</span>
 						{spot.label}
-					</span>
-				</a>
-			))}
-
-			<button
-				type="button"
-				onClick={() => toggleTheme()}
-				aria-label={lampLabel}
-				className={spotClass}
-				style={spotStyle([88, 30, 10, 51])}
-			>
-				<span aria-hidden="true" className={spotWashClass} />
-				<span aria-hidden="true" className={spotLabelClass}>
+					</a>
+				))}
+				<button type="button" onClick={() => toggleTheme()} aria-label={lampLabel} className={spotClass}>
 					{lampLabel}
-				</span>
-			</button>
+				</button>
+				<Doodle name="rocket" width={72} className="rotate-12 max-[700px]:hidden" />
+			</div>
 		</div>
 	);
 }

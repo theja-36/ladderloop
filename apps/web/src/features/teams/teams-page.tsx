@@ -5,11 +5,15 @@ import { useState } from "react";
 import { Button } from "@reactive-resume/ui/components/button";
 import { EmptyState } from "@reactive-resume/ui/components/empty-state";
 import { Input } from "@reactive-resume/ui/components/input";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
 import { useTeamLabels } from "./labels";
+import { Doodle } from "@/components/art/doodle";
+import { Stamp } from "@/components/art/stamp";
 import { Page, PageBody, RootHeader } from "@/components/calm/page";
 import { SectionHeading } from "@/components/calm/section-heading";
 import { SectionNav } from "@/components/calm/section-nav";
 import { CareerLoadError, CareerLoading } from "@/features/career/load-state";
+import { monogram } from "@/features/discover/format";
 import { Boundary, Field } from "@/features/workspace/parts";
 import { toastError } from "@/libs/error-message";
 import { orpc } from "@/libs/orpc/client";
@@ -28,17 +32,21 @@ function Invitation({ token }: { token: string }) {
 		onError: (error) => toastError(error, t`Couldn't join. Try again.`, { allowServerMessage: true }),
 	});
 	return (
-		<section aria-label={t`Invitation`} className="mt-5 grid gap-3 card p-4">
-			<h2 className="t-heading text-ink">
+		<section
+			aria-label={t`Invitation`}
+			className="mt-5 grid gap-3 rounded-2xl border-[1.5px] border-outline bg-raised p-5 shadow-e2 sm:grid-cols-[minmax(0,1fr)_auto] sm:p-6 dark:bg-surface"
+		>
+			<Doodle name="plane" width={88} className="art-land max-sm:hidden sm:col-start-2 sm:row-span-3 sm:self-center" />
+			<h2 className="t-heading text-ink sm:col-start-1 sm:row-start-1">
 				<Trans>You've been invited to a team</Trans>
 			</h2>
-			<p className="max-w-[68ch] text-sm/6 text-ink-2">
+			<p className="max-w-[68ch] text-sm/6 text-ink-2 sm:col-start-1">
 				<Trans>
 					Joining shows your name to the people in it. Your documents and applications stay private until you share one
 					or ask for a review.
 				</Trans>
 			</p>
-			<Button className="w-fit" loading={accept.isPending} onClick={() => accept.mutate({ token })}>
+			<Button className="w-fit sm:col-start-1" loading={accept.isPending} onClick={() => accept.mutate({ token })}>
 				<Trans>Join team</Trans>
 			</Button>
 		</section>
@@ -65,11 +73,15 @@ export function TeamsPage({ invite }: { invite: string | undefined }) {
 		<Page>
 			<PageBody>
 				<SectionNav section="career" />
-				<RootHeader title={t`Teams`} subtitle={t`Shared reviews, resources and pipelines for people you invite.`} />
+				<RootHeader
+					art={<Doodle name="note" width={64} />}
+					title={t`Teams`}
+					subtitle={t`Shared reviews, resources and pipelines for people you invite.`}
+				/>
 				<Boundary className="mt-4">
 					<Trans>
-						lol supplies no reviewers or coaches: the only reviewers are people your team invites. There is no paid team
-						plan to buy.
+						{appName} supplies no reviewers or coaches: the only reviewers are people your team invites. There is no
+						paid team plan to buy.
 					</Trans>
 				</Boundary>
 				{invite && <Invitation token={invite} />}
@@ -84,20 +96,25 @@ export function TeamsPage({ invite }: { invite: string | undefined }) {
 				) : teams.data.length === 0 ? (
 					<EmptyState variant="compact" title={t`You're not in a team yet.`} />
 				) : (
-					<ul className="grid gap-3">
+					<ul data-stagger className="grid gap-3 sm:grid-cols-2">
 						{teams.data.map((team) => {
 							const count = team.members;
 							return (
-								<li key={team.id} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 card p-4">
-									<Link
-										to="/dashboard/career/teams/$teamId"
-										params={{ teamId: team.id }}
-										className="min-w-0 t-heading [overflow-wrap:anywhere] text-ink hover:underline"
-									>
-										{team.name}
-									</Link>
-									<span className="text-[13px]/[18px] text-ink-3">
-										{roles[team.role]} · <Trans>{count} in the team</Trans>
+								<li key={team.id} className="relative flex card-link items-center gap-3.5 card p-4">
+									<Stamp seed={team.name} size={44} tilt>
+										{monogram(team.name)}
+									</Stamp>
+									<span className="grid min-w-0 gap-0.5">
+										<Link
+											to="/dashboard/career/teams/$teamId"
+											params={{ teamId: team.id }}
+											className="min-w-0 t-heading [overflow-wrap:anywhere] text-ink after:absolute after:inset-0 after:rounded-xl"
+										>
+											{team.name}
+										</Link>
+										<span className="text-[13px]/[18px] text-ink-3">
+											{roles[team.role]} · <Trans>{count} in the team</Trans>
+										</span>
 									</span>
 								</li>
 							);

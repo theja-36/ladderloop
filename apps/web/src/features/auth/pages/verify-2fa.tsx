@@ -108,7 +108,9 @@ function TwoFactorVerificationPage({ backupCode = false }: TwoFactorVerification
 
 	return (
 		<>
-			<AuthTitle>{backupCode ? <Trans>Use a backup code</Trans> : <Trans>Two-step verification</Trans>}</AuthTitle>
+			<AuthTitle art={backupCode ? "note" : "paperclip"}>
+				{backupCode ? <Trans>Use a backup code</Trans> : <Trans>Two-step verification</Trans>}
+			</AuthTitle>
 			<AuthLead>
 				{backupCode ? (
 					<Trans>Enter one of the backup codes you saved.</Trans>

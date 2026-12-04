@@ -129,7 +129,7 @@ function ShareHome({ setting, open }: ShareHomeProps) {
 					</p>
 				</>
 			) : (
-				<div className="grid gap-3 rounded-xl border border-line p-3.5">
+				<div className="grid gap-3 rounded-xl border-[1.5px] border-outline p-3.5">
 					<div className="grid gap-1">
 						<h2 className="text-sm font-semibold">
 							<Trans>Your resume as a web page</Trans>

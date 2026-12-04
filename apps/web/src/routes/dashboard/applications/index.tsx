@@ -22,6 +22,7 @@ import { Skeleton } from "@reactive-resume/ui/components/skeleton";
 import { useBreakpoint } from "@reactive-resume/ui/hooks/use-breakpoint";
 import { sponsorshipWording } from "@reactive-resume/utils/sponsorship";
 import { cn } from "@reactive-resume/utils/style";
+import { Doodle } from "@/components/art/doodle";
 import { Chip, FilterBar, FilterField } from "@/components/calm/filter-bar";
 import { Page, PageBody, RootHeader } from "@/components/calm/page";
 import { SectionNav } from "@/components/calm/section-nav";
@@ -346,6 +347,7 @@ function RouteComponent() {
 			<PageBody className="pb-0">
 				<SectionNav section="applications" />
 				<RootHeader
+					art={<Doodle name="plane" width={64} />}
 					title={<Trans>Applications</Trans>}
 					actions={
 						<>
@@ -480,7 +482,7 @@ function RouteComponent() {
 				)}
 
 				{(isError || retryingLoad) && (
-					<div role="alert" className="my-4 grid gap-3.5 rounded-xl border border-line p-5">
+					<div role="alert" className="my-4 grid gap-3.5 rounded-xl border-[1.5px] border-outline p-5">
 						<p className="flex items-start gap-2.5 text-sm/5 text-ink">
 							<Icon name="warning-circle" size={20} className="shrink-0 text-warn-text" />
 							<Trans>Couldn't load this. Your saved data hasn't changed.</Trans>

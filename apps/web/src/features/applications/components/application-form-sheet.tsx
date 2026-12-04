@@ -180,7 +180,7 @@ function JobDescriptionAutofill({ value, onChange, onFill }: JobDescriptionAutof
 	};
 
 	return (
-		<Accordion className="rounded-lg border border-dashed border-line px-3">
+		<Accordion className="rounded-xl border border-dashed border-line-2 bg-sunken/40 px-3.5">
 			<AccordionItem value="job-description">
 				<AccordionTrigger>
 					<span className="flex items-center gap-1.5">
@@ -536,7 +536,7 @@ export function ApplicationFormSheet({ open, onOpenChange, application: requeste
 									value={form.coverLetterId}
 									disabled={Boolean(application?.sentCoverLetterVersionId)}
 									onChange={(event) => set("coverLetterId", event.target.value)}
-									className="h-9 rounded-md border border-control-border bg-surface px-2 text-sm"
+									className="h-9 rounded-md border-[1.5px] border-control-border bg-surface px-2 text-sm"
 								>
 									<option value="">{t`No letter`}</option>
 									{documents
@@ -693,7 +693,7 @@ function TagsField({ id, value, suggestions, onChange }: TagsFieldProps) {
 					{value.map((tag) => (
 						<span
 							key={tag}
-							className="inline-flex items-center gap-1 rounded-sm bg-sunken px-2 py-0.5 text-xs text-ink-3"
+							className="inline-flex items-center gap-1 rounded-full bg-sunken py-0.5 ps-2.5 pe-1.5 text-xs text-ink-2 shadow-[inset_0_0_0_1px_var(--line)]"
 						>
 							{tag}
 							<button

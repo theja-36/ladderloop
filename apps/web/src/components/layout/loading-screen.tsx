@@ -17,8 +17,8 @@ export function LoadingScreen() {
 				hasNavigated && "transition-opacity duration-standard ease-enter starting:opacity-0",
 			)}
 		>
-			<BrandIcon variant="icon" className="size-12" />
-			<Spinner aria-label={t`Loading`} className="size-6" />
+			<BrandIcon variant="icon" className="art-bob size-14 -rotate-6" />
+			<Spinner aria-label={t`Loading`} className="size-5 text-ink-3" />
 		</div>
 	);
 }

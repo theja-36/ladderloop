@@ -2,7 +2,8 @@ import { t } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { legacyDocumentsSearch } from "./-documents-search";
-import { Page, PageBody, RootHeader } from "@/components/calm/page";
+import { ComicHero } from "@/components/art/comic-hero";
+import { Page, PageBody } from "@/components/calm/page";
 import { PhoneHeaderActions } from "@/components/layout/phone-header-actions";
 import { useOverlayHistory } from "@/features/career/hooks";
 import { useCareerTime, useNow, ZoneNamedOnPage } from "@/features/career/shared";
@@ -42,16 +43,18 @@ function RouteComponent() {
 	return (
 		<Page>
 			<PageBody>
-				<RootHeader
-					title={<Trans>Today</Trans>}
-					subtitle={
-						<>
-							{i18n.date(now, { weekday: "long", day: "numeric", month: "long", timeZone })}
-							<TodayTimezoneNote />
-						</>
-					}
+				<ComicHero
 					actions={<PhoneHeaderActions />}
-				/>
+					bubble={<Trans>One small step today keeps the loop going. Start with whatever is first below.</Trans>}
+				>
+					<h1 className="t-root-title">
+						<Trans>Today</Trans>
+					</h1>
+					<p className="text-sm/5 text-ink-2">
+						{i18n.date(now, { weekday: "long", day: "numeric", month: "long", timeZone })}
+						<TodayTimezoneNote />
+					</p>
+				</ComicHero>
 				<ZoneNamedOnPage>
 					<TodayPage schedule={schedule} onScheduleChange={onScheduleChange} />
 				</ZoneNamedOnPage>

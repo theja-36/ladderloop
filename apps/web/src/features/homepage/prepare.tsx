@@ -208,7 +208,7 @@ function MessagesPanel() {
 					<Icon name="check" size={17} className="mt-[.1em] shrink-0 text-accent-text" />
 					{t`Asks for an example of your onboarding work.`}
 				</span>
-				<div className="mt-[.2em] flex flex-wrap items-center justify-between gap-[.6em] rounded-[.6em] border border-accent bg-surface px-[.9em] py-[.7em]">
+				<div className="mt-[.2em] flex flex-wrap items-center justify-between gap-[.6em] rounded-[.6em] border border-outline bg-surface px-[.9em] py-[.7em]">
 					<span className="flex items-center gap-[.6em] font-medium text-ink">
 						<span className="relative grid size-[1.25em] place-items-center rounded-[.3em] border border-line-2">
 							<span className="absolute inset-[-1px] grid place-items-center rounded-[.3em] bg-accent text-on-accent opacity-(--mc)">

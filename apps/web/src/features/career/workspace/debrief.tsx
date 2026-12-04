@@ -21,6 +21,7 @@ import { cn } from "@reactive-resume/utils/style";
 import { latest, useDefaultProvider, useGenerate, useSavedItems, useTicks } from "../hooks";
 import { FilterChip, MemoryProposal, tabLabel, useCareerTime, GenerateNotice, Working, workingSteps } from "../shared";
 import { AiNotice } from "./fit";
+import { Doodle } from "@/components/art/doodle";
 import { List, ListRow } from "@/components/calm/list-row";
 import { PageHeader } from "@/components/calm/page";
 import { SectionHeading } from "@/components/calm/section-heading";
@@ -75,6 +76,7 @@ export function DebriefTab({ application, version, now, go, interview }: Workspa
 			<>
 				<PageHeader title={t`Debrief`} />
 				<EmptyState
+					art={<Doodle name="pencil" width={104} />}
 					title={t`Write this after your interview on ${time.day(upcoming.at)}`}
 					description={<Trans>Until then, Interview prep has your plan, your opening and the questions to ask.</Trans>}
 					action={

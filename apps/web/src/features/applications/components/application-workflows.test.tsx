@@ -421,7 +421,7 @@ it("saves a pasted link as a reference without opening it, and reads only text t
 	});
 	// The link is kept as a reference and said not to be read: no reader is offered for it.
 	const notice = await screen.findByTestId("link-not-read-notice");
-	expect(notice.textContent).toContain("lol doesn't open links");
+	expect(notice.textContent).toContain("LadderLoop doesn't open links");
 	expect(screen.queryByRole("button", { name: "Read it" })).toBeNull();
 	expect(screen.queryByRole("button", { name: "Read the page without AI" })).toBeNull();
 	expect(api.parsePosting).not.toHaveBeenCalled();

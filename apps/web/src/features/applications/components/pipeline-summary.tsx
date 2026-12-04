@@ -24,24 +24,31 @@ export function PipelineSummary({
 	const peak = Math.max(1, ...counts.map((entry) => entry.count));
 	return (
 		<section aria-label={t`Pipeline`} className="pt-5">
-			<ol className="grid grid-cols-5 gap-1.5 sm:gap-3">
+			<ol data-stagger className="grid grid-cols-5 gap-1.5 sm:gap-3">
 				{counts.map(({ status, count }) => (
 					<li
 						key={status}
-						className="grid gap-2 rounded-lg border border-line bg-raised px-1.5 py-2.5 sm:px-3.5 sm:py-3"
+						className="relative grid gap-2 rounded-2xl border-[1.5px] border-outline px-1.5 py-2.5 shadow-card sm:px-4 sm:py-3.5"
+						style={{ background: `color-mix(in oklab, ${getStageColor(status)} 9%, var(--raised))` }}
 					>
 						<span className="flex items-center gap-1.5 text-[10.5px]/[14px] font-medium text-ink-2 sm:text-[13px]/[18px]">
 							<span
 								aria-hidden="true"
-								className="hidden size-2 shrink-0 rounded-full sm:block"
-								style={{ background: getStageColor(status) }}
+								className="hidden size-2 shrink-0 rounded-full outline-[3px] sm:block"
+								style={{
+									background: getStageColor(status),
+									outlineColor: `color-mix(in oklab, ${getStageColor(status)} 22%, transparent)`,
+								}}
 							/>
 							<span className="sm:truncate">{getStageLabel(status)}</span>
 						</span>
 						<span className="t-big-number text-ink max-sm:text-2xl">{i18n.number(count)}</span>
-						<span aria-hidden="true" className="h-1 overflow-hidden rounded-full bg-sunken">
+						<span
+							aria-hidden="true"
+							className="h-1.5 overflow-hidden rounded-full bg-[color-mix(in_oklab,var(--ink)_7%,transparent)]"
+						>
 							<span
-								className="block h-full rounded-full transition-[width] duration-(--d2)"
+								className="block h-full origin-left rounded-full transition-[width] duration-(--d3) ease-(--ease) rtl:origin-right motion-safe:starting:w-0!"
 								style={{ width: `${(count / peak) * 100}%`, background: getStageColor(status) }}
 							/>
 						</span>

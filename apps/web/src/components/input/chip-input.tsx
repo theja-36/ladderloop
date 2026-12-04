@@ -54,7 +54,7 @@ function ChipDragPreview({ chip }: ChipDragPreviewProps) {
 	return (
 		<Badge
 			variant="outline"
-			className="h-6 max-w-44 cursor-grabbing justify-start rounded-md border-accent bg-sunken px-2 text-xs font-medium text-ink shadow-lg ring-2 ring-accent/25 select-none sm:max-w-52"
+			className="h-6 max-w-44 cursor-grabbing justify-start rounded-md border-outline bg-sunken px-2 text-xs font-medium text-ink shadow-lg ring-2 ring-outline/25 select-none sm:max-w-52"
 		>
 			<span className="truncate">{chip}</span>
 		</Badge>
@@ -101,8 +101,8 @@ function ChipItem({ id, chip, index, isEditing, hash, onEdit, onRemove }: ChipIt
 				variant="outline"
 				className={cn(
 					"h-[26px] max-w-full cursor-grab justify-start gap-0 rounded-sm border-transparent bg-sunken ps-2 pe-1 text-xs font-medium text-ink transition-colors select-none hover:bg-hover active:cursor-grabbing",
-					isEditing && "border-accent bg-accent/10 ring-1 ring-accent/40",
-					isDragging && "border-accent bg-sunken shadow-sm",
+					isEditing && "border-outline bg-accent/10 ring-1 ring-outline/25",
+					isDragging && "border-outline bg-sunken shadow-sm",
 				)}
 			>
 				<span className="max-w-32 truncate sm:max-w-44">{hash ? `#${chip}` : chip}</span>
@@ -345,7 +345,7 @@ export function ChipInput({
 				<div
 					role="none"
 					onClick={() => inputRef.current?.focus()}
-					className="overflow-hidden rounded-md border border-control-border bg-raised transition-colors focus-within:border-accent focus-within:ring-3 focus-within:ring-accent-soft"
+					className="overflow-hidden rounded-md border-[1.5px] border-control-border bg-raised transition-colors focus-within:border-outline focus-within:ring-3 focus-within:ring-accent"
 				>
 					<div className="flex min-h-10 flex-wrap items-center gap-1.5 p-1.5">
 						<div className={cn("contents", !hasChips && "hidden")}>
@@ -386,7 +386,7 @@ export function ChipInput({
 								className="h-6 min-w-0 flex-1 border-none bg-transparent p-0 shadow-none focus-visible:border-none focus-visible:ring-0 dark:bg-transparent"
 							/>
 							{isEditingKeyword && (
-								<span className="flex h-6 shrink-0 items-center rounded-md border border-accent/30 bg-accent/10 px-1.5 text-xs font-medium text-accent-text">
+								<span className="flex h-6 shrink-0 items-center rounded-md border border-outline bg-accent/10 px-1.5 text-xs font-medium text-accent-text">
 									<Trans>Edit</Trans>
 								</span>
 							)}
@@ -423,7 +423,7 @@ export function ChipInput({
 									message: `Add ${suggestion}`,
 								})}
 								className={cn(
-									"inline-flex min-h-7 max-w-full items-center gap-1 rounded-sm border border-line-2 px-2.5 text-[13px] text-ink-2 transition-colors duration-quick hover:bg-hover focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:outline-none pointer-coarse:min-h-11",
+									"inline-flex min-h-7 max-w-full items-center gap-1 rounded-sm border-[1.5px] border-outline px-2.5 text-[13px] text-ink-2 transition-colors duration-quick hover:bg-hover focus-visible:ring-2 focus-visible:ring-outline/25 focus-visible:outline-none pointer-coarse:min-h-11",
 									hash && "border-dashed",
 								)}
 								onClick={() => {

@@ -218,9 +218,11 @@ export function Activity({
 							key={entry.id}
 							className={cn(
 								"group relative grid items-center gap-2.5 text-[13px]/[18px]",
+								// A thread joins the dots, top to bottom, so the timeline reads as one story.
+								"before:absolute before:inset-y-0 before:w-px before:bg-line-2 first:before:top-1/2 last:before:bottom-1/2 only:before:hidden",
 								dateColumnWhenLogging && logOpen
-									? "min-h-[52px] grid-cols-[36px_8px_minmax(0,1fr)]"
-									: "min-h-[28px] grid-cols-[76px_8px_minmax(0,1fr)]",
+									? "min-h-[52px] grid-cols-[36px_8px_minmax(0,1fr)] before:start-[49.5px]"
+									: "min-h-[28px] grid-cols-[76px_8px_minmax(0,1fr)] before:start-[89.5px]",
 							)}
 						>
 							{entry.type === "stage" && entry.dateUnknown ? (
@@ -240,7 +242,11 @@ export function Activity({
 									{formatDay(entry.at, entry.type === "interview" || (entry.type === "note" && !!entry.followedUp))}
 								</span>
 							)}
-							<span aria-hidden="true" className="size-2 rounded-full" style={{ background: dot }} />
+							<span
+								aria-hidden="true"
+								className="relative size-2 rounded-full outline-[3px]"
+								style={{ background: dot, outlineColor: `color-mix(in oklab, ${dot} 22%, var(--raised))` }}
+							/>
 							{entry.type === "interview" ? (
 								<button
 									type="button"

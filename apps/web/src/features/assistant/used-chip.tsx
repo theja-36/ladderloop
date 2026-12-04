@@ -11,7 +11,7 @@ export function UsedChip({ label, title, children }: UsedChipProps) {
 				render={
 					<button
 						type="button"
-						className="inline-flex h-6 items-center rounded-sm border border-line-2 px-2 text-xs font-medium text-ink-2 transition-colors duration-quick hover:bg-hover hover:text-ink aria-expanded:bg-hover"
+						className="inline-flex h-6 items-center rounded-sm border-[1.5px] border-outline px-2 text-xs font-medium text-ink-2 transition-colors duration-quick hover:bg-hover hover:text-ink aria-expanded:bg-hover"
 					/>
 				}
 			>

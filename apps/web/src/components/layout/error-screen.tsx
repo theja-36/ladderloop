@@ -8,6 +8,7 @@ import { useEffect } from "react";
 import { BrandIcon } from "@reactive-resume/ui/components/brand-icon";
 import { Button, buttonVariants } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
+import { Doodle } from "@/components/art/doodle";
 import { isRateLimited } from "@/libs/auth/session";
 
 /**
@@ -25,16 +26,24 @@ export function ErrorNotice({ error, children }: { error: unknown; children?: Re
 	return (
 		<I18nProvider i18n={i18n}>
 			<div className="mx-auto flex h-svh max-w-md flex-col items-center justify-center gap-y-4 px-4">
-				<BrandIcon variant="icon" className="size-12" />
+				<BrandIcon variant="icon" className="size-10 -rotate-6" />
+				{/* A little slip on the desk: the eraser after a mistake, the jar while it fills back up. */}
+				<Doodle
+					name={rateLimited ? "jar" : "eraser"}
+					width={rateLimited ? 110 : 140}
+					eager
+					motion="land"
+					className="my-2"
+				/>
 
-				<h1 className="text-center t-page-title">
+				<h1 className="text-center t-page-title text-balance">
 					{rateLimited ? <Trans>Too many requests</Trans> : <Trans>This page didn't load</Trans>}
 				</h1>
-				<p className="text-center text-ink-2">
+				<p className="text-center t-body text-ink-2">
 					{rateLimited ? <Trans>Wait a minute, then try again.</Trans> : <Trans>Reload to try again.</Trans>}
 				</p>
 
-				<div className="flex flex-wrap items-center justify-center gap-2">
+				<div className="mt-2 flex flex-wrap items-center justify-center gap-2">
 					<Button onClick={() => window.location.reload()}>
 						<Icon name="arrow-clockwise" size={16} />
 						{rateLimited ? <Trans>Try again</Trans> : <Trans>Reload</Trans>}

@@ -49,15 +49,18 @@ import { getClosedReasonLabel } from "../stages";
 import { useApplicationActions, useInvalidateApplications } from "../use-application-actions";
 import { useApplicationLanes } from "../use-application-lanes";
 import { ApplicationNotes } from "./application-notes";
+import { CalendarLeaf } from "./calendar-leaf";
 import { DateField } from "./date-field";
 import { Activity } from "./detail/activity";
 import { CloseDialog } from "./detail/close-dialog";
 import { Contacts } from "./detail/contacts";
 import { NextStepCard } from "./detail/next-step-card";
 import { InterviewDialog } from "./interview-dialog";
+import { companyInitials } from "./list-view";
 import { PriorNoResponseNotice } from "./prior-no-response-notice";
+import { Stamp } from "@/components/art/stamp";
 import { Chip } from "@/components/calm/filter-bar";
-import { IconTile, List, ListRow } from "@/components/calm/list-row";
+import { List, ListRow } from "@/components/calm/list-row";
 import { StageStepper } from "@/components/calm/stage-stepper";
 import { midSentence, useCareerTime, useNow } from "@/features/career/shared";
 import { useClosingValue } from "@/hooks/use-closing-value";
@@ -134,9 +137,21 @@ export function ApplicationDetailSheet({ application, onOpenChange, onEditDetail
 }
 
 /** The sheet's header (`.hd`): its title and one quiet line, then ⋯ and Close. */
-function SheetHeading({ title, description, menu }: { title: ReactNode; description?: ReactNode; menu?: ReactNode }) {
+function SheetHeading({
+	title,
+	description,
+	menu,
+	leading,
+}: {
+	title: ReactNode;
+	description?: ReactNode;
+	menu?: ReactNode;
+	/** The employer's stamp before the title. */
+	leading?: ReactNode;
+}) {
 	return (
 		<header className="flex shrink-0 items-center gap-2 ps-6 pe-4 pt-5 pb-3">
+			{leading && <span className="me-1.5 flex shrink-0">{leading}</span>}
 			<div className="flex min-w-0 flex-1 flex-col">
 				<SheetTitle tabIndex={-1} dir="auto" className="truncate outline-none">
 					{title}
@@ -279,6 +294,11 @@ function Detail({ application, onEditDetails, onDeleted }: DetailProps) {
 		<>
 			<div hidden={interview.open} className="flex min-h-0 flex-1 flex-col">
 				<SheetHeading
+					leading={
+						<Stamp seed={application.company} size={40} tilt className="art-land">
+							{companyInitials(application.company)}
+						</Stamp>
+					}
 					title={<Trans>Details</Trans>}
 					description={[application.company, application.role, application.location].filter(Boolean).join(" · ")}
 					menu={
@@ -357,7 +377,14 @@ function Detail({ application, onEditDetails, onDeleted }: DetailProps) {
 						/>
 						{closed && (
 							<p className="flex min-w-0 items-center gap-1.5 pt-3 text-sm">
-								<span aria-hidden="true" className="size-2 shrink-0 rounded-full" style={{ background: stage.color }} />
+								<span
+									aria-hidden="true"
+									className="size-2 shrink-0 rounded-full outline-[3px]"
+									style={{
+										background: stage.color,
+										outlineColor: `color-mix(in oklab, ${stage.color} 22%, transparent)`,
+									}}
+								/>
 								{stage.accepted && <Icon name="check" size={16} className="shrink-0 text-accent-text" />}
 								<strong className="truncate font-semibold">{stage.label}</strong>
 								<span className="shrink-0 text-ink-3">
@@ -389,9 +416,10 @@ function Detail({ application, onEditDetails, onDeleted }: DetailProps) {
 										.filter(Boolean)
 										.join(" · ")}
 									leading={
-										<IconTile className="size-8 rounded-sm">
-											<Icon name="calendar-dot" size={18} />
-										</IconTile>
+										<CalendarLeaf
+											month={time.format(upcoming.at, { month: "short" })}
+											day={time.format(upcoming.at, { day: "numeric" })}
+										/>
 									}
 									trailing={
 										<TextButton className="text-sm/5" onClick={() => openInterview(upcoming)}>
@@ -1023,7 +1051,7 @@ function PostingDialog({ application, open, onOpenChange }: PostingDialogProps) 
 						href={application.postingFileUrl}
 						target="_blank"
 						rel="noreferrer"
-						className="flex items-center gap-2.5 rounded-lg border border-line px-3 py-2.5 text-sm transition-[background-color] duration-quick hover:bg-hover"
+						className="flex items-center gap-2.5 rounded-lg border-[1.5px] border-outline px-3 py-2.5 text-sm transition-[background-color] duration-quick hover:bg-hover"
 					>
 						<Icon name="file-pdf" size={18} className="shrink-0 text-ink-2" />
 						<span className="min-w-0 flex-1 truncate">{application.postingFileName ?? t`Original posting (PDF)`}</span>

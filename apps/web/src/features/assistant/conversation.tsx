@@ -634,7 +634,7 @@ const MessageView = memo(function MessageView({
 						<Trans>Used</Trans>
 					</span>
 					{readDocument && (
-						<span className="inline-flex h-6 items-center rounded-sm border border-line-2 px-2 text-xs font-medium text-ink-2">
+						<span className="inline-flex h-6 items-center rounded-sm border-[1.5px] border-outline px-2 text-xs font-medium text-ink-2">
 							{document.name}
 						</span>
 					)}
@@ -949,7 +949,7 @@ function ToolPartView({
 						/>
 					) : (
 						requirements.length > 0 && (
-							<div className="overflow-hidden rounded-xl border border-line">
+							<div className="overflow-hidden rounded-xl border-[1.5px] border-outline">
 								<Coverage requirements={requirements} factText={factText} />
 							</div>
 						)

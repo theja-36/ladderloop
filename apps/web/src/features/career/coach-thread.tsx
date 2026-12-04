@@ -443,7 +443,7 @@ export function Composer(props: ComposerProps) {
 							{attachments.map((attachment) => (
 								<span
 									key={attachment.id}
-									className="inline-flex h-7 max-w-full items-center gap-1 rounded-sm border border-line-2 bg-sunken ps-2 text-xs font-medium"
+									className="inline-flex h-7 max-w-full items-center gap-1 rounded-sm border-[1.5px] border-outline bg-sunken ps-2 text-xs font-medium"
 								>
 									<Icon name="paperclip" size={16} />
 									<span className="truncate">

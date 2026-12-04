@@ -1,6 +1,6 @@
 // lol's service worker. It keeps one page for when there is no connection, and nothing else: no account data, no app
 // pages, no API answers are ever stored by it. See docs/product-v4/installable-app.md.
-const CACHE = "lol-offline-v1";
+const CACHE = "lol-offline-v2";
 const OFFLINE = "/offline.html";
 
 self.addEventListener("install", (event) => {
@@ -27,7 +27,7 @@ self.addEventListener("fetch", (event) => {
 // message can never put a name, an employer or other record text on a lock screen.
 self.addEventListener("push", (event) => {
 	event.waitUntil(
-		self.registration.showNotification("lol", {
+		self.registration.showNotification("LadderLoop", {
 			body: "Something in your job search needs a look.",
 			icon: "/pwa-192x192.png",
 			data: { path: pathIn(event.data) },

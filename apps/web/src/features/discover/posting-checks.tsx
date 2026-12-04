@@ -3,8 +3,14 @@ import type { PostingSignal } from "@reactive-resume/utils/posting-signals";
 import { plural, t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
+import { Badge } from "@reactive-resume/ui/components/badge";
 import { Icon } from "@reactive-resume/ui/components/icon";
-import { OLD_AFTER_DAYS, postingSignals, RECHECK_AFTER_DAYS } from "@reactive-resume/utils/posting-signals";
+import {
+	OLD_AFTER_DAYS,
+	postingSignals,
+	postingVerdict,
+	RECHECK_AFTER_DAYS,
+} from "@reactive-resume/utils/posting-signals";
 import { countryName } from "@reactive-resume/utils/region";
 import { detectSponsorshipEvidence } from "@reactive-resume/utils/sponsorship";
 import { SectionHeading } from "@/components/calm/section-heading";
@@ -59,7 +65,86 @@ function signalText(signal: PostingSignal): string {
 		case "no-location": {
 			return t`No place of work is stated.`;
 		}
+		case "free-mail-contact": {
+			return t`It asks you to write to a free personal email address, not a company one.`;
+		}
+		case "asks-for-id-or-bank": {
+			return t`It asks for ID or bank details before any offer. Never send these to apply.`;
+		}
+		case "buy-equipment": {
+			return t`It asks you to buy equipment or deal with a cheque first. This is a common scam.`;
+		}
+		case "guaranteed-income": {
+			return t`It promises a guaranteed job or fixed high earnings. Real employers don't.`;
+		}
+		case "no-interview-hire": {
+			return t`It says you are hired without an interview.`;
+		}
 	}
+}
+
+/** The signals for a listing view, computed one way for the list rows and the detail. */
+export function listingSignals(
+	listing: {
+		company: string;
+		description: string;
+		postedAt?: string | null;
+		deadline?: string | null;
+		salary?: unknown;
+		city?: string | null;
+		country?: string | null;
+		locations: readonly unknown[];
+		arrangement?: string | null;
+		lastCheckedAt?: string | null;
+		status: string;
+		earlierClosed?: number;
+		alsoListedBy: readonly unknown[];
+	},
+	now: Date,
+): PostingSignal[] {
+	return postingSignals(
+		{
+			company: listing.company,
+			description: listing.description,
+			postedAt: listing.postedAt ?? null,
+			deadline: listing.deadline ?? null,
+			hasPay: Boolean(listing.salary),
+			hasLocation: Boolean(
+				listing.city || listing.country || listing.locations.length > 0 || listing.arrangement === "remote",
+			),
+			lastCheckedAt: listing.lastCheckedAt ?? null,
+			closed: listing.status === "closed",
+			...(listing.earlierClosed === undefined ? {} : { earlierClosed: listing.earlierClosed }),
+			alsoListed: listing.alsoListedBy.length,
+		},
+		now,
+	);
+}
+
+/** The one-line label for a list row or a header, from the same signals. Never a guarantee. */
+export function PostingVerdictBadge({ signals }: { signals: PostingSignal[] }) {
+	const verdict = postingVerdict(signals);
+	if (verdict === "strong-scam-signs") {
+		return (
+			<Badge variant="danger">
+				<Icon name="warning-circle" />
+				<Trans>Strong scam signs</Trans>
+			</Badge>
+		);
+	}
+	if (verdict === "check-first") {
+		return (
+			<Badge variant="warn">
+				<Trans>Check first</Trans>
+			</Badge>
+		);
+	}
+	return (
+		<Badge variant="outline">
+			<Icon name="check" />
+			<Trans>No scam signs found</Trans>
+		</Badge>
+	);
 }
 
 /** Each reason on its own line, with the posting's words where they caused it. No score and no verdict. */

@@ -246,7 +246,7 @@ function Idle({ error, posting, onPosting, onFile }: IdleProps) {
 				data-design="dropz"
 				className={cn(
 					"mt-7 flex flex-col items-center gap-2 rounded-xl bg-surface px-6 pt-[30px] pb-[26px] text-center outline-[1.5px] -outline-offset-1 outline-line-2 transition-colors duration-quick outline-dashed",
-					dragging && "bg-accent-soft outline-accent",
+					dragging && "bg-accent-soft outline-ink",
 				)}
 				{...dropProps}
 			>
@@ -340,7 +340,7 @@ function Progress({ file, step }: { file: File; step: number }) {
 	const steps = [t`Opening the file`, t`Reading the text`, t`Checking layout and content`];
 	return (
 		<div className="grid flex-1 place-items-center px-4 py-24">
-			<div role="status" className="w-full max-w-[480px] rounded-xl border border-line bg-bg px-5 py-[18px]">
+			<div role="status" className="w-full max-w-[480px] rounded-xl border-[1.5px] border-outline bg-bg px-5 py-[18px]">
 				<p className="truncate t-label">
 					<Trans>Checking {file.name}</Trans>
 				</p>
@@ -422,7 +422,7 @@ function Result({ result, file, signedIn, importError, onFix, onFile, onReset }:
 					<div
 						className={cn(
 							"flex items-center gap-3 rounded-lg px-3 py-2.5 outline -outline-offset-1 outline-line-2 transition-colors duration-quick outline-dashed",
-							dragging && "bg-accent-soft outline-accent",
+							dragging && "bg-accent-soft outline-ink",
 						)}
 						{...dropProps}
 					>
@@ -733,7 +733,7 @@ function ParsedText({ text, findings }: { text: string; findings: readonly PdfFi
 		<pre
 			className={cn(
 				ENTER_CLASS,
-				"min-h-[667px] w-full rounded-lg border border-line bg-bg px-6 py-[22px] font-mono text-[11.5px] leading-[19px] whitespace-pre-wrap text-ink max-xl:min-h-0",
+				"min-h-[667px] w-full rounded-lg border-[1.5px] border-outline bg-bg px-6 py-[22px] font-mono text-[11.5px] leading-[19px] whitespace-pre-wrap text-ink max-xl:min-h-0",
 			)}
 		>
 			{text

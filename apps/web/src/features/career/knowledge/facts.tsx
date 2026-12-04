@@ -33,6 +33,7 @@ import { CATEGORIES, categoryLabel } from "./fact-categories";
 import { KnowledgeFrame } from "./frame";
 import { useProfile } from "./preferences";
 import { ResumeFacts } from "./resume-facts";
+import { Doodle } from "@/components/art/doodle";
 import { Chip, FilterBar, FilterField } from "@/components/calm/filter-bar";
 import { List, ListRow } from "@/components/calm/list-row";
 import { Columns } from "@/components/calm/page";
@@ -261,6 +262,7 @@ export function FactsPage({ highlight }: FactsPageProps) {
 						</List>
 						{visible.length === 0 && (
 							<EmptyState
+								art={<Doodle name="pencil" width={104} />}
 								variant={shown.length === 0 ? "default" : "compact"}
 								title={shown.length === 0 ? t`No facts yet` : t`No facts match`}
 								description={
@@ -361,7 +363,7 @@ function ForgottenFacts() {
 	if (history.isError) return <CareerLoadError onRetry={() => void history.refetch()} />;
 	if (!history.data) return <CareerLoading />;
 	return (
-		<div className="flex flex-col gap-2 rounded-lg bg-sunken px-3.5 py-3" aria-live="polite">
+		<div className="flex flex-col gap-2 rounded-xl bg-sunken px-3.5 py-3" aria-live="polite">
 			{history.data.length === 0 && (
 				<p className="t-small text-ink-3">
 					<Trans>No forgotten facts</Trans>
@@ -650,7 +652,7 @@ const FactRow = memo(function FactRow({
 			</ListRow>
 			{open && (
 				<div id={detailId} className="pb-3">
-					<dl className="grid max-w-[560px] grid-cols-[84px_minmax(0,1fr)] gap-x-3 gap-y-1.5 rounded-lg bg-sunken px-3.5 py-2.5 t-small">
+					<dl className="grid max-w-[560px] grid-cols-[84px_minmax(0,1fr)] gap-x-3 gap-y-1.5 rounded-xl bg-sunken px-3.5 py-2.5 t-small">
 						<dt className="text-ink-3">
 							<Trans>Source</Trans>
 						</dt>

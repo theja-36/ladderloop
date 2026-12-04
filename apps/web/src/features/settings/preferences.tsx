@@ -253,11 +253,11 @@ function ThemeTiles() {
 						key={option.value}
 						htmlFor={`${id}-${option.value}`}
 						className={cn(
-							"flex min-w-0 cursor-pointer items-center gap-3 rounded-lg bg-raised py-3.5 ps-4 pe-3.5 shadow-[inset_0_0_0_1px_var(--line-2)] transition-[background-color,box-shadow] duration-quick hover:bg-hover has-focus-visible:outline-2 has-focus-visible:outline-accent max-sm:flex-wrap max-sm:gap-2 max-sm:p-3",
+							"group/theme flex min-w-0 cursor-pointer items-center gap-3 rounded-xl bg-raised py-3.5 ps-3.5 pe-3.5 shadow-[inset_0_0_0_1px_var(--line-2)] transition-[background-color,box-shadow,translate] duration-(--d2) ease-(--ease) hover:-translate-y-px hover:bg-hover has-focus-visible:outline-2 has-focus-visible:outline-ink motion-reduce:hover:translate-y-0 max-sm:flex-wrap max-sm:gap-2 max-sm:p-3 dark:bg-surface",
 							checked && "bg-accent-soft shadow-[inset_0_0_0_2px_var(--accent)] hover:bg-accent-soft",
 						)}
 					>
-						<Icon name={option.icon} size={22} className="text-ink-2" />
+						<ThemeSwatch theme={option.value} />
 						{/* Phones: icon and radio share the top row, the name gets the tile's full width below. */}
 						<span className="flex min-w-0 flex-1 flex-col max-sm:order-last max-sm:basis-full">
 							<span className="text-sm/5 font-semibold wrap-break-word hyphens-auto text-ink">
@@ -272,5 +272,39 @@ function ThemeTiles() {
 				);
 			})}
 		</RadioGroup>
+	);
+}
+
+// A theme's desk and paper, as fixed colours: the swatch shows the theme, whichever one is on.
+const SWATCH = {
+	light: { desk: "#fbf8f1", paper: "#ffffff", line: "#14110d", ink: "#14110d" },
+	dark: { desk: "#14110d", paper: "#25201a", line: "#f6f0e2", ink: "#f6f0e2" },
+} as const;
+
+function SwatchHalf({ colors }: { colors: (typeof SWATCH)[keyof typeof SWATCH] }) {
+	return (
+		<span className="flex h-full flex-1 items-end ps-1.5" style={{ background: colors.desk }}>
+			<span
+				className="flex h-[70%] w-full flex-col gap-[3px] rounded-ss-[4px] px-1.5 pt-1.5"
+				style={{ background: colors.paper, boxShadow: `inset 0 0 0 1px ${colors.line}` }}
+			>
+				<span className="h-[3px] w-3/5 rounded-full bg-[#ffcf3f]" />
+				<span className="h-0.5 w-4/5 rounded-full" style={{ background: colors.ink, opacity: 0.45 }} />
+				<span className="h-0.5 w-3/5 rounded-full" style={{ background: colors.ink, opacity: 0.45 }} />
+			</span>
+		</span>
+	);
+}
+
+/** A tiny window in the theme's colours; System shows both, split down the middle. Decorative. */
+function ThemeSwatch({ theme }: { theme: Theme }) {
+	return (
+		<span
+			aria-hidden="true"
+			className="flex h-9 w-12 shrink-0 overflow-hidden rounded-lg shadow-[0_0_0_1.5px_var(--outline),2px_2px_0_var(--sticker)] transition-[rotate] duration-(--d2) ease-(--ease-spring) group-hover/theme:-rotate-3"
+		>
+			{theme !== "dark" && <SwatchHalf colors={SWATCH.light} />}
+			{theme !== "light" && <SwatchHalf colors={SWATCH.dark} />}
+		</span>
 	);
 }

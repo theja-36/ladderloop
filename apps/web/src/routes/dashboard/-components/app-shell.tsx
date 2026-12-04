@@ -7,6 +7,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { useHotkey } from "@tanstack/react-hotkeys";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useMatchRoute, useNavigate, useRouteContext, useRouterState } from "@tanstack/react-router";
+import { m } from "motion/react";
 import { useCallback, useEffect, useRef } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@reactive-resume/ui/components/avatar";
 import { BrandIcon } from "@reactive-resume/ui/components/brand-icon";
@@ -39,6 +40,7 @@ type NavItem = {
 		| "/dashboard/discover"
 		| "/dashboard/documents"
 		| "/dashboard/applications"
+		| "/dashboard/autopilot"
 		| "/dashboard/career"
 		| "/dashboard/trash";
 	icon: IconName;
@@ -55,6 +57,9 @@ function useNavItems() {
 	const { data: counts } = useQuery(orpc.documents.counts.queryOptions());
 	const { data: applicationStats } = useQuery(orpc.applications.stats.queryOptions({}));
 	const { data: trashedApplications } = useQuery(trashedApplicationsQueryOptions());
+	const { data: autopilot } = useQuery(orpc.autopilot.counts.queryOptions({ input: {} }));
+	// What waits for the person: packets ready to approve and items that need an answer.
+	const autopilotWaiting = autopilot ? autopilot.ready + autopilot.needsInput : 0;
 
 	const items: NavItem[] = [
 		{ to: "/dashboard/discover", icon: "magnifying-glass", label: t`Discover` },
@@ -69,6 +74,12 @@ function useNavItems() {
 							.reduce((total, row) => total + row.count, 0),
 					}
 				: {}),
+		},
+		{
+			to: "/dashboard/autopilot",
+			icon: "lightning",
+			label: t`Autopilot`,
+			...(autopilotWaiting ? { badge: autopilotWaiting } : {}),
 		},
 		{
 			to: "/dashboard/documents",
@@ -242,9 +253,11 @@ export function AppShell({ children }: AppShellProps) {
 						? // The bar's height, for anything a page pins above it.
 							"grid-rows-[minmax(0,1fr)_auto] [--app-tabbar:calc(64px+env(safe-area-inset-bottom))]"
 						: ""
-					: breakpoint === "tablet"
-						? "grid-cols-[64px_minmax(0,1fr)]"
-						: "grid-cols-[var(--app-sidebar)_minmax(0,1fr)]",
+					: // The media rules below match the breakpoint hook's own, so a window narrowed to phone width drops the
+						// sidebar column at once, before React hears the media query change and swaps in the tab bar.
+						breakpoint === "tablet"
+						? "grid-cols-[64px_minmax(0,1fr)] max-sm:grid-cols-[minmax(0,1fr)]"
+						: "grid-cols-[var(--app-sidebar)_minmax(0,1fr)] max-sm:grid-cols-[minmax(0,1fr)]",
 			)}
 		>
 			<a
@@ -253,7 +266,9 @@ export function AppShell({ children }: AppShellProps) {
 			>
 				<Trans>Skip to main content</Trans>
 			</a>
-			{breakpoint !== "mobile" && (breakpoint === "tablet" ? <Rail /> : <Sidebar />)}
+			{breakpoint !== "mobile" && (
+				<div className="contents max-sm:hidden">{breakpoint === "tablet" ? <Rail /> : <Sidebar />}</div>
+			)}
 			<main
 				id="main-content"
 				// Focusable by script, so the skip link moves focus into the content in every browser.
@@ -278,13 +293,16 @@ export function AppShell({ children }: AppShellProps) {
 
 const count = "ms-auto font-mono text-xs font-medium";
 const badge =
-	"h-[18px] min-w-[18px] rounded-full bg-warn px-[5px] text-center font-mono text-[11px] leading-[18px] font-semibold text-warn-ink";
+	"h-[18px] min-w-[18px] rounded-full border border-outline bg-warn px-[5px] text-center font-mono text-[11px] leading-4 font-semibold text-warn-ink";
 // Labels may wrap in longer locales; counts keep their own space.
 const row =
-	"relative flex min-h-9 items-center gap-2.5 rounded-md px-2.5 text-start text-[13.5px]/5 font-medium transition-[background-color,color,box-shadow,scale] duration-quick ease-enter active:scale-[0.98]";
+	"relative isolate flex min-h-10 items-center gap-3 rounded-md px-3 text-start text-[14px]/5 font-medium transition-[background-color,color,scale] duration-quick ease-(--ease-spring) active:scale-[0.98]";
 const idle = "text-ink-2 hover:bg-hover hover:text-ink";
-// The current place is a raised chip: it reads at a glance without a block of colour.
-const here = "bg-surface text-ink shadow-card ring-1 ring-line [&_[data-slot=icon]]:text-accent-text";
+// The current place is a yellow sticker chip with an ink outline that slides between rows.
+const here = "font-semibold text-on-accent [&_[data-slot=icon]]:text-on-accent";
+// The chip itself, shared by every row through one layout id so it glides to the new place.
+const chip =
+	"absolute inset-0 -z-10 rounded-md border-[1.5px] border-outline bg-accent shadow-[2px_2px_0_var(--sticker)]";
 
 function Sidebar() {
 	const { t } = useLingui();
@@ -299,13 +317,17 @@ function Sidebar() {
 		<nav
 			data-design="side"
 			aria-label={t`Main`}
-			className="sticky top-0 flex h-svh flex-col gap-0.5 overflow-y-auto border-e border-line bg-sunken px-3 pt-4 pb-3 [view-transition-name:app-nav]"
+			className="sticky top-0 flex h-svh flex-col gap-0.5 overflow-y-auto border-e-[1.5px] border-outline bg-sunken px-3 pt-4 pb-3 [view-transition-name:app-nav]"
 		>
 			<Link
 				to="/"
-				className="mb-3 flex h-9 shrink-0 items-center gap-2.5 px-2 text-[15px] leading-5 font-semibold tracking-tight"
+				className="group/brand mb-4 flex h-10 shrink-0 items-center gap-2.5 px-1.5 font-display text-[21px] leading-6 font-bold tracking-[-0.03em]"
 			>
-				<BrandIcon variant="icon" alt="" className="size-6 shrink-0" />
+				<BrandIcon
+					variant="icon"
+					alt=""
+					className="size-8 shrink-0 -rotate-6 transition-[rotate,scale] duration-standard ease-(--ease-spring) group-hover/brand:scale-105 group-hover/brand:rotate-3"
+				/>
 				{APP_NAME}
 			</Link>
 
@@ -314,7 +336,7 @@ function Sidebar() {
 				data-design="srch"
 				aria-keyshortcuts={ariaShortcut("⌘K")}
 				onClick={() => openPalette(true)}
-				className="mb-3 flex h-9 shrink-0 items-center gap-2 overflow-hidden rounded-md bg-surface ps-2.5 pe-2 text-start text-[13.5px] text-ink-3 ring-1 ring-line transition-[color,box-shadow] duration-quick hover:text-ink-2 hover:shadow-card"
+				className="mb-4 flex h-10 shrink-0 items-center gap-2 overflow-hidden rounded-lg border-[1.5px] border-outline bg-raised ps-3 pe-2 text-start text-sm text-ink-3 transition-[color,box-shadow] duration-quick hover:text-ink dark:bg-surface"
 			>
 				<Icon name="magnifying-glass" size={18} />
 				<Trans>Search or jump to…</Trans>
@@ -343,11 +365,11 @@ function Sidebar() {
 				to="/dashboard/settings"
 				data-design="acct"
 				aria-current={matchRoute({ to: "/dashboard/settings", fuzzy: true }) ? "page" : undefined}
-				className="group/acct mt-1 flex h-12 items-center gap-2.5 rounded-md px-2 transition-colors duration-quick hover:bg-hover aria-[current=page]:bg-accent-soft"
+				className="group/acct mt-2 flex h-14 items-center gap-3 rounded-lg border-[1.5px] border-outline bg-raised px-2.5 transition-[background-color,box-shadow] duration-quick hover:bg-sunken aria-[current=page]:bg-accent-soft dark:bg-surface"
 			>
 				<Avatar className="after:hidden">
 					<AvatarImage src={session.user.image ?? undefined} alt="" />
-					<AvatarFallback className="bg-accent-soft text-accent-text group-aria-[current=page]/acct:bg-bg">
+					<AvatarFallback className="bg-accent text-on-accent">
 						<AccountMark name={session.user.name} guest={!!session.user.isAnonymous} />
 					</AvatarFallback>
 				</Avatar>
@@ -371,7 +393,15 @@ function AccountMark({ name, guest }: { name: string; guest: boolean }) {
 function NavLink({ item, current }: { item: NavItem; current: boolean }) {
 	return (
 		<Link to={item.to} aria-current={current ? "page" : undefined} className={cn(row, current ? here : idle)}>
-			<Icon name={item.icon} filled={current} size={18} />
+			{current && (
+				<m.span
+					layoutId="nav-chip"
+					aria-hidden="true"
+					className={chip}
+					transition={{ type: "spring", bounce: 0.18, duration: 0.45 }}
+				/>
+			)}
+			<Icon name={item.icon} filled={current} size={20} />
 			{item.label}
 			{item.badge ? (
 				// The pill's padding hangs into the row's own padding, so its digit ends on the same edge as the counts.
@@ -384,7 +414,7 @@ function NavLink({ item, current }: { item: NavItem; current: boolean }) {
 }
 
 const railButton =
-	"relative grid size-10 place-items-center rounded-md transition-[background-color,color,scale] duration-quick ease-enter active:scale-[0.97]";
+	"relative isolate grid size-11 place-items-center rounded-md transition-[background-color,color,scale] duration-quick ease-enter active:scale-[0.97] aria-[current=page]:border-[1.5px] aria-[current=page]:border-outline aria-[current=page]:bg-accent aria-[current=page]:shadow-[2px_2px_0_var(--sticker)]";
 
 /** Tablets: the same places as icons, with their names (and counts) in tooltips. */
 function Rail() {
@@ -425,7 +455,7 @@ function Rail() {
 		<nav
 			data-design="side"
 			aria-label={t`Main`}
-			className="sticky top-0 flex h-svh flex-col items-center gap-1 border-e border-line bg-sunken pt-4 pb-3 [view-transition-name:app-nav]"
+			className="sticky top-0 flex h-svh flex-col items-center gap-1 border-e-[1.5px] border-outline bg-sunken pt-4 pb-3 [view-transition-name:app-nav]"
 		>
 			<Link to="/" aria-label={APP_NAME} className="mb-2 grid size-9 place-items-center rounded-md">
 				<BrandIcon variant="icon" alt="" className="size-6" />
@@ -464,7 +494,7 @@ function Rail() {
 				>
 					<Avatar className="after:hidden">
 						<AvatarImage src={session.user.image ?? undefined} alt="" />
-						<AvatarFallback className="bg-accent-soft text-accent-text">
+						<AvatarFallback className="bg-accent text-on-accent">
 							<AccountMark name={session.user.name} guest={!!session.user.isAnonymous} />
 						</AvatarFallback>
 					</Avatar>
@@ -504,16 +534,30 @@ function RailTip({ label, icon, filled = false, count: value, waiting, children 
 	);
 }
 
-/** Phones: Discover · Applications · Documents · Plan · Career. Search and the account are in each page's header. */
+/**
+ * Phones: Discover · Applications · Documents · Today · Career. Autopilot is under Applications there (its tab in the
+ * page switcher). Search and the account are in each page's header.
+ */
 function MobileTabs() {
 	const { t } = useLingui();
-	const { items } = useNavItems();
-	const isCurrent = useIsCurrent();
+	const all = useNavItems().items;
+	// Autopilot has no tab of its own here: its waiting count rides on Applications, which is also current on its page.
+	const autopilot = all.find((item) => item.to === "/dashboard/autopilot");
+	const items = all
+		.filter((item) => item.to !== "/dashboard/autopilot")
+		.map((item) =>
+			item.to === "/dashboard/applications" && autopilot?.badge
+				? { ...item, badge: (item.badge ?? 0) + autopilot.badge }
+				: item,
+		);
+	const isCurrentPage = useIsCurrent();
+	const isCurrent = (to: NavItem["to"]) =>
+		isCurrentPage(to) || (to === "/dashboard/applications" && isCurrentPage("/dashboard/autopilot"));
 
 	return (
 		<nav
 			aria-label={t`Main`}
-			className="sticky bottom-0 z-30 grid min-h-[68px] grid-cols-5 border-t border-line bg-surface/95 px-1 pt-1 pb-[env(safe-area-inset-bottom)] backdrop-blur-md [view-transition-name:app-nav]"
+			className="sticky bottom-0 z-30 grid min-h-[68px] grid-cols-5 border-t-[1.5px] border-outline bg-surface px-1 pt-1 pb-[env(safe-area-inset-bottom)] [view-transition-name:app-nav]"
 		>
 			{items.map(({ to, icon, label, badge: waiting }) => {
 				const current = isCurrent(to);
@@ -524,8 +568,8 @@ function MobileTabs() {
 						aria-current={current ? "page" : undefined}
 						viewTransition={false}
 						className={cn(
-							"relative flex min-h-[64px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg text-center text-[11px]/[14px] [overflow-wrap:anywhere] transition-[scale] duration-quick ease-enter focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent active:scale-[0.97] min-[400px]:text-xs",
-							current ? "font-semibold text-accent-text" : "font-medium text-ink-2",
+							"relative flex min-h-[64px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg text-center text-[11px]/[14px] [overflow-wrap:anywhere] transition-[scale] duration-quick ease-enter focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink active:scale-[0.97] min-[400px]:text-xs",
+							current ? "font-semibold text-ink" : "font-medium text-ink-2",
 						)}
 					>
 						<span className="relative grid h-8 w-14 place-items-center">

@@ -372,7 +372,7 @@ export function PacketReady({ packet }: { packet: ApplicationPacket }) {
 						readOnly
 						aria-label={answer.question}
 						value={answer.answer}
-						className="min-h-20 rounded border border-line p-2"
+						className="min-h-20 rounded border-[1.5px] border-outline p-2"
 					/>
 				</label>
 			))}

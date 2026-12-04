@@ -154,7 +154,7 @@ export function ManageLanesSheet({ open, onOpenChange }: ManageLanesSheetProps) 
 						</Trans>
 					</p>
 					{unsupported ? (
-						<p className="mt-4 rounded-lg bg-sunken p-3 text-[13px]/[18px] text-ink-2">
+						<p className="mt-4 rounded-xl bg-sunken p-3.5 text-[13px]/[18px] text-ink-2">
 							<Trans>This server doesn't support custom stages yet. Your applications use the standard ones.</Trans>
 						</p>
 					) : error ? (
@@ -465,7 +465,7 @@ function ColorChoices({ value, label, disabled, onChange }: ColorChoicesProps) {
 						disabled={disabled}
 						onClick={() => onChange(color)}
 						className={cn(
-							"size-6 shrink-0 rounded-sm transition-[box-shadow,scale] duration-quick ease-enter focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent active:scale-[0.97] disabled:opacity-45",
+							"size-6 shrink-0 rounded-full transition-[box-shadow,scale] duration-quick ease-(--ease-spring) hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink active:scale-[0.97] disabled:opacity-45 motion-reduce:hover:scale-100",
 							chosen && "shadow-[0_0_0_2px_var(--raised),0_0_0_4px_var(--ink)]",
 						)}
 						style={{ background: color }}
@@ -483,9 +483,12 @@ function ColorSwatches({ value, label, disabled, onChange }: ColorChoicesProps) 
 			<PopoverTrigger
 				aria-label={label}
 				disabled={disabled}
-				className="relative z-10 grid size-7 shrink-0 place-items-center rounded-sm bg-raised shadow-[inset_0_0_0_1px_var(--line-2)] hover:bg-hover disabled:opacity-45"
+				className="relative z-10 grid size-7 shrink-0 place-items-center rounded-full bg-raised shadow-[inset_0_0_0_1px_var(--line-2)] hover:bg-hover disabled:opacity-45 dark:bg-surface"
 			>
-				<span className="size-3 rounded-full" style={{ background: value }} />
+				<span
+					className="size-3 rounded-full outline-[3px]"
+					style={{ background: value, outlineColor: `color-mix(in oklab, ${value} 22%, transparent)` }}
+				/>
 			</PopoverTrigger>
 			<PopoverContent align="start" className="w-[184px] p-3">
 				<ColorChoices value={value} label={label} onChange={onChange} />

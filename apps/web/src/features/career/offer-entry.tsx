@@ -53,6 +53,7 @@ import {
 import { useMoveWithUndo } from "@/features/applications/use-application-actions";
 import { useApplicationLanes } from "@/features/applications/use-application-lanes";
 import { getAccountId, getAccountGeneration } from "@/libs/auth/account-scope";
+import { celebrate } from "@/libs/celebrate";
 import { client, orpc } from "@/libs/orpc/client";
 
 type Application = {
@@ -189,7 +190,7 @@ function OfferSummary({ offer }: { offer: OfferLike }) {
 	return (
 		<div
 			role="status"
-			className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-line bg-surface px-3 py-2.5 text-sm"
+			className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border-[1.5px] border-outline bg-surface px-3 py-2.5 text-sm"
 		>
 			<Icon name="scales" size={18} className="text-ink-2" />
 			<span className="min-w-0 flex-1">
@@ -372,6 +373,8 @@ export function OfferForm({ application, offer: initialOffer, sheet = false, onC
 		onSuccess: (offer, input) => {
 			if (!current()) return;
 			if (offer) rememberOffer(offer);
+			// A new offer is the moment the search was for: a short burst of paper, never in the way.
+			if (offer && currentView() && typeof window.matchMedia === "function") celebrate();
 			if (!application && offer && currentView())
 				void navigate({ to: "/dashboard/career/offers", search: { a: offer.id, b: search.b, highlight: offer.id } });
 			const row = (
@@ -743,7 +746,7 @@ export function OfferForm({ application, offer: initialOffer, sheet = false, onC
 	return (
 		<form
 			noValidate
-			className="grid w-full gap-4 rounded-xl border border-line bg-surface p-5 text-start"
+			className="grid w-full gap-4 rounded-xl border-[1.5px] border-outline bg-surface p-5 text-start"
 			onSubmit={onSubmit}
 		>
 			<div className="grid gap-1">

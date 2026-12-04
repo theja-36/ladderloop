@@ -30,6 +30,7 @@ import { CareerLoadError } from "./load-state";
 import { useApplicationsNeedingAttention } from "./needs-you";
 import { rollForward, ScheduleSheet, scheduleKind } from "./schedule-sheet";
 import { CollapseRow, useCareerTime, useNow, withQueryUndo } from "./shared";
+import { CalendarPage } from "@/components/art/calendar-page";
 import { DocumentThumb } from "@/components/calm/document-thumb";
 import { HeroCard } from "@/components/calm/hero-card";
 import { DateColumn, IconTile, List, ListRow, rowLinkClassName } from "@/components/calm/list-row";
@@ -268,7 +269,14 @@ function InterviewHero({ now }: { now: Date }) {
 
 	return (
 		<HeroCard
-			className="mt-5"
+			className="relative z-10 mt-6"
+			leading={
+				<CalendarPage
+					weekday={format(at, { weekday: "short" })}
+					day={format(at, { day: "numeric" })}
+					month={format(at, { month: "short" })}
+				/>
+			}
 			kicker={
 				<StageDot status={application.status} className="flex w-full gap-2">
 					{t`Interview · ${when} · ${inDays}`}
@@ -489,6 +497,8 @@ const resultKind = (kind: Notification["notice"]["type"]): { icon: IconName; sou
 	if (kind === "followup") return { icon: "envelope-simple", source: t`Follow-up reminder`, action: t`Review draft` };
 	if (kind === "briefing")
 		return { icon: "clipboard-text", source: t`Interview preparation`, action: t`Open briefing` };
+	if (kind === "autopilot") return { icon: "lightning", source: t`Autopilot`, action: t`Review` };
+	if (kind === "listings") return { icon: "magnifying-glass", source: t`Saved search`, action: t`Open Discover` };
 	return { icon: "warning-circle", source: t`Schedules`, action: t`Open` };
 };
 
@@ -546,6 +556,13 @@ function ScheduleResults({
 			return plural(notice.count, { one: "# new role found", other: "# new roles found" });
 		if (notice.type === "briefing") return t`Briefing ready for ${isolate(notice.company)}`;
 		if (notice.type === "followup") return t`Time to follow up with ${isolate(notice.company)}`;
+		if (notice.type === "autopilot")
+			return plural(notice.count, {
+				one: "# application prepared for your review",
+				other: "# applications prepared for your review",
+			});
+		if (notice.type === "listings")
+			return plural(notice.count, { one: "# new listing matches", other: "# new listings match" });
 		return row.title;
 	};
 	const detail = (row: Notification) => {
@@ -553,6 +570,8 @@ function ScheduleResults({
 		if (notice.type === "opportunities") return t`for “${notice.query}”`;
 		if (notice.type === "followup") return notice.note ? `“${notice.note}”` : null;
 		if (notice.type === "briefing") return notice.role;
+		if (notice.type === "autopilot") return t`Nothing is sent until you approve it`;
+		if (notice.type === "listings") return t`for “${notice.name}”`;
 		return row.body || null;
 	};
 	const open = (row: Notification) => {

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Homepage } from "@/features/homepage/page";
-import { LolHome } from "@/features/lol-home/page";
+import { LolHome } from "@/features/ladderloop-home/page";
 import { getHomepageMeta, getLolHomeMeta } from "@/libs/seo";
 
 // An instance's root resume (`ROOT_RESUME_ID`) is served by the server as a web page; the app only shows the home.

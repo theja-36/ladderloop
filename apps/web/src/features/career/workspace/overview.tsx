@@ -8,12 +8,15 @@ import { Link } from "@tanstack/react-router";
 import { WORKSPACE_TABS } from "@reactive-resume/schema/career";
 import { Button, buttonVariants } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
 import { downloadWithAnchor } from "@reactive-resume/utils/file";
 import { formatList } from "@reactive-resume/utils/locale";
 import { isolate } from "@reactive-resume/utils/string";
 import { latest } from "../hooks";
 import { CareerLoadError } from "../load-state";
 import { midSentence, tabLabel, useCareerTime } from "../shared";
+import { CalendarPage } from "@/components/art/calendar-page";
+import { Stamp } from "@/components/art/stamp";
 import { HeroCard } from "@/components/calm/hero-card";
 import { IconTile, List, ListRow } from "@/components/calm/list-row";
 import { Columns } from "@/components/calm/page";
@@ -21,6 +24,7 @@ import { SectionHeading } from "@/components/calm/section-heading";
 import { StageDot } from "@/components/calm/stage-dot";
 import { StageStepper } from "@/components/calm/stage-stepper";
 import { ApplicationActionsMenu } from "@/features/applications/components/application-actions-menu";
+import { companyInitials } from "@/features/applications/components/list-view";
 import { buildIcs } from "@/features/applications/ics";
 import { interviewKindOf } from "@/features/applications/interviews";
 import { getDisplayLane, getLaneLabel, isCurrentLaneEvent } from "@/features/applications/lanes";
@@ -77,7 +81,7 @@ function JobDocuments({ application, go, onDetails }: DocumentsProps) {
 			<SectionHeading className="pt-6">
 				<Trans>Documents for this job</Trans>
 			</SectionHeading>
-			<div className="grid gap-3 rounded-xl border border-line bg-raised p-4">
+			<div className="grid gap-3 rounded-xl border-[1.5px] border-outline bg-raised p-4">
 				<ul className="grid gap-2.5">
 					{documents.map((document) => (
 						<li key={document.label} className="flex items-start gap-3">
@@ -100,7 +104,7 @@ function JobDocuments({ application, go, onDetails }: DocumentsProps) {
 					</div>
 				)}
 				<p className="text-[12px]/[16px] text-ink-3">
-					<Trans>lol never submits an application. You apply on the employer's site, then record it here.</Trans>
+					<Trans>{appName} never submits an application. You apply on the employer's site, then record it here.</Trans>
 				</p>
 				<Button variant="secondary" size="sm" className="w-fit" onClick={() => go("apply")}>
 					<Trans>Choose documents and answers</Trans>
@@ -212,6 +216,10 @@ export function ApplicationOverview({
 	return (
 		<>
 			<header className="flex flex-wrap items-start justify-between gap-4">
+				{/* The employer's stamp, in its own ink, as on the board and in Discover. */}
+				<Stamp seed={application.company} size={56} tilt className="art-land max-sm:hidden">
+					{companyInitials(application.company)}
+				</Stamp>
 				<div className="min-w-0 flex-1 max-sm:basis-full">
 					<h1 className="t-page-title">
 						<bdi>{application.company}</bdi>
@@ -254,6 +262,16 @@ export function ApplicationOverview({
 			<StageStepper current={application.status} aria-label={t`Stage`} className="mt-[18px] w-full max-w-[520px]" />
 			<HeroCard
 				className="mt-5 max-sm:[&>div:last-child]:grid max-sm:[&>div:last-child]:grid-cols-2 max-sm:[&>div:last-child>button]:w-full max-sm:[&>div:last-child>button:first-child]:col-span-2 [&>div>p:last-child]:max-w-none"
+				// The interview's day as a calendar leaf: the date is the point of this card.
+				leading={
+					heroInterview && (
+						<CalendarPage
+							weekday={time.format(heroInterview.at, { weekday: "short" })}
+							day={time.format(heroInterview.at, { day: "numeric" })}
+							month={time.format(heroInterview.at, { month: "short" })}
+						/>
+					)
+				}
 				kicker={
 					heroInterview
 						? t`Next · ${time.format(heroInterview.at, { weekday: "long", day: "numeric", month: "short" })}, ${time.time(heroInterview.at)} · ${time.relative(heroInterview.at, now).toLocaleLowerCase(time.locale)}`

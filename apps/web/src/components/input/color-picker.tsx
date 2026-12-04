@@ -156,7 +156,7 @@ export function ColorPicker({
 									aria-pressed={currentValue === color}
 									onClick={() => setCurrentValue(color)}
 									className={cn(
-										"size-5 shrink-0 cursor-pointer rounded-sm transition-transform duration-quick ease-enter focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-hidden active:scale-[0.97]",
+										"size-5 shrink-0 cursor-pointer rounded-sm transition-transform duration-quick ease-enter focus-visible:ring-2 focus-visible:ring-outline focus-visible:outline-hidden active:scale-[0.97]",
 										currentValue === color && "border border-ink/60",
 									)}
 								/>

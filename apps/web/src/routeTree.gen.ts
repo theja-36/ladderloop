@@ -32,6 +32,7 @@ import { Route as AuthVerify2faBackupRouteImport } from "./routes/auth/verify-2f
 import { Route as BuilderResumeIdRouteRouteImport } from "./routes/builder/$resumeId/route";
 import { Route as BuilderKitRouteImport } from "./routes/builder/kit";
 import { Route as DashboardIndexRouteImport } from "./routes/dashboard/index";
+import { Route as DashboardAutopilotRouteImport } from "./routes/dashboard/autopilot";
 import { Route as DashboardCareerRouteRouteImport } from "./routes/dashboard/career/route";
 import { Route as DashboardCoverLettersRouteImport } from "./routes/dashboard/cover-letters";
 import { Route as DashboardDiscoverRouteImport } from "./routes/dashboard/discover";
@@ -193,6 +194,11 @@ const BuilderKitRoute = BuilderKitRouteImport.update({
 const DashboardIndexRoute = DashboardIndexRouteImport.update({
   id: "/",
   path: "/",
+  getParentRoute: () => DashboardRouteRoute,
+} as any);
+const DashboardAutopilotRoute = DashboardAutopilotRouteImport.update({
+  id: "/autopilot",
+  path: "/autopilot",
   getParentRoute: () => DashboardRouteRoute,
 } as any);
 const DashboardCareerRouteRoute = DashboardCareerRouteRouteImport.update({
@@ -487,6 +493,7 @@ export interface FileRoutesByFullPath {
   "/auth/verify-2fa": typeof AuthVerify2faRoute;
   "/auth/verify-2fa-backup": typeof AuthVerify2faBackupRoute;
   "/builder/kit": typeof BuilderKitRoute;
+  "/dashboard/autopilot": typeof DashboardAutopilotRoute;
   "/dashboard/cover-letters": typeof DashboardCoverLettersRoute;
   "/dashboard/discover": typeof DashboardDiscoverRoute;
   "/dashboard/documents": typeof DashboardDocumentsRoute;
@@ -552,6 +559,7 @@ export interface FileRoutesByTo {
   "/auth/verify-2fa": typeof AuthVerify2faRoute;
   "/auth/verify-2fa-backup": typeof AuthVerify2faBackupRoute;
   "/builder/kit": typeof BuilderKitRoute;
+  "/dashboard/autopilot": typeof DashboardAutopilotRoute;
   "/dashboard/cover-letters": typeof DashboardCoverLettersRoute;
   "/dashboard/discover": typeof DashboardDiscoverRoute;
   "/dashboard/documents": typeof DashboardDocumentsRoute;
@@ -626,6 +634,7 @@ export interface FileRoutesById {
   "/auth/verify-2fa": typeof AuthVerify2faRoute;
   "/auth/verify-2fa-backup": typeof AuthVerify2faBackupRoute;
   "/builder/kit": typeof BuilderKitRoute;
+  "/dashboard/autopilot": typeof DashboardAutopilotRoute;
   "/dashboard/cover-letters": typeof DashboardCoverLettersRoute;
   "/dashboard/discover": typeof DashboardDiscoverRoute;
   "/dashboard/documents": typeof DashboardDocumentsRoute;
@@ -701,6 +710,7 @@ export interface FileRouteTypes {
     | "/auth/verify-2fa"
     | "/auth/verify-2fa-backup"
     | "/builder/kit"
+    | "/dashboard/autopilot"
     | "/dashboard/cover-letters"
     | "/dashboard/discover"
     | "/dashboard/documents"
@@ -766,6 +776,7 @@ export interface FileRouteTypes {
     | "/auth/verify-2fa"
     | "/auth/verify-2fa-backup"
     | "/builder/kit"
+    | "/dashboard/autopilot"
     | "/dashboard/cover-letters"
     | "/dashboard/discover"
     | "/dashboard/documents"
@@ -839,6 +850,7 @@ export interface FileRouteTypes {
     | "/auth/verify-2fa"
     | "/auth/verify-2fa-backup"
     | "/builder/kit"
+    | "/dashboard/autopilot"
     | "/dashboard/cover-letters"
     | "/dashboard/discover"
     | "/dashboard/documents"
@@ -1063,6 +1075,13 @@ declare module "@tanstack/react-router" {
       path: "/";
       fullPath: "/dashboard/";
       preLoaderRoute: typeof DashboardIndexRouteImport;
+      parentRoute: typeof DashboardRouteRoute;
+    };
+    "/dashboard/autopilot": {
+      id: "/dashboard/autopilot";
+      path: "/autopilot";
+      fullPath: "/dashboard/autopilot";
+      preLoaderRoute: typeof DashboardAutopilotRouteImport;
       parentRoute: typeof DashboardRouteRoute;
     };
     "/dashboard/career": {
@@ -1565,6 +1584,7 @@ const DashboardSettingsRouteRouteWithChildren =
 interface DashboardRouteRouteChildren {
   DashboardCareerRouteRoute: typeof DashboardCareerRouteRouteWithChildren;
   DashboardSettingsRouteRoute: typeof DashboardSettingsRouteRouteWithChildren;
+  DashboardAutopilotRoute: typeof DashboardAutopilotRoute;
   DashboardCoverLettersRoute: typeof DashboardCoverLettersRoute;
   DashboardDiscoverRoute: typeof DashboardDiscoverRoute;
   DashboardDocumentsRoute: typeof DashboardDocumentsRoute;
@@ -1586,6 +1606,7 @@ interface DashboardRouteRouteChildren {
 const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
   DashboardCareerRouteRoute: DashboardCareerRouteRouteWithChildren,
   DashboardSettingsRouteRoute: DashboardSettingsRouteRouteWithChildren,
+  DashboardAutopilotRoute: DashboardAutopilotRoute,
   DashboardCoverLettersRoute: DashboardCoverLettersRoute,
   DashboardDiscoverRoute: DashboardDiscoverRoute,
   DashboardDocumentsRoute: DashboardDocumentsRoute,

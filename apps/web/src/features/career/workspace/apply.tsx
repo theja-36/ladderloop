@@ -322,7 +322,7 @@ export function ApplyTab({ application, version, go }: WorkspaceTabProps) {
 
 				<div className="grid gap-0 @3xl:col-start-1">
 					{stored && !readOnlyVersion && (
-						<div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-sunken px-3.5 py-2.5 text-sm">
+						<div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-sunken px-3.5 py-2.5 text-sm">
 							<span>
 								{recorded ? (
 									<Trans>These are the answers saved when you applied.</Trans>
@@ -742,7 +742,7 @@ function AnswerCard({
 				{proposal ? (
 					<div className="grid gap-2.5">
 						<ChangeSummary before={proposal.before.text} after={proposal.text} />
-						<p className="rounded-md border border-line-2 bg-raised px-3.5 py-3 text-sm leading-[22px]">
+						<p className="rounded-xl border-[1.5px] border-outline bg-raised px-3.5 py-3 text-sm leading-[22px]">
 							{diffWords(text, proposal.text).map((part, index) => (
 								<span
 									key={index}
@@ -799,7 +799,7 @@ function AnswerCard({
 						)}
 					</div>
 				) : readOnly ? (
-					<p className="rounded-md border border-line bg-raised px-3.5 py-3 text-sm leading-[22px] whitespace-pre-wrap text-ink-2">
+					<p className="rounded-xl border-[1.5px] border-outline bg-raised px-3.5 py-3 text-sm leading-[22px] whitespace-pre-wrap text-ink-2">
 						{text}
 					</p>
 				) : (
@@ -1035,7 +1035,7 @@ function Checklist({
 		<aside
 			id="application-readiness"
 			tabIndex={-1}
-			className="mt-6 grid gap-3.5 rounded-xl border border-line bg-surface p-5 @3xl:sticky @3xl:top-6 @3xl:col-start-2 @3xl:row-span-2 @3xl:row-start-1 @3xl:self-start"
+			className="mt-6 grid gap-3.5 rounded-xl border-[1.5px] border-outline bg-surface p-5 @3xl:sticky @3xl:top-6 @3xl:col-start-2 @3xl:row-span-2 @3xl:row-start-1 @3xl:self-start"
 		>
 			<div className="flex items-baseline justify-between gap-3">
 				<h2 className="flex-1 t-label">

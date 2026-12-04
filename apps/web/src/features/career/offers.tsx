@@ -36,8 +36,10 @@ import { formatBonus, formatMoney, matchingPlace, meetsMinimum, moneyDifference 
 import { OfferEntry, OfferForm, OfferSheet } from "./offer-entry";
 import { NegotiationNotes } from "./offer-notes";
 import { flash, useCareerTime, useNow, withQueryUndo } from "./shared";
+import { Doodle } from "@/components/art/doodle";
+import { Stamp } from "@/components/art/stamp";
 import { DataTable, DataTableBody, DataTableCell, DataTableRow } from "@/components/calm/data-table";
-import { IconTile, List, ListRow } from "@/components/calm/list-row";
+import { List, ListRow } from "@/components/calm/list-row";
 import { Columns, Page, PageBody, PageHeader } from "@/components/calm/page";
 import { SectionHeading } from "@/components/calm/section-heading";
 import { SectionNav } from "@/components/calm/section-nav";
@@ -156,15 +158,20 @@ function OfferStageApplications({ offers, applications }: OfferStageApplications
 			<SectionHeading id="offer-stage" note={<Trans>Add each offer's terms to compare it</Trans>}>
 				<Trans>In the Offer stage, terms not added</Trans>
 			</SectionHeading>
-			<ul className="flex flex-col">
+			<ul data-stagger className="flex flex-col">
 				{pending.map((application) => (
 					<li
 						key={application.id}
 						className="flex min-h-(--row) flex-wrap items-center justify-between gap-3 border-b border-line py-2.5 last:border-b-0"
 					>
-						<div className="grid min-w-0 gap-px">
-							<p className="truncate t-row-title">{application.company}</p>
-							<p className="truncate t-small text-ink-3">{application.role}</p>
+						<div className="flex min-w-0 items-center gap-3">
+							<Stamp seed={application.company} size={36}>
+								{companyInitials(application.company)}
+							</Stamp>
+							<div className="grid min-w-0 gap-px">
+								<p className="truncate t-row-title">{application.company}</p>
+								<p className="truncate t-small text-ink-3">{application.role}</p>
+							</div>
 						</div>
 						<OfferEntry application={{ id: application.id, company: application.company, role: application.role }} />
 					</li>
@@ -375,6 +382,7 @@ export function OffersPage({ a, b, highlight }: OffersPageProps) {
 						) : (
 							!applications.isError && (
 								<EmptyState
+									art={<Doodle name="jar" width={104} />}
 									className="mt-6"
 									title={<Trans>No offers to compare yet</Trans>}
 									description={
@@ -534,11 +542,13 @@ function OneOffer({ offer, menu, onPair }: OneOfferProps) {
 			<section
 				data-design="hero"
 				data-offer={offer.id}
-				className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl border border-line bg-surface px-6 py-5 shadow-e1"
+				className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-2xl border-[1.5px] border-outline bg-raised px-6 py-5 shadow-e2 dark:bg-surface"
 			>
-				<IconTile className="max-sm:hidden">{companyInitials(company)}</IconTile>
-				<div className="flex min-w-0 flex-1 flex-col max-sm:basis-full">
-					<h2 className="truncate t-heading">{company}</h2>
+				<Stamp seed={company} size={52} tilt className="art-land max-sm:hidden">
+					{companyInitials(company)}
+				</Stamp>
+				<div className="flex min-w-0 flex-1 flex-col gap-0.5 max-sm:basis-full">
+					<h2 className="truncate font-display text-[24px]/[30px] font-bold tracking-[-0.02em]">{company}</h2>
 					<p className="truncate text-sm/5 text-ink-2">
 						{[offer.application?.role, place].filter(Boolean).join(" · ")}
 					</p>
@@ -584,7 +594,18 @@ function OneOffer({ offer, menu, onPair }: OneOfferProps) {
 								className="flex min-h-(--row) flex-wrap items-center gap-x-3.5 gap-y-1 border-b border-line py-2.5 last:border-b-0"
 							>
 								<dt className="w-[180px] shrink-0 text-sm/5 text-ink-3 max-sm:w-full">{row.label}</dt>
-								<dd className={cn("min-w-0 text-[15px]/[22px]", cell.strong && "font-medium")}>{cell.value}</dd>
+								<dd
+									className={cn(
+										"min-w-0 text-[15px]/[22px]",
+										cell.strong && "font-medium",
+										// The pay is the figure people come back for: it reads in the display face.
+										row.key === "base" &&
+											cell.plain !== null &&
+											"font-display text-[22px]/7 font-bold tracking-[-0.015em] tabular-nums",
+									)}
+								>
+									{cell.value}
+								</dd>
 								{/* Only dt and dd may sit in a list of terms: each note goes in a dd that adds no box of its own. */}
 								{cell.notes.map((note) => (
 									<dd key={note.text} className="contents">
@@ -675,7 +696,7 @@ function Versions({ versions, shown, onChoose, onEdit, onDelete }: VersionsProps
 									aria-hidden="true"
 									className={cn(
 										"grid size-5 shrink-0 place-items-center rounded-full border",
-										selected ? "border-accent" : "border-(--control-border)",
+										selected ? "border-outline" : "border-(--control-border)",
 									)}
 								>
 									{selected && <span className="size-2.5 rounded-full bg-accent" />}
@@ -805,11 +826,12 @@ function Comparison({ pair, menu, onPair }: ComparisonProps) {
 
 	return (
 		<Columns className="mt-3 xl:grid-cols-[minmax(0,1fr)_320px]" aside={<Questions offers={pair} />}>
-			<div className="card px-4 max-sm:px-3">
+			<div className="rounded-2xl border-[1.5px] border-outline bg-raised px-5 shadow-e2 max-sm:px-3 dark:bg-surface">
 				<DataTable columns={COMPARE_COLUMNS} aria-label={t`Offers side by side`} className={compareTable}>
 					<DataTableBody>
 						<DataTableRow className={cn(compareRow, "pt-3 pb-3.5")}>
-							<DataTableCell>
+							<DataTableCell className="flex-col items-start gap-1">
+								<Doodle name="jar" width={52} className="-ms-1 -rotate-6 max-sm:hidden" />
 								<Button
 									variant="ghost"
 									size="sm"
@@ -830,9 +852,13 @@ function Comparison({ pair, menu, onPair }: ComparisonProps) {
 										data-offer={offer.id}
 										className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3 p-0 text-start font-normal max-sm:gap-x-1"
 									>
-										<IconTile className="max-sm:hidden">{companyInitials(companyOf(offer))}</IconTile>
+										<Stamp seed={companyOf(offer)} size={44} tilt className="art-land max-sm:hidden">
+											{companyInitials(companyOf(offer))}
+										</Stamp>
 										<span className="col-start-2 flex min-w-0 flex-col gap-px">
-											<span className="truncate text-[15px]/[22px] font-semibold">{companyOf(offer)}</span>
+											<span className="truncate font-display text-[17px]/[22px] font-bold tracking-[-0.01em]">
+												{companyOf(offer)}
+											</span>
 											{offer.application?.role && (
 												<span className="truncate t-small text-ink-3">{offer.application.role}</span>
 											)}
@@ -863,7 +889,17 @@ function Comparison({ pair, menu, onPair }: ComparisonProps) {
 										const cell = column[row.key];
 										return (
 											<DataTableCell key={index} className="flex-col items-start gap-1">
-												<span className={cn("text-sm/5", cell?.strong && "font-semibold")}>{cell?.value}</span>
+												<span
+													className={cn(
+														"text-sm/5",
+														cell?.strong && "font-semibold",
+														row.key === "base" &&
+															cell?.plain != null &&
+															"font-display text-[19px]/6 tracking-[-0.01em] tabular-nums",
+													)}
+												>
+													{cell?.value}
+												</span>
 												{cell?.notes.map((note) => (
 													<TermNote key={note.text} note={note} />
 												))}

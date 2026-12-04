@@ -23,6 +23,7 @@ import { interviewCalendarAction, showInterviewCancellation } from "../calendar"
 import { dayKey, interviewTypeLabel } from "../interviews";
 import { applicationDetailQueryOptions, applicationsListQueryKey } from "../queries";
 import { DateField } from "./date-field";
+import { CalendarPage } from "@/components/art/calendar-page";
 import { Combobox } from "@/components/ui/combobox";
 import { useCareerTime, withQueryUndo } from "@/features/career/shared";
 import { useClosingValue } from "@/hooks/use-closing-value";
@@ -351,21 +352,44 @@ export function InterviewDialog({
 
 	const Title = inline ? "h2" : DialogTitle;
 	const Description = inline ? "p" : DialogDescription;
+	// The chosen day as a tear-off leaf beside the title; the Date field below says it in words.
+	const leafDay = /^\d{4}-\d{2}-\d{2}$/.test(draft.date) ? new Date(`${draft.date}T12:00:00Z`) : null;
+	const leafPart = (options: Intl.DateTimeFormatOptions) =>
+		leafDay ? new Intl.DateTimeFormat(i18n.locale, { timeZone: "UTC", ...options }).format(leafDay) : "";
+	const leaf =
+		leafDay && !Number.isNaN(leafDay.getTime())
+			? {
+					weekday: leafPart({ weekday: "short" }),
+					day: leafPart({ day: "numeric" }),
+					month: leafPart({ month: "short" }),
+				}
+			: null;
 	const body = (
 		<>
-			<div className={cn("grid gap-0.5 ps-6 pt-5", inline ? "pe-6" : "pe-14")}>
-				<Title id={`${id}-title`} tabIndex={inline ? -1 : undefined} className="t-section-title outline-none">
-					{editing ? <Trans>Edit interview</Trans> : <Trans>Schedule an interview</Trans>}
-				</Title>
-				<Description className="text-[13px] leading-[18px] text-ink-3">
-					{application ? (
-						<>
-							{application.role} · {application.company}
-						</>
-					) : (
-						<Trans>It will show on the application's timeline and on the calendar.</Trans>
-					)}
-				</Description>
+			<div className={cn("flex items-start gap-4 ps-6 pt-5", inline ? "pe-6" : "pe-14")}>
+				<div className="grid min-w-0 flex-1 gap-0.5">
+					<Title id={`${id}-title`} tabIndex={inline ? -1 : undefined} className="t-section-title outline-none">
+						{editing ? <Trans>Edit interview</Trans> : <Trans>Schedule an interview</Trans>}
+					</Title>
+					<Description className="text-[13px] leading-[18px] text-ink-3">
+						{application ? (
+							<>
+								{application.role} · {application.company}
+							</>
+						) : (
+							<Trans>It will show on the application's timeline and on the calendar.</Trans>
+						)}
+					</Description>
+				</div>
+				{leaf && (
+					<CalendarPage
+						key={draft.date}
+						weekday={leaf.weekday}
+						day={leaf.day}
+						month={leaf.month}
+						className="-mt-1 mb-1 w-[60px] max-sm:hidden [&>div:last-of-type>span:first-child]:text-[24px]/7"
+					/>
+				)}
 			</div>
 
 			<div className="grid min-h-0 flex-1 content-start gap-4 overflow-y-auto overscroll-contain px-6 py-[18px]">

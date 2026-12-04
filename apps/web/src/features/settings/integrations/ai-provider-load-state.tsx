@@ -24,7 +24,7 @@ export function AiProviderLoadState({ state, reserveErrorSpace = false }: AiProv
 			role="alert"
 			aria-hidden={!state.error}
 			className={cn(
-				"grid justify-items-start gap-2 rounded-lg border border-line p-3 text-sm text-ink-2",
+				"grid justify-items-start gap-2 rounded-lg border-[1.5px] border-outline p-3 text-sm text-ink-2",
 				!state.error && "invisible",
 			)}
 		>

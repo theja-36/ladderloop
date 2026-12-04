@@ -47,6 +47,7 @@ import { useProfile } from "./knowledge/preferences";
 import { CareerLoadError } from "./load-state";
 import { PracticeHandoff } from "./prepare-now";
 import { ContextChip, PrivacyLine } from "./shared";
+import { Doodle } from "@/components/art/doodle";
 import { List, ListRow } from "@/components/calm/list-row";
 import { Page, PageBody, PageHeader } from "@/components/calm/page";
 import { SectionHeading } from "@/components/calm/section-heading";
@@ -615,6 +616,7 @@ function EmptyState({ disabled, offers, onPick }: EmptyStateProps) {
 	const starters = offers > 0 ? offerStarters(offers) : accountStarters;
 	return (
 		<div className="pt-[clamp(0px,6vh,48px)]">
+			<Doodle name="note" width={84} className="art-land -ms-1 mb-4" />
 			<ChatWelcome
 				description={
 					<>
@@ -677,9 +679,12 @@ function ConversationRail({
 			>
 				<Trans>Conversations</Trans>
 			</SectionHeading>
-			<ul className="grid content-start">
+			<ul className="grid content-start gap-0.5">
 				{currentId === null && (
-					<li aria-current="page" className="grid gap-px rounded-lg bg-sunken px-3 py-2.5">
+					<li
+						aria-current="page"
+						className="grid gap-px rounded-xl border-[1.5px] border-outline bg-raised px-3 py-2.5 shadow-card dark:bg-surface"
+					>
 						<span className="text-sm/5 font-semibold">
 							<Trans>New conversation</Trans>
 						</span>
@@ -802,7 +807,7 @@ function RailItem({
 							onRenameEnd(cancelled.current ? null : event.currentTarget.value);
 							cancelled.current = false;
 						}}
-						className="h-[54px] w-full rounded-lg border border-accent bg-raised px-2.5 text-base font-medium outline-none md:text-[13px]"
+						className="h-[54px] w-full rounded-lg border border-outline bg-raised px-2.5 text-base font-medium outline-none md:text-[13px]"
 					/>
 				) : (
 					<Link
@@ -811,8 +816,8 @@ function RailItem({
 						aria-current={current ? "page" : undefined}
 						onClick={onNavigate}
 						className={cn(
-							"grid gap-px rounded-lg py-2.5 ps-3 pe-9 transition-colors duration-quick",
-							current ? "bg-sunken" : "hover:bg-hover",
+							"grid gap-px rounded-xl py-2.5 ps-3 pe-9 transition-[background-color,box-shadow] duration-quick",
+							current ? "border-[1.5px] border-outline bg-raised shadow-card dark:bg-surface" : "hover:bg-hover",
 						)}
 					>
 						<span className={cn("line-clamp-2 text-sm/5", current ? "font-semibold" : "font-medium")}>{title}</span>

@@ -5,22 +5,32 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="color-scheme" content="light dark" />
 		<meta name="robots" content="noindex" />
-		<title>Offline | lol</title>
+		<title>Offline | LadderLoop</title>
 		<style>
 			:root {
-				--bg: #f5f7f4;
-				--ink: #17201a;
-				--ink-2: #434b46;
-				--accent: #1f5c45;
-				--on-accent: #ffffff;
+				--bg: #fbf8f1;
+				--surface: #ffffff;
+				--outline: #14110d;
+				--sticker: #14110d;
+				--ink: #14110d;
+				--ink-2: #4a443a;
+				--accent: #ffcf3f;
+				--accent-hover: #f7c22b;
+				--on-accent: #14110d;
+				--trail: #14110d;
 			}
 			@media (prefers-color-scheme: dark) {
 				:root {
-					--bg: #0c100e;
-					--ink: #eef2ef;
-					--ink-2: #b5bdb8;
-					--accent: #8fd1b2;
-					--on-accent: #0c100e;
+					--bg: #14110d;
+					--surface: #1d1913;
+					--outline: rgb(246 240 226 / 0.85);
+					--sticker: rgb(246 240 226 / 0.3);
+					--ink: #f6f0e2;
+					--ink-2: #cfc6b4;
+					--accent: #ffd45a;
+					--accent-hover: #ffe08a;
+					--on-accent: #14110d;
+					--trail: #f6f0e2;
 				}
 			}
 			body {
@@ -37,24 +47,105 @@
 			}
 			main {
 				max-width: 44ch;
+				padding: 32px;
+				border: 1.5px solid var(--outline);
+				border-radius: 24px;
+				background: var(--surface);
+				box-shadow: 5px 5px 0 var(--sticker);
+			}
+			.art {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				margin-bottom: 20px;
+			}
+			.art svg:first-child {
+				width: 72px;
+				height: 72px;
+				transform: rotate(-6deg);
+			}
+			.art svg:last-child {
+				width: 120px;
+				height: 40px;
+				color: var(--trail);
+			}
+			h1 {
+				margin: 0 0 8px;
+				font-size: 28px;
+				line-height: 1.2;
+				font-weight: 800;
+				letter-spacing: -0.03em;
 			}
 			p {
+				margin: 0 0 12px;
 				color: var(--ink-2);
 			}
 			a {
 				display: inline-block;
+				margin-top: 8px;
 				padding: 10px 18px;
-				border-radius: 8px;
+				border: 1.5px solid var(--outline);
+				border-radius: 12px;
 				background: var(--accent);
 				color: var(--on-accent);
+				font-weight: 700;
 				text-decoration: none;
+				box-shadow: 3px 3px 0 var(--sticker);
+				transition:
+					translate 140ms cubic-bezier(0.34, 1.56, 0.64, 1),
+					box-shadow 140ms cubic-bezier(0.34, 1.56, 0.64, 1);
+			}
+			a:hover {
+				background: var(--accent-hover);
+				translate: -1px -1px;
+				box-shadow: 4px 4px 0 var(--sticker);
+			}
+			a:active {
+				translate: 2px 2px;
+				box-shadow: 1px 1px 0 var(--sticker);
+			}
+			a:focus-visible {
+				outline: 2px solid var(--ink);
+				outline-offset: 3px;
 			}
 		</style>
 	</head>
 	<body>
 		<main>
+			<div class="art" aria-hidden="true">
+				<svg viewBox="0 0 256 256" fill="none">
+					<g transform="translate(10 10)">
+						<path
+							fill="var(--sticker)"
+							stroke="var(--sticker)"
+							stroke-width="10"
+							stroke-linejoin="round"
+							fill-rule="evenodd"
+							d="M104 52H144A76 76 0 0 1 144 204H104A76 76 0 0 1 104 52ZM104 92H144A36 36 0 0 1 144 164H104A36 36 0 0 1 104 92Z"
+						/>
+					</g>
+					<path
+						fill="var(--accent)"
+						stroke="var(--outline)"
+						stroke-width="10"
+						stroke-linejoin="round"
+						fill-rule="evenodd"
+						d="M104 52H144A76 76 0 0 1 144 204H104A76 76 0 0 1 104 52ZM104 92H144A36 36 0 0 1 144 164H104A36 36 0 0 1 104 92Z"
+					/>
+					<path stroke="#14110d" stroke-width="11" d="M88 54V96M128 52V92M168 54V96" />
+				</svg>
+				<svg viewBox="0 0 120 40" fill="none">
+					<path
+						d="M4 30C30 34 44 8 70 14S104 34 116 10"
+						stroke="currentColor"
+						stroke-width="3"
+						stroke-linecap="round"
+						stroke-dasharray="2 8"
+					/>
+				</svg>
+			</div>
 			<h1>You're offline</h1>
-			<p>lol needs a connection. Your resumes and applications aren't stored on this device by this page.</p>
+			<p>LadderLoop needs a connection. Your resumes and applications aren't stored on this device by this page.</p>
 			<p>A change you made just before the connection dropped may not have been saved. Check it when you're back.</p>
 			<a href="">Try again</a>
 		</main>

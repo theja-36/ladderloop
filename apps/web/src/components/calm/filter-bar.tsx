@@ -46,7 +46,7 @@ export function FilterField({
 		// oxlint-disable-next-line jsx-a11y/label-has-associated-control -- the input is nested and carries the name
 		<label
 			className={cn(
-				"flex h-9 w-[260px] shrink-0 cursor-text items-center gap-2 rounded-md bg-sunken px-3 transition-shadow focus-within:shadow-[inset_0_0_0_1px_var(--accent),0_0_0_3px_var(--accent-soft)] max-sm:w-full pointer-coarse:h-11 [&+[data-slot=chip]]:ms-2",
+				"flex h-9 w-[260px] shrink-0 cursor-text items-center gap-2 rounded-md border-[1.5px] border-outline bg-raised px-3 transition-shadow focus-within:shadow-[0_0_0_3px_var(--accent)] max-sm:w-full pointer-coarse:h-11 [&+[data-slot=chip]]:ms-2",
 				className,
 			)}
 		>
@@ -99,11 +99,11 @@ export function Chip({
 			{
 				className: cn(
 					"inline-flex h-7 shrink-0 items-center gap-1.5 rounded-sm px-2.5 text-[13px]/[18px] font-medium whitespace-nowrap text-ink-2 transition-colors",
-					variant === "outline" && "shadow-[inset_0_0_0_1px_var(--line-2)]",
-					variant === "dash" && "border border-dashed border-line-2 px-[9px] text-ink-3",
-					variant === "ctx" && "h-[26px] bg-sunken ps-2 pe-1.5 text-xs leading-[18px]",
+					variant === "outline" && "shadow-[inset_0_0_0_1.5px_var(--outline)]",
+					variant === "dash" && "border-[1.5px] border-dashed border-outline px-[9px] text-ink-2",
+					variant === "ctx" && "h-[26px] border-[1.5px] border-outline bg-sunken ps-2 pe-1.5 text-xs leading-[18px]",
 					!isStatic && "touch-target relative hover:text-ink",
-					pressed && "bg-accent-soft text-accent-text shadow-none hover:text-accent-text",
+					pressed && "bg-accent text-on-accent shadow-[inset_0_0_0_1.5px_var(--outline)] hover:text-on-accent",
 					className,
 				),
 				children: (

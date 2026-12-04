@@ -9,6 +9,7 @@ import { EmptyState } from "@reactive-resume/ui/components/empty-state";
 import { Input } from "@reactive-resume/ui/components/input";
 import { Textarea } from "@reactive-resume/ui/components/textarea";
 import { toast } from "@reactive-resume/ui/components/toast";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
 import { formatList } from "@reactive-resume/utils/locale";
 import { instantDate } from "./format";
 import { Boundary, Field } from "./parts";
@@ -19,6 +20,7 @@ import {
 	readProjectFiles,
 	type ProjectFields,
 } from "./project-files";
+import { Doodle } from "@/components/art/doodle";
 import { Page, PageBody, RootHeader } from "@/components/calm/page";
 import { SectionHeading } from "@/components/calm/section-heading";
 import { SectionNav } from "@/components/calm/section-nav";
@@ -229,7 +231,7 @@ function Summary({ repository }: { repository: EvidenceRepository }) {
 	const name = repository.name;
 	const summary = projectSummary(repository, { uses: t`It uses`, covers: t`Topics:` });
 	return (
-		<details className="rounded-lg border border-line">
+		<details className="rounded-xl border-[1.5px] border-outline">
 			<summary
 				className="cursor-pointer px-3 py-2 text-[13px]/[18px] font-medium text-accent-text"
 				aria-label={t`Project summary of ${name}`}
@@ -293,13 +295,14 @@ export function EvidencePage() {
 			<PageBody>
 				<SectionNav section="career" />
 				<RootHeader
+					art={<Doodle name="magnifier" width={64} />}
 					title={<Trans>Project evidence</Trans>}
 					subtitle={<Trans>Point to work you can show, and see which skills its own words support.</Trans>}
 				/>
 				<Boundary className="mt-4">
 					<Trans>
 						A repository shows that a project uses something. It doesn't show who wrote it, how well, or that anyone
-						employed you. lol never turns it into experience.
+						employed you. {appName} never turns it into experience.
 					</Trans>
 				</Boundary>
 
@@ -407,7 +410,7 @@ export function EvidencePage() {
 				) : query.data.repositories.length === 0 ? (
 					<EmptyState variant="compact" title={<Trans>No project saved yet.</Trans>} />
 				) : (
-					<ul className="grid gap-4 lg:grid-cols-2">
+					<ul data-stagger className="grid gap-4 lg:grid-cols-2">
 						{query.data.repositories.map((repository) => (
 							<Repository key={repository.id} repository={repository} onEdit={() => edit(repository)} />
 						))}

@@ -102,7 +102,7 @@ export function OAuthConsentPage({ oauthQuery, email, isAnonymous, disableSignup
 		</p>
 	);
 	const title = (
-		<AuthTitle>
+		<AuthTitle art="paperclip">
 			<Trans>Connect an application</Trans>
 		</AuthTitle>
 	);

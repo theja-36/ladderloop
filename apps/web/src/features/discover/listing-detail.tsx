@@ -11,10 +11,11 @@ import { Badge } from "@reactive-resume/ui/components/badge";
 import { Button } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { Spinner } from "@reactive-resume/ui/components/spinner";
-import { postingSignals } from "@reactive-resume/utils/posting-signals";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
 import { countryName } from "@reactive-resume/utils/region";
 import { checkLabel, deadlineText, isStale, monogram, relativeDays, salaryText, STALE_AFTER_DAYS } from "./format";
-import { PostingSignalList } from "./posting-checks";
+import { listingSignals, PostingSignalList, PostingVerdictBadge } from "./posting-checks";
+import { EmployerRegisterCheck } from "@/features/autopilot/sponsor-check";
 import { useNow } from "@/features/career/shared";
 import { toastError } from "@/libs/error-message";
 import { orpc } from "@/libs/orpc/client";
@@ -165,6 +166,11 @@ function Sponsorship({ listing }: { listing: ListingView }) {
 					),
 				)}
 			</dl>
+			<EmployerRegisterCheck
+				company={listing.company}
+				country={listing.country}
+				sentence={listing.explanation.sponsorRegister}
+			/>
 			{exact.concat(possible).map((entry) => (
 				<a
 					key={`${entry.market}${entry.registerName}${entry.organisation}`}
@@ -284,7 +290,7 @@ export function ListingDetail({ listing, onClose }: { listing: ListingView; onCl
 						</Badge>
 					)}
 				</div>
-				<dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line text-sm">
+				<dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border-[1.5px] border-outline bg-line text-sm">
 					{[
 						[t`Pay`, pay ?? t`Not published`],
 						[
@@ -472,25 +478,10 @@ export function ListingDetail({ listing, onClose }: { listing: ListingView; onCl
 			</Block>
 
 			<Block title={t`Worth checking`}>
-				<PostingSignalList
-					signals={postingSignals(
-						{
-							company: listing.company,
-							description: listing.description,
-							postedAt: listing.postedAt,
-							deadline: listing.deadline,
-							hasPay: Boolean(listing.salary),
-							hasLocation: Boolean(
-								listing.city || listing.country || listing.locations.length > 0 || listing.arrangement === "remote",
-							),
-							lastCheckedAt: listing.lastCheckedAt,
-							closed: listing.status === "closed",
-							earlierClosed: listing.earlierClosed,
-							alsoListed: listing.alsoListedBy.length,
-						},
-						now,
-					)}
-				/>
+				<div className="pb-1">
+					<PostingVerdictBadge signals={listingSignals(listing, now)} />
+				</div>
+				<PostingSignalList signals={listingSignals(listing, now)} />
 			</Block>
 
 			<Sponsorship listing={listing} />
@@ -586,7 +577,8 @@ export function ListingDetail({ listing, onClose }: { listing: ListingView; onCl
 				<Block title={t`Applied on the employer's site?`}>
 					<p className="text-[13px]/[18px] text-ink-3">
 						<Trans>
-							Opening a listing doesn't mean you applied. If you applied there yourself, tell us and we'll track it. lol
+							Opening a listing doesn't mean you applied. If you applied there yourself, tell us and we'll track it.{" "}
+							{appName}
 							never submits an application for you: there is no automated submission, and none is offered until a
 							verified integration exists.
 						</Trans>

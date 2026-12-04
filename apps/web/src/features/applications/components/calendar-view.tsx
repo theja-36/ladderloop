@@ -132,16 +132,17 @@ export function ApplicationCalendar({
 
 				{!compact && (
 					<>
+						{/* A wall calendar on the desk: a paper sheet hung from two rings, a coral band along its top. */}
 						<div
 							role="group"
 							aria-label={monthFormat.format(month)}
-							className="mt-2.5 grid grid-cols-7"
+							className="relative mt-5 grid grid-cols-7 overflow-hidden rounded-xl border-[1.5px] border-outline bg-raised shadow-[3px_3px_0_var(--sticker)] before:col-span-full before:h-2 before:bg-accent dark:bg-surface"
 							data-testid="interview-month-grid"
 						>
 							{days.slice(0, 7).map((day) => (
 								<span
 									key={`weekday-${day.getUTCDay()}`}
-									className="border-b border-line px-1.5 pb-2 text-xs font-medium text-ink-3"
+									className="border-b border-line bg-sunken/50 px-2 pt-2 pb-1.5 text-xs font-semibold text-ink-2"
 								>
 									{weekdayFormat.format(day)}
 								</span>
@@ -166,13 +167,16 @@ export function ApplicationCalendar({
 										<div
 											key={key}
 											data-day={key}
-											className="relative flex min-h-[88px] min-w-0 flex-col gap-[5px] border-b border-line px-1.5 pt-1.5 pb-2"
+											className={cn(
+												"relative flex min-h-[92px] min-w-0 flex-col gap-[5px] border-e border-b border-line px-1.5 pt-1.5 pb-2 nth-[7n]:border-e-0",
+												!inMonth && "bg-sunken/35",
+											)}
 										>
 											<button
 												type="button"
 												aria-label={t`Schedule an interview on ${dayFormat.format(day)}`}
 												onClick={() => setScheduling(key)}
-												className="absolute inset-0 rounded-sm transition-colors hover:bg-hover"
+												className="absolute inset-0 transition-colors duration-(--d1) hover:bg-hover focus-visible:-outline-offset-2"
 											/>
 											<span
 												className={cn(
@@ -183,7 +187,7 @@ export function ApplicationCalendar({
 												<span
 													className={cn(
 														isToday &&
-															"-ms-[5px] inline-flex size-[22px] items-center justify-center rounded-full bg-ink font-semibold text-bg",
+															"art-land -ms-[3px] inline-flex size-[24px] items-center justify-center rounded-full border border-outline bg-accent font-semibold text-on-accent",
 													)}
 												>
 													{i18n.number(day.getUTCDate())}
@@ -294,6 +298,7 @@ function GridEntry({ entry }: { entry: CalendarEntry }) {
 	const { locale, timeZone } = useCareerTime();
 	const { lanes } = useApplicationLanes();
 	const { application } = entry;
+	const color = laneDotColor(getDisplayLane(lanes, application)) ?? getStageColor(application.status);
 	const time = stepTime(entry.at, locale, timeZone);
 	const what =
 		entry.kind === "interview"
@@ -312,9 +317,11 @@ function GridEntry({ entry }: { entry: CalendarEntry }) {
 			data-application-id={application.id}
 			data-application-open
 			title={entry.kind === "interview" ? `${interviewStepTitle(entry.interview.kind)} · ${time}` : undefined}
-			className="relative flex min-w-0 flex-col border-s-[3px] ps-1.5 whitespace-nowrap"
+			className="relative flex min-w-0 flex-col rounded-e-[6px] border-s-[3px] py-0.5 ps-1.5 pe-1 whitespace-nowrap transition-[translate] duration-(--d1) ease-(--ease) hover:-translate-y-px"
 			style={{
-				borderInlineStartColor: laneDotColor(getDisplayLane(lanes, application)) ?? getStageColor(application.status),
+				borderInlineStartColor: color,
+				// A note pinned to the day, tinted with the application's stage.
+				background: `color-mix(in oklab, ${color} 10%, var(--raised))`,
 			}}
 		>
 			<b
@@ -374,7 +381,8 @@ function AgendaRow({ entry, now }: { entry: CalendarEntry; now: Date }) {
 				<DateColumn
 					day={format(entry.at, { day: "numeric" })}
 					label={format(entry.at, { weekday: "short" })}
-					className="pt-px"
+					// A small tear-off leaf: the weekday in coral over the day.
+					className="w-11 rounded-[10px] bg-raised py-1 shadow-[0_0_0_1px_var(--outline)] dark:bg-surface [&>span:first-child]:font-semibold [&>span:first-child]:text-accent-text"
 				/>
 			}
 		>

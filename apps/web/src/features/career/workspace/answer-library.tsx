@@ -415,7 +415,7 @@ export function AnswerLibrary({ applicationId, company, current, disabled, onUse
 										.map((fact) => (
 											<span
 												key={fact.id}
-												className="inline-flex items-start gap-1.5 rounded-sm border border-line-2 px-2 py-1 text-xs/4 font-medium"
+												className="inline-flex items-start gap-1.5 rounded-sm border-[1.5px] border-outline px-2 py-1 text-xs/4 font-medium"
 											>
 												<Icon name="link-simple-horizontal" size={14} className="mt-px shrink-0" />
 												{fact.text}

@@ -18,6 +18,7 @@ import { FormControl, FormDescription, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@reactive-resume/ui/components/input";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { useDialogStore } from "../store";
+import { DocumentThumb } from "@/components/calm/document-thumb";
 import { ChipInput } from "@/components/input/chip-input";
 import { useExistingTags } from "@/features/documents/tag-suggestions";
 import { saveResumeMetadata } from "@/features/resume/builder/draft";
@@ -98,7 +99,10 @@ export function ResumeDialog({ mode, data }: ResumeDialogProps) {
 	return (
 		<DialogContent closeLabel={t`Close`}>
 			<DialogHeader>
-				<DialogTitle>{isUpdate ? <Trans>Edit resume</Trans> : <Trans>Duplicate resume</Trans>}</DialogTitle>
+				<DialogTitle className="flex items-center gap-3">
+					<DocumentThumb className="-rotate-3" />
+					{isUpdate ? <Trans>Edit resume</Trans> : <Trans>Duplicate resume</Trans>}
+				</DialogTitle>
 				{!isUpdate && (
 					<DialogDescription>
 						<Trans>Duplicate your resume to create a new one, just like the original.</Trans>

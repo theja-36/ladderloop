@@ -477,7 +477,7 @@ function ReviewForm({ application, disabled, onClose }: PrepareReviewProps & { o
 						<div key={`kept:${index}`} className="relative grid gap-1.5 border-b border-line py-3 ps-[38px]">
 							<Icon name="pencil-line" size={20} className="absolute start-2.5 top-3 text-ink-3" />
 							<h3 className="font-medium">{item.question}</h3>
-							<p className="rounded-lg bg-sunken px-3 py-2 text-[13px]/[18px]">{item.answer.answer}</p>
+							<p className="rounded-xl bg-sunken px-3 py-2 text-[13px]/[18px]">{item.answer.answer}</p>
 							<div className="flex items-center gap-1.5 t-small">
 								<span className="flex items-center gap-1.5 text-ink-3">
 									<Icon name="check" size={16} />

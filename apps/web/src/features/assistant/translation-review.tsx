@@ -7,6 +7,7 @@ import { Button } from "@reactive-resume/ui/components/button";
 import { Input } from "@reactive-resume/ui/components/input";
 import { Textarea } from "@reactive-resume/ui/components/textarea";
 import { toast } from "@reactive-resume/ui/components/toast";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
 import { formatList, isRTL } from "@reactive-resume/utils/locale";
 import { lostInTranslation, protectedTerms, translationRows } from "./translation-review-model";
 import { getSectionName } from "@/features/resume/editor/check/issues";
@@ -106,8 +107,8 @@ function Review({ source, copy, onDone }: { source: Loaded; copy: Loaded; onDone
 		<div className="grid gap-3">
 			<p className="text-[13px]/[19px] text-ink-2">
 				<Trans>
-					Write each line in the new language. lol checks that names, employers, technologies and numbers still appear.
-					It doesn't check the translation itself: have someone who knows the language read it.
+					Write each line in the new language. {appName} checks that names, employers, technologies and numbers still
+					appear. It doesn't check the translation itself: have someone who knows the language read it.
 				</Trans>
 			</p>
 			<div className="grid gap-1">

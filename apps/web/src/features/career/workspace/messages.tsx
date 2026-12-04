@@ -47,10 +47,12 @@ import { formatBonus, formatMoney } from "../offer-compare";
 import { OfferEntry, OfferForm, OfferSheet } from "../offer-entry";
 import { Swap, useCareerTime, GenerateNotice, Working, workingSteps } from "../shared";
 import { AiNotice } from "./fit";
+import { Stamp } from "@/components/art/stamp";
 import { List, ListRow } from "@/components/calm/list-row";
 import { PageHeader } from "@/components/calm/page";
 import { SectionHeading } from "@/components/calm/section-heading";
 import { StageDot } from "@/components/calm/stage-dot";
+import { companyInitials } from "@/features/applications/components/list-view";
 import { getCategoryLane, getDisplayLane, getLaneLabel } from "@/features/applications/lanes";
 import { describeNextStep, getNextStep } from "@/features/applications/next-step";
 import { offerHintFor, useOfferHints } from "@/features/applications/queries";
@@ -201,9 +203,13 @@ export function MessagesTab({ application, version, now, offerForm }: WorkspaceT
 									className="pt-[22px]"
 									note={reply ? wroteOn : undefined}
 								>{t`From ${isolate(application.company)}`}</SectionHeading>
-								<p className="mt-0.5 rounded-lg bg-sunken px-3.5 py-3 text-[13px]/[18px] whitespace-pre-wrap text-ink-2">
-									{message}
-								</p>
+								{/* The letter as it arrived, with the employer's stamp on its corner. */}
+								<div className="relative mt-0.5 rounded-xl border-[1.5px] border-outline bg-raised py-3 ps-3.5 pe-11 shadow-card dark:bg-surface">
+									<Stamp seed={application.company} size={30} tilt className="absolute end-2.5 top-2.5">
+										{companyInitials(application.company)}
+									</Stamp>
+									<p className="text-[13px]/[18px] whitespace-pre-wrap text-ink-2">{message}</p>
+								</div>
 							</>
 						)}
 						{reply && (
@@ -506,7 +512,7 @@ function ReplyCard({ reply, application, readOnly }: ReplyCardProps) {
 							{!editingReply && (
 								<div
 									aria-hidden="true"
-									className="min-h-[170px] w-full rounded-md border border-control-border bg-raised px-3 py-2.5 text-start text-sm/[22px] [&>p+p]:mt-1.5"
+									className="min-h-[170px] w-full rounded-md border-[1.5px] border-control-border bg-raised px-3 py-2.5 text-start text-sm/[22px] [&>p+p]:mt-1.5"
 								>
 									{text.split(/\n\s*\n/).map((paragraph, index) => (
 										<p key={index} className="whitespace-pre-wrap">
@@ -879,7 +885,7 @@ function ProposalCard({ reply, application, now, readOnly, onDismiss }: Proposal
 	};
 
 	return (
-		<section className={cn("grid gap-0", applied && "mt-[22px] rounded-xl border border-line px-5 py-2")}>
+		<section className={cn("grid gap-0", applied && "mt-[22px] rounded-xl border-[1.5px] border-outline px-5 py-2")}>
 			<SectionHeading
 				className={applied ? "sr-only" : "pt-[22px]"}
 				note={

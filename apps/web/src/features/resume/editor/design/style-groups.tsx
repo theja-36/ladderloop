@@ -97,7 +97,7 @@ export function TypeGroup({ onCustomFonts }: TypeGroupProps) {
 						<Radio.Root
 							key={option.id}
 							value={option.id}
-							className="flex h-12 cursor-pointer items-center gap-3 rounded-lg border border-line px-3 text-start transition-colors duration-quick hover:bg-hover data-checked:border-accent data-checked:bg-accent-soft data-checked:hover:bg-accent-soft"
+							className="flex h-12 cursor-pointer items-center gap-3 rounded-lg border-[1.5px] border-outline px-3 text-start transition-colors duration-quick hover:bg-hover data-checked:border-outline data-checked:bg-accent-soft data-checked:hover:bg-accent-soft"
 						>
 							<span className="text-sm font-medium">{i18n._(option.label)}</span>
 							<span className="truncate text-xs text-ink-3">{familiesLabel(option.heading, option.body)}</span>

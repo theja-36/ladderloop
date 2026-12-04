@@ -542,8 +542,8 @@ function LetterDateField({ letter, disabled }: { letter: CoverLetter; disabled: 
 			<div className="flex items-center gap-2">
 				<div
 					className={cn(
-						"relative flex h-10 min-w-0 flex-1 items-center gap-2.5 rounded-md border border-control-border bg-raised px-[11px] text-sm text-ink transition-[border-color,box-shadow] duration-quick pointer-coarse:h-11",
-						"has-[input:focus]:border-accent has-[input:focus]:shadow-[0_0_0_3px_var(--accent-soft)]",
+						"relative flex h-10 min-w-0 flex-1 items-center gap-2.5 rounded-md border-[1.5px] border-control-border bg-raised px-[11px] text-sm text-ink transition-[border-color,box-shadow] duration-quick pointer-coarse:h-11",
+						"has-[input:focus]:border-outline has-[input:focus]:shadow-[0_0_0_3px_var(--accent-soft)]",
 						disabled && "bg-sunken text-ink-3",
 					)}
 				>
@@ -1213,9 +1213,9 @@ function LengthLine({ content, scale = false }: { content: string; scale?: boole
 					</span>
 				</div>
 			)}
-			<div aria-hidden="true" className="relative h-1.5 rounded-xs border border-control-border bg-sunken">
+			<div aria-hidden="true" className="relative h-1.5 rounded-xs border-[1.5px] border-control-border bg-sunken">
 				<span
-					className="absolute -inset-y-px border border-accent bg-accent-soft"
+					className="absolute -inset-y-px border border-outline bg-accent-soft"
 					style={{
 						insetInlineStart: percent(LETTER_LENGTH.min),
 						width: percent(LETTER_LENGTH.max - LETTER_LENGTH.min),

@@ -97,15 +97,19 @@ export function NextStepCard({ application, onScheduleInterview }: NextStepCardP
 			</h3>
 			<div
 				className={cn(
-					"grid gap-2 rounded-xl border p-3",
-					text.tone === "warn" ? "border-warn bg-warn-soft" : "border-line",
+					"grid gap-2 rounded-xl border p-3 shadow-card",
+					text.tone === "warn" ? "border-warn bg-warn-soft" : "border-line bg-raised dark:bg-surface",
 				)}
 			>
 				<div className="flex items-start gap-2.5">
-					<Icon
-						name={text.icon}
-						className={cn("mt-0.5 shrink-0", text.tone === "warn" ? "text-warn-text" : "text-ink-2")}
-					/>
+					<span
+						className={cn(
+							"grid size-8 shrink-0 place-items-center rounded-[10px]",
+							text.tone === "warn" ? "bg-raised/70 text-warn-text" : "bg-accent-soft text-accent-text",
+						)}
+					>
+						<Icon name={text.icon} size={18} />
+					</span>
 					<div className="grid min-w-0 flex-1">
 						<strong className="text-sm font-semibold">{text.title}</strong>
 						{text.sub && <span className="text-xs leading-[17px] text-ink-2">{text.sub}</span>}
@@ -136,14 +140,14 @@ export function NextStepCard({ application, onScheduleInterview }: NextStepCardP
 						to={step.terms ? "/dashboard/career/offers" : "/dashboard/applications/$applicationId/{-$tab}"}
 						params={{ applicationId: application.id, tab: "messages" }}
 						search={step.terms ? {} : { offer: "new" as const }}
-						className={buttonVariants({ size: "sm", variant: "ghost", className: "ms-7 w-fit" })}
+						className={buttonVariants({ size: "sm", variant: "ghost", className: "ms-[38px] w-fit" })}
 					>
 						<Icon name="scales" size={16} />
 						{step.terms ? <Trans>Compare offers</Trans> : <Trans>Add the offer's terms</Trans>}
 					</Link>
 				)}
 				{dated && (
-					<Button size="sm" variant="ghost" className="ms-7 w-fit" onClick={addToCalendar}>
+					<Button size="sm" variant="ghost" className="ms-[38px] w-fit" onClick={addToCalendar}>
 						<Icon name="calendar-dots" size={16} />
 						<Trans>Add to calendar</Trans>
 					</Button>

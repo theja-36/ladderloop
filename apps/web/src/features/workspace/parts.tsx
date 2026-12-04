@@ -8,7 +8,7 @@ export function Boundary({ children, className }: { children: ReactNode; classNa
 		<p
 			role="note"
 			className={cn(
-				"flex items-start gap-2.5 rounded-lg border border-line bg-sunken px-3.5 py-3 text-[13px]/[19px] text-ink-2",
+				"flex items-start gap-2.5 rounded-xl border-[1.5px] border-outline bg-sunken px-3.5 py-3 text-[13px]/[19px] text-ink-2",
 				className,
 			)}
 		>

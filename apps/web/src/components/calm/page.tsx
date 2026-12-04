@@ -23,10 +23,12 @@ type RootHeaderProps = Omit<ComponentProps<"header">, "title"> & {
 	subtitle?: ReactNode;
 	/** The page's one accent button, and anything quieter beside it. */
 	actions?: ReactNode;
+	/** A small watercolour sticker beside the title (a `Doodle`), the page's mark. Decorative. */
+	art?: ReactNode;
 };
 
 /** Calm root header (`.rh`): the 34px serif title of a root page (Today, Documents, Applications, Career). No crumb. */
-export function RootHeader({ title, subtitle, actions, className, ...props }: RootHeaderProps) {
+export function RootHeader({ title, subtitle, actions, art, className, ...props }: RootHeaderProps) {
 	return (
 		<>
 			<header
@@ -34,7 +36,14 @@ export function RootHeader({ title, subtitle, actions, className, ...props }: Ro
 				className={cn("flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-2", className)}
 				{...props}
 			>
-				<h1 className="min-w-0 t-root-title [overflow-wrap:anywhere]">{title}</h1>
+				<div className="flex min-w-0 items-center gap-3">
+					<h1 className="min-w-0 t-root-title [overflow-wrap:anywhere]">{title}</h1>
+					{art && (
+						<span aria-hidden="true" className="relative -my-4 hidden shrink-0 sm:block">
+							{art}
+						</span>
+					)}
+				</div>
 				{actions && <div className="flex max-w-full flex-wrap items-center gap-2 max-sm:gap-0">{actions}</div>}
 			</header>
 			{subtitle && <p className="max-w-[68ch] pt-1 text-sm/6 text-ink-3">{subtitle}</p>}

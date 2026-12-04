@@ -18,6 +18,7 @@ import { computeOutcomes, computeTimeline, countSources } from "../insights";
 import { getCategoryLane, getLaneLabel, laneDotColor } from "../lanes";
 import { getStageColor } from "../stages";
 import { useApplicationLanes } from "../use-application-lanes";
+import { Doodle } from "@/components/art/doodle";
 import { List, ListRow } from "@/components/calm/list-row";
 import { Columns } from "@/components/calm/page";
 import { SectionHeading } from "@/components/calm/section-heading";
@@ -82,11 +83,12 @@ export function ApplicationInsights({ applications }: ApplicationInsightsProps) 
 
 	return (
 		<div>
-			<dl className="grid gap-x-12 gap-y-6 pt-6 sm:grid-cols-3 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_360px]">
-				<Stat value={i18n.number(active)}>
+			<dl data-stagger className="grid gap-3 pt-6 sm:grid-cols-3 sm:gap-4">
+				<Stat boxed value={i18n.number(active)}>
 					<Plural value={active} one="active application" other="active applications" />
 				</Stat>
 				<Stat
+					boxed
 					value={
 						outcomes.sent > 0 ? (
 							<Trans>
@@ -100,6 +102,7 @@ export function ApplicationInsights({ applications }: ApplicationInsightsProps) 
 					<Trans>heard back</Trans>
 				</Stat>
 				<Stat
+					boxed
 					value={
 						outcomes.medianDaysToReply === null ? (
 							<Trans>No replies yet</Trans>
@@ -113,7 +116,8 @@ export function ApplicationInsights({ applications }: ApplicationInsightsProps) 
 			</dl>
 
 			{outcomes.sent < CHARTS_FROM ? (
-				<p className="pt-8 text-[13px]/[18px] text-ink-3">
+				<p className="flex items-center gap-4 pt-8 text-[13px]/[18px] text-ink-3">
+					<Doodle name="curve" width={56} />
 					<Trans>Charts appear here once you've sent 3 applications.</Trans>
 				</p>
 			) : (
@@ -223,13 +227,16 @@ export function ApplicationInsights({ applications }: ApplicationInsightsProps) 
 						aria-label={t`Applications sent per week for the last 8 weeks: ${timeline
 							.map((bucket) => `${bucket.label} ${i18n.number(bucket.count)}`)
 							.join(", ")}`}
-						className="mt-[22px] flex h-[72px] items-end gap-[47px] border-b border-line px-[23.5px]"
+						className="relative mt-[22px] flex h-[72px] items-end gap-[47px] border-b border-line px-[23.5px]"
 					>
+						{/* A muted grid: quiet dashed hairlines at the top and the middle of the scale. */}
+						<span aria-hidden="true" className="absolute inset-x-0 top-0 border-t border-dashed border-line" />
+						<span aria-hidden="true" className="absolute inset-x-0 top-1/2 border-t border-dashed border-line" />
 						{timeline.map((bucket, index) =>
 							bucket.count ? (
 								<i
 									key={bucket.label}
-									className="relative block flex-1 origin-bottom rounded-t-[3px] bg-ink-3 transition-[scale] delay-(--stagger) duration-emphasized ease-enter motion-reduce:delay-0 starting:scale-y-0"
+									className="relative block flex-1 origin-bottom rounded-t-[5px] border-[1.5px] border-b-0 border-outline bg-accent transition-[scale] delay-(--stagger) duration-emphasized ease-enter motion-reduce:delay-0 starting:scale-y-0"
 									style={{ ...stagger(index), height: `${(bucket.count / maxWeek) * 100}%` }}
 								>
 									<span className="absolute inset-x-0 -top-5 text-center font-mono text-xs/4 font-medium text-ink not-italic">
@@ -259,10 +266,10 @@ export function ApplicationInsights({ applications }: ApplicationInsightsProps) 
 	);
 }
 
-/** One figure of the stats row: a serif number over what it counts. */
-function Stat({ value, children }: { value: ReactNode; children: ReactNode }) {
+/** One figure of the stats row: a serif number over what it counts; `boxed` sets it on its own card. */
+function Stat({ value, boxed = false, children }: { value: ReactNode; boxed?: boolean; children: ReactNode }) {
 	return (
-		<div className="flex flex-col-reverse">
+		<div className={cn("flex flex-col-reverse", boxed && "card px-5 py-4")}>
 			<dt className="text-[13px]/[18px] text-ink-3">
 				<span>{children}</span>
 			</dt>
@@ -277,7 +284,10 @@ type MetersProps = {
 	label?: string;
 };
 
-/** Flat rows of a name, a bar and a count. The bar is ink, never the stage colour: the name and the count say it. */
+/**
+ * Flat rows of a name, a bar and a count. Charts use the one accent, never the stage colours: the dot, the name and
+ * the count say which stage it is.
+ */
 function Meters({ rows, nameWidth, label }: MetersProps) {
 	const widest = Math.max(1, ...rows.map((row) => row.count));
 	return (
@@ -294,7 +304,7 @@ function Meters({ rows, nameWidth, label }: MetersProps) {
 					</span>
 					<span aria-hidden="true" className="flex h-2.5 overflow-hidden rounded-full bg-sunken">
 						<i
-							className="block origin-left rounded-full bg-ink-3 transition-[scale] delay-(--stagger) duration-emphasized ease-enter motion-reduce:delay-0 rtl:origin-right starting:scale-x-0"
+							className="block origin-left rounded-full border-[1.5px] border-outline bg-accent transition-[scale] delay-(--stagger) duration-emphasized ease-enter motion-reduce:delay-0 rtl:origin-right starting:scale-x-0"
 							style={{ ...stagger(index), width: `${(row.count / widest) * 100}%` }}
 						/>
 					</span>

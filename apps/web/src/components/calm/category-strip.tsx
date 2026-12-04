@@ -52,7 +52,7 @@ export function CategoryStrip({ current, onSelect, renderItem, className, ...pro
 					size="icon-xs"
 					iconSize={16}
 					aria-current={category === current ? "page" : undefined}
-					className="aria-[current=page]:bg-raised aria-[current=page]:text-ink aria-[current=page]:shadow-[inset_0_0_0_1px_var(--control-border)]"
+					className="aria-[current=page]:bg-accent aria-[current=page]:text-on-accent aria-[current=page]:shadow-[inset_0_0_0_1.5px_var(--outline)]"
 					{...(renderItem ? { render: renderItem(category), nativeButton: false } : {})}
 					{...(onSelect ? { onClick: () => onSelect(category) } : {})}
 				/>

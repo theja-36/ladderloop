@@ -3,6 +3,7 @@ import { Link, useRouteContext } from "@tanstack/react-router";
 import { BrandIcon } from "@reactive-resume/ui/components/brand-icon";
 import { buttonVariants } from "@reactive-resume/ui/components/button";
 import { cn } from "@reactive-resume/utils/style";
+import { Doodle } from "@/components/art/doodle";
 
 type NotFoundScreenProps = {
 	/** Inside a layout that already shows the logo (the sign-in pages): no second logo, no full-screen height. */
@@ -18,19 +19,20 @@ export function NotFoundScreen({ inLayout = false }: NotFoundScreenProps) {
 		<div
 			className={cn("mx-auto flex max-w-md flex-col items-center justify-center gap-y-4 px-4", !inLayout && "h-svh")}
 		>
-			{!inLayout && <BrandIcon variant="icon" className="size-12" />}
+			{!inLayout && <BrandIcon variant="icon" className="size-10 -rotate-6" />}
+			<Doodle name="magnifier" width={150} eager motion="land" className="my-2" />
 
 			<h1 className="text-center t-page-title">
 				<Trans>Page not found</Trans>
 			</h1>
 			<p className="text-center text-ink-2">
-				<Trans>It may have been moved, or it no longer exists.</Trans>
+				<Trans>We looked everywhere on the desk. It may have been moved, or it no longer exists.</Trans>
 			</p>
 
 			<div className="flex flex-wrap items-center justify-center gap-2">
 				{signedIn && (
 					<Link to="/dashboard" className={buttonVariants()}>
-						<Trans>Go to Plan</Trans>
+						<Trans>Go to Today</Trans>
 					</Link>
 				)}
 

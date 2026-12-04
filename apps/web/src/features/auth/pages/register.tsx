@@ -127,7 +127,7 @@ export function RegisterPage({ disableEmailAuth, isGuest = false }: Props) {
 
 	return (
 		<>
-			<AuthTitle>
+			<AuthTitle art={isGuest ? "jar" : "pencil"}>
 				{isGuest ? (
 					<Trans comment="Title on the registration page for a guest, who is here to keep what they made">
 						Keep your work

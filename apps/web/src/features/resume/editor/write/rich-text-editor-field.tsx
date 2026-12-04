@@ -465,8 +465,8 @@ export function RichTextEditor({
 					if (!event.currentTarget.contains(next) && !toolbar.current?.contains(next) && !inMenu) setFocused(false);
 				}}
 				className={cn(
-					"@container flex flex-col overflow-hidden rounded-md border border-control-border bg-raised transition-[border-color,box-shadow] duration-quick",
-					editing && "border-accent shadow-[0_0_0_3px_var(--accent-soft)]",
+					"@container flex flex-col overflow-hidden rounded-md border-[1.5px] border-control-border bg-raised transition-[border-color,box-shadow] duration-quick",
+					editing && "border-outline shadow-[0_0_0_3px_var(--accent-soft)]",
 					disabled && "bg-sunken",
 					className,
 				)}
@@ -630,7 +630,7 @@ function FormattingMenus({ editor, formatting, buttonClassName, side, menus }: F
 									type="button"
 									aria-label={colorLabels[color]}
 									aria-pressed={formatting.color === color}
-									className="size-6 rounded-full border border-line-2 aria-pressed:outline-2 aria-pressed:outline-offset-2 aria-pressed:outline-ink"
+									className="size-6 rounded-full border-[1.5px] border-outline aria-pressed:outline-2 aria-pressed:outline-offset-2 aria-pressed:outline-ink"
 									style={{ background: color || "var(--ink)" }}
 									onClick={() => (color ? chain().setColor(color).run() : chain().unsetColor().run())}
 								/>

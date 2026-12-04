@@ -21,6 +21,7 @@ import { InlineNameInput } from "./inline-name-input";
 import { letterBodyLines, letterGreeting } from "./letter-preview";
 import { useNewDocumentsStore } from "./new-documents";
 import { ResumeThumbnail } from "./resume-thumbnail";
+import { WaxSeal } from "./wax-seal";
 import { DataTableCell, DataTableRow } from "@/components/calm/data-table";
 import { DocumentThumb } from "@/components/calm/document-thumb";
 import { revealOnRowClassName, rowLinkClassName } from "@/components/calm/list-row";
@@ -283,7 +284,8 @@ export function DocumentCard({
 					/>
 				}
 			>
-				<div className="relative">
+				{/* A sheet of paper on the desk: a soft paper shadow, and it lifts a little when the pointer or focus is on it. */}
+				<div className="relative transition-[translate] duration-(--d2) ease-(--ease) group-focus-within/card:-translate-y-1 group-hover/card:-translate-y-1 motion-reduce:translate-y-0!">
 					<OpenLink
 						document={document}
 						disabled={disabled}
@@ -292,8 +294,10 @@ export function DocumentCard({
 						describedBy={document.type === "letter" ? descriptionId : undefined}
 						onSelect={selecting && onSelectedChange ? () => onSelectedChange(!selected) : undefined}
 						className={cn(
-							"relative block aspect-page overflow-hidden rounded-paper bg-paper shadow-[var(--shadow-1),0_0_0_1px_var(--line)] transition-shadow duration-quick ease-enter [-webkit-touch-callout:none] group-focus-within/card:shadow-[var(--shadow-2),0_0_0_1px_var(--line-2)] group-hover/card:shadow-[var(--shadow-2),0_0_0_1px_var(--line-2)]",
-							selected && "shadow-[0_0_0_2px_var(--accent),var(--shadow-1)]!",
+							"relative block aspect-page overflow-hidden rounded-paper bg-paper [-webkit-touch-callout:none]",
+							"shadow-[0_0_0_1.5px_var(--outline),2px_2px_0_var(--sticker)] transition-shadow duration-(--d2) ease-(--ease)",
+							"group-focus-within/card:shadow-[0_0_0_1.5px_var(--outline),4px_4px_0_var(--sticker)] group-hover/card:shadow-[0_0_0_1.5px_var(--outline),4px_4px_0_var(--sticker)]",
+							selected && "shadow-[0_0_0_2px_var(--outline),5px_5px_0_var(--accent)]!",
 						)}
 					>
 						{document.type === "resume" ? (
@@ -302,6 +306,13 @@ export function DocumentCard({
 							<LetterThumbnail document={document} descriptionId={descriptionId} />
 						)}
 					</OpenLink>
+					{/* A letter is sealed, as on the envelopes on the desk; the seal tips a little as the sheet lifts. */}
+					{document.type === "letter" && (
+						<WaxSeal
+							size={30}
+							className="absolute end-4 -bottom-2.5 -rotate-12 transition-[rotate] duration-(--d2) ease-(--ease-spring) group-hover/card:-rotate-3"
+						/>
+					)}
 					{/* On the paper, which is white in both themes: these two controls keep paper inks. */}
 					<span className="absolute end-2.5 top-2.5 flex items-center gap-2">
 						{onSelectedChange && (
@@ -337,12 +348,15 @@ export function DocumentCard({
 				</div>
 
 				{renaming && !disabled ? (
-					<div className="mt-3">
+					<div className="mt-3.5">
 						<RenameInput document={document} onDone={() => setRenaming(false)} />
 					</div>
 				) : (
 					// Right under the page's h1: an h2, so heading levels don't skip. Two lines, so a long name reads in full.
-					<h2 dir="auto" className="mt-3 line-clamp-2 t-row-title [overflow-wrap:anywhere]">
+					<h2
+						dir="auto"
+						className="mt-3.5 line-clamp-2 font-display text-[16px]/[22px] font-bold tracking-[-0.01em] [overflow-wrap:anywhere] text-ink"
+					>
 						{document.name}
 					</h2>
 				)}

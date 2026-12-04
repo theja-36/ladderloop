@@ -153,7 +153,7 @@ function Level({ entry, write }: FieldSetProps) {
 				<Trans>Level</Trans>
 			</span>
 			<div className="flex items-center gap-3">
-				<div className="relative flex h-6 items-center gap-1 rounded-sm has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent">
+				<div className="relative flex h-6 items-center gap-1 rounded-sm has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink">
 					{[1, 2, 3, 4, 5].map((pip) => (
 						<span
 							key={pip}
@@ -225,10 +225,10 @@ function IconAndColor({ entry, write }: FieldSetProps) {
 				trigger={
 					<PopoverTrigger
 						aria-label={t`Icon color`}
-						className="flex h-9 items-center gap-2 rounded-lg border border-line-2 bg-raised px-2.5 text-sm"
+						className="flex h-9 items-center gap-2 rounded-lg border-[1.5px] border-outline bg-raised px-2.5 text-sm"
 					>
 						<span
-							className="size-4 rounded-sm border border-line-2"
+							className="size-4 rounded-sm border-[1.5px] border-outline"
 							style={{ backgroundColor: str(values.iconColor) || "currentColor" }}
 						/>
 						{str(values.iconColor) ? <Trans>Icon color</Trans> : <Trans>Template color</Trans>}

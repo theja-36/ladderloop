@@ -52,7 +52,7 @@ export function DescribeSearch({ query, onApply }: { query: ListingQuery; onAppl
 		understand.reset();
 	};
 	return (
-		<div className="grid max-w-xl gap-2 rounded-lg border border-line bg-surface p-3">
+		<div className="grid max-w-xl gap-2 rounded-lg border-[1.5px] border-outline bg-surface p-3">
 			<form
 				className="flex flex-wrap gap-2"
 				onSubmit={(event) => {

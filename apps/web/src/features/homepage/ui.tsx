@@ -1,3 +1,4 @@
+import type { DrawingName } from "@/components/art/drawings";
 import type { CSSProperties, ReactNode } from "react";
 import { i18n } from "@lingui/core";
 import { useLingui } from "@lingui/react";
@@ -5,6 +6,7 @@ import { Trans } from "@lingui/react/macro";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { cn } from "@reactive-resume/utils/style";
+import { DrawingLayers } from "@/components/art/drawings";
 
 /** A UI label: section kickers, scene numbers, small caps metadata. */
 export const labelClass = "font-martian font-medium text-[13px] leading-[1.4]";
@@ -72,57 +74,30 @@ export function SceneCaption({ number, title, children, action, className }: Sce
 	);
 }
 
-const doodleSizes = {
-	curve: [800, 634],
-	eraser: [800, 665],
-	globe: [575, 800],
-	jar: [601, 800],
-	magnifier: [800, 800],
-	note: [800, 746],
-	paperclip: [800, 717],
-	pencil: [755, 800],
-	plane: [800, 754],
-	scissors: [800, 791],
-} as const;
-
 type DoodleProps = {
-	name: keyof typeof doodleSizes;
+	name: DrawingName;
 	/** Mask wipe progress, usually derived from the section's --p. */
 	wipe: string;
 	className?: string;
 	style?: CSSProperties;
+	/** Kept for the callers that mark first-screen drawings; inline SVG needs no loading hint. */
 	eager?: boolean;
-	/** The width it's drawn at, for picking a file (`img` sizes). Below 900px most doodles hide; a hidden eager one says 1px. */
+	/** Kept for the callers that gave an `img` size hint. */
 	sizes?: string;
 };
 
-/** A watercolour doodle. Decorative, so it's hidden from assistive tech and never takes the pointer. */
-export function Doodle({
-	name,
-	wipe,
-	className,
-	style,
-	eager = false,
-	sizes = "(min-width: 900px) 10vw, 30vw",
-}: DoodleProps) {
-	const [width, height] = doodleSizes[name];
+/** A flat comic drawing. Decorative, so it's hidden from assistive tech and never takes the pointer. */
+export function Doodle({ name, wipe, className, style }: DoodleProps) {
 	return (
-		<img
-			src={`/doodles/${name}.webp`}
-			srcSet={`/doodles/${name}-tiny.webp ${Math.round(width / 4)}w, /doodles/${name}-small.webp ${Math.round(width / 2)}w, /doodles/${name}.webp ${width}w`}
-			sizes={sizes}
-			alt=""
+		<svg
+			viewBox="0 0 100 100"
 			aria-hidden="true"
-			width={width}
-			height={height}
-			loading={eager ? "eager" : "lazy"}
-			// Eager doodles sit on the first screen; the pencil is the largest paint on desktop.
-			fetchPriority={eager ? "high" : "auto"}
-			decoding="async"
-			draggable={false}
-			className={cn("doodle", className)}
+			focusable="false"
+			className={cn("doodle overflow-visible", className)}
 			style={{ "--wipe": wipe, ...style } as CSSProperties}
-		/>
+		>
+			<DrawingLayers name={name} />
+		</svg>
 	);
 }
 

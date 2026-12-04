@@ -6,6 +6,8 @@ import { cn } from "@reactive-resume/utils/style";
 import { describeNextStepLine, getNextStep } from "../next-step";
 import { offerHintFor, useOfferHints } from "../queries";
 import { ApplicationActionsMenu } from "./application-actions-menu";
+import { companyInitials } from "./list-view";
+import { Stamp } from "@/components/art/stamp";
 import { useCareerTime, useNow } from "@/features/career/shared";
 
 type ApplicationCardProps = {
@@ -34,8 +36,17 @@ export function ApplicationCard({ application, withMenu = false, dragging = fals
 	// "Lisbon · Hybrid" has room in the list; a card names the place only.
 	const place = application.location?.split(/\s*[·,]\s*/)[0];
 	const title = (
-		<span dir="auto" className="min-w-0 truncate text-sm font-medium text-ink">
-			{application.company}
+		<span className="flex min-w-0 items-center gap-2.5">
+			<Stamp
+				seed={application.company}
+				size={28}
+				className="transition-[rotate] duration-standard ease-(--ease-spring) group-hover/row:-rotate-6"
+			>
+				{companyInitials(application.company)}
+			</Stamp>
+			<span dir="auto" className="min-w-0 truncate text-sm font-semibold text-ink">
+				{application.company}
+			</span>
 		</span>
 	);
 
@@ -43,7 +54,7 @@ export function ApplicationCard({ application, withMenu = false, dragging = fals
 		<div
 			data-application-id={application.id}
 			className={cn(
-				"group/row relative flex flex-col gap-1 rounded-lg border border-line bg-raised p-3 shadow-e1 transition-[border-color,scale] duration-quick ease-enter hover:border-line-2 active:not-has-[[data-slot=button]:active]:scale-[0.98]",
+				"group/row relative flex flex-col gap-1 rounded-xl border-[1.5px] border-outline bg-raised p-3.5 shadow-e2 transition-[box-shadow,translate,scale] duration-quick ease-(--ease-spring) hover:-translate-x-px hover:-translate-y-px hover:shadow-[4px_4px_0_var(--sticker)] active:not-has-[[data-slot=button]:active]:scale-[0.98] dark:bg-surface",
 				// The overlay card lifts as it's picked up and settles flat again while the drop animation flies it home.
 				dragging &&
 					"scale-[1.02] -rotate-2 cursor-grabbing shadow-[var(--shadow-3),0_0_0_2px_var(--accent)] transition-[rotate,scale,box-shadow] duration-quick ease-enter **:cursor-grabbing in-[.is-dropping]:scale-100 in-[.is-dropping]:rotate-0 in-[.is-dropping]:shadow-e1 starting:scale-100 starting:rotate-0 starting:shadow-e1",
@@ -58,7 +69,7 @@ export function ApplicationCard({ application, withMenu = false, dragging = fals
 						params={{ applicationId: application.id }}
 						data-application-open
 						draggable={false}
-						className="flex min-w-0 after:absolute after:inset-0 after:rounded-lg"
+						className="flex min-w-0 after:absolute after:inset-0 after:rounded-xl"
 					>
 						{title}
 					</Link>
@@ -69,7 +80,7 @@ export function ApplicationCard({ application, withMenu = false, dragging = fals
 					</span>
 				)}
 			</span>
-			<span dir="auto" className="truncate text-[13px]/[18px] text-ink-3">
+			<span dir="auto" className="truncate ps-[38px] text-[13px]/[18px] text-ink-3">
 				{application.role}
 			</span>
 			<span className="mt-1.5 truncate text-[13px]/[18px] font-medium text-ink">{next.title}</span>

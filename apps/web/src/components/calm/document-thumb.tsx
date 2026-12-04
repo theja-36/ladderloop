@@ -17,7 +17,7 @@ export function DocumentThumb({ kind = "resume", className, ...props }: Document
 			aria-hidden="true"
 			data-kind={kind}
 			className={cn(
-				"flex h-11 w-8 shrink-0 flex-col gap-[3px] rounded-paper bg-paper px-[5px] py-1.5 shadow-[0_0_0_1px_var(--line-2)]",
+				"relative flex h-11 w-8 shrink-0 flex-col gap-[3px] rounded-[3px] bg-paper px-[5px] py-1.5 shadow-[0_0_0_1.5px_var(--outline),2px_2px_0_var(--sticker)]",
 				className,
 			)}
 			{...props}
@@ -25,13 +25,17 @@ export function DocumentThumb({ kind = "resume", className, ...props }: Document
 			<span
 				className={cn(
 					"mb-0.5 block h-[3px] rounded-[1px]",
-					kind === "letter" ? "w-[35%] bg-[#5b5b5b]" : "w-[55%] bg-[#2d3a4a]",
+					kind === "letter" ? "w-[35%] bg-[#5b5b5b]" : "w-[55%] bg-[#e5483f]",
 				)}
 			/>
 			<span className={line} />
 			<span className={cn(line, "w-4/5")} />
 			<span className={line} />
 			<span className={cn(line, "w-[65%]")} />
+			{/* A letter is sealed: a small wax seal at its foot, as on the envelopes on the desk. */}
+			{kind === "letter" && (
+				<span className="absolute -end-1 -bottom-1 size-2.5 rounded-full bg-[#ffcf3f] ring-1 ring-[#14110d]" />
+			)}
 		</span>
 	);
 }

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { FILL_SHEET_HOURS, packetFillSheet } from "@reactive-resume/schema/applications/autofill";
 import { Button } from "@reactive-resume/ui/components/button";
 import { toast } from "@reactive-resume/ui/components/toast";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
 import { formatList } from "@reactive-resume/utils/locale";
 
 /** The names the sheet uses for fields lol knows; a saved answer is shown under its own question. */
@@ -25,14 +26,14 @@ export function FillSheetPanel({ packet }: { packet: ApplicationPacket }) {
 
 	if (!filled)
 		return (
-			<section aria-label={t`Filling the form`} className="grid gap-1 rounded-lg border border-line p-3.5">
+			<section aria-label={t`Filling the form`} className="grid gap-1 rounded-xl border-[1.5px] border-outline p-3.5">
 				<p className="t-label">
 					<Trans>Copy this one by hand</Trans>
 				</p>
 				<p className="text-[13px]/[18px] text-ink-2">
 					<Trans>
-						lol has no field list for this site, so the browser helper can't fill it. It has one for Greenhouse, Lever
-						and Ashby forms.
+						{appName} has no field list for this site, so the browser helper can't fill it. It has one for Greenhouse,
+						Lever and Ashby forms.
 					</Trans>
 				</p>
 			</section>
@@ -50,7 +51,7 @@ export function FillSheetPanel({ packet }: { packet: ApplicationPacket }) {
 		);
 
 	return (
-		<section aria-label={t`Filling the form`} className="grid gap-3 rounded-lg border border-line p-3.5">
+		<section aria-label={t`Filling the form`} className="grid gap-3 rounded-xl border-[1.5px] border-outline p-3.5">
 			<div className="grid gap-1">
 				<p className="t-label">
 					<Trans>Fill it with the browser helper</Trans>
@@ -77,7 +78,9 @@ export function FillSheetPanel({ packet }: { packet: ApplicationPacket }) {
 			</dl>
 			{leftOut.length > 0 && (
 				<p className="text-[13px]/[18px] text-warn-text">
-					<Trans>Left for you to answer on the form, because lol never fills this kind of question: {skipped}</Trans>
+					<Trans>
+						Left for you to answer on the form, because {appName} never fills this kind of question: {skipped}
+					</Trans>
 				</p>
 			)}
 			<div className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -95,7 +98,7 @@ export function FillSheetPanel({ packet }: { packet: ApplicationPacket }) {
 						readOnly
 						value={JSON.stringify(sheet)}
 						onFocus={(event) => event.target.select()}
-						className="h-20 rounded border border-line bg-transparent p-2 text-xs/4"
+						className="h-20 rounded border-[1.5px] border-outline bg-transparent p-2 text-xs/4"
 					/>
 				</label>
 			)}

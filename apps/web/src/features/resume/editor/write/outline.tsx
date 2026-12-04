@@ -2,6 +2,7 @@ import type { OutlineRow, WriteSection } from "./model";
 import type { DndLabel } from "@/libs/dnd";
 import type { DragEndEvent } from "@dnd-kit/core";
 import type { CustomSectionType, SectionType } from "@reactive-resume/schema/resume/data";
+import type { IconName } from "@reactive-resume/ui/components/icon";
 import type { ComponentProps, KeyboardEvent, ReactNode } from "react";
 import { closestCenter, DndContext, KeyboardSensor, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
 import {
@@ -187,6 +188,41 @@ function dragGroup(row: OutlineRow, multiPage: boolean, twoColumns: boolean) {
 	return multiPage ? t`Page ${i18n.number(row.page + 1)}` : undefined;
 }
 
+const SECTION_GLYPHS: Record<string, { icon: IconName; hue: string }> = {
+	basics: { icon: "identification-card", hue: "var(--accent)" },
+	summary: { icon: "note-pencil", hue: "var(--stage-interview)" },
+	profiles: { icon: "link-simple", hue: "var(--stage-applied)" },
+	experience: { icon: "briefcase", hue: "var(--accent)" },
+	education: { icon: "graduation-cap", hue: "var(--stage-screening)" },
+	projects: { icon: "puzzle-piece", hue: "var(--stage-offer)" },
+	skills: { icon: "lightning", hue: "var(--stage-interview)" },
+	languages: { icon: "globe-simple", hue: "var(--stage-applied)" },
+	interests: { icon: "target", hue: "var(--sample-text)" },
+	awards: { icon: "trophy", hue: "var(--stage-interview)" },
+	certifications: { icon: "seal-check", hue: "var(--stage-offer)" },
+	publications: { icon: "book-open-text", hue: "var(--stage-screening)" },
+	volunteer: { icon: "hand-heart", hue: "var(--accent)" },
+	references: { icon: "chats", hue: "var(--stage-applied)" },
+	"cover-letter": { icon: "envelope-simple", hue: "var(--accent)" },
+};
+
+/** A small tinted tile with the section's own icon, so the outline reads at a glance. Decorative. */
+function SectionGlyph({ type }: { type: string }) {
+	const glyph = SECTION_GLYPHS[type] ?? { icon: "list-bullets" as IconName, hue: "var(--ink-3)" };
+	return (
+		<span
+			aria-hidden="true"
+			className="grid size-8 shrink-0 place-items-center rounded-[10px]"
+			style={{
+				background: `color-mix(in oklab, ${glyph.hue} 14%, var(--raised))`,
+				color: `color-mix(in oklab, ${glyph.hue} 78%, var(--ink))`,
+			}}
+		>
+			<Icon name={glyph.icon} size={17} />
+		</span>
+	);
+}
+
 /** Where a new page or the sidebar starts: a quiet line between rows, with the hairline of the row above it. */
 function Divider({ label }: { label: ReactNode }) {
 	return <div className="border-b border-line pt-4 pb-1.5 t-caption text-ink-3">{label}</div>;
@@ -244,7 +280,12 @@ function BasicsRow({ locked }: { locked: boolean }) {
 		<ListRow
 			id={`sidebar-${BASICS}`}
 			interactive
-			leading={locked ? undefined : <Grip />}
+			leading={
+				<span className="flex items-center gap-2">
+					{!locked && <Grip />}
+					<SectionGlyph type="basics" />
+				</span>
+			}
 			title={getSectionTitle("basics")}
 			subtitle={line || <Trans>Your name and how to reach you</Trans>}
 			subtitleContent
@@ -342,18 +383,21 @@ function SectionRowBody({ section, locked, hidden, dragGroup, onMove }: SectionR
 			variant={hidden ? "dim" : "default"}
 			className={cn(isDragging && "z-10 before:bg-raised before:shadow-e2")}
 			leading={
-				locked ? undefined : hidden ? (
-					<Grip />
-				) : (
-					<Grip
-						label={t({
-							comment: "A section's drag handle in the resume outline",
-							message: `Reorder ${title}. Drag, or press Option and an arrow key`,
-						})}
-						{...attributes}
-						{...listeners}
-					/>
-				)
+				<span className="flex items-center gap-2">
+					{locked ? null : hidden ? (
+						<Grip />
+					) : (
+						<Grip
+							label={t({
+								comment: "A section's drag handle in the resume outline",
+								message: `Reorder ${title}. Drag, or press Option and an arrow key`,
+							})}
+							{...attributes}
+							{...listeners}
+						/>
+					)}
+					<SectionGlyph type={section.type} />
+				</span>
 			}
 			title={title}
 			subtitle={line}

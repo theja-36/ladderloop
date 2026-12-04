@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
 import { hasVerifiedJobCoverage } from "@reactive-resume/schema/markets";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
 import { countryName } from "@reactive-resume/utils/region";
 
 /**
@@ -22,7 +23,7 @@ export function CoverageNote({ countries, className }: { countries: readonly str
 			className={className ? `text-xs/4 text-ink-3 ${className}` : "text-xs/4 text-ink-3"}
 		>
 			<Trans>
-				No job feed is connected for {names} yet, so lol doesn't list jobs there. Paste or type a job to save it:
+				No job feed is connected for {names} yet, so {appName} doesn't list jobs there. Paste or type a job to save it:
 				resumes, applications and follow-ups work the same.
 			</Trans>
 		</p>

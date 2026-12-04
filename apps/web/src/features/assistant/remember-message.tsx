@@ -89,7 +89,7 @@ export function RememberMessage({ message, applicationId, company, answer }: Rem
 		);
 	return (
 		<form
-			className="grid w-full max-w-[80%] gap-2 rounded-lg border border-line bg-raised p-3 text-start"
+			className="grid w-full max-w-[80%] gap-2 rounded-lg border-[1.5px] border-outline bg-raised p-3 text-start"
 			onSubmit={(event) => {
 				event.preventDefault();
 				if (text.trim() && state !== "saving") void save();

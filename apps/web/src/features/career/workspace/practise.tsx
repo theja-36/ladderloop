@@ -44,6 +44,7 @@ import {
 	speakAloud,
 	writeNumbersAsDigits,
 } from "./recorder";
+import { Doodle } from "@/components/art/doodle";
 import { PageHeader } from "@/components/calm/page";
 import { SectionHeading } from "@/components/calm/section-heading";
 import { interviewTypeLabel } from "@/features/applications/components/interview-dialog";
@@ -383,7 +384,7 @@ function AttemptRow({ item, now, current, onOpen }: AttemptRowProps) {
 			type="button"
 			aria-current={current || undefined}
 			onClick={onOpen}
-			className="grid min-h-[62px] w-full content-center gap-px border-b border-line py-2.5 text-start transition-colors duration-quick hover:bg-hover aria-[current]:bg-hover"
+			className="grid min-h-[62px] w-full content-center gap-px border-b border-line py-2.5 text-start transition-colors duration-quick hover:bg-hover aria-[current]:bg-accent-soft"
 		>
 			<span className="text-[15px]/[22px] font-medium">{item.data.note || item.data.title}</span>
 			<span className="text-[13px]/[18px] text-ink-3">
@@ -681,7 +682,14 @@ function Session({
 
 	return (
 		<div className={cn("grid min-w-0 gap-0", mode === "spoken" && "@3xl:pe-[312px]")}>
-			<section className={cn("grid gap-0", !applicationId && !storyTitle ? "pt-2" : "pt-[22px]")}>
+			{/* The stage: one question on a lit card, the rest of the page quiet around it. Not positioned, so the
+			    question arrows keep their place by the page title. */}
+			<section
+				className={cn(
+					"grid gap-1 rounded-2xl border-[1.5px] border-outline bg-raised px-5 pt-3.5 pb-5 shadow-e2 sm:px-6 dark:bg-surface",
+					!applicationId && !storyTitle ? "mt-2" : "mt-[22px]",
+				)}
+			>
 				<div className="flex min-h-7 items-center justify-between gap-2">
 					<p className="flex-1 text-[13px]/[18px] text-ink-3">
 						{!applicationId && !storyTitle
@@ -723,7 +731,18 @@ function Session({
 						/>
 					)}
 				</div>
-				<h2 className="t-section-title">{question.text}</h2>
+				<div className="flex items-end gap-4">
+					<h2
+						key={question.text}
+						className={cn(
+							"min-w-0 flex-1 font-display text-[22px]/[30px] font-bold tracking-[-0.015em] text-pretty text-ink",
+							ENTER_CLASS,
+						)}
+					>
+						{question.text}
+					</h2>
+					<Doodle name="note" width={60} className="-mb-1 rotate-6 max-sm:hidden" />
+				</div>
 			</section>
 
 			{/* Space starts and stops recording while focus is in this card (the record button handles it natively). */}
@@ -758,7 +777,7 @@ function Session({
 				) : connection.isUnavailable ? (
 					<AiProviderLoadState state={connection} />
 				) : !canTalk ? (
-					<p className="rounded-lg bg-sunken px-3.5 py-3 text-[13px] leading-[19px] text-ink-2">
+					<p className="rounded-xl bg-sunken px-3.5 py-3 text-[13px] leading-[19px] text-ink-2">
 						<Trans>
 							This browser can't take dictation, and none of your AI connections can transcribe speech (OpenAI, Google
 							Gemini, Mistral, xAI, Groq or Vercel AI Gateway can). <SetUpAi />, or type your answer.
@@ -792,8 +811,8 @@ function Session({
 						</div>
 					</>
 				) : step.name === "transcribing" ? (
-					<p role="status" className="flex items-center gap-2.5 rounded-lg bg-sunken px-3.5 py-3 text-sm text-ink-2">
-						<Spinner decorative className="text-accent" />
+					<p role="status" className="flex items-center gap-2.5 rounded-xl bg-sunken px-3.5 py-3 text-sm text-ink-2">
+						<Spinner decorative className="text-ink" />
 						<Trans>Transcribing with {model}…</Trans>
 					</p>
 				) : step.name === "error" ? (
@@ -815,7 +834,7 @@ function Session({
 						<div
 							className={cn(
 								"flex flex-wrap items-center gap-x-3.5 gap-y-3.5 rounded-xl px-[18px] pt-4 pb-[18px] transition-colors duration-quick",
-								recordingNow ? "bg-raised ring-1 ring-accent ring-offset-2 ring-offset-accent-soft" : "bg-sunken",
+								recordingNow ? "bg-raised ring-1 ring-outline ring-offset-2 ring-offset-accent-soft" : "bg-sunken/80",
 							)}
 						>
 							{/* One button for both, so focus stays on it and Space stops what Space started. */}
@@ -827,7 +846,7 @@ function Session({
 									"touch-target relative flex shrink-0 items-center justify-center gap-2 rounded-md transition-colors",
 									recordingNow
 										? "order-1 h-9 bg-accent px-3.5 text-sm font-medium text-on-accent"
-										: "size-11 bg-sunken text-ink",
+										: "size-12 rounded-full border-[1.5px] border-outline bg-raised text-accent-text shadow-card hover:shadow-e2 dark:bg-surface",
 								)}
 							>
 								<Icon name={recordingNow ? "stop" : "microphone"} size={recordingNow ? 18 : 24} />
@@ -837,7 +856,10 @@ function Session({
 								{recordingNow ? (
 									<>
 										<p className="flex items-center gap-3.5">
-											<span className="size-3 rounded-full bg-danger-fill" aria-hidden="true" />
+											<span
+												className="size-3 rounded-full bg-danger-fill motion-safe:animate-pulse"
+												aria-hidden="true"
+											/>
 											<span className="t-label">
 												<Trans>Recording</Trans>
 											</span>
@@ -882,7 +904,7 @@ function Session({
 									className="order-2 h-1 w-full overflow-hidden rounded-full bg-sunken"
 								>
 									<div
-										className="h-full bg-ink-3 transition-[width] duration-1000 ease-linear"
+										className="h-full rounded-full bg-accent transition-[width] duration-1000 ease-linear"
 										style={{ width: `${(step.seconds / MAX_SECONDS) * 100}%` }}
 									/>
 								</div>
@@ -1392,11 +1414,11 @@ function FeedbackCard({ data, children }: FeedbackCardProps) {
 					<p className="text-sm/5">{data.strengthen}</p>
 				</div>
 			</div>
-			<div className="mt-[18px] mb-[22px] grid gap-1 border-s-[3px] border-line-2 py-0.5 ps-4">
+			<div className="mt-[18px] mb-[22px] grid gap-1 rounded-e-xl border-s-[3px] border-outline bg-raised py-3 ps-4 pe-4 shadow-card dark:bg-surface">
 				<p className="text-[13px]/[18px] text-ink-3">
 					<Trans>Try this opening</Trans>
 				</p>
-				<q className="font-display text-[18px]/[26px]">{data.opening}</q>
+				<q className="font-display text-[19px]/[28px] font-bold tracking-[-0.01em]">{data.opening}</q>
 			</div>
 			{children}
 		</section>
@@ -1409,7 +1431,9 @@ function SavedAttempt({ item }: { item: Attempt }) {
 		<div className="grid min-w-0 gap-4">
 			<section className="grid gap-3">
 				<p className="text-xs font-medium text-ink-2">{item.data.origin === "recalled" ? t`Recalled` : t`Practice`}</p>
-				<h2 className="t-section-title">{item.data.question}</h2>
+				<h2 className="font-display text-[22px]/[30px] font-bold tracking-[-0.015em] text-pretty">
+					{item.data.question}
+				</h2>
 			</section>
 			<section className="grid gap-3">
 				<h2 className="flex items-center gap-1.5 text-sm font-semibold">
@@ -1419,7 +1443,7 @@ function SavedAttempt({ item }: { item: Attempt }) {
 						{item.data.mode === "spoken" ? t`spoken` : t`typed`}
 					</span>
 				</h2>
-				<p className="rounded-md border border-line bg-raised px-3.5 py-3 text-[15px] leading-[23px] whitespace-pre-wrap">
+				<p className="rounded-xl border-[1.5px] border-outline bg-raised px-4 py-3 text-[15px] leading-[23px] whitespace-pre-wrap shadow-card dark:bg-surface">
 					{item.data.answer}
 				</p>
 			</section>

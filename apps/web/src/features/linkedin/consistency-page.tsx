@@ -6,9 +6,12 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useId, useState } from "react";
 import { Badge } from "@reactive-resume/ui/components/badge";
-import { Button } from "@reactive-resume/ui/components/button";
+import { Button, buttonVariants } from "@reactive-resume/ui/components/button";
+import { EmptyState } from "@reactive-resume/ui/components/empty-state";
 import { NativeSelect } from "@reactive-resume/ui/components/native-select";
 import { Textarea } from "@reactive-resume/ui/components/textarea";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
+import { Doodle } from "@/components/art/doodle";
 import { Page, PageBody, PageHeader } from "@/components/calm/page";
 import { SectionHeading } from "@/components/calm/section-heading";
 import { CareerLoadError, CareerLoading } from "@/features/career/load-state";
@@ -34,7 +37,7 @@ const areaLabel = (area: ConsistencyFinding["area"]) =>
 
 function Finding({ finding, resumeId }: { finding: ConsistencyFinding; resumeId: string }) {
 	return (
-		<li className="grid gap-2 rounded-lg border border-line p-4">
+		<li className="grid gap-2 card p-4">
 			<div className="flex flex-wrap items-center justify-between gap-2">
 				<span className="font-medium text-ink">{finding.subject}</span>
 				<span className="flex gap-1.5">
@@ -90,7 +93,7 @@ function Report({ report, resumeId }: { report: ConsistencyReport; resumeId: str
 				)}
 			</p>
 			{report.findings.length > 0 && (
-				<ul className="grid gap-3">
+				<ul data-stagger className="grid gap-3">
 					{report.findings.map((finding) => (
 						<Finding key={finding.id} finding={finding} resumeId={resumeId} />
 					))}
@@ -180,9 +183,9 @@ export function ConsistencyPage() {
 				<div className="grid max-w-prose gap-4 pt-4">
 					<p className="text-[15px]/[22px] text-ink-2">
 						<Trans>
-							You give lol your LinkedIn information yourself: the data export you downloaded, or text you copied from
-							your profile. It is read in your browser, not uploaded or stored, and lol never reads LinkedIn or changes
-							your profile.
+							You give {appName} your LinkedIn information yourself: the data export you downloaded, or text you copied
+							from your profile. It is read in your browser, not uploaded or stored, and {appName} never reads LinkedIn
+							or changes your profile.
 						</Trans>
 					</p>
 					{resumes.isPending ? (
@@ -190,12 +193,15 @@ export function ConsistencyPage() {
 					) : resumes.isError ? (
 						<CareerLoadError onRetry={() => void resumes.refetch()} />
 					) : resumes.data.length === 0 ? (
-						<p className="text-sm text-ink-2">
-							<Trans>You don't have a resume yet. Create or import one first.</Trans>{" "}
-							<Link to="/dashboard/resumes" className="font-medium text-accent-text underline-offset-2 hover:underline">
-								<Trans>Go to resumes</Trans>
-							</Link>
-						</p>
+						<EmptyState
+							art={<Doodle name="magnifier" width={96} />}
+							title={<Trans>You don't have a resume yet. Create or import one first.</Trans>}
+							action={
+								<Link to="/dashboard/resumes" className={buttonVariants({ variant: "secondary" })}>
+									<Trans>Go to resumes</Trans>
+								</Link>
+							}
+						/>
 					) : (
 						<form
 							className="grid gap-4"

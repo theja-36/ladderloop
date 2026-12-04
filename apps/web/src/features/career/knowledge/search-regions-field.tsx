@@ -28,7 +28,7 @@ type Country = { value: string; label: string };
 
 /** A field holding chips (C6): shared with the role, place and tag fields. */
 export const chipFieldClassName =
-	"flex min-h-10 flex-wrap items-center gap-1.5 rounded-md border border-control-border bg-raised px-[5px] py-1 transition-[border-color,box-shadow] duration-quick focus-within:border-accent focus-within:shadow-[0_0_0_3px_var(--accent-soft)]";
+	"flex min-h-10 flex-wrap items-center gap-1.5 rounded-md border-[1.5px] border-control-border bg-raised px-[5px] py-1 transition-[border-color,box-shadow] duration-quick focus-within:border-outline focus-within:shadow-[0_0_0_3px_var(--accent-soft)]";
 export const fieldChipClassName =
 	"flex h-7 items-center gap-1.5 rounded-sm bg-sunken ps-2.5 pe-1.5 text-[13px]/[18px] font-medium text-ink";
 export const fieldChipRemoveClassName =

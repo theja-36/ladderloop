@@ -21,6 +21,7 @@ import { CareerLoadError } from "../load-state";
 import { formatMoney } from "../offer-compare";
 import { useRemoving } from "../removing";
 import { CollapseRow, tabLabel, useCareerTime, useNow, withQueryUndo } from "../shared";
+import { Doodle } from "@/components/art/doodle";
 import { Chip } from "@/components/calm/filter-bar";
 import { HeroCard } from "@/components/calm/hero-card";
 import { ListRow, IconTile, revealOnRowClassName } from "@/components/calm/list-row";
@@ -84,6 +85,7 @@ export function SavedTab({ application, interview, go }: WorkspaceTabProps) {
 			<>
 				<PageHeader title={t`Library`} />
 				<EmptyState
+					art={<Doodle name="paperclip" width={104} />}
 					title={<Trans>Nothing in your library yet</Trans>}
 					description={
 						<Trans>

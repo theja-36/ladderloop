@@ -94,7 +94,9 @@ export function ForgotPasswordPage({ expired = false }: ForgotPasswordPageProps)
 
 	return (
 		<>
-			<AuthTitle>{expired ? <Trans>Link expired</Trans> : <Trans>Reset your password</Trans>}</AuthTitle>
+			<AuthTitle art={expired ? "note" : "magnifier"}>
+				{expired ? <Trans>Link expired</Trans> : <Trans>Reset your password</Trans>}
+			</AuthTitle>
 
 			{!smtpEnabled ? (
 				<WaysBackIn expired={expired} />
@@ -237,7 +239,7 @@ function PostForgotPasswordScreen({ onResend }: PostForgotPasswordScreenProps) {
 	return (
 		// Replaces the form in place: fades up into the auth column.
 		<div className={cn(ENTER_CLASS, "flex flex-col")}>
-			<AuthTitle ref={heading} tabIndex={-1}>
+			<AuthTitle ref={heading} tabIndex={-1} art="plane">
 				<Trans>Check your email</Trans>
 			</AuthTitle>
 			{/* Worded so it doesn't reveal whether an account uses the address. */}

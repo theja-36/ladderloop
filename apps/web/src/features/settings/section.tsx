@@ -1,8 +1,10 @@
+import type { IconName } from "@reactive-resume/ui/components/icon";
 import type { ComponentProps, ReactNode } from "react";
 import { useEffect, useId, useRef } from "react";
 import { Button } from "@reactive-resume/ui/components/button";
+import { Icon } from "@reactive-resume/ui/components/icon";
 import { cn } from "@reactive-resume/utils/style";
-import { ListRow } from "@/components/calm/list-row";
+import { IconTile, ListRow } from "@/components/calm/list-row";
 import { SectionHeading } from "@/components/calm/section-heading";
 
 type SettingsSectionProps = {
@@ -41,7 +43,7 @@ export function SettingsSection({ title, description, action, children, classNam
 			aria-labelledby={titleId}
 			// A group's rows sit together in one card, so each group reads as one thing.
 			className={cn(
-				"group/section flex scroll-mt-6 flex-col not-first:-mt-8 [&>[data-slot=list]]:card [&>[data-slot=list]]:px-4",
+				"group/section flex scroll-mt-6 flex-col not-first:-mt-8 [&>[data-slot=list]]:card [&>[data-slot=list]]:px-4 sm:[&>[data-slot=list]]:px-5",
 				className,
 			)}
 		>
@@ -101,4 +103,16 @@ export function SettingsOpenRow({ id, className, ...props }: ComponentProps<"div
 
 /** The rows a setting lists under itself when opened: passkeys, signed-in devices. */
 export const subRowsClassName = "flex flex-col border-b border-line py-1.5";
-export const subRowClassName = "ms-2 flex min-h-11 items-center gap-3.5 border-s border-line-2 py-1 ps-5 text-sm/5";
+export const subRowClassName =
+	"ms-2 flex min-h-11 items-center gap-3.5 border-s-2 border-line-2 py-1 ps-5 text-sm/5 transition-colors duration-(--d1) hover:border-outline";
+
+/** A setting's mark at the start of its row: the icon on a small sunken tile, `danger` for one that removes. */
+export function SettingsIconTile({ icon, tone = "default" }: { icon: IconName; tone?: "default" | "danger" }) {
+	return (
+		<IconTile
+			className={cn("size-9 rounded-[10px]", tone === "danger" ? "bg-danger-soft text-danger-text" : "text-ink-2")}
+		>
+			<Icon name={icon} size={20} />
+		</IconTile>
+	);
+}

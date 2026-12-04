@@ -134,7 +134,7 @@ type ContactListProps = {
 
 /** A contact's initials (`.mono2.sm`). */
 const Initials = ({ name }: { name: string }) => (
-	<IconTile aria-hidden="true" className="size-8 rounded-sm text-xs">
+	<IconTile aria-hidden="true" className="size-8 rounded-full bg-accent-soft text-xs text-accent-text">
 		{companyInitials(name)}
 	</IconTile>
 );
@@ -279,7 +279,7 @@ function ContactList({
 
 			{formOpen ? (
 				<form
-					className={cn("grid gap-2 rounded-lg border border-line p-2.5", renderHeader && "mt-2")}
+					className={cn("grid gap-2 rounded-xl border-[1.5px] border-outline bg-sunken/40 p-3", renderHeader && "mt-2")}
 					onSubmit={(event) => {
 						event.preventDefault();
 						save();

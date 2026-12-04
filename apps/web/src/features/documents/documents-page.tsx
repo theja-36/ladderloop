@@ -40,6 +40,7 @@ import { useNewDocumentsStore } from "./new-documents";
 import { PageNavigation } from "./page-navigation";
 import { useDocumentRemovalMotion } from "./removal-motion";
 import { IMPORT_ACCEPT, useStartDocument } from "./use-start-document";
+import { Doodle } from "@/components/art/doodle";
 import {
 	DataTable,
 	DataTableBody,
@@ -336,6 +337,7 @@ export function DocumentsPage({ search, onSearchChange }: DocumentsPageProps) {
 			{/* The grid's cards and the table end the page themselves; the margin keeps the selection bar's anchor at the window's edge. */}
 			<PageBody className="mb-12 pb-0">
 				<RootHeader
+					art={<Doodle name="pencil" width={56} />}
 					title={<Trans>Documents</Trans>}
 					actions={
 						<>
@@ -536,7 +538,7 @@ export function DocumentsPage({ search, onSearchChange }: DocumentsPageProps) {
 								{hasPublic && (
 									<Chip
 										pressed={search.public ?? false}
-										className="lg:ms-2"
+										className={cn("rounded-full lg:ms-2", !search.public && "bg-raised dark:bg-surface")}
 										onClick={() => onSearchChange({ public: !search.public })}
 									>
 										<Icon name="globe-simple" size={16} />
@@ -549,6 +551,7 @@ export function DocumentsPage({ search, onSearchChange }: DocumentsPageProps) {
 										<Chip
 											key={tag}
 											pressed={isActive}
+											className={cn("rounded-full", !isActive && "bg-raised dark:bg-surface")}
 											onClick={() =>
 												onSearchChange({
 													tags: isActive
@@ -567,6 +570,7 @@ export function DocumentsPage({ search, onSearchChange }: DocumentsPageProps) {
 										<Chip
 											key={job.id}
 											pressed={isActive}
+											className={cn("rounded-full", !isActive && "bg-raised dark:bg-surface")}
 											onClick={() => onSearchChange({ q: isActive ? "" : job.company })}
 										>
 											<Icon name="briefcase" size={16} />
@@ -604,6 +608,7 @@ export function DocumentsPage({ search, onSearchChange }: DocumentsPageProps) {
 					isError ? null : !filtered && offset === 0 ? (
 						<EmptyState
 							className="mt-5"
+							art={<Doodle name="note" width={104} />}
 							title={<Trans>No documents</Trans>}
 							description={
 								trashCount > 0 ? (
@@ -616,6 +621,7 @@ export function DocumentsPage({ search, onSearchChange }: DocumentsPageProps) {
 					) : (
 						<EmptyState
 							className="mt-5"
+							art={<Doodle name="magnifier" width={96} />}
 							title={
 								search.q.trim() ? (
 									<Trans>Nothing matches “{search.q.trim()}”</Trans>
@@ -740,7 +746,7 @@ const VIEW_KEY = "documents-view";
 // Longest stagger (150ms) plus the D2 entrance (200ms), with room to spare: then the intro classes come off.
 const INTRO_MS = 400;
 // Two to a row on phones, three from 640, four from 1280 (BUILD.md §3.14). Cards span four rows of the grid.
-const GRID_CLASS = "mt-5 grid grid-cols-2 gap-x-4 sm:grid-cols-3 sm:gap-x-6 xl:grid-cols-4";
+const GRID_CLASS = "mt-6 grid grid-cols-2 gap-x-5 sm:grid-cols-3 sm:gap-x-8 xl:grid-cols-4";
 
 // The last view picked on this device; storage can be unavailable, and then it's the grid.
 function readStoredView(): "grid" | "list" | null {
@@ -786,6 +792,8 @@ function FirstRun({ onFile, trashCount }: FirstRunProps) {
 				}}
 			/>
 			<EmptyState
+				art={<Doodle name="plane" width={120} motion="bob" />}
+				className="py-12"
 				title={<Trans>Your resumes and cover letters live here</Trans>}
 				description={
 					// Touch can't drop files, so it reads "Choose" there.
@@ -823,9 +831,12 @@ function FirstRun({ onFile, trashCount }: FirstRunProps) {
 				}
 			/>
 			{trashCount > 0 && (
-				<p className="mt-4 flex flex-wrap items-center gap-x-2 text-sm text-ink-2">
+				<p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 text-sm text-ink-2">
 					<Plural value={trashCount} one="Trash has # document." other="Trash has # documents." />
-					<Link to="/dashboard/trash" className="font-medium underline underline-offset-2">
+					<Link
+						to="/dashboard/trash"
+						className="font-medium text-accent-text underline decoration-accent/40 underline-offset-[3px] transition-colors duration-(--d1) hover:decoration-accent"
+					>
 						<Trans>Open Trash</Trans>
 					</Link>
 				</p>
@@ -843,9 +854,9 @@ function TrashLink() {
 	return (
 		<Link
 			to="/dashboard/trash"
-			className="flex h-14 items-center gap-3 rounded-lg border border-line bg-surface px-3.5 transition-colors duration-quick ease-enter active:bg-press sm:hidden"
+			className="mt-2 flex h-16 items-center gap-3 rounded-xl border-[1.5px] border-outline bg-surface px-3.5 shadow-card transition-[background-color,scale] duration-(--d1) ease-(--ease) active:scale-[0.99] active:bg-press sm:hidden"
 		>
-			<Icon name="trash" size={22} className="text-ink-2" />
+			<Doodle name="eraser" width={40} />
 			<span className="grid flex-1">
 				<span className="font-medium">
 					<Trans>Trash</Trans>
@@ -867,6 +878,7 @@ function TypeEmpty({ type }: { type: "resume" | "letter" }) {
 	return type === "letter" ? (
 		<EmptyState
 			className="mt-5"
+			art={<Doodle name="plane" width={104} />}
 			title={<Trans>No cover letters yet</Trans>}
 			description={<Trans>Write one for a job, or start from your latest resume.</Trans>}
 			action={
@@ -879,6 +891,7 @@ function TypeEmpty({ type }: { type: "resume" | "letter" }) {
 	) : (
 		<EmptyState
 			className="mt-5"
+			art={<Doodle name="paperclip" width={96} />}
 			title={<Trans>No resumes yet</Trans>}
 			description={<Trans>Import the one you have, or start blank.</Trans>}
 			action={
@@ -1084,13 +1097,13 @@ export function DropToImport() {
 		<div
 			aria-hidden={!dragging}
 			className={cn(
-				"pointer-events-none fixed inset-3 z-40 grid place-items-center rounded-2xl border-2 border-dashed border-accent bg-accent-soft transition-[opacity,visibility] ease-enter",
+				"pointer-events-none fixed inset-3 z-40 grid place-items-center rounded-[28px] border-2 border-dashed border-outline bg-[color-mix(in_oklab,var(--surface)_94%,transparent)] backdrop-blur-[2px] transition-[opacity,visibility] ease-enter",
 				dragging ? "visible opacity-100 duration-standard" : "invisible opacity-0 duration-[calc(var(--d2)*0.7)]",
 			)}
 		>
 			<div className="grid max-w-[30ch] justify-items-center gap-2 text-center">
-				<Icon name="download-simple" size={24} className="text-accent-text" />
-				<p className="text-[20px]/7 font-semibold text-ink">
+				{dragging && <Doodle name="plane" width={112} motion="land" className="mb-1" />}
+				<p className="t-heading text-ink">
 					<Trans>Drop to import</Trans>
 				</p>
 				<p className="text-sm/5 text-ink-2">

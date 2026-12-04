@@ -188,7 +188,7 @@ export function LoginPage({ disableEmailAuth, disableSignups, allowGuestLogin, i
 
 	return (
 		<>
-			<AuthTitle>
+			<AuthTitle art="plane">
 				<Trans comment="Title on the login page">Welcome back</Trans>
 			</AuthTitle>
 			<ConnectingClient callbackURL={callbackURL}>

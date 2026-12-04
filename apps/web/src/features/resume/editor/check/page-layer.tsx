@@ -347,7 +347,7 @@ export function IssueStepper() {
 
 			<section
 				aria-label={t`Issue ${i18n.number(issue.number)}`}
-				className="absolute inset-x-3 bottom-3 z-10 grid gap-2 rounded-xl border border-line bg-surface p-3.5 shadow-e3"
+				className="absolute inset-x-3 bottom-3 z-10 grid gap-2 rounded-xl border-[1.5px] border-outline bg-surface p-3.5 shadow-e3"
 			>
 				<strong className="text-[15px] font-semibold">{issue.title}</strong>
 				<p className="text-[13px] leading-[19px] text-ink-2">{issue.body}</p>

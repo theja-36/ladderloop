@@ -56,7 +56,7 @@ export function InlineNameInput({ name, disabled, onSave, onDone }: InlineNameIn
 					onDone();
 				}
 			}}
-			className="h-7 w-full min-w-0 rounded-md border border-accent bg-raised px-1.5 text-sm font-semibold ring-3 ring-accent-soft outline-none"
+			className="h-7 w-full min-w-0 rounded-md border border-outline bg-raised px-1.5 text-sm font-semibold ring-3 ring-accent outline-none"
 		/>
 	);
 }

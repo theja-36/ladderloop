@@ -22,6 +22,7 @@ import { cn } from "@reactive-resume/utils/style";
 import { IMPORT_ACCEPT, useStartDocument } from "../use-start-document";
 import { clearImportFile, peekImportFile } from "./pending-file";
 import { useResumeImport } from "./use-resume-import";
+import { Doodle } from "@/components/art/doodle";
 import { Crumb, CrumbLink } from "@/components/calm/crumb";
 import { IconTile, List, ListRow } from "@/components/calm/list-row";
 import { Columns, Page, PageBody, PageHeader } from "@/components/calm/page";
@@ -238,14 +239,24 @@ function DropArea({ dragging, onChooseFile }: { dragging: boolean; onChooseFile:
 	return (
 		<div
 			data-dragging={dragging || undefined}
-			className="flex min-h-64 flex-col items-center justify-center gap-2 rounded-xl border-[1.5px] border-dashed border-line-2 p-8 text-center transition-colors duration-quick data-dragging:border-accent data-dragging:bg-accent-soft"
+			className="relative flex min-h-72 flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-line-2 bg-surface p-8 text-center shadow-card transition-[border-color,background-color,scale] duration-(--d2) ease-(--ease) data-dragging:scale-[1.01] data-dragging:border-outline data-dragging:bg-raised motion-reduce:data-dragging:scale-100 dark:data-dragging:bg-raised"
 		>
-			<Icon name="download-simple" size={28} className={dragging ? "text-accent-text" : "text-ink-3"} />
+			{/* A sheet slides into the tray: the paper plane lands when a file is over the page. */}
+			<span className="relative mb-2 grid place-items-center">
+				<Doodle
+					key={dragging ? "drop" : "rest"}
+					name={dragging ? "plane" : "note"}
+					width={dragging ? 116 : 104}
+					motion="land"
+					className=""
+				/>
+			</span>
 			<p className="t-heading">{dragging ? <Trans>Drop to import</Trans> : <Trans>Drop a file here</Trans>}</p>
-			<p className="max-w-56 text-sm text-ink-2">
+			<p className="max-w-64 text-sm/5 text-ink-2">
 				<Trans>PDF, Word or JSON. A resume is built from it.</Trans>
 			</p>
-			<Button className={cn("mt-2", dragging && "invisible")} onClick={onChooseFile}>
+			<Button className={cn("mt-3", dragging && "invisible")} onClick={onChooseFile}>
+				<Icon name="file-arrow-up" size={18} />
 				<Trans>Choose a file</Trans>
 			</Button>
 		</div>
@@ -703,7 +714,10 @@ function Progress({ step, creating, onCancel, onChooseFile, onStartBlank, onStay
 		<section
 			aria-label={title}
 			data-design="import-card"
-			className={cn(ENTER_CLASS, "grid gap-4 self-start rounded-2xl border border-line bg-raised p-7 shadow-e2")}
+			className={cn(
+				ENTER_CLASS,
+				"grid gap-4 self-start rounded-2xl border-[1.5px] border-outline bg-raised p-7 shadow-e2 dark:bg-surface",
+			)}
 		>
 			<div className="flex items-center gap-2">
 				<h2 className="flex-1 t-section-title">{title}</h2>
@@ -715,8 +729,10 @@ function Progress({ step, creating, onCancel, onChooseFile, onStartBlank, onStay
 					onClick={step.name === "imported" ? onStay : onCancel}
 				/>
 			</div>
-			<div className="flex items-center gap-3 rounded-md border border-line px-3 py-2.5">
-				<Icon name={kind.icon} size={20} className="shrink-0 text-ink-2" />
+			<div className="flex items-center gap-3 rounded-xl border-[1.5px] border-outline bg-sunken/60 px-3 py-2.5">
+				<span className="grid size-9 shrink-0 place-items-center rounded-lg bg-raised text-ink-2 shadow-card dark:bg-surface">
+					<Icon name={kind.icon} size={20} />
+				</span>
 				<span className="flex min-w-0 flex-1 flex-col">
 					<span className="truncate t-ui font-medium">{step.file.name}</span>
 					<span className="t-caption text-ink-3">{formatFileSize(step.file.size, i18n.locale)}</span>
@@ -830,10 +846,10 @@ function Steps({ stage, notes }: { stage: number; notes: string[] }) {
 				aria-valuemin={0}
 				aria-valuemax={3}
 				aria-valuenow={stage}
-				className="h-1 overflow-hidden rounded-xs bg-sunken"
+				className="h-1.5 overflow-hidden rounded-full bg-sunken"
 			>
 				<div
-					className="h-full translate-x-(--fill) bg-accent transition-[translate] duration-standard ease-enter rtl:-translate-x-(--fill)"
+					className="h-full translate-x-(--fill) rounded-full bg-accent transition-[translate] duration-(--d3) ease-(--ease) rtl:-translate-x-(--fill)"
 					style={{ "--fill": `${(stage / 3) * 100 - 100}%` } as CSSProperties}
 				/>
 			</div>
@@ -887,9 +903,9 @@ function Formats() {
 			<SectionHeading first>
 				<Trans>What you can import</Trans>
 			</SectionHeading>
-			<List role="list">
+			<List role="list" boxed>
 				{formats.map((format) => (
-					<ListRow key={format.name} role="listitem" className="min-h-0">
+					<ListRow key={format.name} role="listitem" className="min-h-0 py-3">
 						<span className="flex min-w-0 flex-1 flex-col gap-px">
 							<span className="flex items-center gap-2 text-sm font-medium">
 								{format.name}

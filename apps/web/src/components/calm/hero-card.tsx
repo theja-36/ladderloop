@@ -60,8 +60,8 @@ export function HeroCard({
 		<section
 			data-design="hero"
 			className={cn(
-				"flex flex-col gap-2 rounded-xl border border-line bg-surface p-5 shadow-e1 sm:p-6",
-				(wide || leading) && "sm:flex-row sm:items-center sm:gap-x-4",
+				"relative flex flex-col gap-2 rounded-2xl border-[1.5px] border-outline bg-raised p-5 shadow-e2 sm:p-6 dark:bg-surface",
+				(wide || leading) && "sm:flex-row sm:items-center sm:gap-x-5",
 				wide && "sm:gap-6",
 				className,
 			)}

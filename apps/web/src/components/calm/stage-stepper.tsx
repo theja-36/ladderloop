@@ -77,7 +77,15 @@ export function StageStepper({
 					state === "now" && cn("font-semibold text-ink", !step.color && BAR_COLOR[step.status]),
 					state === "todo" && "border-t-line text-ink-3",
 				);
-				const style = state === "now" && step.color ? { borderTopColor: step.color } : undefined;
+				// Finished steps keep their stage colour, softened, so the trail reads as a journey; the current one is full strength.
+				const style =
+					state === "now" && step.color
+						? { borderTopColor: step.color }
+						: state === "done"
+							? {
+									borderTopColor: `color-mix(in oklab, ${step.color ?? `var(--stage-${step.status})`} 55%, transparent)`,
+								}
+							: undefined;
 				// The name is the step's own text, so it reads (and measures) as the whole step.
 				const content = (
 					<>

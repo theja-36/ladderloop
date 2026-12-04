@@ -1,5 +1,6 @@
 import { Trans } from "@lingui/react/macro";
 import { useSyncExternalStore } from "react";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
 import { installOffer, isAppleTouch, isInstalled } from "./install";
 import { List } from "@/components/calm/list-row";
 import { SettingsRow, SettingsSection, TextAction } from "@/features/settings/section";
@@ -11,13 +12,13 @@ export function InstallSetting() {
 		<SettingsSection title={<Trans>This device</Trans>} id="install">
 			<List>
 				<SettingsRow
-					title={<Trans>Install lol</Trans>}
+					title={<Trans>Install {appName}</Trans>}
 					description={
 						<>
 							{installed ? (
-								<Trans>lol is open as an installed app.</Trans>
+								<Trans>{appName} is open as an installed app.</Trans>
 							) : available ? (
-								<Trans>Adds lol to your home screen or apps.</Trans>
+								<Trans>Adds {appName} to your home screen or apps.</Trans>
 							) : isAppleTouch() ? (
 								<Trans>In Safari, choose Share, then Add to Home Screen.</Trans>
 							) : (

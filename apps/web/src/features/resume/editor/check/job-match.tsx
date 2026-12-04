@@ -285,7 +285,10 @@ export function JobMatchTab({ match, data }: JobMatchTabProps) {
 								<section
 									key={open.term}
 									aria-label={t`Add “${open.label}”`}
-									className={cn(ENTER_CLASS, "grid gap-1.5 rounded-lg border border-line bg-raised px-3.5 py-3")}
+									className={cn(
+										ENTER_CLASS,
+										"grid gap-1.5 rounded-lg border-[1.5px] border-outline bg-raised px-3.5 py-3",
+									)}
 								>
 									<p className="text-[13px] leading-[19px] text-ink-2">
 										<Plural
@@ -353,7 +356,7 @@ export function JobMatchTab({ match, data }: JobMatchTabProps) {
 											onClick={() => useEditorStore.setState({ highlightTerm: on ? null : term.term })}
 											className={cn(
 												"flex h-7 items-center gap-1.5 rounded-sm px-2.5 text-[13px] leading-[18px] font-medium transition-colors duration-quick",
-												on ? "bg-warn-soft text-warn-text" : "border border-line-2 text-ink-2",
+												on ? "bg-warn-soft text-warn-text" : "border-[1.5px] border-outline text-ink-2",
 											)}
 										>
 											<Icon name="check" size={14} />

@@ -366,7 +366,7 @@ function ProposalItem(props: ProposalItemProps) {
 				tabIndex={focusable ? 0 : -1}
 				aria-labelledby={labelId}
 				onFocus={props.onFocus}
-				className="flex items-center gap-2 rounded-lg border border-line px-3.5 py-2 text-xs focus-visible:bg-hover"
+				className="flex items-center gap-2 rounded-lg border-[1.5px] border-outline px-3.5 py-2 text-xs focus-visible:bg-hover"
 			>
 				<span
 					aria-hidden="true"
@@ -410,7 +410,7 @@ function ProposalItem(props: ProposalItemProps) {
 			aria-labelledby={labelId}
 			onFocus={props.onFocus}
 			className={cn(
-				"grid rounded-xl border border-line bg-raised focus-visible:-outline-offset-2",
+				"grid rounded-xl border-[1.5px] border-outline bg-raised focus-visible:-outline-offset-2",
 				props.compact ? "gap-1.5 p-3" : "gap-2 p-3.5",
 			)}
 		>
@@ -471,7 +471,7 @@ function ProposalItem(props: ProposalItemProps) {
 							rows={3}
 							maxLength={2000}
 							onChange={(event) => setDraft(event.target.value)}
-							className="field-sizing-content rounded-md border border-control-border bg-raised px-2 py-1 outline-none focus:border-accent"
+							className="field-sizing-content rounded-md border-[1.5px] border-control-border bg-raised px-2 py-1 outline-none focus:border-outline"
 						/>
 					</span>
 				)}

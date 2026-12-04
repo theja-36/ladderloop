@@ -52,7 +52,7 @@ export function ToolApprovals({
 			request.kind === "story" && request.story.id ? stories.find((story) => story.id === request.story.id) : undefined;
 		const updating = request.kind === "story" && request.story.id !== undefined;
 		return request.kind === "story" && editing === request.id && storyEditor && !disabled && !updating ? (
-			<div key={request.id} className="my-3 rounded-lg border border-line bg-raised p-4">
+			<div key={request.id} className="my-3 rounded-lg border-[1.5px] border-outline bg-raised p-4">
 				{storyEditor({
 					approvalId: request.id,
 					story: request.story,
@@ -64,7 +64,7 @@ export function ToolApprovals({
 				})}
 			</div>
 		) : (
-			<div key={request.id} className="my-3 grid gap-3 rounded-lg border border-line bg-raised p-4">
+			<div key={request.id} className="my-3 grid gap-3 rounded-lg border-[1.5px] border-outline bg-raised p-4">
 				<p className="text-sm font-medium">
 					{request.kind === "search" ? (
 						<Trans>Send this exact query to your web search provider?</Trans>

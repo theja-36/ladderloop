@@ -2,11 +2,14 @@ import type { IconName } from "@reactive-resume/ui/components/icon";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { createFileRoute, Link, Outlet, retainSearchParams, useRouterState } from "@tanstack/react-router";
+import { m } from "motion/react";
 import { Fragment } from "react";
 import z from "zod";
 import { Button } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { APP_NAME as appName } from "@reactive-resume/utils/brand";
+import { cn } from "@reactive-resume/utils/style";
+import { Doodle } from "@/components/art/doodle";
 import { Page, PageBody, RootHeader } from "@/components/calm/page";
 import { SectionRail, SectionRailItem } from "@/components/calm/section-rail";
 import { PageHeader } from "@/components/layout/page-header";
@@ -62,24 +65,49 @@ function RouteComponent() {
 		<Page>
 			<PageBody className="sm:pb-0">
 				{/* Phones open the root list, which has its own title, and each section has a Back link. */}
-				<RootHeader title={<Trans>Settings</Trans>} className="max-sm:hidden" />
-				<div className="grid gap-x-12 gap-y-4 sm:mt-5 sm:grid-cols-[200px_minmax(0,1fr)] sm:items-start">
+				<RootHeader
+					art={<Doodle name="curve" width={64} />}
+					title={<Trans>Settings</Trans>}
+					className="max-sm:hidden"
+				/>
+				<div className="grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-4 sm:mt-5 sm:grid-cols-[200px_minmax(0,1fr)] sm:items-start">
 					<div className="flex flex-col [view-transition-name:settings-nav] max-sm:hidden lg:sticky lg:top-7">
-						<SectionRail aria-label={t`Settings sections`}>
-							{SECTIONS.map((section) => (
-								<SectionRailItem key={section.to} to={section.to} icon={section.icon}>
-									{section.label()}
-								</SectionRailItem>
-							))}
+						{/* A friendly rail: the current section sits on a raised paper chip that slides between rows, its icon
+						    filled and coral, as in the app's sidebar. */}
+						<SectionRail aria-label={t`Settings sections`} className="gap-0.5 rounded-2xl">
+							{SECTIONS.map((section) => {
+								const current = pathname.startsWith(section.to);
+								return (
+									<SectionRailItem
+										key={section.to}
+										to={section.to}
+										className={cn(
+											"isolate min-h-11 rounded-xl px-3 transition-[color,scale] duration-(--d1) ease-(--ease) active:scale-[0.98] aria-[current=page]:bg-transparent aria-[current=page]:shadow-none",
+											current && "hover:bg-transparent",
+										)}
+									>
+										{current && (
+											<m.span
+												layoutId="settings-chip"
+												aria-hidden="true"
+												className="absolute inset-0 -z-10 rounded-xl border-[1.5px] border-outline bg-accent shadow-[2px_2px_0_var(--sticker)]"
+												transition={{ type: "spring", bounce: 0.18, duration: 0.42 }}
+											/>
+										)}
+										<Icon name={section.icon} filled={current} className={current ? "text-on-accent" : "text-ink-3"} />
+										{section.label()}
+									</SectionRailItem>
+								);
+							})}
 						</SectionRail>
-						<div className="mx-2.5 my-4 h-px bg-line max-lg:hidden" />
+						<div className="mx-3 my-4 h-px bg-line max-lg:hidden" />
 						{/* Sign out left the account menu for here; phones have it on the Settings root. */}
 						<button
 							type="button"
 							onClick={() => void signOut()}
-							className="flex h-10 items-center gap-3 rounded-md px-2.5 text-start text-sm font-medium text-ink-2 transition-colors hover:bg-hover hover:text-ink max-lg:hidden"
+							className="flex h-11 items-center gap-3 rounded-xl px-3 text-start text-sm font-medium text-ink-2 transition-colors hover:bg-hover hover:text-ink max-lg:hidden"
 						>
-							<Icon name="sign-out" />
+							<Icon name="sign-out" className="text-ink-3" />
 							<Trans>Sign out</Trans>
 						</button>
 					</div>
@@ -96,7 +124,7 @@ function RouteComponent() {
 								<Trans>Settings</Trans>
 							</Link>
 						)}
-						<div className="grid max-w-[704px] gap-8 sm:mb-8">
+						<div data-enter className="grid max-w-[704px] grid-cols-[minmax(0,1fr)] gap-8 sm:mb-8">
 							{matchesAccount ? (
 								<Outlet />
 							) : (

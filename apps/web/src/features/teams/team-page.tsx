@@ -13,13 +13,18 @@ import { Input } from "@reactive-resume/ui/components/input";
 import { NativeSelect } from "@reactive-resume/ui/components/native-select";
 import { Textarea } from "@reactive-resume/ui/components/textarea";
 import { toast } from "@reactive-resume/ui/components/toast";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
 import { useTeamLabels } from "./labels";
+import { Doodle } from "@/components/art/doodle";
+import { Stamp } from "@/components/art/stamp";
 import { Page, PageBody, RootHeader } from "@/components/calm/page";
 import { SectionHeading } from "@/components/calm/section-heading";
 import { SectionNav } from "@/components/calm/section-nav";
+import { StageDot } from "@/components/calm/stage-dot";
 import { applicationsListQueryOptions } from "@/features/applications/queries";
 import { getStageLabel } from "@/features/applications/stages";
 import { CareerLoadError, CareerLoading } from "@/features/career/load-state";
+import { monogram } from "@/features/discover/format";
 import { calendarDate, instantDate } from "@/features/workspace/format";
 import { Boundary, Field } from "@/features/workspace/parts";
 import { useConfirm } from "@/hooks/use-confirm";
@@ -27,6 +32,15 @@ import { toastError } from "@/libs/error-message";
 import { orpc } from "@/libs/orpc/client";
 
 /** Every team change refreshes the team, and says why in the server's words when it is refused. */
+/** Up to two initials for a person's round mark. */
+const initialsOf = (name: string) =>
+	name
+		.trim()
+		.split(/\s+/)
+		.slice(0, 2)
+		.map((part) => part.charAt(0).toLocaleUpperCase())
+		.join("");
+
 function useTeamAction() {
 	const { t } = useLingui();
 	const queryClient = useQueryClient();
@@ -75,19 +89,19 @@ function Reviews({ team }: { team: TeamDetail }) {
 			{team.reviews.length === 0 ? (
 				<EmptyState variant="compact" title={t`No reviews you're part of yet.`} />
 			) : (
-				<ul className="grid gap-2">
+				<ul data-stagger className="grid gap-2">
 					{team.reviews.map((review) => {
 						const name = review.title || kinds[review.kind];
 						const requester = review.requester;
 						const assigned = review.reviewer;
 						const due = calendarDate(review.dueOn, i18n.locale);
 						return (
-							<li key={review.id} className="grid gap-1 card p-4">
+							<li key={review.id} className="relative grid card-link gap-1 card p-4">
 								<div className="flex flex-wrap items-center justify-between gap-2">
 									<Link
 										to="/dashboard/career/teams/review/$reviewId"
 										params={{ reviewId: review.id }}
-										className="min-w-0 t-heading [overflow-wrap:anywhere] text-ink hover:underline"
+										className="min-w-0 t-heading [overflow-wrap:anywhere] text-ink after:absolute after:inset-0 after:rounded-xl"
 									>
 										{name}
 									</Link>
@@ -240,14 +254,22 @@ function Board({ team }: { team: TeamDetail }) {
 					{team.board.length === 0 ? (
 						<EmptyState variant="compact" title={t`Nothing is on the board.`} />
 					) : (
-						<ul className="grid gap-2">
+						<ul data-stagger className="grid gap-2">
 							{team.board.map((row) => {
 								const name = `${row.role} · ${row.company}`;
 								return (
 									<li key={row.applicationId} className="flex flex-wrap items-center gap-x-3 gap-y-1 card p-3">
+										<Stamp seed={row.company} size={32}>
+											{monogram(row.company)}
+										</Stamp>
 										<span className="min-w-0 flex-1 basis-52 text-sm [overflow-wrap:anywhere] text-ink">{name}</span>
 										<span className="text-[13px]/[18px] text-ink-3">{row.member}</span>
-										<Badge>{getStageLabel(row.status)}</Badge>
+										<StageDot
+											status={row.status}
+											className="rounded-full border-[1.5px] border-outline px-2 py-0.5 text-xs font-medium text-ink-2"
+										>
+											{getStageLabel(row.status)}
+										</StageDot>
 										{row.you && (
 											<Button
 												size="sm"
@@ -466,12 +488,18 @@ function Members({ team }: { team: TeamDetail }) {
 			>
 				<Trans>People</Trans>
 			</SectionHeading>
-			<ul className="grid gap-2">
+			<ul data-stagger className="grid gap-2">
 				{team.members.map((member) => {
 					const name = member.name;
 					const removable = manages && !member.you && member.role !== "owner" && (owner || member.role !== "admin");
 					return (
 						<li key={member.userId} className="flex flex-wrap items-center gap-x-3 gap-y-2 card p-3">
+							<span
+								aria-hidden="true"
+								className="grid size-9 shrink-0 place-items-center rounded-full border-[1.5px] border-outline bg-sunken font-display text-[13px] font-bold text-ink-2"
+							>
+								{initialsOf(name)}
+							</span>
 							<span className="min-w-0 flex-1 basis-40 text-sm [overflow-wrap:anywhere] text-ink">
 								{name} {member.you && <Trans>(you)</Trans>}
 							</span>
@@ -558,7 +586,7 @@ function Members({ team }: { team: TeamDetail }) {
 						<Trans>Make invitation link</Trans>
 					</Button>
 					<p className="text-[12px]/[16px] text-ink-3">
-						<Trans>lol sends no email. Pass the link on yourself; it works once, for that address only.</Trans>
+						<Trans>{appName} sends no email. Pass the link on yourself; it works once, for that address only.</Trans>
 					</p>
 					{link && <InviteLink {...link} />}
 					{team.invites.length > 0 && (
@@ -600,7 +628,7 @@ function InviteLink({ email, url, expiresAt }: { email: string; url: string; exp
 	const { t, i18n } = useLingui();
 	const until = instantDate(expiresAt.toISOString(), i18n.locale);
 	return (
-		<div className="grid gap-1.5 rounded-lg bg-sunken p-3" role="status">
+		<div className="grid gap-1.5 rounded-xl bg-sunken p-3" role="status">
 			<p className="text-[13px]/[18px] text-ink-2">
 				<Trans>
 					Link for {email}, until {until}. It's shown only now.
@@ -773,6 +801,7 @@ export function TeamPage({ teamId }: { teamId: string }) {
 			<PageBody>
 				<SectionNav section="career" />
 				<RootHeader
+					art={<Doodle name="note" width={64} />}
 					title={team.data?.name ?? t`Team`}
 					subtitle={team.data && <Trans>Your role: {roles[team.data.role]}</Trans>}
 					actions={
@@ -789,8 +818,8 @@ export function TeamPage({ teamId }: { teamId: string }) {
 					<>
 						<Boundary className="mt-4">
 							<Trans>
-								Reviewers are people this team invited, not lol staff or verified experts. AI use and credits stay on
-								each person's own account, and there is no paid team plan to buy.
+								Reviewers are people this team invited, not {appName} staff or verified experts. AI use and credits stay
+								on each person's own account, and there is no paid team plan to buy.
 							</Trans>
 						</Boundary>
 						<Reviews team={team.data} />

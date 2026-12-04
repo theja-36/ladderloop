@@ -48,6 +48,7 @@ import {
 import { useApplicationLanes } from "../use-application-lanes";
 import { ApplicationActionsMenu, ClosedLaneItems, LaneDot } from "./application-actions-menu";
 import { TagChips } from "./tag-chips";
+import { Stamp } from "@/components/art/stamp";
 import {
 	DataTable,
 	DataTableBody,
@@ -56,7 +57,7 @@ import {
 	DataTableHeaderCell,
 	DataTableRow,
 } from "@/components/calm/data-table";
-import { IconTile, List, ListRow, revealOnRowClassName, rowLinkClassName } from "@/components/calm/list-row";
+import { List, ListRow, revealOnRowClassName, rowLinkClassName } from "@/components/calm/list-row";
 import { SelectionBar } from "@/components/calm/selection-bar";
 import { StageDot } from "@/components/calm/stage-dot";
 import { useCareerTime, useNow } from "@/features/career/shared";
@@ -442,7 +443,11 @@ const ApplicationRow = memo(function ApplicationRow({
 			<ListRow
 				data-application-id={application.id}
 				interactive
-				leading={<IconTile aria-hidden="true">{companyInitials(application.company)}</IconTile>}
+				leading={
+					<Stamp seed={application.company} size={36}>
+						{companyInitials(application.company)}
+					</Stamp>
+				}
 			>
 				<span className="flex min-w-0 flex-1 flex-col gap-1">
 					<span className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
@@ -473,12 +478,13 @@ const ApplicationRow = memo(function ApplicationRow({
 			{/* Initials until the row is pointed at or focused; the checkbox for every row while a selection exists. */}
 			<DataTableCell className="relative z-10 justify-center">
 				{!selecting && (
-					<IconTile
-						aria-hidden="true"
+					<Stamp
+						seed={application.company}
+						size={32}
 						className="group-focus-within/row:hidden group-hover/row:hidden pointer-coarse:hidden"
 					>
 						{companyInitials(application.company)}
-					</IconTile>
+					</Stamp>
 				)}
 				<span
 					className={cn(

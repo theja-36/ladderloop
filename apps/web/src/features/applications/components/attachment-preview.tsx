@@ -74,7 +74,7 @@ export function AttachmentPreview({ source, name }: AttachmentPreviewProps) {
 			render = page.render({ canvas, canvasContext: context, viewport });
 			await render.promise;
 			if (!current()) return;
-			canvas.className = "max-h-40 max-w-full rounded border border-line";
+			canvas.className = "max-h-40 max-w-full rounded border-[1.5px] border-outline";
 			target.replaceChildren(canvas);
 			setState({ source, size, ready: true, failed: false });
 		})()

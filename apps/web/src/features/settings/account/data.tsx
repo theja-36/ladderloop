@@ -18,7 +18,7 @@ import { Spinner } from "@reactive-resume/ui/components/spinner";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { AccountExportLimitError, buildAccountZip } from "@reactive-resume/utils/account-zip";
 import { downloadWithAnchor } from "@reactive-resume/utils/file";
-import { SettingsRow, SettingsSection, TextAction } from "../section";
+import { SettingsIconTile, SettingsRow, SettingsSection, TextAction } from "../section";
 import { ListRow } from "@/components/calm/list-row";
 import { getAccountGeneration, getAccountId } from "@/libs/auth/account-scope";
 import { clearAccountData } from "@/libs/auth/clear-account-data";
@@ -99,9 +99,12 @@ export function DataSection({ openDeletion = false }: DataSectionProps) {
 					</TextAction>
 				)}
 			</SettingsRow>
+			{/* The danger zone: set apart by its red tile and a faint red ground under the pointer. */}
 			<ListRow
 				render={<button type="button" />}
 				variant="danger"
+				className="hover:before:bg-danger-soft/70"
+				leading={<SettingsIconTile icon="warning" tone="danger" />}
 				caret
 				title={<Trans>Delete account</Trans>}
 				subtitle={<Trans>Removes your documents, applications and Knowledge. This can't be undone.</Trans>}

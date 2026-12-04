@@ -108,7 +108,12 @@ export function TemplateGallery() {
 					<div className="flex flex-wrap items-center gap-2 pt-[18px] pb-1">
 						<div role="group" aria-label={t`Show templates`} className="flex flex-wrap items-center gap-1.5">
 							{filters.map(({ id, label }) => (
-								<Chip key={id} pressed={filter === id} onClick={() => setFilter(id)}>
+								<Chip
+									key={id}
+									pressed={filter === id}
+									className={cn("rounded-full", filter !== id && "bg-raised dark:bg-surface")}
+									onClick={() => setFilter(id)}
+								>
 									{label}
 									<span className={cn("t-mono", filter !== id && "text-ink-3")}>
 										{i18n.number(all.filter((template) => shows(template, id)).length)}
@@ -130,7 +135,10 @@ export function TemplateGallery() {
 						{t`One column reads top to bottom, which hiring software follows most reliably. Two columns keep supporting details in a sidebar.`}
 					</p>
 
-					<ul className="grid grid-cols-2 gap-x-6 gap-y-[26px] sm:grid-cols-3 xl:grid-cols-4 min-[90rem]:grid-cols-5">
+					<ul
+						data-stagger
+						className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 sm:gap-x-8 xl:grid-cols-4 min-[90rem]:grid-cols-5"
+					>
 						{shown.map((id, index) => {
 							const on = id === selected;
 							return (
@@ -139,7 +147,7 @@ export function TemplateGallery() {
 										type="button"
 										aria-pressed={on}
 										onClick={() => pick(id)}
-										className="group flex w-full flex-col gap-2 rounded-xs text-start"
+										className="group flex w-full flex-col gap-2 rounded-xs text-start focus-visible:outline-offset-4"
 									>
 										<img
 											src={`/templates/thumb/${id}.webp`}
@@ -153,13 +161,16 @@ export function TemplateGallery() {
 											fetchPriority={index === 0 ? "high" : "auto"}
 											decoding="async"
 											className={cn(
-												"aspect-[210/297] w-full rounded-paper bg-paper object-cover object-top transition-shadow duration-quick",
+												// A sheet on the desk: a soft paper shadow, lifting a little under the pointer.
+												"mb-1 aspect-[210/297] w-full rounded-paper bg-paper object-cover object-top transition-[box-shadow,translate] duration-(--d2) ease-(--ease) group-hover:-translate-y-1 motion-reduce:group-hover:translate-y-0",
 												on
-													? "shadow-[0_0_0_2px_var(--bg),0_0_0_4px_var(--accent)]"
-													: "shadow-[var(--shadow-1),0_0_0_1px_var(--line)] group-hover:shadow-[var(--shadow-1),0_0_0_1px_var(--line-2)]",
+													? "shadow-[0_0_0_2px_var(--bg),0_0_0_4px_var(--outline),5px_5px_0_4px_var(--sticker)]"
+													: "shadow-[0_0_0_1.5px_var(--outline),2px_2px_0_var(--sticker)] group-hover:shadow-[0_0_0_1.5px_var(--outline),4px_4px_0_var(--sticker)]",
 											)}
 										/>
-										<span className="text-sm font-medium">{templates[id].name}</span>
+										<span className="font-display text-[15px]/5 font-bold tracking-[-0.01em]">
+											{templates[id].name}
+										</span>
 										<span className="-mt-[7px] text-xs/4 text-ink-3">{facts(id)}</span>
 									</button>
 								</li>
@@ -192,7 +203,7 @@ export function TemplateGallery() {
 				<p className="mt-2.5 t-small text-ink-2">{i18n._(templates[selected].description)}</p>
 				<ul className="mt-3 flex flex-wrap gap-1.5">
 					{templates[selected].tags.map((tag) => (
-						<Badge key={tag.id} variant="outline" render={<li />}>
+						<Badge key={tag.id} variant="outline" className="rounded-full bg-raised dark:bg-surface" render={<li />}>
 							{i18n._(tag)}
 						</Badge>
 					))}

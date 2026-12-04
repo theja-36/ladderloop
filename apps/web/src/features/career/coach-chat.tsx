@@ -38,6 +38,7 @@ import { cn } from "@reactive-resume/utils/style";
 import { Composer, contentClass, copyToClipboard, usedFor, usedSchema } from "./coach-thread";
 import { StoryEditor } from "./knowledge/stories";
 import { MemoryProposal, useCareerTime, Working, workingSteps } from "./shared";
+import { Doodle } from "@/components/art/doodle";
 import { Chip } from "@/components/calm/filter-bar";
 import { attachmentPart } from "@/features/assistant/chat";
 import { handToAssistant } from "@/features/assistant/handoff";
@@ -374,6 +375,18 @@ export function ChatView(props: ChatViewProps) {
 	);
 }
 
+/** The coach's mark beside each answer: a small paper disc with a pencil. Decorative; the answer is the content. */
+function CoachMark() {
+	return (
+		<span
+			aria-hidden="true"
+			className="col-start-1! row-start-1 grid size-9 place-items-center self-start overflow-hidden rounded-full border-[1.5px] border-outline bg-raised shadow-card dark:bg-surface"
+		>
+			<Doodle name="pencil" width={26} className="-rotate-12" />
+		</span>
+	);
+}
+
 /** The user message this answer replies to. */
 const questionBefore = (messages: readonly UIMessage[], index: number) =>
 	messages.slice(0, index).findLast((message) => message.role === "user");
@@ -438,7 +451,8 @@ const MessageView = memo(function MessageView({
 					<p
 						dir="auto"
 						className={cn(
-							"max-w-[80%] rounded-lg bg-sunken px-3.5 py-2.5 text-sm whitespace-pre-wrap",
+							// A note passed across the desk: warm, round, its corner pointing back at the writer.
+							"max-w-[80%] rounded-[18px] rounded-ee-md bg-accent-soft px-4 py-2.5 text-sm whitespace-pre-wrap text-ink shadow-card",
 							scoped ? "leading-5" : "leading-[21px]",
 						)}
 					>
@@ -446,7 +460,10 @@ const MessageView = memo(function MessageView({
 					</p>
 				)}
 				{files.map((file, index) => (
-					<span key={index} className="flex items-center gap-1 rounded-sm bg-sunken px-2 py-1 text-xs text-ink-2">
+					<span
+						key={index}
+						className="flex items-center gap-1 rounded-full border-[1.5px] border-outline bg-raised px-2.5 py-1 text-xs text-ink-2 dark:bg-surface"
+					>
 						<Icon name="paperclip" size={14} />
 						{file.filename ?? t`Attachment`}
 					</span>
@@ -472,7 +489,15 @@ const MessageView = memo(function MessageView({
 	});
 
 	return (
-		<div className={cn("grid min-w-0 gap-3", enter && ENTER_CLASS)}>
+		<div
+			className={cn(
+				"grid min-w-0 gap-3",
+				// On the Coach page the answer sits beside the coach's small mark, like a reply in a letter.
+				!scoped && "grid-cols-[auto_minmax(0,1fr)] gap-x-3 *:col-start-2",
+				enter && ENTER_CLASS,
+			)}
+		>
+			{!scoped && <CoachMark />}
 			{failedWeb?.type === "tool-read_page" && "state" in failedWeb && failedWeb.state === "output-available" && (
 				<p className="text-xs text-ink-3">
 					<Trans>Enhanced reading unavailable; used the built-in reader.</Trans>
@@ -483,7 +508,14 @@ const MessageView = memo(function MessageView({
 			)}
 			{text && (
 				// min-w-0 lets a wide table scroll inside its own box instead of stretching the column.
-				<div className={cn("min-w-0 text-ink", scoped ? "text-sm/[22px]" : "text-[15px]")}>
+				<div
+					className={cn(
+						"min-w-0 text-ink",
+						scoped
+							? "text-sm/[22px]"
+							: "rounded-[18px] rounded-ss-md border-[1.5px] border-outline bg-raised px-4 py-3 text-[15px] shadow-card dark:bg-surface",
+					)}
+				>
 					<AssistantMarkdown text={text} />
 				</div>
 			)}
@@ -551,7 +583,7 @@ const MessageView = memo(function MessageView({
 									target="_blank"
 									rel="noreferrer"
 									title={source.title?.trim() || source.url}
-									className="inline-flex h-6 max-w-[220px] items-center gap-1 rounded-xs border border-line-2 px-2 text-xs font-medium text-ink-2 transition-colors duration-quick hover:bg-hover hover:text-ink"
+									className="inline-flex h-6 max-w-[220px] items-center gap-1 rounded-xs border-[1.5px] border-outline px-2 text-xs font-medium text-ink-2 transition-colors duration-quick hover:bg-hover hover:text-ink"
 								>
 									<Icon name="globe-simple" size={14} className="shrink-0" />
 									<span className="truncate">{sourceHost(source.url)}</span>

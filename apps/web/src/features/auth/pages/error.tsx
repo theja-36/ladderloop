@@ -84,7 +84,7 @@ export function AuthErrorPage({ code, description }: AuthErrorPageProps) {
 
 	return (
 		<>
-			<AuthTitle>
+			<AuthTitle art="eraser">
 				<Trans comment="Title on the page shown after a failed or cancelled OAuth sign-in">
 					Sign-in didn't complete
 				</Trans>

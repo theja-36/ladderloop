@@ -229,7 +229,7 @@ export function AskRecords() {
 			<div role="log" aria-label={t`Answers`} className="grid gap-4">
 				{asked.map((entry) => (
 					<div key={entry.id} className="grid gap-1.5">
-						<p className="w-fit rounded-lg bg-sunken px-3 py-2 text-sm [overflow-wrap:anywhere] text-ink">
+						<p className="w-fit rounded-2xl rounded-es-md bg-sunken px-3.5 py-2 text-sm [overflow-wrap:anywhere] text-ink">
 							{entry.text}
 						</p>
 						<Answer asked={entry} applications={records} />

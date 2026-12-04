@@ -1,5 +1,6 @@
 import type { GuideBasis, GuideFinding, GuideLevel } from "@reactive-resume/schema/guide";
 import { t } from "@lingui/core/macro";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
 import { isolate } from "@reactive-resume/utils/string";
 
 /** One finding in words: what was noticed, and what the person might do about it. Never a decision for them. */
@@ -57,7 +58,7 @@ export function guideCopy(finding: GuideFinding, locale: string): { title: strin
 		case "sponsorship-denied":
 			return {
 				title: t`The posting appears to rule out sponsorship`,
-				body: t`It says: “${quoted}” Read it yourself; lol doesn't decide whether you're eligible.`,
+				body: t`It says: “${quoted}” Read it yourself; ${appName} doesn't decide whether you're eligible.`,
 			};
 		case "sponsorship-stated":
 			return {

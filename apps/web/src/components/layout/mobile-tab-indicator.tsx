@@ -12,7 +12,7 @@ export function MobileTabIndicator() {
 			aria-hidden="true"
 			layoutId="mobile-tab-indicator"
 			transition={TAB_SPRING}
-			className="absolute inset-x-0 -top-px mx-auto h-0.5 w-8 rounded-sm bg-accent"
+			className="absolute inset-x-0 -top-px mx-auto h-[3px] w-8 rounded-sm bg-ink"
 		/>
 	);
 }
@@ -27,7 +27,7 @@ export function MobileTabPill() {
 			aria-hidden="true"
 			layoutId="mobile-tab-pill"
 			transition={TAB_SPRING}
-			className="absolute inset-0 rounded-full bg-accent-soft"
+			className="absolute inset-0 rounded-full border-[1.5px] border-outline bg-accent"
 		/>
 	);
 }

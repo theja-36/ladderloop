@@ -87,7 +87,7 @@ export function ResetPasswordPage({ token }: Props) {
 
 	return (
 		<>
-			<AuthTitle>
+			<AuthTitle art="eraser">
 				<Trans>Choose a new password</Trans>
 			</AuthTitle>
 			<AuthLead>

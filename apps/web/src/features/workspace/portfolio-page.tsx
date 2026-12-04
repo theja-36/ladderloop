@@ -11,9 +11,11 @@ import { NativeSelect } from "@reactive-resume/ui/components/native-select";
 import { SegmentedControl, SegmentedControlItem } from "@reactive-resume/ui/components/segmented-control";
 import { Textarea } from "@reactive-resume/ui/components/textarea";
 import { toast } from "@reactive-resume/ui/components/toast";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
 import { cn } from "@reactive-resume/utils/style";
 import { Boundary, Field } from "./parts";
 import { contactDetails, portfolioHtml, safeLink, shownSections } from "./portfolio-export";
+import { Doodle } from "@/components/art/doodle";
 import { Page, PageBody, RootHeader } from "@/components/calm/page";
 import { SectionNav } from "@/components/calm/section-nav";
 import { CareerLoadError, CareerLoading } from "@/features/career/load-state";
@@ -61,7 +63,7 @@ function Setup({ overview }: { overview: Overview }) {
 
 	return (
 		<form
-			className="mt-5 grid max-w-2xl gap-5 card p-5"
+			className="mt-5 grid max-w-2xl gap-5 rounded-2xl border-[1.5px] border-outline bg-raised p-5 shadow-card sm:p-6 dark:bg-surface"
 			onSubmit={(event) => {
 				event.preventDefault();
 				generate.mutate({ title: title.trim(), factIds, repositoryIds });
@@ -129,35 +131,42 @@ function Preview({ data }: { data: PortfolioData }) {
 	const { t } = useLingui();
 	const heading = data.template === "editorial" ? "font-display font-normal" : "font-semibold tracking-tight";
 	return (
-		<article aria-label={t`Portfolio preview`} className="card px-6 py-8 [overflow-wrap:anywhere] sm:px-10 sm:py-10">
-			<h2 className={cn("text-[32px]/[38px] text-ink", heading)}>{data.title}</h2>
-			{data.headline && <p className="pt-2 text-base font-medium text-ink">{data.headline}</p>}
-			{data.about && <p className="pt-2 text-sm/6 whitespace-pre-line text-ink-2">{data.about}</p>}
-			{shownSections(data).map((section) => (
-				<section key={section.id} className="mt-7 border-t border-line pt-5">
-					<h3 className={cn("text-xl text-ink", heading)}>{section.title}</h3>
-					{section.items.map((item) => {
-						const link = safeLink(item.link);
-						return (
-							<div key={item.id} className="pt-3">
-								{item.title && <h4 className="text-sm font-semibold text-ink">{item.title}</h4>}
-								{item.text && <p className="text-sm/6 whitespace-pre-line text-ink-2">{item.text}</p>}
-								{link && (
-									<a
-										href={link}
-										target="_blank"
-										rel="noreferrer noopener"
-										className="text-sm text-accent-text underline"
-									>
-										{link}
-									</a>
-								)}
-							</div>
-						);
-					})}
-				</section>
-			))}
-		</article>
+		// A sheet of paper on the desk: a sunken frame, the page lifted off it, a paperclip holding the corner.
+		<div className="relative rounded-[28px] border-[1.5px] border-outline bg-sunken p-3 pt-5 sm:p-6 sm:pt-8">
+			<Doodle name="paperclip" width={64} className="art-land absolute end-8 -top-5 rotate-12 max-sm:end-4" />
+			<article
+				aria-label={t`Portfolio preview`}
+				className="mx-auto max-w-[720px] rounded-xl border-[1.5px] border-outline bg-raised px-6 py-8 [overflow-wrap:anywhere] shadow-e2 sm:px-12 sm:py-12 dark:bg-surface"
+			>
+				<h2 className={cn("text-[34px]/[40px] tracking-[-0.02em] text-ink", heading)}>{data.title}</h2>
+				{data.headline && <p className="pt-2 text-base font-medium text-ink">{data.headline}</p>}
+				{data.about && <p className="pt-2 text-sm/6 whitespace-pre-line text-ink-2">{data.about}</p>}
+				{shownSections(data).map((section) => (
+					<section key={section.id} className="mt-7 border-t border-line pt-5">
+						<h3 className={cn("text-xl text-ink", heading)}>{section.title}</h3>
+						{section.items.map((item) => {
+							const link = safeLink(item.link);
+							return (
+								<div key={item.id} className="pt-3">
+									{item.title && <h4 className="text-sm font-semibold text-ink">{item.title}</h4>}
+									{item.text && <p className="text-sm/6 whitespace-pre-line text-ink-2">{item.text}</p>}
+									{link && (
+										<a
+											href={link}
+											target="_blank"
+											rel="noreferrer noopener"
+											className="text-sm text-accent-text underline"
+										>
+											{link}
+										</a>
+									)}
+								</div>
+							);
+						})}
+					</section>
+				))}
+			</article>
+		</div>
 	);
 }
 
@@ -228,7 +237,7 @@ function SectionEditor({
 			</label>
 			<ul className="grid gap-3">
 				{section.items.map((item, position) => (
-					<li key={item.id} className="grid gap-2 rounded-lg border border-line bg-surface p-3">
+					<li key={item.id} className="grid gap-2 rounded-lg border-[1.5px] border-outline bg-surface p-3">
 						<Input
 							value={item.title}
 							maxLength={160}
@@ -466,12 +475,13 @@ export function PortfolioPage() {
 			<PageBody>
 				<SectionNav section="career" />
 				<RootHeader
+					art={<Doodle name="scissors" width={64} />}
 					title={<Trans>Portfolio</Trans>}
 					subtitle={<Trans>Built from facts you confirmed and words you type. Nothing is added for you.</Trans>}
 				/>
 				<Boundary className="mt-4">
 					<Trans>
-						This is private and has no web address. lol doesn't host it. Download the file to share it or host it
+						This is private and has no web address. {appName} doesn't host it. Download the file to share it or host it
 						yourself, and check it for anything private first.
 					</Trans>
 				</Boundary>

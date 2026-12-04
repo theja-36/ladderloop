@@ -223,8 +223,8 @@ function TemplateCard({ id, data, current, previewing, onPreview }: TemplateCard
 		>
 			<span
 				className={cn(
-					"relative block aspect-page overflow-hidden rounded-paper bg-paper shadow-e1 ring-1 ring-line",
-					previewing && "shadow-none ring-2 ring-accent ring-offset-2 ring-offset-bg",
+					"relative block aspect-page overflow-hidden rounded-paper border-[1.5px] border-outline bg-paper shadow-e1",
+					previewing && "shadow-none ring-2 ring-outline ring-offset-2 ring-offset-bg",
 				)}
 			>
 				<img src={thumbnail ?? templates[id].imageUrl} alt="" className="size-full object-cover object-top" />

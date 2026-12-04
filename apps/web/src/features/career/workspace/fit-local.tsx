@@ -37,7 +37,7 @@ export function useWordCheck() {
 	});
 }
 
-const chip = "inline-flex h-7 items-center gap-1.5 rounded-sm border border-line px-2.5 text-[13px]/[18px]";
+const chip = "inline-flex h-7 items-center gap-1.5 rounded-sm border-[1.5px] border-outline px-2.5 text-[13px]/[18px]";
 
 /** N5: without AI, Fit matches the posting's terms against the linked resume on this device. Nothing is scored. */
 export function LocalMatch({ application }: { application: Application }) {

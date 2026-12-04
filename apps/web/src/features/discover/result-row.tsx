@@ -6,11 +6,14 @@ import { Icon } from "@reactive-resume/ui/components/icon";
 import { cn } from "@reactive-resume/utils/style";
 import { daysUntil, deadlineText, isStale, monogram, relativeDays, salaryText } from "./format";
 import { arrangementLabel, placeText, SampleBadge } from "./listing-detail";
+import { listingSignals, PostingVerdictBadge } from "./posting-checks";
+import { Stamp } from "@/components/art/stamp";
 
 /** The evidence chips a row may carry. Each states one thing the source or a register said; none is a score. */
 function Chips({ listing, now }: { listing: ListingView; now: Date }) {
 	const offers = listing.sponsorship.some((entry) => entry.state === "offers");
 	const registered = listing.sponsorRegisters.some((entry) => entry.match === "exact");
+	const possibleRegister = !registered && listing.sponsorRegisters.some((entry) => entry.match === "possible");
 	const closes = deadlineText(listing.deadline, now);
 	const closesSoon = (daysUntil(listing.deadline, now) ?? 99) <= 7;
 	const arrangement = arrangementLabel(listing.arrangement);
@@ -40,6 +43,11 @@ function Chips({ listing, now }: { listing: ListingView; now: Date }) {
 					<Trans>Employer on a sponsor register</Trans>
 				</Badge>
 			)}
+			{possibleRegister && (
+				<Badge variant="outline">
+					<Trans>Possible sponsor register match: check</Trans>
+				</Badge>
+			)}
 			{listing.employerPreference === "follow" && (
 				<Badge variant="outline">
 					<Icon name="star" />
@@ -57,6 +65,8 @@ function Chips({ listing, now }: { listing: ListingView; now: Date }) {
 					<Trans>Applied</Trans>
 				</Badge>
 			)}
+			{/* Every row carries its screening label (D-079), the quiet one included. */}
+			<PostingVerdictBadge signals={listingSignals(listing, now)} />
 			{listing.status === "closed" && (
 				<Badge variant="warn">
 					<Trans>Closed</Trans>
@@ -95,18 +105,21 @@ export function ResultRow({
 				onClick={onOpen}
 				aria-current={selected || undefined}
 				className={cn(
-					"group/card grid w-full grid-cols-[auto_minmax(0,1fr)] gap-x-3.5 gap-y-2 rounded-xl border bg-surface p-3.5 text-start transition-[border-color,background-color,box-shadow] duration-(--d2) ease-(--ease) hover:border-line-2 hover:bg-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-					selected ? "border-accent bg-raised shadow-[0_0_0_1px_var(--accent)]" : "border-line",
+					"group/card grid w-full grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 rounded-2xl border bg-raised p-4 text-start shadow-card transition-[border-color,box-shadow,translate] duration-(--d2) ease-(--ease) hover:-translate-y-0.5 hover:border-line-2 hover:shadow-e2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink active:translate-y-0 dark:bg-surface",
+					selected ? "border-outline shadow-[0_0_0_1px_var(--accent),var(--shadow-2)]" : "border-line",
 				)}
 			>
-				<span
-					aria-hidden
-					className="grid size-10 place-items-center rounded-lg bg-sunken text-[13px] font-semibold tracking-wide text-ink-2"
+				<Stamp
+					seed={listing.company}
+					size={48}
+					className="transition-[rotate] duration-(--d2) ease-(--ease-spring) group-hover/card:-rotate-6"
 				>
 					{monogram(listing.company)}
-				</span>
+				</Stamp>
 				<span className="grid min-w-0 gap-0.5">
-					<span className="text-[15px]/[22px] font-semibold [overflow-wrap:anywhere] text-ink">{listing.title}</span>
+					<span className="font-display text-[17px]/[22px] font-bold tracking-[-0.01em] [overflow-wrap:anywhere] text-ink">
+						{listing.title}
+					</span>
 					<span className="text-sm/5 [overflow-wrap:anywhere] text-ink-2">
 						{listing.company} · {placeText(listing, locale)}
 					</span>
@@ -132,6 +145,9 @@ export function ResultRow({
 						)}
 					</span>
 					<Chips listing={listing} now={now} />
+					{listing.explanation.sponsorRegister && (
+						<span className="line-clamp-2 text-[13px]/[18px] text-ink-3">{listing.explanation.sponsorRegister}</span>
+					)}
 				</span>
 			</button>
 		</li>

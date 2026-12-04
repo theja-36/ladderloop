@@ -1,4 +1,1 @@
-<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
-<title>lol</title>
-<path fill-rule="evenodd" clip-rule="evenodd" fill="#09090B" d="M48 24H208A24 24 0 0 1 232 48V208A24 24 0 0 1 208 232H48A24 24 0 0 1 24 208V48A24 24 0 0 1 48 24ZM72 76V100H184V76ZM72 116V140H184V116ZM72 156V180H144V156Z"/>
-</svg>
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg"><title>LadderLoop</title><g transform="translate(0 0) scale(1)"><g transform="translate(-2 -2)"><g transform="translate(10 10)"><path fill="#14110d" stroke="#14110d" stroke-width="10" stroke-linejoin="round" fill-rule="evenodd" d="M104 52H144A76 76 0 0 1 144 204H104A76 76 0 0 1 104 52ZM104 92H144A36 36 0 0 1 144 164H104A36 36 0 0 1 104 92Z"/></g><path fill="#ffcf3f" stroke="#14110d" stroke-width="10" stroke-linejoin="round" fill-rule="evenodd" d="M104 52H144A76 76 0 0 1 144 204H104A76 76 0 0 1 104 52ZM104 92H144A36 36 0 0 1 144 164H104A36 36 0 0 1 104 92Z"/><path fill="none" stroke="#14110d" stroke-width="11" stroke-linecap="butt" d="M88 54V96M128 52V92M168 54V96"/></g></g></svg>

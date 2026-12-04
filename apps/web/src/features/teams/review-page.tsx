@@ -8,6 +8,7 @@ import { Button } from "@reactive-resume/ui/components/button";
 import { NativeSelect } from "@reactive-resume/ui/components/native-select";
 import { Textarea } from "@reactive-resume/ui/components/textarea";
 import { useTeamLabels } from "./labels";
+import { Doodle } from "@/components/art/doodle";
 import { Page, PageBody, RootHeader } from "@/components/calm/page";
 import { SectionHeading } from "@/components/calm/section-heading";
 import { SectionNav } from "@/components/calm/section-nav";
@@ -33,7 +34,7 @@ function Comments({ comments }: { comments: ReviewDetail["comments"] }) {
 	return (
 		<ul className="grid gap-2">
 			{comments.map((comment) => (
-				<li key={comment.id} className="rounded-lg bg-sunken px-3 py-2">
+				<li key={comment.id} className="rounded-2xl rounded-ss-md bg-sunken px-3.5 py-2.5">
 					<p className="text-[12px]/[16px] text-ink-3">
 						{comment.author} · {instantDate(comment.createdAt.toISOString(), i18n.locale)}
 					</p>
@@ -222,7 +223,7 @@ function Body({ review }: { review: ReviewDetail }) {
 					<SectionHeading>
 						<Trans>Document</Trans>
 					</SectionHeading>
-					<ul className="grid gap-3">
+					<ul data-stagger className="grid gap-3">
 						{review.lines.map((line) => {
 							const heading = line.heading;
 							return (
@@ -267,6 +268,7 @@ export function ReviewPage({ reviewId }: { reviewId: string }) {
 			<PageBody>
 				<SectionNav section="career" />
 				<RootHeader
+					art={<Doodle name="pencil" width={56} />}
 					title={review.data ? review.data.title || kinds[review.data.kind] : t`Review`}
 					actions={
 						review.data && (

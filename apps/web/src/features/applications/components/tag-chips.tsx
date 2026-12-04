@@ -53,7 +53,7 @@ export function TagChips({ tags, onSelect, className, fit = false }: TagChipsPro
 							event.stopPropagation();
 							onSelect(tag);
 						}}
-						className="touch-target relative shrink-0 rounded-sm bg-sunken px-1.5 text-xs leading-4 whitespace-nowrap text-ink-2 transition-colors duration-quick hover:bg-hover hover:text-ink"
+						className="touch-target relative shrink-0 rounded-full bg-sunken px-2 py-px text-xs leading-4 whitespace-nowrap text-ink-2 shadow-[inset_0_0_0_1px_var(--line)] transition-colors duration-quick hover:bg-accent-soft hover:text-accent-text hover:shadow-none"
 					>
 						{tag}
 					</button>
@@ -63,7 +63,7 @@ export function TagChips({ tags, onSelect, className, fit = false }: TagChipsPro
 						data-tag
 						style={fit && index >= visible ? { visibility: "hidden" } : undefined}
 						dir="auto"
-						className="shrink-0 rounded-sm bg-sunken px-1.5 text-xs leading-4 whitespace-nowrap text-ink-2"
+						className="shrink-0 rounded-full bg-sunken px-2 py-px text-xs leading-4 whitespace-nowrap text-ink-2 shadow-[inset_0_0_0_1px_var(--line)]"
 					>
 						{tag}
 					</span>

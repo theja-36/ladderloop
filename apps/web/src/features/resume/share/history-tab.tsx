@@ -348,7 +348,7 @@ export function HistoryVersionBar({ source, showingNow, onCompare }: VersionBarP
 	return (
 		<div
 			aria-label={t`Version preview`}
-			className="absolute start-1/2 top-3 z-10 flex min-h-14 w-[760px] max-w-[calc(100%-32px)] -translate-x-1/2 flex-wrap items-center gap-3 rounded-lg border border-line bg-raised py-2 ps-4 pe-2.5 shadow-e2 rtl:translate-x-1/2"
+			className="absolute start-1/2 top-3 z-10 flex min-h-14 w-[760px] max-w-[calc(100%-32px)] -translate-x-1/2 flex-wrap items-center gap-3 rounded-lg border-[1.5px] border-outline bg-raised py-2 ps-4 pe-2.5 shadow-e2 rtl:translate-x-1/2"
 		>
 			<Icon name={versionIcon(selected) ?? "clock-counter-clockwise"} size={20} className="text-ink-2" />
 			<div className="flex min-w-0 flex-1 flex-col">

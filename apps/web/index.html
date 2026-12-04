@@ -3,8 +3,8 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="theme-color" content="#F5F7F4" media="(prefers-color-scheme: light)" />
-		<meta name="theme-color" content="#0C100E" media="(prefers-color-scheme: dark)" />
+		<meta name="theme-color" content="#fbf8f1" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#14110d" media="(prefers-color-scheme: dark)" />
 		<!-- Apply the saved or system theme before first paint, so nothing flashes. Mirrors libs/theme.ts. -->
 		<script>
 			(() => {
@@ -24,10 +24,10 @@
 		<script>
 			globalThis.__zod_globalConfig = { jitless: true };
 		</script>
-		<meta name="application-name" content="lol" />
+		<meta name="application-name" content="LadderLoop" />
 		<meta name="mobile-web-app-capable" content="yes" />
 		<meta name="apple-mobile-web-app-capable" content="yes" />
-		<meta name="apple-mobile-web-app-title" content="lol" />
+		<meta name="apple-mobile-web-app-title" content="LadderLoop" />
 		<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 		<!-- Keep the homepage description between 120 and 160 characters. -->
 		<meta
@@ -40,15 +40,18 @@
 		<link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" type="image/png" sizes="180x180 any" />
 		<link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials" />
 
-		<title>Resume builder with PDF &amp; Word downloads | lol</title>
+		<title>Resume builder with PDF &amp; Word downloads | LadderLoop</title>
 	</head>
 	<body>
 		<!-- Empty here; the server prerenders the homepage into it (apps/server/src/static/web.ts). -->
 		<div id="app"></div>
-		<!-- Branded first paint; hidden once React populates #app (higher-specificity rule below). -->
+		<!-- Branded first paint, the same as components/layout/loading-screen.tsx: the stamp logo, tilted and bobbing gently,
+		     over a small spinner. Hidden once React populates #app (higher-specificity rule below). -->
 		<div id="initial-loader">
-			<img class="initial-loader__logo-light" src="/icon/light.svg" width="48" height="48" alt="lol" />
-			<img class="initial-loader__logo-dark" src="/icon/dark.svg" width="48" height="48" alt="" />
+			<div class="initial-loader__stamp">
+				<img class="initial-loader__logo-light" src="/icon/light.svg" width="56" height="56" alt="LadderLoop" />
+				<img class="initial-loader__logo-dark" src="/icon/dark.svg" width="56" height="56" alt="" />
+			</div>
 			<div class="initial-loader__spinner"></div>
 			<span class="initial-loader__sr-only">Loading</span>
 		</div>
@@ -56,6 +59,11 @@
 			@keyframes app-spin {
 				to {
 					transform: rotate(360deg);
+				}
+			}
+			@keyframes app-bob {
+				50% {
+					translate: 0 -3px;
 				}
 			}
 			#initial-loader {
@@ -66,32 +74,46 @@
 				align-items: center;
 				justify-content: center;
 				gap: 24px;
-				background: #f8f7f3;
+				background: #fbf8f1;
 			}
 			html.dark #initial-loader {
-				background: #100f0c;
+				background: #14110d;
+			}
+			.initial-loader__stamp {
+				rotate: -6deg;
+			}
+			.initial-loader__stamp img {
+				display: block;
+				width: 56px;
+				height: 56px;
 			}
 			.initial-loader__logo-dark,
 			html.dark .initial-loader__logo-light {
-				display: none;
+				display: none !important;
 			}
 			html.dark .initial-loader__logo-dark {
-				display: block;
+				display: block !important;
 			}
 			#app:not(:empty) ~ #initial-loader {
 				display: none;
 			}
+			/* A 20px circle-notch in the meta ink, like the app's Spinner. It keeps turning under reduced motion. */
 			.initial-loader__spinner {
-				width: 24px;
-				height: 24px;
-				border: 2px solid rgba(28, 27, 21, 0.2);
-				border-top-color: #1c1b15;
+				width: 18px;
+				height: 18px;
+				border: 2px solid rgb(20 17 13 / 0.18);
+				border-top-color: #14110d;
 				border-radius: 9999px;
-				animation: app-spin 0.7s linear infinite;
+				animation: app-spin 1s linear infinite;
 			}
 			html.dark .initial-loader__spinner {
-				border-color: rgba(239, 238, 235, 0.2);
-				border-top-color: #efeeeb;
+				border-color: rgb(246 240 226 / 0.2);
+				border-top-color: #f6f0e2;
+			}
+			@media (prefers-reduced-motion: no-preference) {
+				.initial-loader__stamp {
+					animation: app-bob 3.2s ease-in-out infinite;
+				}
 			}
 			.initial-loader__sr-only {
 				position: absolute;

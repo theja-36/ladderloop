@@ -2,6 +2,7 @@ import type { CheckIssue } from "./issues";
 import type { CheckResult } from "./use-check";
 import type { AtsCategory, AtsReport } from "@reactive-resume/resume/ats";
 import type { ResumeData } from "@reactive-resume/schema/resume/data";
+import type { CSSProperties } from "react";
 import { i18n } from "@lingui/core";
 import { ph, t } from "@lingui/core/macro";
 import { Plural, Trans } from "@lingui/react/macro";
@@ -24,6 +25,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@reactive-resume/ui/co
 import { toast } from "@reactive-resume/ui/components/toast";
 import { cn } from "@reactive-resume/utils/style";
 import { PanelBody } from "../chrome/panel";
+import { MarketFitChip } from "../market/fit-chip";
+import { MarketTab } from "../market/market-tab";
+import { useMarket } from "../market/use-market";
 import { useEditorStore } from "../store";
 import { useCheckActions } from "./actions";
 import { buildIssues, getCategoryDescription, getCategoryName } from "./issues";
@@ -49,19 +53,22 @@ export function CheckPanel() {
 	const check = useCheck();
 	const tab = useEditorStore((state) => state.checkTab);
 	const match = useJobMatch(check?.data, applicationId);
+	const market = useMarket(check?.data);
 
 	if (!check) return null;
 
 	return (
 		<PanelBody className={cn("gap-5", tab === "match" ? "pb-0" : "pb-6")}>
 			<ScoreSummary report={check.report} count={check.issues.length} />
+			<MarketFitChip market={market} onOpen={() => useEditorStore.setState({ checkTab: "market" })} />
 
 			<Tabs
 				value={tab}
 				onValueChange={(value) => {
-					if (value !== "issues" && value !== "match" && value !== "writing") return;
+					if (value !== "issues" && value !== "match" && value !== "writing" && value !== "market") return;
 					useEditorStore.setState({ checkTab: value });
-					void navigate({ to: ".", search: { ...search, checkTab: value }, replace: true });
+					// The address knows the older tabs only; Market is kept for this visit.
+					if (value !== "market") void navigate({ to: ".", search: { ...search, checkTab: value }, replace: true });
 				}}
 				className="flex-1 gap-1.5"
 			>
@@ -76,6 +83,9 @@ export function CheckPanel() {
 					<TabsTrigger value="writing">
 						<Trans>Writing</Trans>
 					</TabsTrigger>
+					<TabsTrigger value="market">
+						<Trans>Market</Trans>
+					</TabsTrigger>
 				</TabsList>
 
 				<TabsContent value="issues">
@@ -89,27 +99,48 @@ export function CheckPanel() {
 				<TabsContent value="writing">
 					<WritingTab data={check.data} issues={check.issues} />
 				</TabsContent>
+				<TabsContent value="market">
+					<MarketTab market={market} data={check.data} />
+				</TabsContent>
 			</Tabs>
 		</PanelBody>
 	);
 }
 
 function ScoreSummary({ report, count }: { report: AtsReport; count: number }) {
+	const share = report.totalRules > 0 ? report.passedRules / report.totalRules : 1;
 	return (
-		<header>
-			<h2 className="t-page-title">
-				{count > 0 ? (
-					<Plural value={count} one="# thing to review" other="# things to review" />
-				) : (
-					<Trans>Reads cleanly</Trans>
-				)}
-			</h2>
-			<p className="pt-1.5 t-small text-ink-3">
-				<Trans>
-					{ph({ passed: i18n.number(report.passedRules) })} of {ph({ total: i18n.number(report.totalRules) })} checks
-					pass · updates as you edit
-				</Trans>
-			</p>
+		<header className="flex items-center gap-4">
+			{/* A ring that fills as checks pass: leaf green from 80%, marigold below. Decorative; the line below says it. */}
+			<span
+				aria-hidden="true"
+				className="score-ring score-ring-reveal relative grid size-14 shrink-0 place-items-center rounded-full"
+				style={
+					{
+						"--ring-value": `${Math.round(share * 100)}%`,
+						"--ring-color": share >= 0.8 ? "var(--stage-offer)" : "var(--stage-interview)",
+					} as CSSProperties
+				}
+			>
+				<span className="grid size-11 place-items-center rounded-full bg-bg font-display text-[15px] font-bold tabular-nums">
+					{i18n.number(report.passedRules)}
+				</span>
+			</span>
+			<div className="min-w-0">
+				<h2 className="t-page-title">
+					{count > 0 ? (
+						<Plural value={count} one="# thing to review" other="# things to review" />
+					) : (
+						<Trans>Reads cleanly</Trans>
+					)}
+				</h2>
+				<p className="pt-1 t-small text-ink-3">
+					<Trans>
+						{ph({ passed: i18n.number(report.passedRules) })} of {ph({ total: i18n.number(report.totalRules) })} checks
+						pass · updates as you edit
+					</Trans>
+				</p>
+			</div>
 		</header>
 	);
 }

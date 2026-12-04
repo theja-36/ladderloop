@@ -30,6 +30,7 @@ import { ApplicationOverview, workspaceIcons } from "./overview";
 import { PractiseTab } from "./practise";
 import { PrepareTab } from "./prepare";
 import { SavedTab } from "./saved";
+import { Stamp } from "@/components/art/stamp";
 import { Crumb, CrumbLink } from "@/components/calm/crumb";
 import { Page, PageBody } from "@/components/calm/page";
 import { SectionRail, SectionRailItem } from "@/components/calm/section-rail";
@@ -38,6 +39,7 @@ import { ApplicationActionsMenu } from "@/features/applications/components/appli
 import { ApplicationDetailSheet } from "@/features/applications/components/application-detail-sheet";
 import { ApplicationFormSheet } from "@/features/applications/components/application-form-sheet";
 import { InterviewDialog } from "@/features/applications/components/interview-dialog";
+import { companyInitials } from "@/features/applications/components/list-view";
 import { isInterview } from "@/features/applications/interviews";
 import { getStageLabel } from "@/features/applications/stages";
 import { PostingChecks } from "@/features/discover/posting-checks";
@@ -296,10 +298,13 @@ export function Workspace({ applicationId, tab: requested, search }: WorkspacePr
 							<Link
 								to="/dashboard/applications/$applicationId/{-$tab}"
 								params={{ applicationId }}
-								className="mb-4 hidden gap-0.5 px-2.5 pt-1 lg:grid"
+								className="mb-4 hidden grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2.5 gap-y-0.5 px-2.5 pt-1 lg:grid"
 							>
-								<bdi className="t-label">{application.company}</bdi>
-								<span className="flex items-center gap-1.5 text-[13px]/[18px] text-ink-3">
+								<Stamp seed={application.company} size={34} className="row-span-2">
+									{companyInitials(application.company)}
+								</Stamp>
+								<bdi className="truncate t-label">{application.company}</bdi>
+								<span className="flex min-w-0 items-center gap-1.5 text-[13px]/[18px] text-ink-3">
 									<StageDot status={application.status}>{null}</StageDot>
 									{application.status === "saved"
 										? t`Saved · not applied yet`
@@ -337,7 +342,7 @@ export function Workspace({ applicationId, tab: requested, search }: WorkspacePr
 											transition={{ duration: D1, ease: EASE }}
 										>
 											{blocked ? (
-												<div className="grid justify-items-start gap-3 rounded-xl border border-line p-5">
+												<div className="grid justify-items-start gap-3 rounded-xl border-[1.5px] border-outline p-5">
 													{waiting ? (
 														<p role="status" className="flex items-center gap-2 text-sm text-ink-2">
 															<Spinner decorative />

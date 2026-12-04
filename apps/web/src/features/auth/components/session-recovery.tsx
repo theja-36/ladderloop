@@ -49,7 +49,7 @@ export function SessionRecovery() {
 	return (
 		<div
 			role="alert"
-			className="fixed inset-x-4 top-4 z-200 mx-auto flex max-w-xl flex-wrap items-center justify-between gap-x-4 gap-y-3 rounded-xl border border-line bg-raised py-4 ps-5 pe-4 shadow-e3"
+			className="fixed inset-x-4 top-4 z-200 mx-auto flex max-w-xl flex-wrap items-center justify-between gap-x-4 gap-y-3 rounded-xl border-[1.5px] border-outline bg-raised py-4 ps-5 pe-4 shadow-e3"
 		>
 			<p className="min-w-0 flex-1 basis-60 t-ui">
 				<Trans>

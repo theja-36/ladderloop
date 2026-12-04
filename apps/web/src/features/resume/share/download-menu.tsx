@@ -106,7 +106,7 @@ export function DownloadMenu<Id extends string>({
 				<label htmlFor={id} className="mb-2 text-[13px]/[18px] font-medium text-ink-2">
 					<Trans>File name</Trans>
 				</label>
-				<div className="flex h-10 items-center overflow-hidden rounded-md border border-control-border bg-raised pe-3 focus-within:border-accent focus-within:ring-3 focus-within:ring-accent-soft">
+				<div className="flex h-10 items-center overflow-hidden rounded-md border-[1.5px] border-control-border bg-raised pe-3 focus-within:border-outline focus-within:ring-3 focus-within:ring-accent">
 					<input
 						id={id}
 						value={name}

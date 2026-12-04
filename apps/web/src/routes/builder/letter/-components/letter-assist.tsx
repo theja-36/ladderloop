@@ -136,7 +136,10 @@ export function LetterAssist({ letter, disabled, onUsed }: Props) {
 	return (
 		<div className="flex flex-col gap-2">
 			{applicationId ? (
-				<details className="rounded-lg border border-line" onToggle={(event) => setBuilding(event.currentTarget.open)}>
+				<details
+					className="rounded-lg border-[1.5px] border-outline"
+					onToggle={(event) => setBuilding(event.currentTarget.open)}
+				>
 					<summary
 						onMouseDown={keepFocus}
 						className="cursor-pointer px-3.5 py-2.5 text-[13px]/[18px] font-medium text-accent-text"

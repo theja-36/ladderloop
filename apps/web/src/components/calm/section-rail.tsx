@@ -24,7 +24,7 @@ function RailAnchor({ icon, className, children, ...props }: RailAnchorProps) {
 	return (
 		<a
 			className={cn(
-				"touch-target relative flex min-h-10 min-w-0 items-center gap-3 rounded-md px-2.5 text-sm font-medium [overflow-wrap:anywhere] text-ink-2 transition-colors hover:bg-hover hover:text-ink aria-[current=page]:bg-hover aria-[current=page]:font-semibold aria-[current=page]:text-ink",
+				"touch-target relative flex min-h-10 min-w-0 items-center gap-3 rounded-md px-2.5 text-sm font-medium [overflow-wrap:anywhere] text-ink-2 transition-colors hover:bg-hover hover:text-ink aria-[current=page]:bg-accent aria-[current=page]:font-semibold aria-[current=page]:text-on-accent aria-[current=page]:shadow-[inset_0_0_0_1.5px_var(--outline)]",
 				className,
 			)}
 			{...props}

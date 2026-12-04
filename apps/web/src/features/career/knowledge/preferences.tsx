@@ -363,7 +363,7 @@ function UsedRow({ to, title, subtitle }: UsedRowProps) {
 
 /** An input-like box holding a prefix/suffix and a bare input; focus rings the whole box. */
 const fieldShell =
-	"flex h-10 items-center gap-2 rounded-md border border-control-border bg-raised px-[11px] transition-[border-color,box-shadow] duration-quick focus-within:border-accent focus-within:shadow-[0_0_0_3px_var(--accent-soft)] pointer-coarse:h-11";
+	"flex h-10 items-center gap-2 rounded-md border-[1.5px] border-control-border bg-raised px-[11px] transition-[border-color,box-shadow] duration-quick focus-within:border-outline focus-within:shadow-[0_0_0_3px_var(--accent-soft)] pointer-coarse:h-11";
 
 type ChipFieldProps = {
 	label: string;

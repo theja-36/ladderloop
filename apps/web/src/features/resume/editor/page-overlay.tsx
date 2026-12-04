@@ -90,9 +90,7 @@ export function PageOverlay({ pageIndex, pageMap, onSelect }: PageOverlayProps) 
 						data-item-id={node.kind === "item" ? node.itemId : undefined}
 						className={cn(
 							"absolute cursor-pointer rounded-md transition-[outline-color] duration-quick outline-solid",
-							selected.includes(node)
-								? "outline-2 outline-accent"
-								: "outline-1 outline-transparent hover:outline-line-2",
+							selected.includes(node) ? "outline-2 outline-ink" : "outline-1 outline-transparent hover:outline-line-2",
 						)}
 						style={boxOf(node)}
 					/>
@@ -100,7 +98,7 @@ export function PageOverlay({ pageIndex, pageMap, onSelect }: PageOverlayProps) 
 				{openSection.map((node) => (
 					<div
 						key={`section:${node.key}:${node.y}`}
-						className="pointer-events-none absolute rounded-md outline-2 outline-accent"
+						className="pointer-events-none absolute rounded-md outline-2 outline-ink"
 						style={boxOf(node)}
 					/>
 				))}
@@ -108,7 +106,7 @@ export function PageOverlay({ pageIndex, pageMap, onSelect }: PageOverlayProps) 
 					<div
 						key={`style:${node.key}:${node.y}`}
 						data-slot="style-highlight"
-						className="pointer-events-none absolute rounded-lg bg-accent/8 outline-[1.5px] outline-accent transition-opacity duration-quick ease-enter outline-dashed starting:opacity-0"
+						className="pointer-events-none absolute rounded-lg bg-accent/8 outline-[1.5px] outline-ink transition-opacity duration-quick ease-enter outline-dashed starting:opacity-0"
 						style={boxOf(node)}
 					/>
 				))}

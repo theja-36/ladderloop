@@ -2,8 +2,8 @@ import { useLingui } from "@lingui/react";
 import { Trans, useLingui as useMacro } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@reactive-resume/ui/components/button";
-import { Icon } from "@reactive-resume/ui/components/icon";
-import { SettingsRow, SettingsSection } from "./section";
+import { SettingsIconTile, SettingsRow, SettingsSection } from "./section";
+import { Doodle } from "@/components/art/doodle";
 import { List } from "@/components/calm/list-row";
 import { orpc } from "@/libs/orpc/client";
 
@@ -38,8 +38,10 @@ function Credits() {
 	const remaining = allowance === null ? null : Math.max(0, allowance - used);
 	return (
 		<SettingsSection title={<Trans>AI credits</Trans>}>
-			<div className="grid gap-3 card p-4">
-				<p data-testid="credit-summary" className="text-sm/6 text-ink-2">
+			<div className="relative grid gap-3 card p-4 sm:p-5">
+				{/* The month's credits, kept in a jar. */}
+				<Doodle name="jar" width={52} className="absolute end-4 top-3 max-sm:hidden" />
+				<p data-testid="credit-summary" className="text-sm/6 text-ink-2 sm:pe-16">
 					{allowance === null ? (
 						<Trans>{used} credits used this month. No credit limit is set on this server.</Trans>
 					) : (
@@ -55,10 +57,10 @@ function Credits() {
 						aria-valuemin={0}
 						aria-valuemax={allowance}
 						aria-valuenow={Math.min(used, allowance)}
-						className="h-2 overflow-hidden rounded-full bg-sunken"
+						className="h-2.5 overflow-hidden rounded-full bg-sunken sm:me-16"
 					>
 						<div
-							className="h-full rounded-full bg-accent transition-[width] duration-quick"
+							className="h-full rounded-full bg-accent transition-[width] duration-(--d3) ease-(--ease) motion-safe:starting:w-0!"
 							style={{ width: `${Math.min(100, (used / allowance) * 100)}%` }}
 						/>
 					</div>
@@ -133,7 +135,7 @@ export function PlanSettings() {
 			<SettingsSection title={<Trans>Plan</Trans>}>
 				<List>
 					<SettingsRow
-						leading={<Icon name="identification-card" />}
+						leading={<SettingsIconTile icon="identification-card" />}
 						title={<span data-testid="plan-name">{plan.label}</span>}
 						description={
 							entitlements.source === "subscription" ? (
@@ -144,7 +146,7 @@ export function PlanSettings() {
 						}
 					/>
 					<SettingsRow
-						leading={<Icon name="sparkle" />}
+						leading={<SettingsIconTile icon="sparkle" />}
 						title={<Trans>AI requests this week</Trans>}
 						description={
 							<span data-testid="plan-allowance">
@@ -169,7 +171,7 @@ export function PlanSettings() {
 				<List>
 					{subscription ? (
 						<SettingsRow
-							leading={<Icon name="calendar-dot" />}
+							leading={<SettingsIconTile icon="calendar-dot" />}
 							title={<span data-testid="billing-state">{subscriptionNote}</span>}
 							description={
 								subscription.currentPeriodEnd ? (
@@ -185,7 +187,7 @@ export function PlanSettings() {
 						/>
 					) : null}
 					<SettingsRow
-						leading={<Icon name="warning-circle" />}
+						leading={<SettingsIconTile icon="warning-circle" />}
 						title={
 							<span data-testid="billing-availability">
 								{configured ? (

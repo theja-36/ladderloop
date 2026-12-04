@@ -11,14 +11,18 @@ import { Input } from "@reactive-resume/ui/components/input";
 import { NativeSelect } from "@reactive-resume/ui/components/native-select";
 import { Textarea } from "@reactive-resume/ui/components/textarea";
 import { toast } from "@reactive-resume/ui/components/toast";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
 import { ContactForm, emptyContact, REFERRAL_LABELS, RELATIONSHIP_LABELS } from "./contact-form";
 import { calendarDate, instantDate } from "./format";
 import { Boundary, Field } from "./parts";
+import { Doodle } from "@/components/art/doodle";
+import { Stamp } from "@/components/art/stamp";
 import { Page, PageBody, RootHeader } from "@/components/calm/page";
 import { SectionHeading } from "@/components/calm/section-heading";
 import { SectionNav } from "@/components/calm/section-nav";
 import { applicationsListQueryOptions } from "@/features/applications/queries";
 import { CareerLoadError, CareerLoading } from "@/features/career/load-state";
+import { monogram } from "@/features/discover/format";
 import { useConfirm } from "@/hooks/use-confirm";
 import { toastError } from "@/libs/error-message";
 import { orpc } from "@/libs/orpc/client";
@@ -59,7 +63,7 @@ function Draft({ draft, contact }: { draft: OutreachDraft; contact: OutreachCont
 	};
 
 	return (
-		<li className="grid gap-3 rounded-lg border border-line bg-surface p-3.5">
+		<li className="grid gap-3 rounded-xl border-[1.5px] border-outline bg-raised p-4 shadow-card dark:bg-surface">
 			<div className="flex flex-wrap items-center justify-between gap-2">
 				<p className="text-[13px]/[18px] font-medium text-ink-2">
 					<Trans>To {recipient}</Trans>
@@ -144,6 +148,28 @@ function Draft({ draft, contact }: { draft: OutreachDraft; contact: OutreachCont
 	);
 }
 
+/** A person's initials on a round paper disc; their employer's stamp sits on its corner, like one on a letter. */
+function PersonMark({ name, company }: { name: string; company: string }) {
+	const initials = name
+		.trim()
+		.split(/\s+/)
+		.slice(0, 2)
+		.map((part) => part.charAt(0).toLocaleUpperCase())
+		.join("");
+	return (
+		<span aria-hidden="true" className="relative mt-0.5 shrink-0">
+			<span className="grid size-11 place-items-center rounded-full border-[1.5px] border-outline bg-sunken font-display text-[15px] font-bold tracking-[-0.01em] text-ink-2">
+				{initials}
+			</span>
+			{company.trim() && (
+				<Stamp seed={company} size={22} className="absolute -end-1.5 -bottom-1 rotate-6">
+					{monogram(company).slice(0, 1)}
+				</Stamp>
+			)}
+		</span>
+	);
+}
+
 function Contact({ contact }: { contact: OutreachContact }) {
 	const { t, i18n } = useLingui();
 	const failed = useFailed();
@@ -170,38 +196,43 @@ function Contact({ contact }: { contact: OutreachContact }) {
 	const followUpOn = nextFollowUpOn ? calendarDate(nextFollowUpOn, i18n.locale) : "";
 
 	return (
-		<li className="grid gap-3 card p-4">
+		<li className="grid gap-3 card p-4 sm:p-5">
 			<div className="flex flex-wrap items-start justify-between gap-2">
-				<div className="grid min-w-0 gap-0.5">
-					<h3 className="t-heading [overflow-wrap:anywhere] text-ink">{contact.name}</h3>
-					<p className="text-[13px]/[18px] [overflow-wrap:anywhere] text-ink-2">
-						{[contact.role, contact.company, email].filter(Boolean).join(" · ")}
-					</p>
-					{email && (
-						<p className="text-[12px]/[16px] [overflow-wrap:anywhere] text-ink-3">
-							<Trans>
-								Where you got it: {emailSource}. You confirmed it {confirmedOn}.
-							</Trans>
+				<div className="flex min-w-0 flex-1 items-start gap-3.5">
+					<PersonMark name={contact.name} company={contact.company} />
+					<div className="grid min-w-0 gap-0.5">
+						<h3 className="t-heading [overflow-wrap:anywhere] text-ink">{contact.name}</h3>
+						<p className="text-[13px]/[18px] [overflow-wrap:anywhere] text-ink-2">
+							{[contact.role, contact.company, email].filter(Boolean).join(" · ")}
 						</p>
-					)}
-					{followUpOn && (
-						<p className="text-[13px]/[18px] text-ink-2">
-							<Trans>Follow up on {followUpOn}</Trans>
-						</p>
-					)}
-					{contact.note && (
-						<p className="text-[13px]/[18px] [overflow-wrap:anywhere] whitespace-pre-line text-ink-2">{contact.note}</p>
-					)}
-					{contact.profileUrl && (
-						<a
-							href={contact.profileUrl}
-							target="_blank"
-							rel="noreferrer noopener"
-							className="w-fit text-[13px]/[18px] font-medium [overflow-wrap:anywhere] text-accent-text"
-						>
-							<Trans>Open their profile page</Trans>
-						</a>
-					)}
+						{email && (
+							<p className="text-[12px]/[16px] [overflow-wrap:anywhere] text-ink-3">
+								<Trans>
+									Where you got it: {emailSource}. You confirmed it {confirmedOn}.
+								</Trans>
+							</p>
+						)}
+						{followUpOn && (
+							<p className="text-[13px]/[18px] text-ink-2">
+								<Trans>Follow up on {followUpOn}</Trans>
+							</p>
+						)}
+						{contact.note && (
+							<p className="text-[13px]/[18px] [overflow-wrap:anywhere] whitespace-pre-line text-ink-2">
+								{contact.note}
+							</p>
+						)}
+						{contact.profileUrl && (
+							<a
+								href={contact.profileUrl}
+								target="_blank"
+								rel="noreferrer noopener"
+								className="w-fit text-[13px]/[18px] font-medium [overflow-wrap:anywhere] text-accent-text"
+							>
+								<Trans>Open their profile page</Trans>
+							</a>
+						)}
+					</div>
 				</div>
 				<div className="flex flex-wrap gap-1.5">
 					<Badge variant="neutral">{RELATIONSHIP_LABELS[contact.relationship]()}</Badge>
@@ -254,7 +285,7 @@ function Contact({ contact }: { contact: OutreachContact }) {
 			)}
 
 			{!stopped && email && (
-				<details className="rounded-lg border border-line">
+				<details className="rounded-xl border-[1.5px] border-outline">
 					<summary className="cursor-pointer px-3.5 py-2.5 text-[13px]/[18px] font-medium text-accent-text">
 						<Trans>Start a draft to {name}</Trans>
 					</summary>
@@ -371,13 +402,14 @@ export function OutreachPage() {
 			<PageBody>
 				<SectionNav section="career" />
 				<RootHeader
+					art={<Doodle name="plane" width={64} />}
 					title={<Trans>Contacts</Trans>}
 					subtitle={<Trans>Who you know, where a referral stands, and one careful message at a time.</Trans>}
 				/>
 				<Boundary className="mt-4">
 					<Trans>
-						lol can't send email or message anyone. It never looks up or guesses addresses. You approve the exact text,
-						copy it, and send it from your own account.
+						{appName} can't send email or message anyone. It never looks up or guesses addresses. You approve the exact
+						text, copy it, and send it from your own account.
 					</Trans>
 				</Boundary>
 
@@ -448,7 +480,7 @@ export function OutreachPage() {
 							<Checkbox checked={referralOnly} onCheckedChange={(checked) => setReferralOnly(checked === true)} />
 							{t`Only contacts with a referral in progress`}
 						</label>
-						<ul className="grid gap-4" aria-label={t`Your contacts`}>
+						<ul data-stagger className="grid gap-4" aria-label={t`Your contacts`}>
 							{contacts.map((contact) => (
 								<Contact key={contact.id} contact={contact} />
 							))}

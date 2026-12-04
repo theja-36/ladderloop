@@ -125,7 +125,7 @@ export function LetterPage() {
 				tabIndex={0}
 				aria-label={t`Letter page`}
 				className={cn(
-					"absolute inset-0 overflow-auto pt-3.5 pb-24 outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent",
+					"absolute inset-0 overflow-auto pt-3.5 pb-24 outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink",
 					isPhone ? "px-4" : "px-10",
 					viewing && "pt-[88px]",
 				)}
@@ -243,7 +243,7 @@ function LetterOverlay({ pageIndex, pageMap, itemId, draft }: LetterOverlayProps
 							// The PDF paints no text backgrounds, so the wash lies over the letter's box on the page. The paper is
 							// white in both themes; keep the dark-theme tint faint enough to read the paper through it.
 							draft && node.kind === "item"
-								? "bg-accent-soft/60 mix-blend-multiply outline-accent dark:bg-accent/10"
+								? "bg-accent-soft/60 mix-blend-multiply outline-ink dark:bg-accent/10"
 								: "outline-transparent hover:bg-accent/6",
 						)}
 						style={{

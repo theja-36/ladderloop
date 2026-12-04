@@ -25,8 +25,10 @@ import { Tabs, TabsCount, TabsList, TabsTrigger } from "@reactive-resume/ui/comp
 import { toast } from "@reactive-resume/ui/components/toast";
 import { cn } from "@reactive-resume/utils/style";
 import { TRASH_PAGE, trashedApplicationsQueryOptions } from "./queries";
+import { Doodle } from "@/components/art/doodle";
+import { Stamp } from "@/components/art/stamp";
 import { DocumentThumb } from "@/components/calm/document-thumb";
-import { IconTile, List, ListRow, revealOnRowClassName } from "@/components/calm/list-row";
+import { List, ListRow, revealOnRowClassName } from "@/components/calm/list-row";
 import { Page, PageBody, RootHeader } from "@/components/calm/page";
 import { SelectionBar } from "@/components/calm/selection-bar";
 import { PhoneHeaderActions } from "@/components/layout/phone-header-actions";
@@ -88,6 +90,7 @@ export function TrashPage({ kind, onKindChange }: TrashPageProps) {
 	const [offset, setOffset] = useState(0);
 	const [selected, setSelected] = useState<ReadonlySet<string>>(() => new Set());
 	const [busy, setBusy] = useState(false);
+	const [working, setWorking] = useState<ReadonlySet<string>>(() => new Set());
 	// Days left are counted from when the page opened.
 	const [now] = useState(() => Date.now());
 
@@ -187,15 +190,18 @@ export function TrashPage({ kind, onKindChange }: TrashPageProps) {
 	};
 
 	/** Runs on documents and applications alike; a partial or failed run keeps the selection for a retry. */
-	const run = async (action: () => Promise<boolean>) => {
+	const run = async (action: () => Promise<boolean>, rows: readonly Item[] = []) => {
 		if (busy || fetching) return;
 		setBusy(true);
+		// The rows being restored or deleted fade while the server works, so it's clear which ones are on their way.
+		setWorking(new Set(rows.map((row) => row.key)));
 		try {
 			if (await action()) clearSelection();
 		} catch {
 			// Each action reports its own error.
 		} finally {
 			setBusy(false);
+			setWorking(new Set());
 		}
 	};
 
@@ -222,7 +228,7 @@ export function TrashPage({ kind, onKindChange }: TrashPageProps) {
 				t`Couldn't restore the application. Try again.`,
 			);
 			return documentsDone && applicationsDone;
-		});
+		}, rows);
 
 	const purge = async (rows: readonly Item[]) => {
 		const [docs, apps] = [documentsOf(rows), applicationsOf(rows)];
@@ -269,7 +275,7 @@ export function TrashPage({ kind, onKindChange }: TrashPageProps) {
 				t`Couldn't delete the application. Try again.`,
 			);
 			return documentsDone && applicationsDone;
-		});
+		}, rows);
 	};
 
 	const emptyTrash = async () => {
@@ -319,6 +325,7 @@ export function TrashPage({ kind, onKindChange }: TrashPageProps) {
 		<Page>
 			<PageBody>
 				<RootHeader
+					art={<Doodle name="eraser" width={64} />}
 					title={<Trans>Trash</Trans>}
 					subtitle={
 						empty ? undefined : (
@@ -389,9 +396,9 @@ export function TrashPage({ kind, onKindChange }: TrashPageProps) {
 					</Alert>
 				) : !loaded ? (
 					// Rows at their final size while Trash loads.
-					<div className="mt-2 grid" aria-busy="true">
+					<div className="mt-4 grid card px-4" aria-busy="true">
 						{[0, 1, 2].map((row) => (
-							<div key={row} className="flex min-h-(--row) items-center gap-3.5 border-b border-line">
+							<div key={row} className="flex min-h-(--row) items-center gap-3.5 border-b border-line last:border-b-0">
 								<Skeleton className="h-11 w-8 rounded-paper" />
 								<Skeleton className="h-4 w-56" />
 							</div>
@@ -399,19 +406,21 @@ export function TrashPage({ kind, onKindChange }: TrashPageProps) {
 					</div>
 				) : items.length === 0 ? (
 					<EmptyState
-						className="mt-5"
+						className="mt-5 py-12"
+						art={<Doodle name="eraser" width={112} motion="bob" />}
 						title={<Trans>Trash is empty</Trans>}
 						description={
 							<Trans>Documents and applications you move here stay for 30 days, then are deleted for good.</Trans>
 						}
 					/>
 				) : (
-					<List ref={listRef} className="mt-2" aria-label={t`Trash`} role="list">
+					<List ref={listRef} boxed data-stagger className="mt-4" aria-label={t`Trash`} role="list">
 						{items.map((item) => (
 							<ListRow
 								key={item.key}
 								role="listitem"
-								className="max-sm:grid max-sm:grid-cols-[auto_minmax(0,1fr)_auto] max-sm:gap-y-1 max-sm:[&>span:nth-child(2)]:col-span-2 max-sm:[&>span:nth-child(3)]:col-start-2"
+								aria-busy={working.has(item.key) || undefined}
+								className="transition-opacity duration-(--d2) aria-busy:opacity-45 max-sm:grid max-sm:grid-cols-[auto_minmax(0,1fr)_auto] max-sm:gap-y-1 max-sm:[&>span:nth-child(2)]:col-span-2 max-sm:[&>span:nth-child(3)]:col-start-2"
 								data-document-key={item.kind === "document" ? item.key : undefined}
 								interactive
 								selected={selected.has(item.key)}
@@ -432,16 +441,17 @@ export function TrashPage({ kind, onKindChange }: TrashPageProps) {
 										/>
 										<span
 											className={cn(
-												"flex pointer-coarse:visible",
+												// Set aside: the sheet or stamp sits a little faded and askew, as things do in a bin.
+												"flex rotate-[-4deg] opacity-80 saturate-[0.7] transition-[rotate,opacity] duration-(--d2) ease-(--ease-spring) pointer-coarse:visible",
 												selecting ? "invisible" : "group-focus-within/row:invisible group-hover/row:invisible",
 											)}
 										>
 											{item.kind === "document" ? (
 												<DocumentThumb kind={item.document.type} />
 											) : (
-												<IconTile aria-hidden="true" className="size-8 rounded-sm text-xs">
+												<Stamp seed={item.name} size={32}>
 													{companyInitials(item.name)}
-												</IconTile>
+												</Stamp>
 											)}
 										</span>
 									</span>
@@ -464,9 +474,17 @@ export function TrashPage({ kind, onKindChange }: TrashPageProps) {
 												: t`Moved ${i18n.date(item.trashedAt, { day: "numeric", month: "short" })}`}
 										</span>
 										<span className="ms-2 w-[168px] max-lg:w-24 max-sm:ms-0 max-sm:w-auto">
-											{item.daysLeft === 0
-												? t`Deleted today`
-												: plural(item.daysLeft, { one: "# day left", other: "# days left" })}
+											{/* The last few days get a soft warning pill; the rest stay a quiet line. */}
+											<span
+												className={cn(
+													item.daysLeft <= 3 &&
+														"inline-flex items-center rounded-full bg-warn-soft px-2 py-0.5 font-medium whitespace-nowrap text-warn-text",
+												)}
+											>
+												{item.daysLeft === 0
+													? t`Deleted today`
+													: plural(item.daysLeft, { one: "# day left", other: "# days left" })}
+											</span>
 										</span>
 									</>
 								}

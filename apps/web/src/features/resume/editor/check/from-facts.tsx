@@ -38,7 +38,10 @@ const loadAtsPdf = () => import("@reactive-resume/resume/ats-pdf");
 export function FromFacts(props: FromFactsProps) {
 	const [open, setOpen] = useState(false);
 	return (
-		<details className="rounded-lg border border-line" onToggle={(event) => setOpen(event.currentTarget.open)}>
+		<details
+			className="rounded-lg border-[1.5px] border-outline"
+			onToggle={(event) => setOpen(event.currentTarget.open)}
+		>
 			<summary className="cursor-pointer px-3.5 py-2.5 text-[13px]/[18px] font-medium text-accent-text">
 				<Trans>Add from your facts, without AI</Trans>
 			</summary>

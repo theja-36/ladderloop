@@ -32,7 +32,7 @@ export function NextSteps({ connection, onDismiss }: NextStepsProps) {
 		<section
 			aria-labelledby={titleId}
 			data-design="hero"
-			className="mt-2 flex flex-col gap-2.5 rounded-xl border border-line bg-surface px-5 py-[18px] shadow-e1"
+			className="mt-2 flex flex-col gap-2.5 rounded-xl border-[1.5px] border-outline bg-surface px-5 py-[18px] shadow-e1"
 		>
 			<div className="flex items-center gap-2">
 				<Icon name="check-circle" size={20} className="text-accent-text" />

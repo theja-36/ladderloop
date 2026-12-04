@@ -21,6 +21,7 @@ import { NativeSelect } from "@reactive-resume/ui/components/native-select";
 import { useInvalidateApplications } from "../../use-application-actions";
 import { useDocumentDownload } from "../../use-document-download";
 import { FileAttachmentField } from "../file-attachment-field";
+import { DocumentThumb } from "@/components/calm/document-thumb";
 import { useDialogStore } from "@/dialogs/store";
 import { toastError } from "@/libs/error-message";
 import { orpc } from "@/libs/orpc/client";
@@ -34,8 +35,13 @@ type SentDocumentRowProps = {
 
 function SentDocumentRow({ icon, name, status, children }: SentDocumentRowProps) {
 	return (
-		<div className="flex flex-wrap items-center gap-x-2.5 gap-y-2 rounded-xl border border-line p-3">
-			<Icon name={icon} className="shrink-0 text-ink-2" />
+		<div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border-[1.5px] border-outline bg-raised p-3 shadow-card dark:bg-surface">
+			{/* The sheet that went out: a resume, or a letter with its wax seal. */}
+			{icon === "envelope-simple" || icon === "file-text" ? (
+				<DocumentThumb kind={icon === "envelope-simple" ? "letter" : "resume"} />
+			) : (
+				<Icon name={icon} className="shrink-0 text-ink-2" />
+			)}
 			<div className="grid min-w-44 flex-1">
 				<span className="truncate text-sm font-medium">{name}</span>
 				<span className="text-xs text-ink-3">{status}</span>

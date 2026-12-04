@@ -348,12 +348,8 @@ export function Working({ steps }: WorkingProps) {
 					key={index}
 					aria-hidden="true"
 					className={cn(
-						"col-start-1 row-start-1 transition-[opacity,translate,filter] duration-standard ease-enter motion-reduce:translate-y-0 motion-reduce:blur-none",
-						index === shown
-							? ""
-							: index === left
-								? "-translate-y-1 opacity-0 blur-[2px]"
-								: "translate-y-1 opacity-0 blur-[2px]",
+						"col-start-1 row-start-1 transition-[opacity,translate] duration-standard ease-enter motion-reduce:translate-y-0",
+						index === shown ? "" : index === left ? "-translate-y-1 opacity-0" : "translate-y-1 opacity-0",
 					)}
 				>
 					{phrase}…
@@ -423,7 +419,7 @@ export function FilterChip({ pressed, onClick, children, className }: FilterChip
 			className={cn(
 				"touch-target relative inline-flex h-[30px] items-center rounded-sm border px-2.5 text-xs font-medium transition-[background-color,border-color,color,scale] duration-quick ease-enter active:scale-[0.97]",
 				// Accent marks a selection, as in the template filter (DESIGN.md).
-				pressed ? "border-accent bg-accent-soft text-accent-text" : "border-line-2 text-ink hover:bg-hover",
+				pressed ? "border-outline bg-accent-soft text-accent-text" : "border-line-2 text-ink hover:bg-hover",
 				className,
 			)}
 		>
@@ -593,7 +589,7 @@ export function MemoryProposal(props: MemoryProposalProps) {
 					/>
 				</List>
 			) : (
-				<div className="grid gap-2.5 rounded-lg border border-line bg-raised p-3.5">
+				<div className="grid gap-2.5 rounded-lg border-[1.5px] border-outline bg-raised p-3.5">
 					<p className="t-label text-sm">{props.question}</p>
 					{props.facts.length === 1 ? (
 						<q className="t-ui text-ink-2">{props.facts[0]}</q>
