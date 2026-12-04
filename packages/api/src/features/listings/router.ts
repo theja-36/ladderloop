@@ -21,11 +21,22 @@ import {
 	readNowResultSchema,
 	sourceRunsInputSchema,
 	sourceRunsSchema,
+	updateBoardInputSchema,
 	sourceAdminViewSchema,
 } from "@reactive-resume/schema/source-admin";
 import { protectedProcedure } from "../../context";
 import { aiRequestRateLimit, resumeMutationRateLimit } from "../../middleware/rate-limit";
-import { addBoard, approveSource, readBoardNow, revokeSource, sourceAdminView, sourceRuns } from "./approvals";
+import {
+	addBoard,
+	approveSource,
+	readBoardNow,
+	removeBoard,
+	retireBoard,
+	revokeSource,
+	sourceAdminView,
+	sourceRuns,
+	updateBoard,
+} from "./approvals";
 import { getEmailPreference, setEmailPreference } from "./digest-email";
 import { listingService } from "./service";
 import { understandSearch } from "./understand";
@@ -310,6 +321,47 @@ export const listingsRouter = {
 			.input(sourceRunsInputSchema)
 			.output(sourceRunsSchema)
 			.handler(({ input }) => sourceRuns(input)),
+		updateBoard: operatorProcedure
+			.route({
+				method: "PATCH",
+				path: "/discover/sources/boards/{id}",
+				tags: ["Discover"],
+				operationId: "updateSourceBoard",
+				summary: "Rename a board or change how often it is read (operators only)",
+				description: "The interval is between 15 minutes and 7 days; the next read moves with it.",
+			})
+			.use(resumeMutationRateLimit)
+			.input(updateBoardInputSchema)
+			.output(z.object({ id: z.string() }))
+			.handler(({ input }) => updateBoard(input.id, input)),
+		retireBoard: operatorProcedure
+			.route({
+				method: "POST",
+				path: "/discover/sources/boards/{id}/retire",
+				tags: ["Discover"],
+				operationId: "retireSourceBoard",
+				summary: "Stop a board and close its listings (operators only)",
+				description:
+					"Pauses the board and closes its open listings, so they leave search and alerts. People keep what they saved or applied to.",
+			})
+			.use(resumeMutationRateLimit)
+			.input(idInput)
+			.output(z.object({ id: z.string(), closed: z.number().int() }))
+			.handler(({ input }) => retireBoard(input.id)),
+		removeBoard: operatorProcedure
+			.route({
+				method: "DELETE",
+				path: "/discover/sources/boards/{id}",
+				tags: ["Discover"],
+				operationId: "removeSourceBoard",
+				summary: "Remove a board with its listings and history (operators only)",
+				description:
+					"Refused while anyone has saved, hidden, applied to or queued one of its listings; stop and close the board instead.",
+			})
+			.use(resumeMutationRateLimit)
+			.input(idInput)
+			.output(z.object({ id: z.string() }))
+			.handler(({ input }) => removeBoard(input.id)),
 		readNow: operatorProcedure
 			.route({
 				method: "POST",

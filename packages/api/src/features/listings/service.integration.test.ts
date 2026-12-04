@@ -520,6 +520,11 @@ describe.skipIf(!databaseUrl)("Discover listings: real rows, owner isolation and
 			).rejects.toMatchObject({ code: "FORBIDDEN" });
 			await expect(api("alice").sources.readNow({ id: "any-board" })).rejects.toMatchObject({ code: "FORBIDDEN" });
 			await expect(api("alice").sources.runs({ limit: 10 })).rejects.toMatchObject({ code: "FORBIDDEN" });
+			await expect(api("alice").sources.updateBoard({ id: "any", label: "x" })).rejects.toMatchObject({
+				code: "FORBIDDEN",
+			});
+			await expect(api("alice").sources.retireBoard({ id: "any" })).rejects.toMatchObject({ code: "FORBIDDEN" });
+			await expect(api("alice").sources.removeBoard({ id: "any" })).rejects.toMatchObject({ code: "FORBIDDEN" });
 			const viaKey = createRouterClient(router, {
 				context: {
 					locale: "en-US",
@@ -608,6 +613,57 @@ describe.skipIf(!databaseUrl)("Discover listings: real rows, owner isolation and
 			const failed = await api("ops").sources.runs({ outcome: "quarantined", limit: 50 });
 			expect(failed.runs.map((run) => run.reason)).toEqual(["low-yield"]);
 			expect((await api("ops").sources.runs({ limit: 1 })).runs).toHaveLength(1);
+		});
+
+		it("renames a board, changes its interval, and removes it only when nobody's records depend on it", async () => {
+			await addOps();
+			const { buildSampleListings } = await import("./sample-data");
+			const now = new Date();
+			const [board] = await getDb()
+				.insert(tables.jobSource)
+				.values({ adapter: "jobicy", boardToken: "uk", label: "Jobicy UK", registryId: "jobicy" })
+				.returning();
+			if (!board) throw new Error("board");
+			const feed = buildSampleListings(now)
+				.filter((entry) => entry.board === "a" && !entry.closed)
+				.map((entry) => entry.listing)
+				.slice(0, 3);
+			await store.applyBoardRead(getDb() as never, { id: board.id, isSample: false }, feed, true, now);
+
+			await api("ops").sources.updateBoard({ id: board.id, label: "Jobicy, United Kingdom", intervalMinutes: 120 });
+			const row = (await pool.query("SELECT label, poll_interval_seconds FROM job_source WHERE id = $1", [board.id]))
+				.rows[0];
+			expect(row).toEqual({ label: "Jobicy, United Kingdom", poll_interval_seconds: 7200 });
+			await expect(api("ops").sources.updateBoard({ id: board.id, intervalMinutes: 5 })).rejects.toMatchObject({
+				code: "BAD_REQUEST",
+			});
+			const view = await api("ops").sources.admin({});
+			expect(view.sources.find((source) => source.id === "jobicy")?.boards[0]).toMatchObject({
+				listingCount: 3,
+				inUse: 0,
+				pollIntervalSeconds: 7200,
+			});
+
+			// Alice saves one of its listings: removing the board would delete that, so it is refused.
+			const listing = (await pool.query("SELECT id FROM job_listing WHERE source_id = $1 LIMIT 1", [board.id])).rows[0];
+			await getDb().insert(tables.jobListingState).values({ userId: "alice", listingId: listing.id, state: "saved" });
+			await expect(api("ops").sources.removeBoard({ id: board.id })).rejects.toMatchObject({ code: "CONFLICT" });
+
+			// Stop and close keeps her record and takes the listings out of search.
+			const retired = await api("ops").sources.retireBoard({ id: board.id });
+			expect(retired.closed).toBe(3);
+			expect(
+				(await pool.query("SELECT paused_at FROM job_source WHERE id = $1", [board.id])).rows[0].paused_at,
+			).not.toBeNull();
+			expect((await pool.query("SELECT count(*)::int AS n FROM job_listing_state")).rows[0].n).toBe(1);
+
+			// Once nobody depends on it, it can be removed with its listings.
+			await getDb().delete(tables.jobListingState);
+			await api("ops").sources.removeBoard({ id: board.id });
+			expect(
+				(await pool.query("SELECT count(*)::int AS n FROM job_listing WHERE source_id = $1", [board.id])).rows[0].n,
+			).toBe(0);
+			await expect(api("ops").sources.removeBoard({ id: board.id })).rejects.toMatchObject({ code: "NOT_FOUND" });
 		});
 
 		it("adds boards the reader accepts, refuses others, and never shows a setting's value", async () => {

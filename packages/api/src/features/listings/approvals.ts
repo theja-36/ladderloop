@@ -90,9 +90,11 @@ export async function sourceAdminView(): Promise<SourceAdminView> {
 		.select({
 			sourceId: tables.jobListing.sourceId,
 			open: sql<number>`count(*) filter (where ${tables.jobListing.status} = 'open')::integer`,
+			total: sql<number>`count(*)::integer`,
 		})
 		.from(tables.jobListing)
 		.groupBy(tables.jobListing.sourceId);
+	const inUse = await boardUse();
 	const revokers = [...new Set(approvals.flatMap((row) => (row.revokedBy ? [row.revokedBy] : [])))];
 	const names = new Map(
 		revokers.length
@@ -156,6 +158,12 @@ export async function sourceAdminView(): Promise<SourceAdminView> {
 						lastPolledAt: iso(board.lastPolledAt),
 						openCount: openCounts.find((row) => row.sourceId === board.id)?.open ?? 0,
 						backoffUntil: iso(board.backoffUntil),
+						nextPollAt: iso(board.nextPollAt),
+						pollIntervalSeconds: board.pollIntervalSeconds,
+						consecutiveFailures: board.consecutiveFailures,
+						listingCount: openCounts.find((row) => row.sourceId === board.id)?.total ?? 0,
+						inUse: inUse.get(board.id) ?? 0,
+						createdAt: board.createdAt.toISOString(),
 						lastRun: lastRun(board.id),
 					})),
 			};
@@ -331,4 +339,93 @@ export async function sourceRuns(
 			error: count("error"),
 		},
 	};
+}
+
+/**
+ * Per board, how many people have something tied to its listings: a saved, hidden or applied state, or an autopilot
+ * item. Removing such a board would delete those with its listings, so it is refused.
+ */
+async function boardUse(sourceId?: string): Promise<Map<string, number>> {
+	const where = sourceId ? sql`where l.source_id = ${sourceId}` : sql``;
+	const rows = await db.execute<{ source_id: string; people: number }>(sql`
+		select l.source_id, count(distinct u.user_id)::integer as people
+		from job_listing l
+		join (
+			select listing_id, user_id from job_listing_state
+			union all
+			select listing_id, user_id from autopilot_item
+		) u on u.listing_id = l.id
+		${where}
+		group by l.source_id`);
+	return new Map(rows.rows.map((row) => [row.source_id, Number(row.people)]));
+}
+
+const findBoard = async (sourceId: string) => {
+	const [board] = await db.select().from(tables.jobSource).where(eq(tables.jobSource.id, sourceId)).limit(1);
+	if (!board || board.isSample) throw new ORPCError("NOT_FOUND", { message: "That board isn't there." });
+	return board;
+};
+
+export const MIN_INTERVAL_MINUTES = 15;
+export const MAX_INTERVAL_MINUTES = 7 * 24 * 60;
+
+/** Renames a board or changes how often it is read. The next read moves with the new interval. */
+export async function updateBoard(
+	sourceId: string,
+	patch: { label?: string | undefined; intervalMinutes?: number | undefined },
+	now = new Date(),
+) {
+	const board = await findBoard(sourceId);
+	const label = patch.label?.trim();
+	const seconds =
+		patch.intervalMinutes === undefined
+			? undefined
+			: Math.min(MAX_INTERVAL_MINUTES, Math.max(MIN_INTERVAL_MINUTES, Math.round(patch.intervalMinutes))) * 60;
+	const base = board.lastPolledAt ?? now;
+	await db
+		.update(tables.jobSource)
+		.set({
+			...(label ? { label: label.slice(0, 120) } : {}),
+			...(seconds === undefined
+				? {}
+				: {
+						pollIntervalSeconds: seconds,
+						nextPollAt: new Date(Math.max(now.getTime(), base.getTime() + seconds * 1000)),
+					}),
+		})
+		.where(eq(tables.jobSource.id, sourceId));
+	return { id: sourceId };
+}
+
+/**
+ * Stops a board for good without losing anyone's records: it is paused and its open listings are closed, so they
+ * leave search and alerts, while saved and applied listings stay with the people who have them.
+ */
+export async function retireBoard(sourceId: string, now = new Date()) {
+	await findBoard(sourceId);
+	const closed = await db.transaction(async (tx) => {
+		await tx.update(tables.jobSource).set({ pausedAt: now }).where(eq(tables.jobSource.id, sourceId));
+		const rows = await tx
+			.update(tables.jobListing)
+			.set({ status: "closed", closedAt: now, lastCheckedAt: now })
+			.where(and(eq(tables.jobListing.sourceId, sourceId), eq(tables.jobListing.status, "open")))
+			.returning({ id: tables.jobListing.id });
+		return rows.length;
+	});
+	return { id: sourceId, closed };
+}
+
+/**
+ * Removes a board with its listings and read history. Refused while anyone has saved, hidden, applied to or queued
+ * one of its listings: stop and close the board instead, which keeps their records.
+ */
+export async function removeBoard(sourceId: string) {
+	await findBoard(sourceId);
+	const people = (await boardUse(sourceId)).get(sourceId) ?? 0;
+	if (people > 0)
+		throw new ORPCError("CONFLICT", {
+			message: `${people === 1 ? "One person has" : `${people} people have`} saved, applied to or queued listings from this board. Stop and close it instead; that keeps their records.`,
+		});
+	await db.delete(tables.jobSource).where(eq(tables.jobSource.id, sourceId));
+	return { id: sourceId };
 }

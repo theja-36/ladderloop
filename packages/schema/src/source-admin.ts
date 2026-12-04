@@ -44,6 +44,14 @@ export const sourceAdminViewSchema = z.strictObject({
 					openCount: z.number().int(),
 					/** A source's Retry-After or failure back-off: no read, scheduled or manual, before this. */
 					backoffUntil: z.string().nullable(),
+					nextPollAt: z.string().nullable(),
+					pollIntervalSeconds: z.number().int(),
+					consecutiveFailures: z.number().int(),
+					/** Every listing this board stored, open or closed. */
+					listingCount: z.number().int(),
+					/** People with a saved, hidden, applied or queued listing from this board. */
+					inUse: z.number().int(),
+					createdAt: z.string(),
 					lastRun: z
 						.strictObject({
 							at: z.string(),
@@ -155,3 +163,10 @@ export const sourceRunsSchema = z.strictObject({
 	}),
 });
 export type SourceRuns = z.infer<typeof sourceRunsSchema>;
+
+export const updateBoardInputSchema = z.strictObject({
+	id: z.string().min(1).max(64),
+	label: z.string().trim().min(1).max(120).optional(),
+	/** Between 15 minutes and 7 days. */
+	intervalMinutes: z.number().int().min(15).max(10_080).optional(),
+});
