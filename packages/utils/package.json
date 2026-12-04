@@ -27,6 +27,7 @@
 		"./region": "./src/region.ts",
 		"./slug": "./src/slug.ts",
 		"./sponsor-name": "./src/sponsor-name.ts",
+		"./apply-by-email": "./src/apply-by-email.ts",
 		"./sponsorship": "./src/sponsorship.ts",
 		"./stamp": "./src/stamp.ts",
 		"./star": "./src/star.ts",

@@ -34,6 +34,7 @@
 		"./market-proposal": "./src/market-proposal.ts",
 		"./market-spelling": "./src/market-spelling.ts",
 		"./market-utils": "./src/market-utils.ts",
+		"./job-tailor": "./src/job-tailor.ts",
 		"./linkedin-coach": "./src/linkedin-coach.ts",
 		"./linkedin-coach-plans": "./src/linkedin-coach-plans.ts",
 		"./linkedin-keywords": "./src/linkedin-keywords.ts"
