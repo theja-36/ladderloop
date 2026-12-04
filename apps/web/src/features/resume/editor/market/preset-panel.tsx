@@ -4,7 +4,7 @@ import { i18n } from "@lingui/core";
 import { t } from "@lingui/core/macro";
 import { Plural, Trans } from "@lingui/react/macro";
 import { getResumeSectionTitle } from "@reactive-resume/pdf/section-title";
-import { applyMarketPreset } from "@reactive-resume/resume/market-preset";
+import { applyMarketPreset, EUROPASS_COUNTRIES } from "@reactive-resume/resume/market-preset";
 import { Button } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { countryName } from "@reactive-resume/utils/region";
@@ -22,13 +22,14 @@ export function PresetPanel({ countries, data, locked }: PresetPanelProps) {
 	const run = useMarketStore((state) => state.preset);
 	const setPreset = useMarketStore((state) => state.setPreset);
 
-	const start = (country: string) =>
+	const start = (country: string, europass = false) =>
 		setPreset({
 			country,
 			index: 0,
 			accepted: 0,
 			skipped: 0,
 			preset: applyMarketPreset(data, country, {
+				europass,
 				defaultSectionTitle: (key: MarketSectionKey) => getResumeSectionTitle(data, key),
 			}),
 		});
@@ -40,15 +41,25 @@ export function PresetPanel({ countries, data, locked }: PresetPanelProps) {
 			{countries.map((code) => {
 				const country = countryName(code, i18n.locale);
 				return (
-					<Button
-						key={code}
-						variant="soft"
-						className="h-auto min-h-9 justify-start py-2 text-start whitespace-normal"
-						onClick={() => start(code)}
-					>
-						<Icon name="sparkle" />
-						<Trans>Make this resume fit {country}</Trans>
-					</Button>
+					<div key={code} className="grid gap-1.5">
+						<Button
+							variant="soft"
+							className="h-auto min-h-9 justify-start py-2 text-start whitespace-normal"
+							onClick={() => start(code)}
+						>
+							<Icon name="sparkle" />
+							<Trans>Make this resume fit {country}</Trans>
+						</Button>
+						{EUROPASS_COUNTRIES.has(code) && (
+							<Button
+								variant="ghost"
+								className="h-auto min-h-9 justify-start py-2 text-start whitespace-normal"
+								onClick={() => start(code, true)}
+							>
+								<Trans>Use the Europass CV headings for {country}</Trans>
+							</Button>
+						)}
+					</div>
 				);
 			})}
 			<p className="t-small text-ink-3">

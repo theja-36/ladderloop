@@ -7,6 +7,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { getJobSource } from "@reactive-resume/schema/job-sources";
+import { comparePay, type VisaFact, visaFactsFor } from "@reactive-resume/schema/visa-facts";
 import { Badge } from "@reactive-resume/ui/components/badge";
 import { Button } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
@@ -182,6 +183,53 @@ function Sponsorship({ listing }: { listing: ListingView }) {
 					{entry.registerName}
 				</a>
 			))}
+		</Block>
+	);
+}
+
+/**
+ * Published figures for work routes in the listing's country (UK, Netherlands, Ireland so far), each with its official
+ * page and the date it was read. Pay is compared only in the same currency and period; nothing here says whether the
+ * person would qualify.
+ */
+function VisaFacts({ listing }: { listing: ListingView }) {
+	const facts = visaFactsFor(listing.country);
+	if (facts.length === 0) return null;
+	const comparison = (fact: VisaFact) => {
+		const result = comparePay(listing.salary, fact.amount);
+		if (result === "above") return t`The listed pay is at or above this figure.`;
+		if (result === "below") return t`The listed pay is below this figure.`;
+		if (result === "spans") return t`This figure falls inside the listed pay range.`;
+		return null;
+	};
+	return (
+		<Block
+			title={t`Published visa figures`}
+			note={t`Figures from official pages, with the date we read them. Rules change and the official page wins. This does not say whether you would qualify.`}
+		>
+			<ul className="grid gap-3">
+				{facts.map((fact) => {
+					const compared = comparison(fact);
+					return (
+						<li key={fact.id} className="grid gap-0.5">
+							<span className="text-[13px]/[18px] font-medium text-ink-2">{fact.route}</span>
+							<span className="text-sm/5 text-ink">{fact.summary}</span>
+							{compared && <span className="text-[13px]/[18px] text-ink-2">{compared}</span>}
+							<span className="text-xs/4 text-ink-3">
+								{fact.validity}{" "}
+								<a
+									href={fact.sourceUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="text-accent-text underline-offset-2 hover:underline"
+								>
+									<Trans>Official page, read {fact.checkedOn}</Trans>
+								</a>
+							</span>
+						</li>
+					);
+				})}
+			</ul>
 		</Block>
 	);
 }
@@ -485,6 +533,7 @@ export function ListingDetail({ listing, onClose }: { listing: ListingView; onCl
 			</Block>
 
 			<Sponsorship listing={listing} />
+			<VisaFacts listing={listing} />
 
 			<Block title={t`Applicants`}>
 				{listing.applicantCount ? (
