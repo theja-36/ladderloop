@@ -11954,10 +11954,6 @@ msgstr "Na stránke sme našli pozíciu a spoločnosť. Pred uložením skontrol
 msgid "Founder"
 msgstr ""
 
-#: src/features/auth/layout.tsx
-msgid "Free and open source. Your data stays yours."
-msgstr "Zadarmo a s otvoreným zdrojovým kódom. Vaše údaje zostávajú vaše."
-
 #: src/features/templates/gallery.tsx
 msgid "Free to customize, with PDF and Word downloads and no watermark. Switch templates anytime without rewriting your content."
 msgstr "Voľne upraviteľné, so sťahovaním do PDF a Wordu a bez vodoznaku. Šablónu môžete kedykoľvek zmeniť bez prepisovania obsahu."
@@ -17970,6 +17966,10 @@ msgstr "Nič sa neodošle, kým pre túto konverzáciu nevyberiete pripojenie."
 #: src/features/career/workspace/practise.tsx
 msgid "Nothing is sent until you stop. After transcription, correct the text before asking for feedback."
 msgstr "Nič sa neodošle, kým neprestanete. Po prepise opravte text a až potom požiadajte o spätnú väzbu."
+
+#: src/features/auth/layout.tsx
+msgid "Nothing is sent without your say. Export or delete your data any time."
+msgstr ""
 
 #: src/features/autopilot/inbox-page.tsx
 msgid "Nothing is waiting for a decision."

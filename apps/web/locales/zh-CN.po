@@ -11954,10 +11954,6 @@ msgstr "已在页面上找到职位和公司。保存前请核对详情。"
 msgid "Founder"
 msgstr ""
 
-#: src/features/auth/layout.tsx
-msgid "Free and open source. Your data stays yours."
-msgstr "免费开源。您的数据始终属于您。"
-
 #: src/features/templates/gallery.tsx
 msgid "Free to customize, with PDF and Word downloads and no watermark. Switch templates anytime without rewriting your content."
 msgstr "免费自定义，可下载 PDF 和 Word，无水印。随时切换模板，无需重写内容。"
@@ -17970,6 +17966,10 @@ msgstr "在您为此对话选择连接之前，不会发送任何内容。"
 #: src/features/career/workspace/practise.tsx
 msgid "Nothing is sent until you stop. After transcription, correct the text before asking for feedback."
 msgstr "在您停止之前不会发送任何内容。转写完成后，请先修正文本再请求反馈。"
+
+#: src/features/auth/layout.tsx
+msgid "Nothing is sent without your say. Export or delete your data any time."
+msgstr ""
 
 #: src/features/autopilot/inbox-page.tsx
 msgid "Nothing is waiting for a decision."

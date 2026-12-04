@@ -11954,10 +11954,6 @@ msgstr "பக்கத்தில் பதவியும் நிறுவ�
 msgid "Founder"
 msgstr ""
 
-#: src/features/auth/layout.tsx
-msgid "Free and open source. Your data stays yours."
-msgstr "இலவசம், திறந்த மூலம். உங்கள் தரவு உங்களுடையதே."
-
 #: src/features/templates/gallery.tsx
 msgid "Free to customize, with PDF and Word downloads and no watermark. Switch templates anytime without rewriting your content."
 msgstr "தனிப்பயனாக்க இலவசம், PDF மற்றும் Word பதிவிறக்கங்களுடன், வாட்டர்மார்க் இல்லை. உள்ளடக்கத்தை மீண்டும் எழுதாமல் எப்போது வேண்டுமானாலும் டெம்ப்ளேட்டை மாற்றலாம்."
@@ -17970,6 +17966,10 @@ msgstr "இந்த உரையாடலுக்கு நீங்கள் 
 #: src/features/career/workspace/practise.tsx
 msgid "Nothing is sent until you stop. After transcription, correct the text before asking for feedback."
 msgstr "நீங்கள் நிறுத்தும் வரை எதுவும் அனுப்பப்படாது. எழுத்துப்படிக்குப் பிறகு, கருத்து கேட்கும் முன் உரையைத் திருத்தவும்."
+
+#: src/features/auth/layout.tsx
+msgid "Nothing is sent without your say. Export or delete your data any time."
+msgstr ""
 
 #: src/features/autopilot/inbox-page.tsx
 msgid "Nothing is waiting for a decision."

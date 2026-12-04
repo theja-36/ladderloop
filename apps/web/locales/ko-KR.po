@@ -11954,10 +11954,6 @@ msgstr "페이지에서 직무와 회사를 찾았습니다. 저장하기 전에
 msgid "Founder"
 msgstr ""
 
-#: src/features/auth/layout.tsx
-msgid "Free and open source. Your data stays yours."
-msgstr "무료 오픈 소스. 데이터는 온전히 내 것입니다."
-
 #: src/features/templates/gallery.tsx
 msgid "Free to customize, with PDF and Word downloads and no watermark. Switch templates anytime without rewriting your content."
 msgstr "자유롭게 꾸밀 수 있고, PDF와 Word로 다운로드하며 워터마크가 없습니다. 내용을 다시 쓰지 않고 언제든 템플릿을 바꿀 수 있습니다."
@@ -17970,6 +17966,10 @@ msgstr "이 대화의 연결을 선택하기 전까지는 아무것도 전송되
 #: src/features/career/workspace/practise.tsx
 msgid "Nothing is sent until you stop. After transcription, correct the text before asking for feedback."
 msgstr "중지하기 전까지는 아무것도 전송되지 않습니다. 텍스트로 변환된 후 피드백을 요청하기 전에 텍스트를 수정하세요."
+
+#: src/features/auth/layout.tsx
+msgid "Nothing is sent without your say. Export or delete your data any time."
+msgstr ""
 
 #: src/features/autopilot/inbox-page.tsx
 msgid "Nothing is waiting for a decision."

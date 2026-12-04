@@ -11954,10 +11954,6 @@ msgstr "पृष्ठमा भूमिका र कम्पनी भे�
 msgid "Founder"
 msgstr ""
 
-#: src/features/auth/layout.tsx
-msgid "Free and open source. Your data stays yours."
-msgstr "निःशुल्क र खुला स्रोत। तपाईंको डेटा तपाईंकै रहन्छ।"
-
 #: src/features/templates/gallery.tsx
 msgid "Free to customize, with PDF and Word downloads and no watermark. Switch templates anytime without rewriting your content."
 msgstr "PDF र Word डाउनलोड सहित, वाटरमार्कबिना, निःशुल्क रूपमा अनुकूलन गर्नुहोस्। सामग्री फेरि नलेखी जुनसुकै बेला ढाँचा बदल्नुहोस्।"
@@ -17970,6 +17966,10 @@ msgstr "तपाईंले यो कुराकानीका लागि
 #: src/features/career/workspace/practise.tsx
 msgid "Nothing is sent until you stop. After transcription, correct the text before asking for feedback."
 msgstr "तपाईंले नरोकेसम्म केही पठाइँदैन। ट्रान्सक्रिप्सनपछि, प्रतिक्रिया माग्नुअघि पाठ सच्याउनुहोस्।"
+
+#: src/features/auth/layout.tsx
+msgid "Nothing is sent without your say. Export or delete your data any time."
+msgstr ""
 
 #: src/features/autopilot/inbox-page.tsx
 msgid "Nothing is waiting for a decision."

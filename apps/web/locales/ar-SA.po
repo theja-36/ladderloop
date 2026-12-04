@@ -11954,10 +11954,6 @@ msgstr "تم العثور على الوظيفة والشركة في الصفحة
 msgid "Founder"
 msgstr ""
 
-#: src/features/auth/layout.tsx
-msgid "Free and open source. Your data stays yours."
-msgstr "مجاني ومفتوح المصدر. بياناتك تبقى ملكك."
-
 #: src/features/templates/gallery.tsx
 msgid "Free to customize, with PDF and Word downloads and no watermark. Switch templates anytime without rewriting your content."
 msgstr "قابل للتخصيص مجانًا، مع تنزيلات PDF و Word وبدون علامة مائية. بدّل القوالب في أي وقت دون إعادة كتابة محتواك."
@@ -17970,6 +17966,10 @@ msgstr "لا يُرسل شيء حتى تختار اتصالًا لهذه الم�
 #: src/features/career/workspace/practise.tsx
 msgid "Nothing is sent until you stop. After transcription, correct the text before asking for feedback."
 msgstr "لا يُرسل شيء حتى تتوقف. بعد التفريغ، صحّح النص قبل طلب الملاحظات."
+
+#: src/features/auth/layout.tsx
+msgid "Nothing is sent without your say. Export or delete your data any time."
+msgstr ""
 
 #: src/features/autopilot/inbox-page.tsx
 msgid "Nothing is waiting for a decision."

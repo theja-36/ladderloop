@@ -11954,10 +11954,6 @@ msgstr "Roli dhe kompania u gjetën në faqe. Rishikoni detajet para se të ruan
 msgid "Founder"
 msgstr ""
 
-#: src/features/auth/layout.tsx
-msgid "Free and open source. Your data stays yours."
-msgstr "Falas dhe me kod të hapur. Të dhënat tuaja mbeten tuajat."
-
 #: src/features/templates/gallery.tsx
 msgid "Free to customize, with PDF and Word downloads and no watermark. Switch templates anytime without rewriting your content."
 msgstr "Falas për t’u personalizuar, me shkarkime PDF dhe Word dhe pa vulë uji. Ndërroni shabllonet kurdo pa e rishkruar përmbajtjen."
@@ -17970,6 +17966,10 @@ msgstr "Asgjë nuk dërgohet derisa të zgjedhësh një lidhje për këtë bised
 #: src/features/career/workspace/practise.tsx
 msgid "Nothing is sent until you stop. After transcription, correct the text before asking for feedback."
 msgstr "Asgjë nuk dërgohet derisa të ndaloni. Pas transkriptimit, korrigjoni tekstin para se të kërkoni komente."
+
+#: src/features/auth/layout.tsx
+msgid "Nothing is sent without your say. Export or delete your data any time."
+msgstr ""
 
 #: src/features/autopilot/inbox-page.tsx
 msgid "Nothing is waiting for a decision."

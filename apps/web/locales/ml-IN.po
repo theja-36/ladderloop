@@ -11954,10 +11954,6 @@ msgstr "പേജിൽ റോളും കമ്പനിയും കണ്ട
 msgid "Founder"
 msgstr ""
 
-#: src/features/auth/layout.tsx
-msgid "Free and open source. Your data stays yours."
-msgstr "സൗജന്യവും ഓപ്പൺ സോഴ്സും. നിങ്ങളുടെ ഡാറ്റ നിങ്ങളുടേത് തന്നെ."
-
 #: src/features/templates/gallery.tsx
 msgid "Free to customize, with PDF and Word downloads and no watermark. Switch templates anytime without rewriting your content."
 msgstr "ഇഷ്ടാനുസൃതമാക്കാൻ സൗജന്യം, PDF, Word ഡൗൺലോഡുകളോടെ, വാട്ടർമാർക്ക് ഇല്ലാതെ. ഉള്ളടക്കം മാറ്റിയെഴുതാതെ എപ്പോൾ വേണമെങ്കിലും ടെംപ്ലേറ്റുകൾ മാറ്റുക."
@@ -17970,6 +17966,10 @@ msgstr "ഈ സംഭാഷണത്തിന് ഒരു കണക്ഷൻ �
 #: src/features/career/workspace/practise.tsx
 msgid "Nothing is sent until you stop. After transcription, correct the text before asking for feedback."
 msgstr "നിങ്ങൾ നിർത്തുന്നതുവരെ ഒന്നും അയയ്ക്കില്ല. ട്രാൻസ്ക്രിപ്ഷന് ശേഷം, ഫീഡ്‌ബാക്ക് ചോദിക്കുന്നതിന് മുമ്പ് ടെക്സ്റ്റ് തിരുത്തുക."
+
+#: src/features/auth/layout.tsx
+msgid "Nothing is sent without your say. Export or delete your data any time."
+msgstr ""
 
 #: src/features/autopilot/inbox-page.tsx
 msgid "Nothing is waiting for a decision."

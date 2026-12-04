@@ -11954,10 +11954,6 @@ msgstr "Peranan dan syarikat ditemui pada halaman. Semak butiran sebelum menyimp
 msgid "Founder"
 msgstr ""
 
-#: src/features/auth/layout.tsx
-msgid "Free and open source. Your data stays yours."
-msgstr "Percuma dan sumber terbuka. Data anda kekal milik anda."
-
 #: src/features/templates/gallery.tsx
 msgid "Free to customize, with PDF and Word downloads and no watermark. Switch templates anytime without rewriting your content."
 msgstr "Bebas disesuaikan, dengan muat turun PDF dan Word tanpa tera air. Tukar templat bila-bila masa tanpa menulis semula kandungan anda."
@@ -17970,6 +17966,10 @@ msgstr "Tiada apa dihantar sehingga anda memilih sambungan untuk perbualan ini."
 #: src/features/career/workspace/practise.tsx
 msgid "Nothing is sent until you stop. After transcription, correct the text before asking for feedback."
 msgstr "Tiada apa yang dihantar sehingga anda berhenti. Selepas transkripsi, betulkan teks sebelum meminta maklum balas."
+
+#: src/features/auth/layout.tsx
+msgid "Nothing is sent without your say. Export or delete your data any time."
+msgstr ""
 
 #: src/features/autopilot/inbox-page.tsx
 msgid "Nothing is waiting for a decision."

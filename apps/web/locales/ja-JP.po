@@ -11954,10 +11954,6 @@ msgstr "ページから職種と会社が見つかりました。保存する前
 msgid "Founder"
 msgstr ""
 
-#: src/features/auth/layout.tsx
-msgid "Free and open source. Your data stays yours."
-msgstr "無料のオープンソース。データはあなたのものです。"
-
 #: src/features/templates/gallery.tsx
 msgid "Free to customize, with PDF and Word downloads and no watermark. Switch templates anytime without rewriting your content."
 msgstr "自由にカスタマイズでき、PDF と Word でダウンロード可能、透かしなし。内容を書き直さずにいつでもテンプレートを切り替えられます。"
@@ -17970,6 +17966,10 @@ msgstr "この会話の接続を選ぶまで、何も送信されません。"
 #: src/features/career/workspace/practise.tsx
 msgid "Nothing is sent until you stop. After transcription, correct the text before asking for feedback."
 msgstr "停止するまで何も送信されません。文字起こし後、フィードバックを依頼する前にテキストを修正してください。"
+
+#: src/features/auth/layout.tsx
+msgid "Nothing is sent without your say. Export or delete your data any time."
+msgstr ""
 
 #: src/features/autopilot/inbox-page.tsx
 msgid "Nothing is waiting for a decision."

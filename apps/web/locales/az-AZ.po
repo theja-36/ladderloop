@@ -11954,10 +11954,6 @@ msgstr "Səhifədə vəzifə və şirkət tapıldı. Yadda saxlamazdan əvvəl t
 msgid "Founder"
 msgstr ""
 
-#: src/features/auth/layout.tsx
-msgid "Free and open source. Your data stays yours."
-msgstr "Pulsuz və açıq mənbəli. Məlumatlarınız sizə məxsus qalır."
-
 #: src/features/templates/gallery.tsx
 msgid "Free to customize, with PDF and Word downloads and no watermark. Switch templates anytime without rewriting your content."
 msgstr "Pulsuz fərdiləşdirmə, PDF və Word yükləmələri, su nişanı yoxdur. Məzmunu yenidən yazmadan istənilən vaxt şablonu dəyişin."
@@ -17970,6 +17966,10 @@ msgstr "Bu söhbət üçün bağlantı seçməyənə qədər heç nə göndəril
 #: src/features/career/workspace/practise.tsx
 msgid "Nothing is sent until you stop. After transcription, correct the text before asking for feedback."
 msgstr "Siz dayandırana qədər heç nə göndərilmir. Mətnə çevrildikdən sonra rəy istəməzdən əvvəl mətni düzəldin."
+
+#: src/features/auth/layout.tsx
+msgid "Nothing is sent without your say. Export or delete your data any time."
+msgstr ""
 
 #: src/features/autopilot/inbox-page.tsx
 msgid "Nothing is waiting for a decision."

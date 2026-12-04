@@ -11954,10 +11954,6 @@ msgstr "Длъжността и компанията са открити на с
 msgid "Founder"
 msgstr ""
 
-#: src/features/auth/layout.tsx
-msgid "Free and open source. Your data stays yours."
-msgstr "Безплатно и с отворен код. Данните ви остават ваши."
-
 #: src/features/templates/gallery.tsx
 msgid "Free to customize, with PDF and Word downloads and no watermark. Switch templates anytime without rewriting your content."
 msgstr "Безплатни за персонализиране, с изтегляне в PDF и Word и без воден знак. Сменяйте шаблоните по всяко време, без да пренаписвате съдържанието си."
@@ -17970,6 +17966,10 @@ msgstr "Нищо не се изпраща, докато не изберете в
 #: src/features/career/workspace/practise.tsx
 msgid "Nothing is sent until you stop. After transcription, correct the text before asking for feedback."
 msgstr "Нищо не се изпраща, докато не спрете. След транскрибирането поправете текста, преди да поискате обратна връзка."
+
+#: src/features/auth/layout.tsx
+msgid "Nothing is sent without your say. Export or delete your data any time."
+msgstr ""
 
 #: src/features/autopilot/inbox-page.tsx
 msgid "Nothing is waiting for a decision."

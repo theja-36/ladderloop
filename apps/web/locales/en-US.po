@@ -11954,10 +11954,6 @@ msgstr "Found the role and company on the page. Review the details before saving
 msgid "Founder"
 msgstr "Founder"
 
-#: src/features/auth/layout.tsx
-msgid "Free and open source. Your data stays yours."
-msgstr "Free and open source. Your data stays yours."
-
 #: src/features/templates/gallery.tsx
 msgid "Free to customize, with PDF and Word downloads and no watermark. Switch templates anytime without rewriting your content."
 msgstr "Free to customize, with PDF and Word downloads and no watermark. Switch templates anytime without rewriting your content."
@@ -17970,6 +17966,10 @@ msgstr "Nothing is sent until you choose a connection for this conversation."
 #: src/features/career/workspace/practise.tsx
 msgid "Nothing is sent until you stop. After transcription, correct the text before asking for feedback."
 msgstr "Nothing is sent until you stop. After transcription, correct the text before asking for feedback."
+
+#: src/features/auth/layout.tsx
+msgid "Nothing is sent without your say. Export or delete your data any time."
+msgstr "Nothing is sent without your say. Export or delete your data any time."
 
 #: src/features/autopilot/inbox-page.tsx
 msgid "Nothing is waiting for a decision."

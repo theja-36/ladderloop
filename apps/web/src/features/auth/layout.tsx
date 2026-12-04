@@ -49,7 +49,7 @@ export function AuthLayout() {
 								<Trans>Your resume and your job search, in one place.</Trans>
 							</p>
 							<p className="pt-2 t-ui text-ink-2">
-								<Trans>Free and open source. Your data stays yours.</Trans>
+								<Trans>Nothing is sent without your say. Export or delete your data any time.</Trans>
 							</p>
 						</div>
 						<Doodle name="rocket" width={84} motion="bob" className="mt-1 rotate-12 max-xl:hidden" />

@@ -11954,10 +11954,6 @@ msgstr "Position und Unternehmen auf der Seite gefunden. Prüfen Sie die Details
 msgid "Founder"
 msgstr ""
 
-#: src/features/auth/layout.tsx
-msgid "Free and open source. Your data stays yours."
-msgstr "Kostenlos und Open Source. Ihre Daten bleiben Ihre."
-
 #: src/features/templates/gallery.tsx
 msgid "Free to customize, with PDF and Word downloads and no watermark. Switch templates anytime without rewriting your content."
 msgstr "Frei anpassbar, mit PDF- und Word-Downloads und ohne Wasserzeichen. Wechseln Sie jederzeit die Vorlage, ohne Inhalte neu zu schreiben."
@@ -17970,6 +17966,10 @@ msgstr "Es wird nichts gesendet, bis Sie eine Verbindung für diese Unterhaltung
 #: src/features/career/workspace/practise.tsx
 msgid "Nothing is sent until you stop. After transcription, correct the text before asking for feedback."
 msgstr "Nichts wird gesendet, bis Sie stoppen. Korrigieren Sie nach der Transkription den Text, bevor Sie um Feedback bitten."
+
+#: src/features/auth/layout.tsx
+msgid "Nothing is sent without your say. Export or delete your data any time."
+msgstr ""
 
 #: src/features/autopilot/inbox-page.tsx
 msgid "Nothing is waiting for a decision."

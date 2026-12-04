@@ -11954,10 +11954,6 @@ msgstr "Tehtävä ja yritys löytyivät sivulta. Tarkista tiedot ennen tallentam
 msgid "Founder"
 msgstr ""
 
-#: src/features/auth/layout.tsx
-msgid "Free and open source. Your data stays yours."
-msgstr "Ilmainen ja avointa lähdekoodia. Tietosi pysyvät sinun."
-
 #: src/features/templates/gallery.tsx
 msgid "Free to customize, with PDF and Word downloads and no watermark. Switch templates anytime without rewriting your content."
 msgstr "Vapaasti muokattavissa, PDF- ja Word-lataukset eikä vesileimaa. Vaihda mallipohjaa milloin tahansa kirjoittamatta sisältöä uudelleen."
@@ -17970,6 +17966,10 @@ msgstr "Mitään ei lähetetä, ennen kuin valitset keskustelulle yhteyden."
 #: src/features/career/workspace/practise.tsx
 msgid "Nothing is sent until you stop. After transcription, correct the text before asking for feedback."
 msgstr "Mitään ei lähetetä, ennen kuin lopetat. Korjaa teksti litteroinnin jälkeen ennen kuin pyydät palautetta."
+
+#: src/features/auth/layout.tsx
+msgid "Nothing is sent without your say. Export or delete your data any time."
+msgstr ""
 
 #: src/features/autopilot/inbox-page.tsx
 msgid "Nothing is waiting for a decision."

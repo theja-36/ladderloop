@@ -11954,10 +11954,6 @@ msgstr "បានរកឃើញតួនាទី និងក្រុមហ�
 msgid "Founder"
 msgstr ""
 
-#: src/features/auth/layout.tsx
-msgid "Free and open source. Your data stays yours."
-msgstr "ឥតគិតថ្លៃ និងកូដបើកចំហ។ ទិន្នន័យរបស់អ្នកនៅតែជារបស់អ្នក។"
-
 #: src/features/templates/gallery.tsx
 msgid "Free to customize, with PDF and Word downloads and no watermark. Switch templates anytime without rewriting your content."
 msgstr "ប្ដូរតាមបំណងដោយឥតគិតថ្លៃ ជាមួយការទាញយក PDF និង Word ហើយគ្មានស្នាមទឹក។ ប្ដូរគំរូបានគ្រប់ពេល ដោយមិនចាំបាច់សរសេរខ្លឹមសារឡើងវិញ។"
@@ -17970,6 +17966,10 @@ msgstr "គ្មានអ្វីត្រូវបានផ្ញើទេ �
 #: src/features/career/workspace/practise.tsx
 msgid "Nothing is sent until you stop. After transcription, correct the text before asking for feedback."
 msgstr "គ្មានអ្វីត្រូវបានផ្ញើទេ រហូតដល់អ្នកឈប់។ បន្ទាប់ពីការចម្លងជាអត្ថបទ សូមកែអត្ថបទមុនពេលស្នើមតិកែលម្អ។"
+
+#: src/features/auth/layout.tsx
+msgid "Nothing is sent without your say. Export or delete your data any time."
+msgstr ""
 
 #: src/features/autopilot/inbox-page.tsx
 msgid "Nothing is waiting for a decision."

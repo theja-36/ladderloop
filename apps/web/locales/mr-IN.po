@@ -11954,10 +11954,6 @@ msgstr "पेजवर भूमिका आणि कंपनी साप�
 msgid "Founder"
 msgstr ""
 
-#: src/features/auth/layout.tsx
-msgid "Free and open source. Your data stays yours."
-msgstr "मोफत आणि मुक्त स्रोत. तुमचा डेटा तुमचाच राहतो."
-
 #: src/features/templates/gallery.tsx
 msgid "Free to customize, with PDF and Word downloads and no watermark. Switch templates anytime without rewriting your content."
 msgstr "सानुकूलित करण्यास मोफत, PDF आणि Word डाउनलोडसह आणि वॉटरमार्कशिवाय. तुमचा मजकूर पुन्हा न लिहिता कधीही टेम्पलेट बदला."
@@ -17970,6 +17966,10 @@ msgstr "तुम्ही या संभाषणासाठी कनेक
 #: src/features/career/workspace/practise.tsx
 msgid "Nothing is sent until you stop. After transcription, correct the text before asking for feedback."
 msgstr "तुम्ही थांबेपर्यंत काहीही पाठवले जात नाही. प्रतिलेखनानंतर, अभिप्राय विचारण्यापूर्वी मजकूर दुरुस्त करा."
+
+#: src/features/auth/layout.tsx
+msgid "Nothing is sent without your say. Export or delete your data any time."
+msgstr ""
 
 #: src/features/autopilot/inbox-page.tsx
 msgid "Nothing is waiting for a decision."

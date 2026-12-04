@@ -11954,10 +11954,6 @@ msgstr "Đã tìm thấy vị trí và công ty trên trang. Hãy xem lại chi 
 msgid "Founder"
 msgstr ""
 
-#: src/features/auth/layout.tsx
-msgid "Free and open source. Your data stays yours."
-msgstr "Miễn phí và mã nguồn mở. Dữ liệu của bạn vẫn là của bạn."
-
 #: src/features/templates/gallery.tsx
 msgid "Free to customize, with PDF and Word downloads and no watermark. Switch templates anytime without rewriting your content."
 msgstr "Tùy chỉnh miễn phí, tải xuống PDF và Word, không có hình mờ. Đổi mẫu bất cứ lúc nào mà không cần viết lại nội dung."
@@ -17970,6 +17966,10 @@ msgstr "Không có gì được gửi cho đến khi bạn chọn kết nối ch
 #: src/features/career/workspace/practise.tsx
 msgid "Nothing is sent until you stop. After transcription, correct the text before asking for feedback."
 msgstr "Không có gì được gửi cho đến khi bạn dừng. Sau khi chép lời, hãy sửa văn bản trước khi xin nhận xét."
+
+#: src/features/auth/layout.tsx
+msgid "Nothing is sent without your say. Export or delete your data any time."
+msgstr ""
 
 #: src/features/autopilot/inbox-page.tsx
 msgid "Nothing is waiting for a decision."

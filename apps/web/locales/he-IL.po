@@ -11954,10 +11954,6 @@ msgstr "התפקיד והחברה נמצאו בדף. בדוק את הפרטים 
 msgid "Founder"
 msgstr ""
 
-#: src/features/auth/layout.tsx
-msgid "Free and open source. Your data stays yours."
-msgstr "חינמי וקוד פתוח. הנתונים שלכם נשארים שלכם."
-
 #: src/features/templates/gallery.tsx
 msgid "Free to customize, with PDF and Word downloads and no watermark. Switch templates anytime without rewriting your content."
 msgstr "חופשי להתאמה אישית, עם הורדות PDF ו־Word וללא סימן מים. אפשר להחליף תבניות בכל עת בלי לכתוב מחדש את התוכן."
@@ -17970,6 +17966,10 @@ msgstr "שום דבר לא נשלח עד שתבחר חיבור לשיחה הזו
 #: src/features/career/workspace/practise.tsx
 msgid "Nothing is sent until you stop. After transcription, correct the text before asking for feedback."
 msgstr "שום דבר לא נשלח עד שתעצרו. אחרי התמלול, תקנו את הטקסט לפני שתבקשו משוב."
+
+#: src/features/auth/layout.tsx
+msgid "Nothing is sent without your say. Export or delete your data any time."
+msgstr ""
 
 #: src/features/autopilot/inbox-page.tsx
 msgid "Nothing is waiting for a decision."

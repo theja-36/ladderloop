@@ -11954,10 +11954,6 @@ msgstr "Fant rollen og firmaet på siden. Se over detaljene før du lagrer."
 msgid "Founder"
 msgstr ""
 
-#: src/features/auth/layout.tsx
-msgid "Free and open source. Your data stays yours."
-msgstr "Gratis og åpen kildekode. Dataene dine forblir dine."
-
 #: src/features/templates/gallery.tsx
 msgid "Free to customize, with PDF and Word downloads and no watermark. Switch templates anytime without rewriting your content."
 msgstr "Gratis å tilpasse, med nedlasting i PDF og Word og uten vannmerke. Bytt mal når som helst uten å skrive innholdet på nytt."
@@ -17970,6 +17966,10 @@ msgstr "Ingenting sendes før du velger en tilkobling for denne samtalen."
 #: src/features/career/workspace/practise.tsx
 msgid "Nothing is sent until you stop. After transcription, correct the text before asking for feedback."
 msgstr "Ingenting sendes før du stopper. Etter transkripsjonen kan du rette teksten før du ber om tilbakemelding."
+
+#: src/features/auth/layout.tsx
+msgid "Nothing is sent without your say. Export or delete your data any time."
+msgstr ""
 
 #: src/features/autopilot/inbox-page.tsx
 msgid "Nothing is waiting for a decision."

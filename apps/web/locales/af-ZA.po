@@ -11954,10 +11954,6 @@ msgstr "Het die pos en maatskappy op die bladsy gevind. Hersien die besonderhede
 msgid "Founder"
 msgstr ""
 
-#: src/features/auth/layout.tsx
-msgid "Free and open source. Your data stays yours."
-msgstr "Gratis en oopbron. Jou data bly joune."
-
 #: src/features/templates/gallery.tsx
 msgid "Free to customize, with PDF and Word downloads and no watermark. Switch templates anytime without rewriting your content."
 msgstr "Gratis om aan te pas, met PDF- en Word-aflaaie en geen watermerk nie. Wissel sjablone enige tyd sonder om jou inhoud oor te skryf."
@@ -17970,6 +17966,10 @@ msgstr "Niks word gestuur totdat jy ’n verbinding vir hierdie gesprek kies nie
 #: src/features/career/workspace/practise.tsx
 msgid "Nothing is sent until you stop. After transcription, correct the text before asking for feedback."
 msgstr "Niks word gestuur totdat jy stop nie. Stel ná transkripsie die teks reg voordat jy vir terugvoer vra."
+
+#: src/features/auth/layout.tsx
+msgid "Nothing is sent without your say. Export or delete your data any time."
+msgstr ""
 
 #: src/features/autopilot/inbox-page.tsx
 msgid "Nothing is waiting for a decision."

@@ -11954,10 +11954,6 @@ msgstr "Megtaláltuk az oldalon a pozíciót és a céget. Mentés előtt ellen�
 msgid "Founder"
 msgstr ""
 
-#: src/features/auth/layout.tsx
-msgid "Free and open source. Your data stays yours."
-msgstr "Ingyenes és nyílt forráskódú. Az adataid a tieid maradnak."
-
 #: src/features/templates/gallery.tsx
 msgid "Free to customize, with PDF and Word downloads and no watermark. Switch templates anytime without rewriting your content."
 msgstr "Szabadon testreszabható, PDF és Word letöltéssel, vízjel nélkül. Bármikor válthatsz sablont a tartalom újraírása nélkül."
@@ -17970,6 +17966,10 @@ msgstr "Semmi nem kerül elküldésre, amíg nem választasz kapcsolatot ehhez a
 #: src/features/career/workspace/practise.tsx
 msgid "Nothing is sent until you stop. After transcription, correct the text before asking for feedback."
 msgstr "Semmi sem megy el, amíg le nem állítod. Az átírás után javítsd ki a szöveget, mielőtt visszajelzést kérsz."
+
+#: src/features/auth/layout.tsx
+msgid "Nothing is sent without your say. Export or delete your data any time."
+msgstr ""
 
 #: src/features/autopilot/inbox-page.tsx
 msgid "Nothing is waiting for a decision."
