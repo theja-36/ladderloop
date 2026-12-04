@@ -15,6 +15,8 @@ import himalayasFixture from "./fixtures/himalayas.json";
 import jobicyFixture from "./fixtures/jobicy.json";
 import jobtechFixture from "./fixtures/jobtech.json";
 import leverFixture from "./fixtures/lever.json";
+import navEntryFixture from "./fixtures/nav-entry.json";
+import navFeedFixture from "./fixtures/nav-feed.json";
 import recruiteeFixture from "./fixtures/recruitee.json";
 import reedFixture from "./fixtures/reed.json";
 import smartrecruitersDetailFixture from "./fixtures/smartrecruiters-detail.json";
@@ -26,6 +28,7 @@ import { himalayas } from "./himalayas";
 import { jobicy } from "./jobicy";
 import { jobtech, stockholmToIso } from "./jobtech";
 import { lever } from "./lever";
+import { nav, navBoard } from "./nav";
 import { personio } from "./personio";
 import { recruitee } from "./recruitee";
 import { reed, reedBoard } from "./reed";
@@ -505,5 +508,65 @@ describe("smartrecruiters adapter (shape from a live public company, values synt
 		expect(details.merge(second, smartrecruitersDetailFixture)).toBeNull();
 		expect(details.merge(rows[0] as never, { ...smartrecruitersDetailFixture, active: false })).toBeNull();
 		expect(details.merge(rows[0] as never, { id: "744000000000001", jobAd: { sections: {} } })).toBeNull();
+	});
+});
+
+describe("nav adapter (Norway; shapes from NAV's feed with its test token, values synthetic)", () => {
+	const all = valid(nav.normalize(navFeedFixture, { token: "alle" }));
+	it("keeps each ad's latest entry, only when active, and counts what the board would keep", () => {
+		expect(all.map((row) => row.externalId)).toEqual([
+			"11111111-1111-4111-8111-111111111111",
+			"22222222-2222-4222-8222-222222222222",
+		]);
+		expect(nav.countEntries(navFeedFixture, { token: "alle" })).toBe(2);
+		expect(nav.countEntries({}, { token: "alle" })).toBeNull();
+		expect(nav.closedIds?.(navFeedFixture, { token: "alle" })).toEqual(["33333333-3333-4333-8333-333333333333"]);
+	});
+	it("filters by title keyword and municipality, with plain spellings of æ, ø and å", () => {
+		const ids = (token: string) => nav.normalize(navFeedFixture, { token }).map((row) => row.externalId.slice(0, 2));
+		expect(ids("utvikler")).toEqual(["11"]);
+		expect(ids("sjafor")).toEqual(["22"]);
+		expect(ids("alle.tromso")).toEqual(["22"]);
+		expect(ids("utvikler.bergen")).toEqual([]);
+		expect(nav.closedIds?.(navFeedFixture, { token: "alle.oslo" })).toEqual([]);
+		expect(navBoard("Bad Token")).toBeNull();
+		expect(nav.validBoard?.("utvikler.oslo")).toBe(true);
+	});
+	it("places the ad in Norway, names the municipality and links the public ad page", () => {
+		expect(all[1]).toMatchObject({
+			country: "NO",
+			city: "Tromsø",
+			company: "Påfunnet Transport AS",
+			description: "",
+			listingUrl: "https://arbeidsplassen.nav.no/stillinger/stilling/22222222-2222-4222-8222-222222222222",
+		});
+	});
+	it("completes a new ad from its entry, without reading the contact list", () => {
+		const details = nav.details;
+		const first = all[0];
+		if (!details || !first) throw new Error("missing");
+		expect(details.url(first, { token: "alle" })).toBe(
+			"https://pam-stilling-feed.nav.no/api/v1/feedentry/11111111-1111-4111-8111-111111111111",
+		);
+		const merged = details.merge(first, navEntryFixture);
+		expect(merged).toMatchObject({
+			applyUrl: "https://jobs.fiktiv.example/apply/1",
+			employmentType: "full-time",
+			deadline: "2027-01-15",
+			postedAt: "2026-12-03T11:57:58.000Z",
+			expiresAt: "2027-03-31T22:00:00.000Z",
+			title: "Junior utvikler",
+		});
+		expect(JSON.stringify(merged)).not.toContain("person@example.invalid");
+		expect(valid(merged ? [merged] : [])).toHaveLength(1);
+		expect(details.merge(first, { ...navEntryFixture, status: "INACTIVE" })).toBeNull();
+		expect(details.merge(all[1] as never, navEntryFixture)).toBeNull();
+	});
+	it("sends the operator's token and starts the read 12 hours back", () => {
+		expect(nav.requestHeaders?.({})).toBeNull();
+		expect(nav.requestHeaders?.({ navToken: "t" })).toEqual({ authorization: "Bearer t" });
+		expect(nav.windowHeaders?.(new Date("2026-12-04T12:00:00Z"))).toEqual({
+			"if-modified-since": "Fri, 04 Dec 2026 00:00:00 GMT",
+		});
 	});
 });

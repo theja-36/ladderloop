@@ -477,7 +477,10 @@ export const JOB_SOURCES: readonly JobSource[] = [
 				},
 			],
 		},
-		technical: { adapter: "none" },
+		// Shapes checked with NAV's published test token (2026-12-04): the ad sits under `ad_content`, not `json` as the
+		// docs say. Needs NAV_API_TOKEN. Contact details in ads are never read.
+		technical: { adapter: "available" },
+		attribution: "Source: arbeidsplassen.no (NAV)",
 	}),
 	source({
 		id: "le-forem",

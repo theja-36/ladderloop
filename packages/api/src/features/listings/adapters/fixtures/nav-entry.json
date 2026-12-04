@@ -1,0 +1,29 @@
+{
+	"uuid": "11111111-1111-4111-8111-111111111111",
+	"sistEndret": "2026-12-04T16:48:45.312+01:00",
+	"status": "ACTIVE",
+	"ad_content": {
+		"uuid": "11111111-1111-4111-8111-111111111111",
+		"published": "2026-12-03T12:57:58+01:00",
+		"expires": "2027-04-01T00:00:00+02:00",
+		"updated": "2026-12-04T16:48:45.312316+01:00",
+		"workLocations": [
+			{ "country": "NORGE", "city": "OSLO", "postalCode": "0150", "county": "OSLO", "municipal": "OSLO" }
+		],
+		"contactList": [
+			{ "name": "Synthetic Person", "email": "person@example.invalid", "phone": "00000000", "title": "Leader" }
+		],
+		"title": "Junior utvikler i et lite team",
+		"description": "<section><p>Du skriver TypeScript.</p><p>Vi tilbyr ikke visumsponsing.</p></section>",
+		"sourceurl": "",
+		"source": "Stillingsregistrering",
+		"applicationUrl": "https://jobs.fiktiv.example/apply/1",
+		"applicationDue": "15.01.2027",
+		"jobtitle": "Utvikler",
+		"link": "https://arbeidsplassen.nav.no/stillinger/stilling/11111111-1111-4111-8111-111111111111",
+		"employer": { "name": "Fiktiv Programvare", "orgnr": "000000000" },
+		"engagementtype": "Fast",
+		"extent": "Heltid",
+		"sector": "Privat"
+	}
+}

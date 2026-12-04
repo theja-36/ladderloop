@@ -29,6 +29,7 @@ vi.mock("@reactive-resume/env/server", () => ({
 		get USAJOBS_CONTACT_EMAIL() {
 			return fixture.usajobsEmail;
 		},
+		NAV_API_TOKEN: "synthetic-nav-token",
 	},
 }));
 // The registry approves nothing for real (D-020). This test needs a source that is allowed to be read so the worker's
@@ -596,6 +597,67 @@ describe.skipIf(!databaseUrl)("Scheduled source polling: gates, pause, resume an
 			const updated = (await pool.query("SELECT outcome, updated FROM job_source_run ORDER BY started_at DESC LIMIT 1"))
 				.rows[0];
 			expect(updated).toMatchObject({ outcome: "ok", updated: 0 });
+		});
+	});
+
+	describe("NAV's change log (a fixture, never the live feed)", () => {
+		const noWait = async () => {};
+		it("starts 12 hours back, stores new ads with their text, and later closes only what NAV marks inactive", async () => {
+			await source({ adapter: "nav", registryId: "nav-norway", boardToken: "alle", label: "NAV Norway" });
+			fixture.allowed = true;
+			const feed = JSON.parse(
+				await readFile(new URL("./adapters/fixtures/nav-feed.json", import.meta.url), "utf8"),
+			) as {
+				items: { _feed_entry: { uuid: string; status: string } }[];
+			};
+			const entry = JSON.parse(
+				await readFile(new URL("./adapters/fixtures/nav-entry.json", import.meta.url), "utf8"),
+			) as {
+				uuid: string;
+				ad_content: { uuid: string };
+			};
+			let page: unknown = feed;
+			const requests: { url: string; headers: Record<string, string> }[] = [];
+			const fetchImpl = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
+				const url = String(input);
+				requests.push({ url, headers: (init?.headers ?? {}) as Record<string, string> });
+				const uuid = /\/feedentry\/([0-9a-f-]+)$/.exec(url)?.[1];
+				const body = uuid ? { ...entry, uuid, ad_content: { ...entry.ad_content, uuid } } : page;
+				return new Response(JSON.stringify(body), { status: 200 });
+			});
+			const first = await poll.pollDueSources({ now, fetchImpl, sleep: noWait });
+			expect(first[0]).toMatchObject({ status: "ok", inserted: 2, closed: 0 });
+			expect(requests[0]?.headers).toMatchObject({
+				authorization: "Bearer synthetic-nav-token",
+				"if-modified-since": "Wed, 18 Nov 2026 21:00:00 GMT",
+			});
+			expect(requests[0]?.headers["if-none-match"]).toBeUndefined();
+			expect(requests.filter((request) => request.url.includes("/feedentry/"))).toHaveLength(2);
+			const stored = (await pool.query("SELECT external_id, description, status FROM job_listing ORDER BY external_id"))
+				.rows;
+			expect(stored.map((row) => row.status)).toEqual(["open", "open"]);
+			expect(stored[0].description).toContain("TypeScript");
+
+			// A later page marks the first ad inactive and leaves the second out: only the first closes.
+			page = {
+				...feed,
+				items: [
+					{
+						...feed.items[0],
+						_feed_entry: { ...feed.items[0]?._feed_entry, status: "INACTIVE", title: "", businessName: "" },
+					},
+				],
+			};
+			requests.length = 0;
+			const later = new Date(now.getTime() + 86_400_000);
+			const second = await poll.pollDueSources({ now: later, fetchImpl, sleep: noWait });
+			expect(second[0]).toMatchObject({ status: "ok", inserted: 0, closed: 1 });
+			expect(requests).toHaveLength(1);
+			const after = (await pool.query("SELECT external_id, status FROM job_listing ORDER BY external_id")).rows;
+			expect(after.map((row) => [row.external_id.slice(0, 2), row.status])).toEqual([
+				["11", "closed"],
+				["22", "open"],
+			]);
 		});
 	});
 });

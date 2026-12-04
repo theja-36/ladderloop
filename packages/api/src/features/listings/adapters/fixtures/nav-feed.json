@@ -1,0 +1,76 @@
+{
+	"version": "1.0",
+	"title": "Stillingsfeeden fra arbeidsplassen.no",
+	"feed_url": "/api/v1/feed/00000000-0000-4000-8000-000000000001",
+	"next_url": "/api/v1/feed/00000000-0000-4000-8000-000000000002",
+	"id": "00000000-0000-4000-8000-000000000001",
+	"next_id": "00000000-0000-4000-8000-000000000002",
+	"items": [
+		{
+			"id": "11111111-1111-4111-8111-111111111111",
+			"url": "/api/v1/feedentry/11111111-1111-4111-8111-111111111111",
+			"title": "Junior utvikler",
+			"content_text": "Stillingsannonse",
+			"date_modified": "2026-12-03T13:00:35.520211+01:00",
+			"_feed_entry": {
+				"uuid": "11111111-1111-4111-8111-111111111111",
+				"status": "ACTIVE",
+				"title": "Junior utvikler",
+				"businessName": "Fiktiv Programvare AS",
+				"municipal": "OSLO",
+				"sistEndret": "2026-12-03T13:00:35.520211+01:00"
+			}
+		},
+		{
+			"id": "22222222-2222-4222-8222-222222222222",
+			"url": "/api/v1/feedentry/22222222-2222-4222-8222-222222222222",
+			"title": "Sjåfør",
+			"content_text": "Stillingsannonse",
+			"date_modified": "2026-12-03T14:00:00+01:00",
+			"_feed_entry": {
+				"uuid": "22222222-2222-4222-8222-222222222222",
+				"status": "ACTIVE",
+				"title": "Sjåfør",
+				"businessName": "Påfunnet Transport AS",
+				"municipal": "TROMSØ",
+				"sistEndret": "2026-12-03T14:00:00+01:00"
+			}
+		},
+		{
+			"id": "33333333-3333-4333-8333-333333333333",
+			"url": "/api/v1/feedentry/33333333-3333-4333-8333-333333333333",
+			"title": "Utvikler, backend",
+			"content_text": "Stillingsannonse",
+			"date_modified": "2026-12-03T15:00:00+01:00",
+			"_feed_entry": {
+				"uuid": "33333333-3333-4333-8333-333333333333",
+				"status": "ACTIVE",
+				"title": "Utvikler, backend",
+				"businessName": "Fiktiv Programvare AS",
+				"municipal": "BERGEN",
+				"sistEndret": "2026-12-03T15:00:00+01:00"
+			}
+		},
+		{
+			"id": "44444444-4444-4444-8444-444444444445",
+			"url": "/api/v1/feedentry/33333333-3333-4333-8333-333333333333",
+			"title": "",
+			"content_text": "Stillingsannonse",
+			"date_modified": "2026-12-04T09:00:00+01:00",
+			"_feed_entry": {
+				"uuid": "33333333-3333-4333-8333-333333333333",
+				"status": "INACTIVE",
+				"title": "",
+				"businessName": "",
+				"municipal": "BERGEN",
+				"sistEndret": "2026-12-04T09:00:00+01:00"
+			}
+		},
+		{
+			"id": "55555555-5555-4555-8555-555555555555",
+			"url": "/api/v1/feedentry/55555555-5555-4555-8555-555555555555",
+			"title": "Broken",
+			"_feed_entry": { "uuid": "not-a-uuid", "status": "ACTIVE", "title": "Broken", "businessName": "Nobody" }
+		}
+	]
+}
