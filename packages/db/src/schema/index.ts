@@ -18,3 +18,4 @@ export * from "./billing";
 export * from "./listings";
 export * from "./guide";
 export * from "./workspace";
+export * from "./mail";

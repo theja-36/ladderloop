@@ -1,11 +1,15 @@
 import type {
+	AutopilotAutoSend,
 	AutopilotExclusion,
+	AutopilotFollowUp,
 	AutopilotProposal,
 	AutopilotQuestion,
 	AutopilotQuietHours,
 	AutopilotWhy,
 } from "@reactive-resume/schema/autopilot";
 import * as pg from "drizzle-orm/pg-core";
+
+type AutopilotScores = { match: number; matchBefore: number; format: number; added: string[]; toAsk: string[] };
 import { generateId } from "@reactive-resume/utils/string";
 import { application } from "./applications";
 import { user } from "./auth";
@@ -40,6 +44,21 @@ export const autopilotSettings = pg.pgTable("autopilot_settings", {
 		.default({ enabled: false, start: "22:00", end: "07:00", timezone: "UTC" }),
 	/** Employers the person rejected with "exclude this employer". Private to them. */
 	excludedEmployers: pg.jsonb("excluded_employers").notNull().$type<AutopilotExclusion[]>().default([]),
+	template: pg.text("template"),
+	/** D-084. Never sends while `consentAt` is unset. */
+	autoSend: pg
+		.jsonb("auto_send")
+		.notNull()
+		.$type<AutopilotAutoSend>()
+		.default({ enabled: false, minMatch: 70, minFormat: 85, copyToMe: true, consentAt: null }),
+	/** D-085. */
+	followUp: pg
+		.jsonb("follow_up")
+		.notNull()
+		.$type<AutopilotFollowUp>()
+		.default({ enabled: false, afterDays: 7, consentAt: null }),
+	linkedinWeekly: pg.boolean("linkedin_weekly").notNull().default(false),
+	lastLinkedinNoticeAt: pg.timestamp("last_linkedin_notice_at", { withTimezone: true }),
 	lastRunAt: pg.timestamp("last_run_at", { withTimezone: true }),
 	lastManualRunAt: pg.timestamp("last_manual_run_at", { withTimezone: true }),
 	createdAt: pg.timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
@@ -81,6 +100,8 @@ export const autopilotItem = pg.pgTable(
 		questions: pg.jsonb("questions").notNull().$type<AutopilotQuestion[]>().default([]),
 		/** A plain sentence about how this was prepared, e.g. that no AI provider was used. */
 		note: pg.text("note"),
+		scores: pg.jsonb("scores").$type<AutopilotScores>(),
+		notSentBecause: pg.text("not_sent_because"),
 		dismissReason: pg.text("dismiss_reason"),
 		dismissedAt: pg.timestamp("dismissed_at", { withTimezone: true }),
 		createdAt: pg.timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
@@ -96,4 +117,42 @@ export const autopilotItem = pg.pgTable(
 		pg.index().on(t.applicationId),
 		pg.index().on(t.listingId),
 	],
+);
+
+/**
+ * An application autopilot sent by email (D-084), with its follow-up (D-085) and the first reply (D-086). The exact
+ * payload's hash is kept so what was sent can be shown and checked later; the message itself lives in the person's
+ * own mailbox.
+ */
+export const autopilotSend = pg.pgTable(
+	"autopilot_send",
+	{
+		id: pg
+			.text("id")
+			.primaryKey()
+			.$defaultFn(() => generateId()),
+		userId: pg
+			.text("user_id")
+			.notNull()
+			.references(() => user.id, { onDelete: "cascade" }),
+		itemId: pg
+			.text("item_id")
+			.notNull()
+			.references(() => autopilotItem.id, { onDelete: "cascade" }),
+		applicationId: pg.text("application_id").references(() => application.id, { onDelete: "set null" }),
+		/** The employer's application address. */
+		toAddress: pg.text("to_address").notNull(),
+		subject: pg.text("subject").notNull(),
+		payloadHash: pg.text("payload_hash").notNull(),
+		resumeId: pg.text("resume_id"),
+		messageId: pg.text("message_id"),
+		threadId: pg.text("thread_id"),
+		sentAt: pg.timestamp("sent_at", { withTimezone: true }).notNull(),
+		followUpAt: pg.timestamp("follow_up_at", { withTimezone: true }),
+		replyAt: pg.timestamp("reply_at", { withTimezone: true }),
+		/** Set when the person said stop, or a reply or rejection arrived: no follow-up after this. */
+		stoppedAt: pg.timestamp("stopped_at", { withTimezone: true }),
+		createdAt: pg.timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+	},
+	(t) => [pg.uniqueIndex().on(t.itemId), pg.index().on(t.userId, t.sentAt), pg.index().on(t.applicationId)],
 );

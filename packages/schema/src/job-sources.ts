@@ -227,7 +227,9 @@ export const JOB_SOURCES: readonly JobSource[] = [
 				},
 			],
 		},
-		technical: { adapter: "none" },
+		// A parser exists, fixture-tested from the documented example response (developer.adzuna.com/docs/search, read
+		// 2026-12-04); not checked against the live API. Needs ADZUNA_APP_ID and ADZUNA_APP_KEY.
+		technical: { adapter: "available" },
 		attribution: "Adzuna",
 	}),
 	source({

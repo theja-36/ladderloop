@@ -1,6 +1,7 @@
 import z from "zod";
 import { timezoneSchema } from "@reactive-resume/utils/timezone";
 import { dismissReasonSchema } from "./listings";
+import { templateSchema } from "./templates";
 
 /**
  * Autopilot (docs/decisions.md D-077, D-082): it finds matches, prepares each application and queues it "ready for
@@ -42,6 +43,41 @@ export type AutopilotQuietHours = z.infer<typeof autopilotQuietHoursSchema>;
 export const autopilotExclusionSchema = z.strictObject({ norm: z.string().max(200), label: z.string().max(200) });
 export type AutopilotExclusion = z.infer<typeof autopilotExclusionSchema>;
 
+/**
+ * Sending by email (D-084). Only for postings that ask for applications by email, from the person's own connected
+ * Gmail, after a consent given in a signed-in session. `consentAt` null means it never sends, whatever `enabled` says.
+ */
+export const autopilotAutoSendSchema = z.strictObject({
+	enabled: z.boolean(),
+	/** Lowest match score (0-100, rubric lol-jd-terms) a packet needs to be sent. */
+	minMatch: z.number().int().min(30).max(100),
+	/** Lowest format score (0-100, the editor's structure check) a packet needs to be sent. */
+	minFormat: z.number().int().min(50).max(100),
+	/** Email the person a copy of what was sent, with the skills that were added. */
+	copyToMe: z.boolean(),
+	consentAt: z.string().nullable(),
+});
+export type AutopilotAutoSend = z.infer<typeof autopilotAutoSendSchema>;
+export const AUTOPILOT_AUTO_SEND_DEFAULTS: AutopilotAutoSend = {
+	enabled: false,
+	minMatch: 70,
+	minFormat: 85,
+	copyToMe: true,
+	consentAt: null,
+};
+
+/** One polite follow-up in the same thread after `afterDays` without a reply (D-085). */
+export const autopilotFollowUpSchema = z.strictObject({
+	enabled: z.boolean(),
+	afterDays: z.number().int().min(3).max(21),
+	consentAt: z.string().nullable(),
+});
+export type AutopilotFollowUp = z.infer<typeof autopilotFollowUpSchema>;
+export const AUTOPILOT_FOLLOW_UP_DEFAULTS: AutopilotFollowUp = { enabled: false, afterDays: 7, consentAt: null };
+
+/** The consent wording the person agrees to; its version is stored with the consent. */
+export const AUTOPILOT_SEND_CONSENT_VERSION = "2026-12-04";
+
 export const autopilotSettingsSchema = z.strictObject({
 	/** Off until the person turns it on. */
 	enabled: z.boolean(),
@@ -55,6 +91,12 @@ export const autopilotSettingsSchema = z.strictObject({
 	onlySponsorRegister: z.boolean(),
 	quietHours: autopilotQuietHoursSchema,
 	excludedEmployers: z.array(autopilotExclusionSchema).max(200),
+	/** The resume design sent and scored; null keeps each resume's own. */
+	template: templateSchema.nullable(),
+	autoSend: autopilotAutoSendSchema,
+	followUp: autopilotFollowUpSchema,
+	/** A weekly reminder with the LinkedIn coach's list for the week. */
+	linkedinWeekly: z.boolean(),
 	lastRunAt: z.string().nullable(),
 });
 export type AutopilotSettings = z.infer<typeof autopilotSettingsSchema>;
@@ -69,6 +111,11 @@ export const autopilotSettingsInputSchema = z.strictObject({
 	quietHours: autopilotQuietHoursSchema.optional(),
 	/** Employers (by their `norm`) to take off the excluded list. */
 	removeExcludedEmployers: z.array(z.string().max(200)).max(200).optional(),
+	template: templateSchema.nullable().optional(),
+	/** Turning sending on stores the consent; it needs a signed-in session and a connected Gmail. */
+	autoSend: autopilotAutoSendSchema.omit({ consentAt: true }).partial().optional(),
+	followUp: autopilotFollowUpSchema.omit({ consentAt: true }).partial().optional(),
+	linkedinWeekly: z.boolean().optional(),
 });
 
 /** Why a listing was chosen, in the person's own terms. Shown as "Prepared because ...". */
@@ -104,9 +151,19 @@ export type AutopilotProposal = z.infer<typeof autopilotProposalSchema>;
 
 export const autopilotQuestionSchema = z.strictObject({
 	id: z.string(),
-	kind: z.enum(["letter-reason", "letter-experience", "choose-resume", "application-profile", "queue-full"]),
+	kind: z.enum([
+		"letter-reason",
+		"letter-experience",
+		"choose-resume",
+		"application-profile",
+		"queue-full",
+		/** "Do you have SQL?": yes adds it to the person's confirmed skills (D-083). */
+		"skill-confirm",
+	]),
 	/** The exact question the person has to answer. */
 	text: z.string(),
+	/** What the question is about, for skill-confirm: the posting's word for the skill. */
+	subject: z.string().max(100).optional(),
 	answered: z.boolean(),
 	/** A blocking question keeps the item at "needs your input"; the others are asked but do not stop review. */
 	blocking: z.boolean(),
@@ -146,6 +203,27 @@ export const autopilotItemSchema = z.strictObject({
 	never: z.array(z.string()),
 	dismissReason: z.string().nullable(),
 	preparedAt: z.string(),
+	/** The two scores the send decision uses, and what tailoring added (D-083). Null for items prepared before them. */
+	scores: z
+		.strictObject({
+			match: z.number().int(),
+			matchBefore: z.number().int(),
+			format: z.number().int(),
+			added: z.array(z.string()),
+			toAsk: z.array(z.string()),
+		})
+		.nullable(),
+	/** Set when autopilot sent it by email (D-084). */
+	sent: z
+		.strictObject({
+			to: z.string(),
+			at: z.string(),
+			followUpAt: z.string().nullable(),
+			replyAt: z.string().nullable(),
+		})
+		.nullable(),
+	/** Why it was not sent by itself, when sending is on: the person then approves it as usual. */
+	notSentBecause: z.string().nullable(),
 });
 export type AutopilotItem = z.infer<typeof autopilotItemSchema>;
 

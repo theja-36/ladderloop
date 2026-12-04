@@ -496,6 +496,17 @@ export const careerNoticeSchema = z.discriminatedUnion("type", [
 	z.object({ type: z.literal("opportunities"), count: z.number().int().min(1), query: z.string() }),
 	z.object({ type: z.literal("listings"), count: z.number().int().min(1), name: z.string() }),
 	z.object({ type: z.literal("autopilot"), count: z.number().int().min(1) }),
+	/** An employer replied to an application autopilot sent; `status` is what the reply reads like, to confirm. */
+	z.object({
+		type: z.literal("reply"),
+		company: z.string(),
+		role: z.string(),
+		status: z.enum(["applied", "screening", "interview", "offer", "closed"]).nullable(),
+	}),
+	/** Autopilot sent one follow-up for the person, as they allowed (D-085). */
+	z.object({ type: z.literal("followup-sent"), company: z.string(), role: z.string() }),
+	/** The weekly LinkedIn list is ready. */
+	z.object({ type: z.literal("linkedin-week") }),
 	z.object({ type: z.literal("briefing"), company: z.string(), role: z.string() }),
 	z.object({ type: z.literal("followup"), company: z.string(), role: z.string(), note: z.string().optional() }),
 	z.object({ type: z.literal("schedule-failed"), reason: z.enum(["stopped", "failed"]) }),
