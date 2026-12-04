@@ -3,6 +3,7 @@ import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
 import { useId, useMemo } from "react";
+import { focusFirst } from "@reactive-resume/schema/markets";
 import {
 	ComboboxContent,
 	ComboboxEmpty,
@@ -23,6 +24,9 @@ import {
 	shownSearchRegions,
 } from "@reactive-resume/utils/region";
 import { CoverageNote } from "./coverage-note";
+
+/** One-tap suggestions while nothing fills the field: the UK first, then the European markets students ask for most. */
+const SUGGESTED = ["GB", "IE", "DE", "NL", "FR", "ES", "SE"];
 
 type Country = { value: string; label: string };
 
@@ -50,13 +54,18 @@ export function SearchRegionsField({ value, onChange }: SearchRegionsFieldProps)
 	const shown = shownSearchRegions(value);
 	const full = shown.codes.length >= MAX_SEARCH_REGIONS;
 
+	// The UK and Europe first (LadderLoop's focus), then every other country; each part in alphabetical order.
 	const countries = useMemo(
 		() =>
-			SEARCH_REGION_CODES.map((code) => ({ value: code, label: countryName(code, i18n.locale) })).sort((a, b) =>
-				a.label.localeCompare(b.label, i18n.locale),
+			focusFirst(
+				SEARCH_REGION_CODES.map((code) => ({ value: code, label: countryName(code, i18n.locale) })).sort((a, b) =>
+					a.label.localeCompare(b.label, i18n.locale),
+				),
+				(country) => country.value,
 			),
 		[i18n.locale],
 	);
+	const suggested = SUGGESTED.filter((code) => !shown.codes.includes(code)).slice(0, 5);
 	const name = (code: string) => countryName(code, i18n.locale);
 
 	const apply = (action: SearchRegionsAction) => {
@@ -140,6 +149,28 @@ export function SearchRegionsField({ value, onChange }: SearchRegionsFieldProps)
 					</ComboboxRoot>
 				</div>
 			</div>
+			{!full && suggested.length > 0 && (
+				<div
+					className="flex flex-wrap items-center gap-1.5 sm:col-span-2"
+					aria-label={t`Suggested countries`}
+					role="group"
+				>
+					<span className="text-xs/4 text-ink-3">
+						<Trans>Popular:</Trans>
+					</span>
+					{suggested.map((code) => (
+						<button
+							key={code}
+							type="button"
+							onClick={() => apply({ type: "add", code })}
+							className="flex h-7 items-center gap-1 rounded-sm border border-line-2 px-2 text-[13px]/[18px] font-medium text-ink transition-colors duration-quick hover:bg-hover"
+						>
+							<Icon name="plus" size={12} className="text-ink-3" />
+							{name(code)}
+						</button>
+					))}
+				</div>
+			)}
 			{/* Under both fields of the row it sits in: it explains the pair. */}
 			<p className="flex flex-wrap items-center gap-x-1 text-xs/4 text-ink-3 sm:col-span-2">
 				<Trans>

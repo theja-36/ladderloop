@@ -2,6 +2,7 @@ import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
 import { useId, useMemo } from "react";
+import { focusFirst } from "@reactive-resume/schema/markets";
 import {
 	ComboboxContent,
 	ComboboxEmpty,
@@ -34,8 +35,11 @@ export function CountryPicker({ value, onChange, disabled = false }: CountryPick
 	const full = value.length >= MAX_SEARCH_REGIONS;
 	const countries = useMemo(
 		() =>
-			SEARCH_REGION_CODES.map((code) => ({ value: code, label: countryName(code, i18n.locale) })).sort((a, b) =>
-				a.label.localeCompare(b.label, i18n.locale),
+			focusFirst(
+				SEARCH_REGION_CODES.map((code) => ({ value: code, label: countryName(code, i18n.locale) })).sort((a, b) =>
+					a.label.localeCompare(b.label, i18n.locale),
+				),
+				(country) => country.value,
 			),
 		[i18n.locale],
 	);
