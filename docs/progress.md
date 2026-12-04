@@ -1,5 +1,15 @@
 # Progress Log
 
+## 2026-12-04: Manage boards (operators)
+
+- Settings, Job sources, Boards: every board from every source, searchable, with a filter for boards needing attention
+  or paused. Each shows its interval, next read, stored listings, failures in a row and how many people have saved or
+  applied to its listings, with Read now, Pause/Resume, History, Edit (name and interval, 15 minutes to 7 days), Stop
+  and close, and Remove.
+- Remove deletes a board's listings, so it is refused while anyone has saved, hidden, applied to or queued one of
+  them; Stop and close pauses the board and closes its open listings instead, keeping people's records.
+- Checked in the local preview: edit saved, stop and close, resume, phone width.
+
 ## 2026-12-04: Source run history (operators)
 
 - Settings, Job sources, Recent reads: the recorded reads, newest first, filterable by board and outcome, with counts
