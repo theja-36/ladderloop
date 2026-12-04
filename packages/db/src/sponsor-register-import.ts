@@ -32,8 +32,14 @@ export type SponsorImporter = {
 	defaultSourceUrl: string;
 	/** Reads the header row into column positions, or throws when this is not that register's file. */
 	readHeader(cells: string[]): Record<string, number>;
-	/** One data row, or the reason it is malformed. */
-	readRow(cells: string[], columns: Record<string, number>, width: number): SponsorLine | { rejected: string };
+	/** One data row, the reason it is malformed, or why a well-formed row is not part of the register (`skipped`). */
+	readRow(
+		cells: string[],
+		columns: Record<string, number>,
+		width: number,
+	): SponsorLine | { rejected: string } | { skipped: string };
+	/** More rows than the default limit, for registers that list every case (the US file has a row per application). */
+	maxRows?: number;
 };
 
 const MAX_NAME = 300;
@@ -85,8 +91,61 @@ export const gbWorkersImporter: SponsorImporter = {
 	},
 };
 
+/**
+ * The US Department of Labor's LCA disclosure file (H-1B, H-1B1, E-3; Form ETA-9035), saved as CSV. Record layout:
+ * dol.gov OFLC "LCA_Record_Layout_FY2026_Q4.pdf" (read 2026-12-04). One row per application; only certified ones are
+ * kept, one line per employer, city and state, with the visa class. Read only: employer name, city, state, case status
+ * and visa class. The file also holds contacts', agents' and preparers' names, emails and phones: never read or stored.
+ *
+ * A certified LCA shows an employer filed for H-1B (or H-1B1/E-3) workers that year. It is not a petition approval,
+ * says nothing about a particular job, and is not a promise to sponsor anyone.
+ */
+export const usLcaImporter: SponsorImporter = {
+	market: "US",
+	registerName: "US DOL LCA disclosure (H-1B, H-1B1, E-3)",
+	defaultSourceUrl: "https://www.dol.gov/agencies/eta/foreign-labor/performance",
+	maxRows: 2_000_000,
+	readHeader(cells) {
+		const names = cells.map((value) => value.trim().toUpperCase());
+		const at = (name: string) => names.indexOf(name);
+		const required = ["EMPLOYER_NAME", "CASE_STATUS", "VISA_CLASS"];
+		const missing = required.filter((name) => at(name) === -1);
+		if (missing.length)
+			throw new Error(
+				`This does not look like the DOL LCA disclosure file: no ${missing.join(", ")} column in the first row. Save the .xlsx as CSV first.`,
+			);
+		return {
+			organisation: at("EMPLOYER_NAME"),
+			status: at("CASE_STATUS"),
+			visa: at("VISA_CLASS"),
+			city: at("EMPLOYER_CITY"),
+			state: at("EMPLOYER_STATE"),
+		};
+	},
+	readRow(cells, columns, width) {
+		if (cells.length !== width) return { rejected: "column-count" };
+		const organisation = (cells[columns.organisation ?? 0] ?? "").trim();
+		if (!organisation) return { rejected: "missing-name" };
+		if (organisation.length > MAX_NAME) return { rejected: "name-too-long" };
+		const status = (cells[columns.status ?? 0] ?? "").trim().toLowerCase();
+		// "Certified" and "Certified-Withdrawn" were certified; "Denied" and "Withdrawn" were not.
+		if (!status.startsWith("certified")) return { skipped: "not-certified" };
+		const visa = cell(cells, columns.visa, 40);
+		if (!visa || !/^(H-1B|H-1B1|E-3)/i.test(visa)) return { skipped: "other-visa" };
+		return {
+			organisation,
+			town: cell(cells, columns.city, 120),
+			county: cell(cells, columns.state, 40),
+			licenceType: "certified LCA",
+			// The visa class sits where the UK register has its route, so it shows with every match.
+			route: visa.replace(/\s+/g, " "),
+			rating: null,
+		};
+	},
+};
+
 /** Add a country's importer here. Matching and lookups work for any market without further change. */
-export const SPONSOR_IMPORTERS: Record<string, SponsorImporter> = { GB: gbWorkersImporter };
+export const SPONSOR_IMPORTERS: Record<string, SponsorImporter> = { GB: gbWorkersImporter, US: usLcaImporter };
 
 export type SponsorImportMeta = { sourceUrl?: string; registerDate?: string | null; maxRows?: number };
 export type SponsorImportReport = {
@@ -100,6 +159,9 @@ export type SponsorImportReport = {
 	/** Rejected rows by reason, and the first few by record number (the header is 1; never the row's content). */
 	rejectedByReason: Record<string, number>;
 	rejectedLines: { row: number; reason: string }[];
+	/** Well-formed rows that are not part of the register (a denied US application), by reason. */
+	skipped: number;
+	skippedByReason: Record<string, number>;
 	/** Lines of the previous batch that this import replaced. */
 	replaced: number;
 };
@@ -121,7 +183,7 @@ export async function importSponsorRegister(
 	if (!sourceUrl.startsWith("https://")) throw new Error("The source link must be an https address.");
 	if (meta.registerDate && !/^\d{4}-\d{2}-\d{2}$/.test(meta.registerDate))
 		throw new Error("The register date must look like 2026-11-01.");
-	const maxRows = meta.maxRows ?? MAX_SPONSOR_ROWS;
+	const maxRows = meta.maxRows ?? importer.maxRows ?? MAX_SPONSOR_ROWS;
 	const batchId = generateId();
 	const report: SponsorImportReport = {
 		market: importer.market,
@@ -133,6 +195,8 @@ export async function importSponsorRegister(
 		rejected: 0,
 		rejectedByReason: {},
 		rejectedLines: [],
+		skipped: 0,
+		skippedByReason: {},
 		replaced: 0,
 	};
 
@@ -161,6 +225,11 @@ export async function importSponsorRegister(
 			report.rowsRead++;
 			if (report.rowsRead > maxRows) throw new Error(`The file has more than ${maxRows} rows.`);
 			const parsed = importer.readRow(cells, columns, width);
+			if ("skipped" in parsed) {
+				report.skipped++;
+				report.skippedByReason[parsed.skipped] = (report.skippedByReason[parsed.skipped] ?? 0) + 1;
+				return;
+			}
 			if ("rejected" in parsed) {
 				report.rejected++;
 				report.rejectedByReason[parsed.rejected] = (report.rejectedByReason[parsed.rejected] ?? 0) + 1;

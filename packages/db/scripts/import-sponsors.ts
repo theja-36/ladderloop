@@ -9,7 +9,10 @@ import { parseArgs } from "node:util";
  *   pnpm db:import-sponsors <file.csv> [--country GB] [--url https://...] [--date 2026-12-01]
  *
  * The UK file is the Home Office "Register of licensed sponsors: workers" (columns Organisation Name, Town/City,
- * County, Type & Rating, Route). See docs/external-dependencies.md. The import replaces the previous batch of the
+ * County, Type & Rating, Route). The US file is the Department of Labor's LCA disclosure data (--country US): download
+ * the .xlsx from the OFLC performance data page and save it as CSV first (for example in a spreadsheet program, or
+ * `soffice --headless --convert-to csv file.xlsx`). Only certified H-1B, H-1B1 and E-3 rows are kept, and only the
+ * employer's name, city and state are read. See docs/external-dependencies.md. The import replaces the previous batch of the
  * same register as one transaction, reads the file as a stream, and prints counts.
  */
 const { values, positionals } = parseArgs({
@@ -61,6 +64,7 @@ try {
 			`Rows read:        ${report.rowsRead}`,
 			`Imported:         ${report.imported}`,
 			`Duplicates:       ${report.duplicates}`,
+			`Skipped:          ${report.skipped}${report.skipped ? ` ${JSON.stringify(report.skippedByReason)}` : ""}`,
 			`Rejected:         ${report.rejected}${report.rejected ? ` ${JSON.stringify(report.rejectedByReason)}` : ""}`,
 			`Replaced (old):   ${report.replaced}`,
 			...report.rejectedLines.map((entry) => `  record ${entry.row}: ${entry.reason}`),

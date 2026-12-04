@@ -145,6 +145,51 @@ describe.skipIf(!databaseUrl)("Sponsor registers: import, lookup and listing evi
 			});
 		});
 
+		it("reads the US LCA file: certified H-1B rows only, employer fields only, one line per employer and place", async () => {
+			// Synthetic rows in the DOL record layout, with contact columns that must never be read or stored.
+			const header =
+				"CASE_NUMBER,CASE_STATUS,VISA_CLASS,JOB_TITLE,EMPLOYER_NAME,EMPLOYER_CITY,EMPLOYER_STATE,EMPLOYER_POC_EMAIL,AGENT_ATTORNEY_LAST_NAME";
+			const rows = [
+				"I-1,Certified,H-1B,Data Analyst,Fictional Harbor Inc,Austin,TX,poc-secret@harbor.test,Secretname",
+				"I-2,Certified - Withdrawn,H-1B,Engineer,Fictional Harbor Inc,Austin,TX,poc-secret@harbor.test,Secretname",
+				"I-3,Denied,H-1B,Analyst,Denied Only LLC,Boston,MA,x@denied.test,Other",
+				"I-4,Withdrawn,H-1B,Analyst,Withdrawn Only LLC,Boston,MA,x@w.test,Other",
+				"I-5,Certified,E-3 Australian,Designer,Kanga Studio LLC,Seattle,WA,x@k.test,Other",
+				",Certified,H-1B,Analyst,,Boston,MA,,",
+			];
+			const report = await importer.importSponsorRegister(
+				getDb() as never,
+				importer.usLcaImporter,
+				(async function* () {
+					yield [header, ...rows].join("\n");
+				})(),
+				{ registerDate: "2026-06-30" },
+			);
+			expect(report).toMatchObject({ market: "US", imported: 2, duplicates: 1, skipped: 2, rejected: 1 });
+			const stored = await lines();
+			expect(stored.map((row) => [row.organisation, row.town, row.county, row.route])).toEqual([
+				["Fictional Harbor Inc", "Austin", "TX", "H-1B"],
+				["Kanga Studio LLC", "Seattle", "WA", "E-3 Australian"],
+			]);
+			expect(JSON.stringify(stored)).not.toMatch(/secret|Secretname/i);
+			const found = await lookup("Fictional Harbor", "US");
+			expect(found).toMatchObject({ registerAvailable: true, listed: true });
+			expect(found.statement).toMatch(/certified H-1B labor condition application, in Austin/);
+			expect(found.statement).toMatch(/not a visa approval/);
+			expect((await lookup("Denied Only", "US")).listed).toBe(false);
+			// A file that is not the LCA layout changes nothing.
+			await expect(
+				importer.importSponsorRegister(
+					getDb() as never,
+					importer.usLcaImporter,
+					(async function* () {
+						yield "Organisation Name,Town/City\nAcme,Leeds";
+					})(),
+				),
+			).rejects.toThrow(/LCA disclosure file/);
+			expect(await lines()).toHaveLength(2);
+		});
+
 		it("is idempotent: importing the same file again replaces the previous batch with the same rows", async () => {
 			const first = await load();
 			const before = (await lines()).map(({ id: _id, import_batch_id: _batch, imported_at: _at, ...rest }) => rest);

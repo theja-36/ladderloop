@@ -21,7 +21,10 @@ const MAX_ROWS = 4000;
 const MAX_LINES_PER_EMPLOYER = 6;
 
 /** The word a person knows the register by. Unknown markets fall back to the register's own name. */
-const REGISTER_LABEL: Record<string, string> = { GB: "UK register of licensed sponsors" };
+const REGISTER_LABEL: Record<string, string> = {
+	GB: "UK register of licensed sponsors",
+	US: "US Department of Labor's certified H-1B labor condition applications",
+};
 export const registerLabel = (market: string, registerName: string) =>
 	REGISTER_LABEL[market] ?? `sponsor register "${registerName}"`;
 
@@ -149,7 +152,11 @@ const ratingText = (rating: string | null) => {
 
 const lineText = (entry: SponsorRegisterMatch) =>
 	[
-		entry.route ? `${entry.route} route` : "licensed sponsor",
+		entry.market === "US"
+			? `certified ${entry.route ?? "H-1B"} labor condition application`
+			: entry.route
+				? `${entry.route} route`
+				: "licensed sponsor",
 		ratingText(entry.rating),
 		entry.town ? `in ${entry.town}` : null,
 	]
@@ -176,10 +183,14 @@ export function sponsorStatement(input: {
 		return `No organisation with this name was found on the ${label}${date}. It may be written differently there. This says nothing about whether the job can be sponsored.`;
 	}
 	const lines = [...new Set(found.map(lineText))].join("; ");
-	if (first.rule === "exact") return `The ${label} lists an organisation with this name: ${lines}. ${WARNING}`;
+	const warning =
+		input.market === "US"
+			? "A certified labor condition application is not a visa approval and says nothing about this job; ask the employer."
+			: WARNING;
+	if (first.rule === "exact") return `The ${label} lists an organisation with this name: ${lines}. ${warning}`;
 	if (first.rule === "token-set")
-		return `The ${label} lists an organisation with the same words in a different order (${first.organisation}): ${lines}. Check it is the same employer. ${WARNING}`;
-	return `The ${label} lists an organisation with a similarly spelled name (${first.organisation}): ${lines}. This may be a different employer; check before relying on it. ${WARNING}`;
+		return `The ${label} lists an organisation with the same words in a different order (${first.organisation}): ${lines}. Check it is the same employer. ${warning}`;
+	return `The ${label} lists an organisation with a similarly spelled name (${first.organisation}): ${lines}. This may be a different employer; check before relying on it. ${warning}`;
 }
 
 const emptyResult = (country: string, statement: string): SponsorLookupResult => ({
