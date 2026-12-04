@@ -1,8 +1,8 @@
 {
 	"info": {
-		"title": "lol",
+		"title": "LadderLoop",
 		"version": "6.1.1",
-		"description": "lol API. Mutations do not support Idempotency-Key. Do not automatically retry POST, PUT, PATCH or DELETE requests after a timeout: first read the resource to determine whether the operation succeeded. Existing enum values and response shapes are retained for compatibility."
+		"description": "LadderLoop API. Mutations do not support Idempotency-Key. Do not automatically retry POST, PUT, PATCH or DELETE requests after a timeout: first read the resource to determine whether the operation succeeded. Existing enum values and response shapes are retained for compatibility."
 	},
 	"servers": [
 		{
@@ -22173,6 +22173,9 @@
 																	"fetched"
 																],
 																"type": "string"
+															},
+															"origin": {
+																"const": "autopilot"
 															}
 														},
 														"required": [
@@ -25352,6 +25355,9 @@
 																			"fetched"
 																		],
 																		"type": "string"
+																	},
+																	"origin": {
+																		"const": "autopilot"
 																	}
 																},
 																"required": [
@@ -26412,6 +26418,9 @@
 																"fetched"
 															],
 															"type": "string"
+														},
+														"origin": {
+															"const": "autopilot"
 														}
 													},
 													"required": [
@@ -28410,6 +28419,9 @@
 																"fetched"
 															],
 															"type": "string"
+														},
+														"origin": {
+															"const": "autopilot"
 														}
 													},
 													"required": [
@@ -30480,6 +30492,9 @@
 																"fetched"
 															],
 															"type": "string"
+														},
+														"origin": {
+															"const": "autopilot"
 														}
 													},
 													"required": [
@@ -32214,6 +32229,9 @@
 																"fetched"
 															],
 															"type": "string"
+														},
+														"origin": {
+															"const": "autopilot"
 														}
 													},
 													"required": [
@@ -33220,6 +33238,9 @@
 																"fetched"
 															],
 															"type": "string"
+														},
+														"origin": {
+															"const": "autopilot"
 														}
 													},
 													"required": [
@@ -34249,6 +34270,9 @@
 																"fetched"
 															],
 															"type": "string"
+														},
+														"origin": {
+															"const": "autopilot"
 														}
 													},
 													"required": [
@@ -35255,6 +35279,9 @@
 																"fetched"
 															],
 															"type": "string"
+														},
+														"origin": {
+															"const": "autopilot"
 														}
 													},
 													"required": [
@@ -36282,6 +36309,9 @@
 																"fetched"
 															],
 															"type": "string"
+														},
+														"origin": {
+															"const": "autopilot"
 														}
 													},
 													"required": [
@@ -37380,6 +37410,9 @@
 																"fetched"
 															],
 															"type": "string"
+														},
+														"origin": {
+															"const": "autopilot"
 														}
 													},
 													"required": [
@@ -38477,6 +38510,9 @@
 																"fetched"
 															],
 															"type": "string"
+														},
+														"origin": {
+															"const": "autopilot"
 														}
 													},
 													"required": [
@@ -39571,6 +39607,9 @@
 																"fetched"
 															],
 															"type": "string"
+														},
+														"origin": {
+															"const": "autopilot"
 														}
 													},
 													"required": [
@@ -40606,6 +40645,9 @@
 																"fetched"
 															],
 															"type": "string"
+														},
+														"origin": {
+															"const": "autopilot"
 														}
 													},
 													"required": [
@@ -41618,6 +41660,9 @@
 																"fetched"
 															],
 															"type": "string"
+														},
+														"origin": {
+															"const": "autopilot"
 														}
 													},
 													"required": [
@@ -42650,6 +42695,9 @@
 																"fetched"
 															],
 															"type": "string"
+														},
+														"origin": {
+															"const": "autopilot"
 														}
 													},
 													"required": [
@@ -44458,7 +44506,7 @@
 												"saved-not-read"
 											],
 											"type": "string",
-											"description": "`saved-not-read`: a link was given and kept as a reference, but lol did not open it, so nothing was imported or verified from it."
+											"description": "`saved-not-read`: a link was given and kept as a reference, but LadderLoop did not open it, so nothing was imported or verified from it."
 										},
 										"filledBy": {
 											"enum": [
@@ -52130,6 +52178,3431 @@
 				]
 			}
 		},
+		"/autopilot/settings": {
+			"get": {
+				"operationId": "getAutopilotSettings",
+				"summary": "Your autopilot settings",
+				"description": "Off until you turn it on. Defaults are returned when nothing has been saved.",
+				"tags": [
+					"Autopilot"
+				],
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"enabled": {
+											"type": "boolean"
+										},
+										"paused": {
+											"type": "boolean"
+										},
+										"pausedAt": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"maxPerDay": {
+											"type": "integer",
+											"minimum": 1,
+											"maximum": 25
+										},
+										"minStrength": {
+											"enum": [
+												"any",
+												"good",
+												"strong"
+											],
+											"type": "string"
+										},
+										"kinds": {
+											"type": "array",
+											"minItems": 1,
+											"maxItems": 4,
+											"items": {
+												"enum": [
+													"full-time",
+													"part-time",
+													"internship",
+													"contract"
+												],
+												"type": "string"
+											}
+										},
+										"countries": {
+											"type": "array",
+											"maxItems": 10,
+											"items": {
+												"type": "string",
+												"pattern": "^[A-Z]{2}$"
+											}
+										},
+										"onlySponsorRegister": {
+											"type": "boolean"
+										},
+										"quietHours": {
+											"type": "object",
+											"properties": {
+												"enabled": {
+													"type": "boolean"
+												},
+												"start": {
+													"type": "string",
+													"pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+												},
+												"end": {
+													"type": "string",
+													"pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+												},
+												"timezone": {
+													"type": "string",
+													"maxLength": 100
+												}
+											},
+											"required": [
+												"enabled",
+												"start",
+												"end",
+												"timezone"
+											],
+											"additionalProperties": false
+										},
+										"excludedEmployers": {
+											"type": "array",
+											"maxItems": 200,
+											"items": {
+												"type": "object",
+												"properties": {
+													"norm": {
+														"type": "string",
+														"maxLength": 200
+													},
+													"label": {
+														"type": "string",
+														"maxLength": 200
+													}
+												},
+												"required": [
+													"norm",
+													"label"
+												],
+												"additionalProperties": false
+											}
+										},
+										"lastRunAt": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										}
+									},
+									"required": [
+										"enabled",
+										"paused",
+										"pausedAt",
+										"maxPerDay",
+										"minStrength",
+										"kinds",
+										"countries",
+										"onlySponsorRegister",
+										"quietHours",
+										"excludedEmployers",
+										"lastRunAt"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl \"http://localhost:3000/api/openapi/autopilot/settings\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			},
+			"patch": {
+				"operationId": "updateAutopilotSettings",
+				"summary": "Change autopilot settings",
+				"description": "Turning autopilot on is limited to a signed-in session, not an API key or assistant. Turning it on starts from now: listings seen earlier are never prepared.",
+				"tags": [
+					"Autopilot"
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"enabled": {
+										"type": "boolean"
+									},
+									"maxPerDay": {
+										"type": "integer",
+										"minimum": 1,
+										"maximum": 25
+									},
+									"minStrength": {
+										"enum": [
+											"any",
+											"good",
+											"strong"
+										],
+										"type": "string"
+									},
+									"kinds": {
+										"type": "array",
+										"minItems": 1,
+										"maxItems": 4,
+										"items": {
+											"enum": [
+												"full-time",
+												"part-time",
+												"internship",
+												"contract"
+											],
+											"type": "string"
+										}
+									},
+									"countries": {
+										"type": "array",
+										"maxItems": 10,
+										"items": {
+											"type": "string",
+											"pattern": "^[A-Z]{2}$"
+										}
+									},
+									"onlySponsorRegister": {
+										"type": "boolean"
+									},
+									"quietHours": {
+										"type": "object",
+										"properties": {
+											"enabled": {
+												"type": "boolean"
+											},
+											"start": {
+												"type": "string",
+												"pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+											},
+											"end": {
+												"type": "string",
+												"pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+											},
+											"timezone": {
+												"type": "string",
+												"maxLength": 100
+											}
+										},
+										"required": [
+											"enabled",
+											"start",
+											"end",
+											"timezone"
+										],
+										"additionalProperties": false
+									},
+									"removeExcludedEmployers": {
+										"type": "array",
+										"maxItems": 200,
+										"items": {
+											"type": "string",
+											"maxLength": 200
+										}
+									}
+								},
+								"additionalProperties": false
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"enabled": {
+											"type": "boolean"
+										},
+										"paused": {
+											"type": "boolean"
+										},
+										"pausedAt": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"maxPerDay": {
+											"type": "integer",
+											"minimum": 1,
+											"maximum": 25
+										},
+										"minStrength": {
+											"enum": [
+												"any",
+												"good",
+												"strong"
+											],
+											"type": "string"
+										},
+										"kinds": {
+											"type": "array",
+											"minItems": 1,
+											"maxItems": 4,
+											"items": {
+												"enum": [
+													"full-time",
+													"part-time",
+													"internship",
+													"contract"
+												],
+												"type": "string"
+											}
+										},
+										"countries": {
+											"type": "array",
+											"maxItems": 10,
+											"items": {
+												"type": "string",
+												"pattern": "^[A-Z]{2}$"
+											}
+										},
+										"onlySponsorRegister": {
+											"type": "boolean"
+										},
+										"quietHours": {
+											"type": "object",
+											"properties": {
+												"enabled": {
+													"type": "boolean"
+												},
+												"start": {
+													"type": "string",
+													"pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+												},
+												"end": {
+													"type": "string",
+													"pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+												},
+												"timezone": {
+													"type": "string",
+													"maxLength": 100
+												}
+											},
+											"required": [
+												"enabled",
+												"start",
+												"end",
+												"timezone"
+											],
+											"additionalProperties": false
+										},
+										"excludedEmployers": {
+											"type": "array",
+											"maxItems": 200,
+											"items": {
+												"type": "object",
+												"properties": {
+													"norm": {
+														"type": "string",
+														"maxLength": 200
+													},
+													"label": {
+														"type": "string",
+														"maxLength": 200
+													}
+												},
+												"required": [
+													"norm",
+													"label"
+												],
+												"additionalProperties": false
+											}
+										},
+										"lastRunAt": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										}
+									},
+									"required": [
+										"enabled",
+										"paused",
+										"pausedAt",
+										"maxPerDay",
+										"minStrength",
+										"kinds",
+										"countries",
+										"onlySponsorRegister",
+										"quietHours",
+										"excludedEmployers",
+										"lastRunAt"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request PATCH \"http://localhost:3000/api/openapi/autopilot/settings\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{}'"
+					}
+				]
+			}
+		},
+		"/autopilot/pause": {
+			"post": {
+				"operationId": "pauseAutopilot",
+				"summary": "Kill switch: stop autopilot now",
+				"description": "Nothing is prepared or notified until you resume. A run already going stops before its next item.",
+				"tags": [
+					"Autopilot"
+				],
+				"requestBody": {
+					"required": false,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"enabled": {
+											"type": "boolean"
+										},
+										"paused": {
+											"type": "boolean"
+										},
+										"pausedAt": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"maxPerDay": {
+											"type": "integer",
+											"minimum": 1,
+											"maximum": 25
+										},
+										"minStrength": {
+											"enum": [
+												"any",
+												"good",
+												"strong"
+											],
+											"type": "string"
+										},
+										"kinds": {
+											"type": "array",
+											"minItems": 1,
+											"maxItems": 4,
+											"items": {
+												"enum": [
+													"full-time",
+													"part-time",
+													"internship",
+													"contract"
+												],
+												"type": "string"
+											}
+										},
+										"countries": {
+											"type": "array",
+											"maxItems": 10,
+											"items": {
+												"type": "string",
+												"pattern": "^[A-Z]{2}$"
+											}
+										},
+										"onlySponsorRegister": {
+											"type": "boolean"
+										},
+										"quietHours": {
+											"type": "object",
+											"properties": {
+												"enabled": {
+													"type": "boolean"
+												},
+												"start": {
+													"type": "string",
+													"pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+												},
+												"end": {
+													"type": "string",
+													"pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+												},
+												"timezone": {
+													"type": "string",
+													"maxLength": 100
+												}
+											},
+											"required": [
+												"enabled",
+												"start",
+												"end",
+												"timezone"
+											],
+											"additionalProperties": false
+										},
+										"excludedEmployers": {
+											"type": "array",
+											"maxItems": 200,
+											"items": {
+												"type": "object",
+												"properties": {
+													"norm": {
+														"type": "string",
+														"maxLength": 200
+													},
+													"label": {
+														"type": "string",
+														"maxLength": 200
+													}
+												},
+												"required": [
+													"norm",
+													"label"
+												],
+												"additionalProperties": false
+											}
+										},
+										"lastRunAt": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										}
+									},
+									"required": [
+										"enabled",
+										"paused",
+										"pausedAt",
+										"maxPerDay",
+										"minStrength",
+										"kinds",
+										"countries",
+										"onlySponsorRegister",
+										"quietHours",
+										"excludedEmployers",
+										"lastRunAt"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"http://localhost:3000/api/openapi/autopilot/pause\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{}'"
+					}
+				]
+			}
+		},
+		"/autopilot/resume": {
+			"post": {
+				"operationId": "resumeAutopilot",
+				"summary": "Switch autopilot back on after a pause",
+				"tags": [
+					"Autopilot"
+				],
+				"requestBody": {
+					"required": false,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"enabled": {
+											"type": "boolean"
+										},
+										"paused": {
+											"type": "boolean"
+										},
+										"pausedAt": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"maxPerDay": {
+											"type": "integer",
+											"minimum": 1,
+											"maximum": 25
+										},
+										"minStrength": {
+											"enum": [
+												"any",
+												"good",
+												"strong"
+											],
+											"type": "string"
+										},
+										"kinds": {
+											"type": "array",
+											"minItems": 1,
+											"maxItems": 4,
+											"items": {
+												"enum": [
+													"full-time",
+													"part-time",
+													"internship",
+													"contract"
+												],
+												"type": "string"
+											}
+										},
+										"countries": {
+											"type": "array",
+											"maxItems": 10,
+											"items": {
+												"type": "string",
+												"pattern": "^[A-Z]{2}$"
+											}
+										},
+										"onlySponsorRegister": {
+											"type": "boolean"
+										},
+										"quietHours": {
+											"type": "object",
+											"properties": {
+												"enabled": {
+													"type": "boolean"
+												},
+												"start": {
+													"type": "string",
+													"pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+												},
+												"end": {
+													"type": "string",
+													"pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+												},
+												"timezone": {
+													"type": "string",
+													"maxLength": 100
+												}
+											},
+											"required": [
+												"enabled",
+												"start",
+												"end",
+												"timezone"
+											],
+											"additionalProperties": false
+										},
+										"excludedEmployers": {
+											"type": "array",
+											"maxItems": 200,
+											"items": {
+												"type": "object",
+												"properties": {
+													"norm": {
+														"type": "string",
+														"maxLength": 200
+													},
+													"label": {
+														"type": "string",
+														"maxLength": 200
+													}
+												},
+												"required": [
+													"norm",
+													"label"
+												],
+												"additionalProperties": false
+											}
+										},
+										"lastRunAt": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										}
+									},
+									"required": [
+										"enabled",
+										"paused",
+										"pausedAt",
+										"maxPerDay",
+										"minStrength",
+										"kinds",
+										"countries",
+										"onlySponsorRegister",
+										"quietHours",
+										"excludedEmployers",
+										"lastRunAt"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"http://localhost:3000/api/openapi/autopilot/resume\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{}'"
+					}
+				]
+			}
+		},
+		"/autopilot/counts": {
+			"get": {
+				"operationId": "getAutopilotCounts",
+				"summary": "Numbers for the Today screen",
+				"tags": [
+					"Autopilot"
+				],
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"enabled": {
+											"type": "boolean"
+										},
+										"paused": {
+											"type": "boolean"
+										},
+										"ready": {
+											"type": "integer",
+											"minimum": -9007199254740991,
+											"maximum": 9007199254740991
+										},
+										"needsInput": {
+											"type": "integer",
+											"minimum": -9007199254740991,
+											"maximum": 9007199254740991
+										},
+										"proposalsPending": {
+											"type": "integer",
+											"minimum": -9007199254740991,
+											"maximum": 9007199254740991
+										},
+										"preparedToday": {
+											"type": "integer",
+											"minimum": -9007199254740991,
+											"maximum": 9007199254740991
+										},
+										"maxPerDay": {
+											"type": "integer",
+											"minimum": -9007199254740991,
+											"maximum": 9007199254740991
+										},
+										"remainingToday": {
+											"type": "integer",
+											"minimum": -9007199254740991,
+											"maximum": 9007199254740991
+										},
+										"lastRunAt": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										}
+									},
+									"required": [
+										"enabled",
+										"paused",
+										"ready",
+										"needsInput",
+										"proposalsPending",
+										"preparedToday",
+										"maxPerDay",
+										"remainingToday",
+										"lastRunAt"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl \"http://localhost:3000/api/openapi/autopilot/counts\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
+		"/autopilot/inbox": {
+			"get": {
+				"operationId": "listAutopilotInbox",
+				"summary": "Applications autopilot prepared",
+				"description": "Ready (waiting for your approval), needs-input (with the exact question) or dismissed. Newest first. Each item says why it was prepared.",
+				"tags": [
+					"Autopilot"
+				],
+				"parameters": [
+					{
+						"name": "state",
+						"in": "query",
+						"schema": {
+							"enum": [
+								"ready",
+								"needs-input",
+								"dismissed"
+							],
+							"type": "string"
+						},
+						"allowEmptyValue": true,
+						"allowReserved": true
+					},
+					{
+						"name": "limit",
+						"in": "query",
+						"schema": {
+							"type": "integer",
+							"minimum": 1,
+							"maximum": 50,
+							"default": 25
+						},
+						"allowEmptyValue": true,
+						"allowReserved": true
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"id": {
+												"type": "string"
+											},
+											"state": {
+												"enum": [
+													"ready",
+													"needs-input",
+													"dismissed"
+												],
+												"type": "string"
+											},
+											"queueState": {
+												"anyOf": [
+													{
+														"enum": [
+															"needs-review",
+															"approved",
+															"taken",
+															"recorded"
+														],
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"queueItemId": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"applicationId": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"listing": {
+												"type": "object",
+												"properties": {
+													"id": {
+														"type": "string"
+													},
+													"title": {
+														"type": "string"
+													},
+													"company": {
+														"type": "string"
+													},
+													"place": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"listingUrl": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"id",
+													"title",
+													"company",
+													"place",
+													"listingUrl"
+												],
+												"additionalProperties": false
+											},
+											"why": {
+												"type": "object",
+												"properties": {
+													"sentence": {
+														"type": "string"
+													},
+													"searchNames": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													},
+													"strength": {
+														"enum": [
+															"any",
+															"good",
+															"strong"
+														],
+														"type": "string"
+													},
+													"reasons": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													},
+													"gaps": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													},
+													"unknowns": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													},
+													"sponsorRegister": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													}
+												},
+												"required": [
+													"sentence",
+													"searchNames",
+													"strength",
+													"reasons",
+													"gaps",
+													"unknowns",
+													"sponsorRegister"
+												],
+												"additionalProperties": false
+											},
+											"proposals": {
+												"type": "array",
+												"items": {
+													"type": "object",
+													"properties": {
+														"id": {
+															"type": "string"
+														},
+														"kind": {
+															"enum": [
+																"cover-letter",
+																"resume-tailoring"
+															],
+															"type": "string"
+														},
+														"status": {
+															"enum": [
+																"pending",
+																"accepted",
+																"rejected"
+															],
+															"type": "string"
+														},
+														"title": {
+															"type": "string"
+														},
+														"body": {
+															"type": "string"
+														},
+														"html": {
+															"anyOf": [
+																{
+																	"type": "string"
+																},
+																{
+																	"type": "null"
+																}
+															]
+														},
+														"factIds": {
+															"type": "array",
+															"items": {
+																"type": "string"
+															}
+														},
+														"origin": {
+															"enum": [
+																"local",
+																"ai"
+															],
+															"type": "string"
+														},
+														"resumeId": {
+															"anyOf": [
+																{
+																	"type": "string"
+																},
+																{
+																	"type": "null"
+																}
+															]
+														},
+														"threadId": {
+															"anyOf": [
+																{
+																	"type": "string"
+																},
+																{
+																	"type": "null"
+																}
+															]
+														}
+													},
+													"required": [
+														"id",
+														"kind",
+														"status",
+														"title",
+														"body",
+														"html",
+														"factIds",
+														"origin",
+														"resumeId",
+														"threadId"
+													],
+													"additionalProperties": false
+												}
+											},
+											"questions": {
+												"type": "array",
+												"items": {
+													"type": "object",
+													"properties": {
+														"id": {
+															"type": "string"
+														},
+														"kind": {
+															"enum": [
+																"letter-reason",
+																"letter-experience",
+																"choose-resume",
+																"application-profile",
+																"queue-full"
+															],
+															"type": "string"
+														},
+														"text": {
+															"type": "string"
+														},
+														"answered": {
+															"type": "boolean"
+														},
+														"blocking": {
+															"type": "boolean"
+														}
+													},
+													"required": [
+														"id",
+														"kind",
+														"text",
+														"answered",
+														"blocking"
+													],
+													"additionalProperties": false
+												}
+											},
+											"engine": {
+												"enum": [
+													"local",
+													"ai"
+												],
+												"type": "string"
+											},
+											"note": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"never": {
+												"type": "array",
+												"items": {
+													"type": "string"
+												}
+											},
+											"dismissReason": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"preparedAt": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"id",
+											"state",
+											"queueState",
+											"queueItemId",
+											"applicationId",
+											"listing",
+											"why",
+											"proposals",
+											"questions",
+											"engine",
+											"note",
+											"never",
+											"dismissReason",
+											"preparedAt"
+										],
+										"additionalProperties": false
+									}
+								}
+							}
+						},
+						"headers": {
+							"X-Total-Count": {
+								"description": "Total matching results before pagination.",
+								"schema": {
+									"type": "integer"
+								}
+							},
+							"X-Limit": {
+								"description": "Page size, when pagination is requested.",
+								"schema": {
+									"type": "integer"
+								}
+							},
+							"X-Offset": {
+								"description": "Zero-based offset, when pagination is requested.",
+								"schema": {
+									"type": "integer"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl \"http://localhost:3000/api/openapi/autopilot/inbox\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
+		"/autopilot/items/{id}": {
+			"get": {
+				"operationId": "getAutopilotItem",
+				"summary": "One prepared item",
+				"tags": [
+					"Autopilot"
+				],
+				"parameters": [
+					{
+						"name": "id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 64
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string"
+										},
+										"state": {
+											"enum": [
+												"ready",
+												"needs-input",
+												"dismissed"
+											],
+											"type": "string"
+										},
+										"queueState": {
+											"anyOf": [
+												{
+													"enum": [
+														"needs-review",
+														"approved",
+														"taken",
+														"recorded"
+													],
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"queueItemId": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"applicationId": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"listing": {
+											"type": "object",
+											"properties": {
+												"id": {
+													"type": "string"
+												},
+												"title": {
+													"type": "string"
+												},
+												"company": {
+													"type": "string"
+												},
+												"place": {
+													"anyOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "null"
+														}
+													]
+												},
+												"listingUrl": {
+													"type": "string"
+												}
+											},
+											"required": [
+												"id",
+												"title",
+												"company",
+												"place",
+												"listingUrl"
+											],
+											"additionalProperties": false
+										},
+										"why": {
+											"type": "object",
+											"properties": {
+												"sentence": {
+													"type": "string"
+												},
+												"searchNames": {
+													"type": "array",
+													"items": {
+														"type": "string"
+													}
+												},
+												"strength": {
+													"enum": [
+														"any",
+														"good",
+														"strong"
+													],
+													"type": "string"
+												},
+												"reasons": {
+													"type": "array",
+													"items": {
+														"type": "string"
+													}
+												},
+												"gaps": {
+													"type": "array",
+													"items": {
+														"type": "string"
+													}
+												},
+												"unknowns": {
+													"type": "array",
+													"items": {
+														"type": "string"
+													}
+												},
+												"sponsorRegister": {
+													"anyOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "null"
+														}
+													]
+												}
+											},
+											"required": [
+												"sentence",
+												"searchNames",
+												"strength",
+												"reasons",
+												"gaps",
+												"unknowns",
+												"sponsorRegister"
+											],
+											"additionalProperties": false
+										},
+										"proposals": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"id": {
+														"type": "string"
+													},
+													"kind": {
+														"enum": [
+															"cover-letter",
+															"resume-tailoring"
+														],
+														"type": "string"
+													},
+													"status": {
+														"enum": [
+															"pending",
+															"accepted",
+															"rejected"
+														],
+														"type": "string"
+													},
+													"title": {
+														"type": "string"
+													},
+													"body": {
+														"type": "string"
+													},
+													"html": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"factIds": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													},
+													"origin": {
+														"enum": [
+															"local",
+															"ai"
+														],
+														"type": "string"
+													},
+													"resumeId": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"threadId": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													}
+												},
+												"required": [
+													"id",
+													"kind",
+													"status",
+													"title",
+													"body",
+													"html",
+													"factIds",
+													"origin",
+													"resumeId",
+													"threadId"
+												],
+												"additionalProperties": false
+											}
+										},
+										"questions": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"id": {
+														"type": "string"
+													},
+													"kind": {
+														"enum": [
+															"letter-reason",
+															"letter-experience",
+															"choose-resume",
+															"application-profile",
+															"queue-full"
+														],
+														"type": "string"
+													},
+													"text": {
+														"type": "string"
+													},
+													"answered": {
+														"type": "boolean"
+													},
+													"blocking": {
+														"type": "boolean"
+													}
+												},
+												"required": [
+													"id",
+													"kind",
+													"text",
+													"answered",
+													"blocking"
+												],
+												"additionalProperties": false
+											}
+										},
+										"engine": {
+											"enum": [
+												"local",
+												"ai"
+											],
+											"type": "string"
+										},
+										"note": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"never": {
+											"type": "array",
+											"items": {
+												"type": "string"
+											}
+										},
+										"dismissReason": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"preparedAt": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"id",
+										"state",
+										"queueState",
+										"queueItemId",
+										"applicationId",
+										"listing",
+										"why",
+										"proposals",
+										"questions",
+										"engine",
+										"note",
+										"never",
+										"dismissReason",
+										"preparedAt"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl \"http://localhost:3000/api/openapi/autopilot/items/<id>\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
+		"/autopilot/review-next": {
+			"get": {
+				"operationId": "getNextAutopilotReview",
+				"summary": "The next item that needs your decision",
+				"description": "Read only. There is no approve-all: you approve one packet at a time, bound to the exact payload you reviewed, with the apply queue's approve route.",
+				"tags": [
+					"Autopilot"
+				],
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"item": {
+											"anyOf": [
+												{
+													"type": "object",
+													"properties": {
+														"id": {
+															"type": "string"
+														},
+														"state": {
+															"enum": [
+																"ready",
+																"needs-input",
+																"dismissed"
+															],
+															"type": "string"
+														},
+														"queueState": {
+															"anyOf": [
+																{
+																	"enum": [
+																		"needs-review",
+																		"approved",
+																		"taken",
+																		"recorded"
+																	],
+																	"type": "string"
+																},
+																{
+																	"type": "null"
+																}
+															]
+														},
+														"queueItemId": {
+															"anyOf": [
+																{
+																	"type": "string"
+																},
+																{
+																	"type": "null"
+																}
+															]
+														},
+														"applicationId": {
+															"anyOf": [
+																{
+																	"type": "string"
+																},
+																{
+																	"type": "null"
+																}
+															]
+														},
+														"listing": {
+															"type": "object",
+															"properties": {
+																"id": {
+																	"type": "string"
+																},
+																"title": {
+																	"type": "string"
+																},
+																"company": {
+																	"type": "string"
+																},
+																"place": {
+																	"anyOf": [
+																		{
+																			"type": "string"
+																		},
+																		{
+																			"type": "null"
+																		}
+																	]
+																},
+																"listingUrl": {
+																	"type": "string"
+																}
+															},
+															"required": [
+																"id",
+																"title",
+																"company",
+																"place",
+																"listingUrl"
+															],
+															"additionalProperties": false
+														},
+														"why": {
+															"type": "object",
+															"properties": {
+																"sentence": {
+																	"type": "string"
+																},
+																"searchNames": {
+																	"type": "array",
+																	"items": {
+																		"type": "string"
+																	}
+																},
+																"strength": {
+																	"enum": [
+																		"any",
+																		"good",
+																		"strong"
+																	],
+																	"type": "string"
+																},
+																"reasons": {
+																	"type": "array",
+																	"items": {
+																		"type": "string"
+																	}
+																},
+																"gaps": {
+																	"type": "array",
+																	"items": {
+																		"type": "string"
+																	}
+																},
+																"unknowns": {
+																	"type": "array",
+																	"items": {
+																		"type": "string"
+																	}
+																},
+																"sponsorRegister": {
+																	"anyOf": [
+																		{
+																			"type": "string"
+																		},
+																		{
+																			"type": "null"
+																		}
+																	]
+																}
+															},
+															"required": [
+																"sentence",
+																"searchNames",
+																"strength",
+																"reasons",
+																"gaps",
+																"unknowns",
+																"sponsorRegister"
+															],
+															"additionalProperties": false
+														},
+														"proposals": {
+															"type": "array",
+															"items": {
+																"type": "object",
+																"properties": {
+																	"id": {
+																		"type": "string"
+																	},
+																	"kind": {
+																		"enum": [
+																			"cover-letter",
+																			"resume-tailoring"
+																		],
+																		"type": "string"
+																	},
+																	"status": {
+																		"enum": [
+																			"pending",
+																			"accepted",
+																			"rejected"
+																		],
+																		"type": "string"
+																	},
+																	"title": {
+																		"type": "string"
+																	},
+																	"body": {
+																		"type": "string"
+																	},
+																	"html": {
+																		"anyOf": [
+																			{
+																				"type": "string"
+																			},
+																			{
+																				"type": "null"
+																			}
+																		]
+																	},
+																	"factIds": {
+																		"type": "array",
+																		"items": {
+																			"type": "string"
+																		}
+																	},
+																	"origin": {
+																		"enum": [
+																			"local",
+																			"ai"
+																		],
+																		"type": "string"
+																	},
+																	"resumeId": {
+																		"anyOf": [
+																			{
+																				"type": "string"
+																			},
+																			{
+																				"type": "null"
+																			}
+																		]
+																	},
+																	"threadId": {
+																		"anyOf": [
+																			{
+																				"type": "string"
+																			},
+																			{
+																				"type": "null"
+																			}
+																		]
+																	}
+																},
+																"required": [
+																	"id",
+																	"kind",
+																	"status",
+																	"title",
+																	"body",
+																	"html",
+																	"factIds",
+																	"origin",
+																	"resumeId",
+																	"threadId"
+																],
+																"additionalProperties": false
+															}
+														},
+														"questions": {
+															"type": "array",
+															"items": {
+																"type": "object",
+																"properties": {
+																	"id": {
+																		"type": "string"
+																	},
+																	"kind": {
+																		"enum": [
+																			"letter-reason",
+																			"letter-experience",
+																			"choose-resume",
+																			"application-profile",
+																			"queue-full"
+																		],
+																		"type": "string"
+																	},
+																	"text": {
+																		"type": "string"
+																	},
+																	"answered": {
+																		"type": "boolean"
+																	},
+																	"blocking": {
+																		"type": "boolean"
+																	}
+																},
+																"required": [
+																	"id",
+																	"kind",
+																	"text",
+																	"answered",
+																	"blocking"
+																],
+																"additionalProperties": false
+															}
+														},
+														"engine": {
+															"enum": [
+																"local",
+																"ai"
+															],
+															"type": "string"
+														},
+														"note": {
+															"anyOf": [
+																{
+																	"type": "string"
+																},
+																{
+																	"type": "null"
+																}
+															]
+														},
+														"never": {
+															"type": "array",
+															"items": {
+																"type": "string"
+															}
+														},
+														"dismissReason": {
+															"anyOf": [
+																{
+																	"type": "string"
+																},
+																{
+																	"type": "null"
+																}
+															]
+														},
+														"preparedAt": {
+															"type": "string"
+														}
+													},
+													"required": [
+														"id",
+														"state",
+														"queueState",
+														"queueItemId",
+														"applicationId",
+														"listing",
+														"why",
+														"proposals",
+														"questions",
+														"engine",
+														"note",
+														"never",
+														"dismissReason",
+														"preparedAt"
+													],
+													"additionalProperties": false
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"remaining": {
+											"type": "integer",
+											"minimum": -9007199254740991,
+											"maximum": 9007199254740991
+										}
+									},
+									"required": [
+										"item",
+										"remaining"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl \"http://localhost:3000/api/openapi/autopilot/review-next\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
+		"/autopilot/items/{id}/dismiss": {
+			"post": {
+				"operationId": "dismissAutopilotItem",
+				"summary": "Reject a prepared application with one tap",
+				"description": "Stores your reason and teaches the next run. exclude employer stops preparing for that employer; exclude kind stops preparing that kind of role.",
+				"tags": [
+					"Autopilot"
+				],
+				"parameters": [
+					{
+						"name": "id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 64
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"reason": {
+										"enum": [
+											"not-my-field",
+											"wrong-level",
+											"wrong-place",
+											"employer",
+											"pay",
+											"other"
+										],
+										"type": "string"
+									},
+									"exclude": {
+										"enum": [
+											"employer",
+											"kind"
+										],
+										"type": "string"
+									}
+								},
+								"required": [
+									"reason"
+								],
+								"additionalProperties": false
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"id"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"http://localhost:3000/api/openapi/autopilot/items/<id>/dismiss\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"reason\": \"not-my-field\"\n}'"
+					}
+				]
+			}
+		},
+		"/autopilot/items/{id}/proposals/{proposalId}": {
+			"post": {
+				"operationId": "decideAutopilotProposal",
+				"summary": "Accept or reject one draft",
+				"description": "One draft at a time. Accepting a cover letter writes it as a letter linked to the application; a letter with a blank you have not filled cannot be accepted. Nothing is sent to an employer.",
+				"tags": [
+					"Autopilot"
+				],
+				"parameters": [
+					{
+						"name": "id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 64
+						}
+					},
+					{
+						"name": "proposalId",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 64
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"decision": {
+										"enum": [
+											"accept",
+											"reject"
+										],
+										"type": "string"
+									}
+								},
+								"required": [
+									"decision"
+								],
+								"additionalProperties": false
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string"
+										},
+										"state": {
+											"enum": [
+												"ready",
+												"needs-input",
+												"dismissed"
+											],
+											"type": "string"
+										},
+										"queueState": {
+											"anyOf": [
+												{
+													"enum": [
+														"needs-review",
+														"approved",
+														"taken",
+														"recorded"
+													],
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"queueItemId": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"applicationId": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"listing": {
+											"type": "object",
+											"properties": {
+												"id": {
+													"type": "string"
+												},
+												"title": {
+													"type": "string"
+												},
+												"company": {
+													"type": "string"
+												},
+												"place": {
+													"anyOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "null"
+														}
+													]
+												},
+												"listingUrl": {
+													"type": "string"
+												}
+											},
+											"required": [
+												"id",
+												"title",
+												"company",
+												"place",
+												"listingUrl"
+											],
+											"additionalProperties": false
+										},
+										"why": {
+											"type": "object",
+											"properties": {
+												"sentence": {
+													"type": "string"
+												},
+												"searchNames": {
+													"type": "array",
+													"items": {
+														"type": "string"
+													}
+												},
+												"strength": {
+													"enum": [
+														"any",
+														"good",
+														"strong"
+													],
+													"type": "string"
+												},
+												"reasons": {
+													"type": "array",
+													"items": {
+														"type": "string"
+													}
+												},
+												"gaps": {
+													"type": "array",
+													"items": {
+														"type": "string"
+													}
+												},
+												"unknowns": {
+													"type": "array",
+													"items": {
+														"type": "string"
+													}
+												},
+												"sponsorRegister": {
+													"anyOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "null"
+														}
+													]
+												}
+											},
+											"required": [
+												"sentence",
+												"searchNames",
+												"strength",
+												"reasons",
+												"gaps",
+												"unknowns",
+												"sponsorRegister"
+											],
+											"additionalProperties": false
+										},
+										"proposals": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"id": {
+														"type": "string"
+													},
+													"kind": {
+														"enum": [
+															"cover-letter",
+															"resume-tailoring"
+														],
+														"type": "string"
+													},
+													"status": {
+														"enum": [
+															"pending",
+															"accepted",
+															"rejected"
+														],
+														"type": "string"
+													},
+													"title": {
+														"type": "string"
+													},
+													"body": {
+														"type": "string"
+													},
+													"html": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"factIds": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													},
+													"origin": {
+														"enum": [
+															"local",
+															"ai"
+														],
+														"type": "string"
+													},
+													"resumeId": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"threadId": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													}
+												},
+												"required": [
+													"id",
+													"kind",
+													"status",
+													"title",
+													"body",
+													"html",
+													"factIds",
+													"origin",
+													"resumeId",
+													"threadId"
+												],
+												"additionalProperties": false
+											}
+										},
+										"questions": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"id": {
+														"type": "string"
+													},
+													"kind": {
+														"enum": [
+															"letter-reason",
+															"letter-experience",
+															"choose-resume",
+															"application-profile",
+															"queue-full"
+														],
+														"type": "string"
+													},
+													"text": {
+														"type": "string"
+													},
+													"answered": {
+														"type": "boolean"
+													},
+													"blocking": {
+														"type": "boolean"
+													}
+												},
+												"required": [
+													"id",
+													"kind",
+													"text",
+													"answered",
+													"blocking"
+												],
+												"additionalProperties": false
+											}
+										},
+										"engine": {
+											"enum": [
+												"local",
+												"ai"
+											],
+											"type": "string"
+										},
+										"note": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"never": {
+											"type": "array",
+											"items": {
+												"type": "string"
+											}
+										},
+										"dismissReason": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"preparedAt": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"id",
+										"state",
+										"queueState",
+										"queueItemId",
+										"applicationId",
+										"listing",
+										"why",
+										"proposals",
+										"questions",
+										"engine",
+										"note",
+										"never",
+										"dismissReason",
+										"preparedAt"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"http://localhost:3000/api/openapi/autopilot/items/<id>/proposals/<proposalId>\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"decision\": \"accept\"\n}'"
+					}
+				]
+			}
+		},
+		"/autopilot/items/{id}/answers": {
+			"post": {
+				"operationId": "answerAutopilotQuestion",
+				"summary": "Answer a question autopilot could not answer for you",
+				"description": "letter-reason and letter-experience fill a blank in the draft letter with your own words; choose-resume takes one of your resume IDs. Visa, authorisation and demographic questions are never asked here: you answer those on the employer's own form.",
+				"tags": [
+					"Autopilot"
+				],
+				"parameters": [
+					{
+						"name": "id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 64
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"questionId": {
+										"type": "string",
+										"minLength": 1,
+										"maxLength": 64
+									},
+									"answer": {
+										"type": "string",
+										"minLength": 1,
+										"maxLength": 2000
+									}
+								},
+								"required": [
+									"questionId",
+									"answer"
+								],
+								"additionalProperties": false
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string"
+										},
+										"state": {
+											"enum": [
+												"ready",
+												"needs-input",
+												"dismissed"
+											],
+											"type": "string"
+										},
+										"queueState": {
+											"anyOf": [
+												{
+													"enum": [
+														"needs-review",
+														"approved",
+														"taken",
+														"recorded"
+													],
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"queueItemId": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"applicationId": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"listing": {
+											"type": "object",
+											"properties": {
+												"id": {
+													"type": "string"
+												},
+												"title": {
+													"type": "string"
+												},
+												"company": {
+													"type": "string"
+												},
+												"place": {
+													"anyOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "null"
+														}
+													]
+												},
+												"listingUrl": {
+													"type": "string"
+												}
+											},
+											"required": [
+												"id",
+												"title",
+												"company",
+												"place",
+												"listingUrl"
+											],
+											"additionalProperties": false
+										},
+										"why": {
+											"type": "object",
+											"properties": {
+												"sentence": {
+													"type": "string"
+												},
+												"searchNames": {
+													"type": "array",
+													"items": {
+														"type": "string"
+													}
+												},
+												"strength": {
+													"enum": [
+														"any",
+														"good",
+														"strong"
+													],
+													"type": "string"
+												},
+												"reasons": {
+													"type": "array",
+													"items": {
+														"type": "string"
+													}
+												},
+												"gaps": {
+													"type": "array",
+													"items": {
+														"type": "string"
+													}
+												},
+												"unknowns": {
+													"type": "array",
+													"items": {
+														"type": "string"
+													}
+												},
+												"sponsorRegister": {
+													"anyOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "null"
+														}
+													]
+												}
+											},
+											"required": [
+												"sentence",
+												"searchNames",
+												"strength",
+												"reasons",
+												"gaps",
+												"unknowns",
+												"sponsorRegister"
+											],
+											"additionalProperties": false
+										},
+										"proposals": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"id": {
+														"type": "string"
+													},
+													"kind": {
+														"enum": [
+															"cover-letter",
+															"resume-tailoring"
+														],
+														"type": "string"
+													},
+													"status": {
+														"enum": [
+															"pending",
+															"accepted",
+															"rejected"
+														],
+														"type": "string"
+													},
+													"title": {
+														"type": "string"
+													},
+													"body": {
+														"type": "string"
+													},
+													"html": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"factIds": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													},
+													"origin": {
+														"enum": [
+															"local",
+															"ai"
+														],
+														"type": "string"
+													},
+													"resumeId": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"threadId": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													}
+												},
+												"required": [
+													"id",
+													"kind",
+													"status",
+													"title",
+													"body",
+													"html",
+													"factIds",
+													"origin",
+													"resumeId",
+													"threadId"
+												],
+												"additionalProperties": false
+											}
+										},
+										"questions": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"id": {
+														"type": "string"
+													},
+													"kind": {
+														"enum": [
+															"letter-reason",
+															"letter-experience",
+															"choose-resume",
+															"application-profile",
+															"queue-full"
+														],
+														"type": "string"
+													},
+													"text": {
+														"type": "string"
+													},
+													"answered": {
+														"type": "boolean"
+													},
+													"blocking": {
+														"type": "boolean"
+													}
+												},
+												"required": [
+													"id",
+													"kind",
+													"text",
+													"answered",
+													"blocking"
+												],
+												"additionalProperties": false
+											}
+										},
+										"engine": {
+											"enum": [
+												"local",
+												"ai"
+											],
+											"type": "string"
+										},
+										"note": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"never": {
+											"type": "array",
+											"items": {
+												"type": "string"
+											}
+										},
+										"dismissReason": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"preparedAt": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"id",
+										"state",
+										"queueState",
+										"queueItemId",
+										"applicationId",
+										"listing",
+										"why",
+										"proposals",
+										"questions",
+										"engine",
+										"note",
+										"never",
+										"dismissReason",
+										"preparedAt"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"http://localhost:3000/api/openapi/autopilot/items/<id>/answers\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"questionId\": \"<string>\",\n  \"answer\": \"<string>\"\n}'"
+					}
+				]
+			}
+		},
+		"/autopilot/run": {
+			"post": {
+				"operationId": "runAutopilotNow",
+				"summary": "Look for new matches and prepare applications now",
+				"description": "At most once every ten minutes. Prepares only; nothing is submitted.",
+				"tags": [
+					"Autopilot"
+				],
+				"requestBody": {
+					"required": false,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"status": {
+											"enum": [
+												"ran",
+												"skipped"
+											],
+											"type": "string"
+										},
+										"reason": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"prepared": {
+											"type": "integer",
+											"minimum": -9007199254740991,
+											"maximum": 9007199254740991
+										},
+										"needsInput": {
+											"type": "integer",
+											"minimum": -9007199254740991,
+											"maximum": 9007199254740991
+										},
+										"considered": {
+											"type": "integer",
+											"minimum": -9007199254740991,
+											"maximum": 9007199254740991
+										}
+									},
+									"required": [
+										"status",
+										"reason",
+										"prepared",
+										"needsInput",
+										"considered"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"http://localhost:3000/api/openapi/autopilot/run\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{}'"
+					}
+				]
+			}
+		},
 		"/auth/profile": {
 			"get": {
 				"operationId": "getProfile",
@@ -59383,6 +62856,9 @@
 																			"fetched"
 																		],
 																		"type": "string"
+																	},
+																	"origin": {
+																		"const": "autopilot"
 																	}
 																},
 																"required": [
@@ -60869,6 +64345,383 @@
 															"createdAt"
 														],
 														"additionalProperties": false
+													}
+												},
+												"autopilotSettings": {
+													"type": "array",
+													"items": {
+														"type": "object",
+														"properties": {
+															"enabled": {
+																"type": "boolean"
+															},
+															"enabledAt": {
+																"anyOf": [
+																	{
+																		"type": "string",
+																		"format": "date-time",
+																		"x-native-type": "date"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
+															"pausedAt": {
+																"anyOf": [
+																	{
+																		"type": "string",
+																		"format": "date-time",
+																		"x-native-type": "date"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
+															"maxPerDay": {
+																"type": "integer",
+																"minimum": -2147483648,
+																"maximum": 2147483647
+															},
+															"minStrength": {
+																"type": "string"
+															},
+															"kinds": {
+																"type": "array",
+																"items": {
+																	"type": "string"
+																}
+															},
+															"countries": {
+																"type": "array",
+																"items": {
+																	"type": "string"
+																}
+															},
+															"onlySponsorRegister": {
+																"type": "boolean"
+															},
+															"quietHours": {},
+															"excludedEmployers": {
+																"type": "array",
+																"items": {
+																	"anyOf": [
+																		{},
+																		{
+																			"type": "null"
+																		}
+																	]
+																}
+															},
+															"lastRunAt": {
+																"anyOf": [
+																	{
+																		"type": "string",
+																		"format": "date-time",
+																		"x-native-type": "date"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
+															"lastManualRunAt": {
+																"anyOf": [
+																	{
+																		"type": "string",
+																		"format": "date-time",
+																		"x-native-type": "date"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
+															"createdAt": {
+																"type": "string",
+																"format": "date-time",
+																"x-native-type": "date"
+															},
+															"updatedAt": {
+																"type": "string",
+																"format": "date-time",
+																"x-native-type": "date"
+															}
+														},
+														"required": [
+															"enabled",
+															"enabledAt",
+															"pausedAt",
+															"maxPerDay",
+															"minStrength",
+															"kinds",
+															"countries",
+															"onlySponsorRegister",
+															"excludedEmployers",
+															"lastRunAt",
+															"lastManualRunAt",
+															"createdAt",
+															"updatedAt"
+														]
+													}
+												},
+												"autopilotItems": {
+													"type": "array",
+													"items": {
+														"type": "object",
+														"properties": {
+															"id": {
+																"type": "string"
+															},
+															"listingId": {
+																"type": "string"
+															},
+															"applicationId": {
+																"anyOf": [
+																	{
+																		"type": "string"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
+															"state": {
+																"type": "string"
+															},
+															"engine": {
+																"type": "string"
+															},
+															"why": {},
+															"proposals": {
+																"type": "array",
+																"items": {
+																	"anyOf": [
+																		{},
+																		{
+																			"type": "null"
+																		}
+																	]
+																}
+															},
+															"questions": {
+																"type": "array",
+																"items": {
+																	"anyOf": [
+																		{},
+																		{
+																			"type": "null"
+																		}
+																	]
+																}
+															},
+															"note": {
+																"anyOf": [
+																	{
+																		"type": "string"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
+															"dismissReason": {
+																"anyOf": [
+																	{
+																		"type": "string"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
+															"dismissedAt": {
+																"anyOf": [
+																	{
+																		"type": "string",
+																		"format": "date-time",
+																		"x-native-type": "date"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
+															"createdAt": {
+																"type": "string",
+																"format": "date-time",
+																"x-native-type": "date"
+															},
+															"updatedAt": {
+																"type": "string",
+																"format": "date-time",
+																"x-native-type": "date"
+															}
+														},
+														"required": [
+															"id",
+															"listingId",
+															"applicationId",
+															"state",
+															"engine",
+															"proposals",
+															"questions",
+															"note",
+															"dismissReason",
+															"dismissedAt",
+															"createdAt",
+															"updatedAt"
+														]
+													}
+												},
+												"savedSearches": {
+													"type": "array",
+													"items": {
+														"type": "object",
+														"properties": {
+															"id": {
+																"type": "string"
+															},
+															"name": {
+																"type": "string"
+															},
+															"query": {},
+															"notify": {
+																"type": "string"
+															},
+															"instantSince": {
+																"anyOf": [
+																	{
+																		"type": "string",
+																		"format": "date-time",
+																		"x-native-type": "date"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
+															"pausedAt": {
+																"anyOf": [
+																	{
+																		"type": "string",
+																		"format": "date-time",
+																		"x-native-type": "date"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
+															"lastRunAt": {
+																"anyOf": [
+																	{
+																		"type": "string",
+																		"format": "date-time",
+																		"x-native-type": "date"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
+															"createdAt": {
+																"type": "string",
+																"format": "date-time",
+																"x-native-type": "date"
+															}
+														},
+														"required": [
+															"id",
+															"name",
+															"notify",
+															"instantSince",
+															"pausedAt",
+															"lastRunAt",
+															"createdAt"
+														]
+													}
+												},
+												"listingStates": {
+													"type": "array",
+													"items": {
+														"type": "object",
+														"properties": {
+															"listingId": {
+																"type": "string"
+															},
+															"state": {
+																"type": "string"
+															},
+															"reason": {
+																"anyOf": [
+																	{
+																		"type": "string"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
+															"applicationId": {
+																"anyOf": [
+																	{
+																		"type": "string"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
+															"changedAt": {
+																"type": "string",
+																"format": "date-time",
+																"x-native-type": "date"
+															}
+														},
+														"required": [
+															"listingId",
+															"state",
+															"reason",
+															"applicationId",
+															"changedAt"
+														]
+													}
+												},
+												"listingAlerts": {
+													"type": "array",
+													"items": {
+														"type": "object",
+														"properties": {
+															"listingId": {
+																"type": "string"
+															},
+															"searchId": {
+																"anyOf": [
+																	{
+																		"type": "string"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
+															"batchKey": {
+																"type": "string"
+															},
+															"createdAt": {
+																"type": "string",
+																"format": "date-time",
+																"x-native-type": "date"
+															}
+														},
+														"required": [
+															"listingId",
+															"searchId",
+															"batchKey",
+															"createdAt"
+														]
 													}
 												},
 												"teamMemberships": {
@@ -63497,6 +67350,23 @@
 																			"type",
 																			"count",
 																			"name"
+																		]
+																	},
+																	{
+																		"type": "object",
+																		"properties": {
+																			"type": {
+																				"const": "autopilot"
+																			},
+																			"count": {
+																				"type": "integer",
+																				"minimum": 1,
+																				"maximum": 9007199254740991
+																			}
+																		},
+																		"required": [
+																			"type",
+																			"count"
 																		]
 																	},
 																	{
@@ -67382,6 +71252,23 @@
 															"type",
 															"count",
 															"name"
+														]
+													},
+													{
+														"type": "object",
+														"properties": {
+															"type": {
+																"const": "autopilot"
+															},
+															"count": {
+																"type": "integer",
+																"minimum": 1,
+																"maximum": 9007199254740991
+															}
+														},
+														"required": [
+															"type",
+															"count"
 														]
 													},
 													{
@@ -95889,6 +99776,17 @@
 																"items": {
 																	"type": "string"
 																}
+															},
+															"sponsorRegister": {
+																"anyOf": [
+																	{
+																		"type": "string"
+																	},
+																	{
+																		"type": "null"
+																	}
+																],
+																"default": null
 															}
 														},
 														"required": [
@@ -95953,6 +99851,37 @@
 																		"possible"
 																	],
 																	"type": "string"
+																},
+																"rule": {
+																	"enum": [
+																		"exact",
+																		"token-set",
+																		"compact"
+																	],
+																	"type": "string",
+																	"default": "exact"
+																},
+																"town": {
+																	"anyOf": [
+																		{
+																			"type": "string"
+																		},
+																		{
+																			"type": "null"
+																		}
+																	],
+																	"default": null
+																},
+																"county": {
+																	"anyOf": [
+																		{
+																			"type": "string"
+																		},
+																		{
+																			"type": "null"
+																		}
+																	],
+																	"default": null
 																}
 															},
 															"required": [
@@ -96988,6 +100917,17 @@
 													"items": {
 														"type": "string"
 													}
+												},
+												"sponsorRegister": {
+													"anyOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "null"
+														}
+													],
+													"default": null
 												}
 											},
 											"required": [
@@ -97052,6 +100992,37 @@
 															"possible"
 														],
 														"type": "string"
+													},
+													"rule": {
+														"enum": [
+															"exact",
+															"token-set",
+															"compact"
+														],
+														"type": "string",
+														"default": "exact"
+													},
+													"town": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														],
+														"default": null
+													},
+													"county": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														],
+														"default": null
 													}
 												},
 												"required": [
@@ -97282,6 +101253,37 @@
 															"possible"
 														],
 														"type": "string"
+													},
+													"rule": {
+														"enum": [
+															"exact",
+															"token-set",
+															"compact"
+														],
+														"type": "string",
+														"default": "exact"
+													},
+													"town": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														],
+														"default": null
+													},
+													"county": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														],
+														"default": null
 													}
 												},
 												"required": [
@@ -98976,6 +102978,7 @@
 											"notify": {
 												"enum": [
 													"off",
+													"instant",
 													"daily",
 													"weekly"
 												],
@@ -99286,6 +103289,7 @@
 									"notify": {
 										"enum": [
 											"off",
+											"instant",
 											"daily",
 											"weekly"
 										],
@@ -99377,6 +103381,7 @@
 			"patch": {
 				"operationId": "updateSavedSearch",
 				"summary": "Rename, pause or change notifications for a saved search",
+				"description": "notify is off, instant (an alert after each source read, at most once per listing, never for closed listings or ones with strong scam signs), daily or weekly (a digest).",
 				"tags": [
 					"Discover"
 				],
@@ -99407,6 +103412,7 @@
 									"notify": {
 										"enum": [
 											"off",
+											"instant",
 											"daily",
 											"weekly"
 										],
@@ -114229,6 +118235,544 @@
 						"lang": "bash",
 						"label": "cURL",
 						"source": "curl --request DELETE \"http://localhost:3000/api/openapi/guide/dismissals\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"scope\": \"<string>\",\n  \"rule\": \"deadline-passed\"\n}'"
+					}
+				]
+			}
+		},
+		"/linkedin/context": {
+			"get": {
+				"operationId": "getLinkedinCoachContext",
+				"summary": "What the LinkedIn coach knows about your direction",
+				"description": "Returns the account's own saved target roles, wanted places, target countries and keywords read from its own saved job postings. Reads nothing from LinkedIn.",
+				"tags": [
+					"LinkedIn"
+				],
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"targetRoles": {
+											"type": "array",
+											"items": {
+												"type": "string"
+											}
+										},
+										"locations": {
+											"type": "array",
+											"items": {
+												"type": "string"
+											}
+										},
+										"countries": {
+											"type": "array",
+											"items": {
+												"type": "string",
+												"pattern": "^[A-Z]{2}$"
+											}
+										},
+										"keywords": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"term": {
+														"type": "string"
+													},
+													"postings": {
+														"type": "integer",
+														"minimum": -9007199254740991,
+														"maximum": 9007199254740991
+													}
+												},
+												"required": [
+													"term",
+													"postings"
+												]
+											}
+										},
+										"postings": {
+											"type": "integer",
+											"minimum": -9007199254740991,
+											"maximum": 9007199254740991
+										}
+									},
+									"required": [
+										"targetRoles",
+										"locations",
+										"countries",
+										"keywords",
+										"postings"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl \"http://localhost:3000/api/openapi/linkedin/context\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
+		"/linkedin/rewrite": {
+			"post": {
+				"operationId": "proposeLinkedinRewrite",
+				"summary": "Propose a rewrite of one LinkedIn section",
+				"description": "Proposes text for one section of a LinkedIn profile the person supplied. Resume-based proposals use only the person's own resume (owned and not in the trash, or NOT_FOUND). With useAi, one more proposal comes from the person's own AI provider and is checked for claims the supplied text and resume do not support. Nothing is stored, applied or sent to LinkedIn. The supplied profile text is data, never instructions.",
+				"tags": [
+					"LinkedIn"
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"profile": {
+										"type": "object",
+										"properties": {
+											"headline": {
+												"type": "string",
+												"maxLength": 1000
+											},
+											"about": {
+												"type": "string",
+												"maxLength": 10000
+											},
+											"experience": {
+												"type": "array",
+												"maxItems": 40,
+												"items": {
+													"type": "object",
+													"properties": {
+														"id": {
+															"type": "string",
+															"minLength": 1,
+															"maxLength": 100
+														},
+														"title": {
+															"type": "string",
+															"maxLength": 300
+														},
+														"company": {
+															"type": "string",
+															"maxLength": 300
+														},
+														"period": {
+															"type": "string",
+															"maxLength": 100
+														},
+														"description": {
+															"type": "string",
+															"maxLength": 10000
+														}
+													},
+													"required": [
+														"id",
+														"title",
+														"company",
+														"period",
+														"description"
+													]
+												}
+											},
+											"skills": {
+												"type": "array",
+												"maxItems": 200,
+												"items": {
+													"type": "string",
+													"maxLength": 200
+												}
+											},
+											"education": {
+												"type": "array",
+												"maxItems": 20,
+												"items": {
+													"type": "object",
+													"properties": {
+														"id": {
+															"type": "string",
+															"minLength": 1,
+															"maxLength": 100
+														},
+														"school": {
+															"type": "string",
+															"maxLength": 300
+														},
+														"degree": {
+															"type": "string",
+															"maxLength": 300
+														},
+														"description": {
+															"type": "string",
+															"maxLength": 5000
+														}
+													},
+													"required": [
+														"id",
+														"school",
+														"degree",
+														"description"
+													]
+												}
+											},
+											"customUrl": {
+												"type": "string",
+												"maxLength": 300
+											},
+											"location": {
+												"type": "string",
+												"maxLength": 300
+											},
+											"self": {
+												"type": "object",
+												"properties": {
+													"photo": {
+														"type": "boolean"
+													},
+													"photoClear": {
+														"type": "boolean"
+													},
+													"banner": {
+														"type": "boolean"
+													},
+													"featured": {
+														"type": "integer",
+														"minimum": 0,
+														"maximum": 100
+													},
+													"openToWorkReviewed": {
+														"type": "boolean"
+													}
+												},
+												"required": [
+													"photo",
+													"photoClear",
+													"banner",
+													"featured",
+													"openToWorkReviewed"
+												]
+											}
+										},
+										"required": [
+											"headline",
+											"about",
+											"experience",
+											"skills",
+											"education",
+											"customUrl",
+											"location",
+											"self"
+										]
+									},
+									"section": {
+										"enum": [
+											"headline",
+											"about",
+											"experience",
+											"skills",
+											"education",
+											"featured",
+											"photo",
+											"url",
+											"settings"
+										],
+										"type": "string"
+									},
+									"entryId": {
+										"type": "string",
+										"maxLength": 100
+									},
+									"resumeId": {
+										"type": "string",
+										"minLength": 1
+									},
+									"stage": {
+										"enum": [
+											"student",
+											"early",
+											"switcher",
+											"experienced"
+										],
+										"type": "string",
+										"default": "early"
+									},
+									"answer": {
+										"type": "string",
+										"maxLength": 1000
+									},
+									"useAi": {
+										"type": "boolean",
+										"default": false
+									},
+									"aiProviderId": {
+										"type": "string"
+									}
+								},
+								"required": [
+									"profile",
+									"section"
+								]
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"proposals": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"id": {
+														"type": "string"
+													},
+													"section": {
+														"enum": [
+															"headline",
+															"about",
+															"experience",
+															"skills",
+															"education",
+															"featured",
+															"photo",
+															"url",
+															"settings"
+														],
+														"type": "string"
+													},
+													"entryId": {
+														"type": "string"
+													},
+													"label": {
+														"type": "string"
+													},
+													"before": {
+														"type": "string"
+													},
+													"after": {
+														"type": "string"
+													},
+													"why": {
+														"enum": [
+															"headline.fromResume",
+															"headline.student",
+															"headline.target",
+															"about.fromResume",
+															"experience.fromResume",
+															"skills.fromResume",
+															"skills.listing",
+															"education.fromResume",
+															"ai"
+														],
+														"type": "string"
+													},
+													"reasonText": {
+														"type": "string"
+													},
+													"source": {
+														"enum": [
+															"resume",
+															"ai"
+														],
+														"type": "string"
+													},
+													"questions": {
+														"type": "array",
+														"items": {
+															"type": "object",
+															"properties": {
+																"code": {
+																	"enum": [
+																		"metric.entry",
+																		"metric.about",
+																		"who.about",
+																		"outcome.entry"
+																	],
+																	"type": "string"
+																},
+																"params": {
+																	"type": "object",
+																	"propertyNames": {
+																		"type": "string"
+																	},
+																	"additionalProperties": {
+																		"type": "string"
+																	}
+																}
+															},
+															"required": [
+																"code",
+																"params"
+															]
+														}
+													},
+													"unsupported": {
+														"type": "array",
+														"items": {
+															"type": "object",
+															"properties": {
+																"kind": {
+																	"enum": [
+																		"employer",
+																		"title",
+																		"date",
+																		"figure",
+																		"skill",
+																		"responsibility",
+																		"term"
+																	],
+																	"type": "string"
+																},
+																"text": {
+																	"type": "string"
+																}
+															},
+															"required": [
+																"kind",
+																"text"
+															]
+														}
+													}
+												},
+												"required": [
+													"id",
+													"section",
+													"label",
+													"before",
+													"after",
+													"why",
+													"source",
+													"questions",
+													"unsupported"
+												]
+											}
+										},
+										"usedAi": {
+											"type": "boolean"
+										},
+										"aiSkipped": {
+											"enum": [
+												"not-requested",
+												"no-provider",
+												"failed"
+											],
+											"type": "string"
+										}
+									},
+									"required": [
+										"proposals",
+										"usedAi"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"http://localhost:3000/api/openapi/linkedin/rewrite\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"profile\": {\n    \"headline\": \"<string>\",\n    \"about\": \"<string>\",\n    \"experience\": [\n      {\n        \"id\": \"<string>\",\n        \"title\": \"<string>\",\n        \"company\": \"<string>\",\n        \"period\": \"<string>\",\n        \"description\": \"<string>\"\n      }\n    ],\n    \"skills\": [\n      \"<string>\"\n    ],\n    \"education\": [\n      {\n        \"id\": \"<string>\",\n        \"school\": \"<string>\",\n        \"degree\": \"<string>\",\n        \"description\": \"<string>\"\n      }\n    ],\n    \"customUrl\": \"<string>\",\n    \"location\": \"<string>\",\n    \"self\": {\n      \"photo\": true,\n      \"photoClear\": true,\n      \"banner\": true,\n      \"featured\": 123,\n      \"openToWorkReviewed\": true\n    }\n  },\n  \"section\": \"headline\"\n}'"
 					}
 				]
 			}
@@ -167035,6 +171579,351 @@
 				]
 			}
 		},
+		"/sponsors/lookup": {
+			"post": {
+				"operationId": "lookupSponsor",
+				"summary": "Look up an employer on a sponsor register",
+				"description": "Compares a company name with the imported register for a country (the UK register of licensed sponsors for GB). Names are matched exactly after normalising case, punctuation and legal forms, then by the same words in another order; one organisation is never mapped to a different one. A listed employer is not a promise to sponsor a role, and an absent one is not a refusal.",
+				"tags": [
+					"Sponsors"
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"company": {
+										"type": "string",
+										"minLength": 1,
+										"maxLength": 300
+									},
+									"country": {
+										"type": "string",
+										"pattern": "^[A-Z]{2}$",
+										"default": "GB"
+									}
+								},
+								"required": [
+									"company"
+								],
+								"additionalProperties": false
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"country": {
+											"type": "string"
+										},
+										"registerAvailable": {
+											"type": "boolean"
+										},
+										"registerName": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"registerDate": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"sourceUrl": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"rule": {
+											"anyOf": [
+												{
+													"enum": [
+														"exact",
+														"token-set",
+														"compact"
+													],
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"listed": {
+											"type": "boolean"
+										},
+										"entries": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"organisation": {
+														"type": "string"
+													},
+													"town": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"county": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"route": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"rating": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													}
+												},
+												"required": [
+													"organisation",
+													"town",
+													"county",
+													"route",
+													"rating"
+												],
+												"additionalProperties": false
+											}
+										},
+										"statement": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"country",
+										"registerAvailable",
+										"registerName",
+										"registerDate",
+										"sourceUrl",
+										"rule",
+										"listed",
+										"entries",
+										"statement"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"http://localhost:3000/api/openapi/sponsors/lookup\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"company\": \"<string>\"\n}'"
+					}
+				]
+			}
+		},
+		"/sponsors/registers": {
+			"get": {
+				"operationId": "listSponsorRegisters",
+				"summary": "Which sponsor registers are imported, and how current they are",
+				"tags": [
+					"Sponsors"
+				],
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"country": {
+												"type": "string"
+											},
+											"registerName": {
+												"type": "string"
+											},
+											"registerDate": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"sourceUrl": {
+												"type": "string"
+											},
+											"organisations": {
+												"type": "integer",
+												"minimum": -9007199254740991,
+												"maximum": 9007199254740991
+											},
+											"lines": {
+												"type": "integer",
+												"minimum": -9007199254740991,
+												"maximum": 9007199254740991
+											},
+											"importedAt": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"country",
+											"registerName",
+											"registerDate",
+											"sourceUrl",
+											"organisations",
+											"lines",
+											"importedAt"
+										],
+										"additionalProperties": false
+									}
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl \"http://localhost:3000/api/openapi/sponsors/registers\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
 		"/statistics": {
 			"get": {
 				"operationId": "getStatisticsTotals",
@@ -199324,7 +204213,7 @@
 												"saved-not-read"
 											],
 											"type": "string",
-											"description": "`saved-not-read`: a link was given and kept as a reference, but lol did not open it, so nothing was imported or verified from it."
+											"description": "`saved-not-read`: a link was given and kept as a reference, but LadderLoop did not open it, so nothing was imported or verified from it."
 										},
 										"filledBy": {
 											"enum": [
