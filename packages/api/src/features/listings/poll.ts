@@ -10,7 +10,7 @@ import { createHostGate, realSleep, requestPolicyFor, type Sleep } from "./budge
 import { withDetails, type StoredDetail } from "./details";
 import { nextSourceState, parseRetryAfter } from "./lifecycle";
 import { assessRead, type QuarantineReason } from "./quality";
-import { applyBoardRead, touchSource } from "./store";
+import { applyBoardRead, closeListings, touchSource } from "./store";
 import { parseXml, XmlError } from "./xml";
 
 /** One poll tick reads at most this many boards. Shared across users, so cost does not grow with user count. */
@@ -238,6 +238,7 @@ export async function pollDueSources(deps: Deps = {}): Promise<PollOutcome[]> {
 				usajobsContactEmail: env.USAJOBS_CONTACT_EMAIL,
 				reedApiKey: env.REED_API_KEY,
 				apprenticeshipsApiKey: env.APPRENTICESHIPS_API_KEY,
+				navToken: env.NAV_API_TOKEN,
 			});
 			if (!built) {
 				// Credentials the source requires are not set: nothing is fetched and nothing has failed.
@@ -298,8 +299,8 @@ export async function pollDueSources(deps: Deps = {}): Promise<PollOutcome[]> {
 				url,
 				fetchImpl,
 				now,
-				headers,
-				{ etag: source.etag, lastModified: source.lastModified },
+				adapter.windowHeaders ? { ...headers, ...adapter.windowHeaders(now) } : headers,
+				adapter.windowHeaders ? {} : { etag: source.etag, lastModified: source.lastModified },
 				adapter.format ?? "json",
 			);
 			if (result.kind === "not-modified") {
@@ -322,7 +323,7 @@ export async function pollDueSources(deps: Deps = {}): Promise<PollOutcome[]> {
 				const parsed = normalizedListingSchema.safeParse(candidate);
 				if (parsed.success) listings.push(parsed.data);
 			}
-			const entries = adapter.countEntries(result.json);
+			const entries = adapter.countEntries(result.json, board);
 			const verdict = assessRead({ entries, parsed: listings.length });
 			if (!verdict.ok) {
 				const outcome = await failure(null, verdict.reason, {
@@ -335,6 +336,8 @@ export async function pollDueSources(deps: Deps = {}): Promise<PollOutcome[]> {
 				continue;
 			}
 			let complete = adapter.isComplete ? adapter.isComplete(result.json) : true;
+			// Some new postings still wait for their detail call; reported as a partial read.
+			let deferred = false;
 			if (adapter.details) {
 				// Sources whose list omits the job text: stored listings keep theirs, new ones get one detail call each.
 				const stored = new Map<string, StoredDetail>(
@@ -346,10 +349,22 @@ export async function pollDueSources(deps: Deps = {}): Promise<PollOutcome[]> {
 								listingUrl: tables.jobListing.listingUrl,
 								applyUrl: tables.jobListing.applyUrl,
 								sponsorship: tables.jobListing.sponsorship,
+								postedAt: tables.jobListing.postedAt,
+								expiresAt: tables.jobListing.expiresAt,
+								employmentType: tables.jobListing.employmentType,
+								deadline: tables.jobListing.deadline,
 							})
 							.from(tables.jobListing)
 							.where(eq(tables.jobListing.sourceId, source.id))
-					).map(({ externalId, ...detail }) => [externalId, detail]),
+					).map(({ externalId, postedAt, expiresAt, employmentType, ...detail }) => [
+						externalId,
+						{
+							...detail,
+							postedAt: postedAt?.toISOString() ?? null,
+							expiresAt: expiresAt?.toISOString() ?? null,
+							employmentType: employmentType as NormalizedListing["employmentType"],
+						},
+					]),
 				);
 				const policy = requestPolicyFor(adapter.registryId);
 				const detailed = await withDetails(listings, adapter, board, stored, async (detailUrl) => {
@@ -361,10 +376,20 @@ export async function pollDueSources(deps: Deps = {}): Promise<PollOutcome[]> {
 					const parsed = normalizedListingSchema.safeParse(listing);
 					return parsed.success ? [parsed.data] : [];
 				});
-				complete = complete && detailed.complete && listings.length === detailed.listings.length;
+				deferred = !detailed.complete || listings.length !== detailed.listings.length;
+				complete = complete && !deferred;
 			}
-			const applied = await db.transaction((tx) => applyBoardRead(tx, source, listings, complete, now));
-			const partial = applied.untrusted !== null;
+			// A change log is never complete: absence means nothing there, so only what it marks inactive is closed. Its read
+			// is still a whole read unless postings were deferred.
+			const changeLog = Boolean(adapter.windowHeaders);
+			if (changeLog) complete = false;
+			const closedIds = adapter.closedIds?.(result.json, board) ?? [];
+			const applied = await db.transaction(async (tx) => {
+				const read = await applyBoardRead(tx, source, listings, complete, now);
+				return { ...read, closed: read.closed + (await closeListings(tx, source.id, closedIds, now)) };
+			});
+			const untrusted = changeLog ? (deferred ? ("partial" as const) : null) : applied.untrusted;
+			const partial = untrusted !== null;
 			const next = nextSourceState(source, { kind: "ok", partial }, now, random());
 			await release({
 				lastPolledAt: now,
@@ -378,7 +403,7 @@ export async function pollDueSources(deps: Deps = {}): Promise<PollOutcome[]> {
 			});
 			await run({
 				outcome: partial ? "partial" : "ok",
-				reason: applied.untrusted,
+				reason: untrusted,
 				httpStatus: result.status,
 				bytes: result.bytes,
 				entries,

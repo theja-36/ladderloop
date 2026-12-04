@@ -19,6 +19,7 @@ export type AdapterId =
 	| "apprenticeships"
 	| "personio"
 	| "smartrecruiters"
+	| "nav"
 	| "sample";
 
 export type SourceAdapter = {
@@ -30,7 +31,7 @@ export type SourceAdapter = {
 	/** The one HTTP request for a board. Only reached through the registry gates. */
 	boardUrl(board: Board): string;
 	/** How many entries the payload holds, or null when the container this adapter expects is missing (a changed feed). Used to catch a parse that quietly yields nothing. */
-	countEntries(raw: unknown): number | null;
+	countEntries(raw: unknown, board?: Board): number | null;
 	/** Optional: whether a stored board token is one this adapter knows how to request. Absent means any valid token. */
 	validBoard?(token: string): boolean;
 	/** Optional: headers a source requires, built from operator-held credentials. Null means credentials are not configured, so nothing is fetched. */
@@ -48,8 +49,27 @@ export type SourceAdapter = {
 		url(listing: NormalizedListing, board: Board): string | null;
 		/** The listing completed from the detail payload, or null when the payload is unusable. */
 		merge(listing: NormalizedListing, raw: unknown): NormalizedListing | null;
+		/** The fields `merge` fills. A stored listing keeps its stored values for these, so it costs no request. */
+		provides: readonly DetailField[];
 	};
+	/**
+	 * Optional, for change logs rather than lists (NAV): headers that start the read at a recent point in the log. When
+	 * present, the stored validators are not sent. Such a feed is never complete, so absence closes nothing.
+	 */
+	windowHeaders?(now: Date): Record<string, string>;
+	/** Optional: the ids the payload says are no longer open (NAV's INACTIVE entries). Stored ones are closed. */
+	closedIds?(raw: unknown, board: Board): string[];
 };
+
+export type DetailField =
+	| "description"
+	| "listingUrl"
+	| "applyUrl"
+	| "sponsorship"
+	| "postedAt"
+	| "expiresAt"
+	| "employmentType"
+	| "deadline";
 
 /** Operator-held credentials, read from the deployment's environment. Never stored in the database or logged. */
 export type SourceCredentials = {
@@ -59,6 +79,7 @@ export type SourceCredentials = {
 	adzunaAppKey?: string | undefined;
 	reedApiKey?: string | undefined;
 	apprenticeshipsApiKey?: string | undefined;
+	navToken?: string | undefined;
 };
 
 export const asRecord = (value: unknown): Record<string, unknown> | null =>

@@ -87,6 +87,7 @@ export const smartrecruiters: SourceAdapter = {
 	},
 	details: {
 		maxPerRead: 20,
+		provides: ["description", "listingUrl", "applyUrl", "sponsorship"],
 		url: (listing, board) =>
 			/^\d+$/.test(listing.externalId)
 				? `${API}/${encodeURIComponent(board.token)}/postings/${listing.externalId}`

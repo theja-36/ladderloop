@@ -35,6 +35,7 @@ const adapter = (maxPerRead: number): SourceAdapter => ({
 	countEntries: () => 0,
 	details: {
 		maxPerRead,
+		provides: ["description", "listingUrl", "applyUrl", "sponsorship"],
 		url: (entry) => `https://api.example/${entry.externalId}`,
 		merge: (entry, raw) =>
 			typeof raw === "string" && raw
@@ -47,7 +48,19 @@ describe("withDetails", () => {
 	it("keeps stored text for known listings and fetches only new ones, up to the limit", async () => {
 		const calls: string[] = [];
 		const stored = new Map([
-			["1", { description: "Stored", listingUrl: "https://jobs.example/1", applyUrl: null, sponsorship: [] }],
+			[
+				"1",
+				{
+					description: "Stored",
+					listingUrl: "https://jobs.example/1",
+					applyUrl: null,
+					sponsorship: [],
+					postedAt: "2026-01-01T00:00:00.000Z",
+					expiresAt: null,
+					employmentType: null,
+					deadline: null,
+				},
+			],
 		]);
 		const result = await withDetails(
 			[listing("1"), listing("2"), listing("3")],
@@ -60,6 +73,8 @@ describe("withDetails", () => {
 			},
 		);
 		expect(calls).toEqual(["https://api.example/2"]);
+		// Only the fields the detail call provides come from the store; the list's postedAt stays.
+		expect(result.listings[0]?.postedAt).toBeNull();
 		expect(result.listings.map((entry) => [entry.externalId, entry.description])).toEqual([
 			["1", "Stored"],
 			["2", "Fetched"],

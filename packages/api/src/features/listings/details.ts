@@ -7,6 +7,10 @@ export type StoredDetail = {
 	listingUrl: string;
 	applyUrl: string | null;
 	sponsorship: SponsorshipEvidence[];
+	postedAt: string | null;
+	expiresAt: string | null;
+	employmentType: NormalizedListing["employmentType"];
+	deadline: string | null;
 };
 
 export type DetailResult = {
@@ -38,7 +42,10 @@ export async function withDetails(
 	for (const listing of listings) {
 		const known = stored.get(listing.externalId);
 		if (known) {
-			out.push({ ...listing, ...known });
+			// Only the fields the detail call supplies are taken from the store; the list's own fields stay current.
+			const kept: NormalizedListing = { ...listing };
+			for (const field of details.provides) Object.assign(kept, { [field]: known[field] });
+			out.push(kept);
 			continue;
 		}
 		const url = details.url(listing, board);

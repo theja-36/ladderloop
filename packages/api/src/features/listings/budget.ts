@@ -13,6 +13,8 @@ const POLICIES: Record<string, RequestPolicy> = {
 	usajobs: { maxPerTick: 1, minIntervalMs: 5000 },
 	// One list read plus up to 20 detail calls for new postings; SmartRecruiters states 10 requests a second per credential.
 	smartrecruiters: { maxPerTick: 21, minIntervalMs: 500 },
+	// One feed page plus up to 20 ads; NAV states no rate limit.
+	"nav-norway": { maxPerTick: 21, minIntervalMs: 500 },
 };
 
 export const requestPolicyFor = (registryId: string): RequestPolicy => POLICIES[registryId] ?? DEFAULT_POLICY;

@@ -1,6 +1,6 @@
 import type { DbOrTx } from "@reactive-resume/db/client";
 import type { NormalizedListing } from "@reactive-resume/schema/listings";
-import { and, eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import * as tables from "@reactive-resume/db/schema";
 import { planUpsert } from "./lifecycle";
 import { contentHash, dedupeKey } from "./text";
@@ -121,6 +121,26 @@ export async function applyBoardRead(
 		missed: plan.missed.length,
 		untrusted: plan.untrusted,
 	};
+}
+
+/**
+ * The source said these listings are no longer open (NAV marks an ad INACTIVE in its change log). Only listings of
+ * this board are touched, and only open ones.
+ */
+export async function closeListings(tx: DbOrTx, sourceId: string, externalIds: string[], now: Date) {
+	if (!externalIds.length) return 0;
+	const closed = await tx
+		.update(tables.jobListing)
+		.set({ status: "closed", closedAt: now, lastCheckedAt: now })
+		.where(
+			and(
+				eq(tables.jobListing.sourceId, sourceId),
+				eq(tables.jobListing.status, "open"),
+				inArray(tables.jobListing.externalId, externalIds),
+			),
+		)
+		.returning({ id: tables.jobListing.id });
+	return closed.length;
 }
 
 /**
