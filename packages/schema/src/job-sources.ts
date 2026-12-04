@@ -622,18 +622,58 @@ export const JOB_SOURCES: readonly JobSource[] = [
 
 export const getJobSource = (id: string): JobSource | undefined => JOB_SOURCES.find((entry) => entry.id === id);
 
+/**
+ * An operator's approval recorded in the database (D-087): the admin read the entry's terms and restrictions and
+ * approved use within `scope`. Only the fields the gate needs.
+ */
+export type StoredApproval = { registryId: string; scope: string; licenceReference: string | null };
+
+/**
+ * Whether an operator may record an approval for this entry in the admin screen. Never for prohibited sources, never
+ * for the user-supplied and synthetic entries (they need none), never for reading arbitrary links (D-003), and only
+ * once an adapter exists. A licence-required source additionally needs a licence reference (`approvalProblem`).
+ */
+export function isApprovable(entry: JobSource): boolean {
+	if (entry.kind === "user-provided" || entry.kind === "synthetic" || entry.kind === "arbitrary-url") return false;
+	if (entry.approval.status === "prohibited" || entry.approval.status === "not-applicable") return false;
+	return entry.technical.adapter === "available";
+}
+
+/** Why an approval for this entry would be refused, or null when it can be recorded. */
+export function approvalProblem(
+	entry: JobSource | undefined,
+	input: { scope: string; licenceReference?: string | null | undefined },
+): "unknown-source" | "not-approvable" | "scope-missing" | "licence-missing" | null {
+	if (!entry) return "unknown-source";
+	if (!isApprovable(entry)) return "not-approvable";
+	if (input.scope.trim().length < 10) return "scope-missing";
+	if (entry.approval.status === "licence-required" && !input.licenceReference?.trim()) return "licence-missing";
+	return null;
+}
+
 export type FetchDecision =
 	| { allowed: true }
 	| { allowed: false; reason: "unknown-source" | "not-approved" | "no-adapter" | "operator-off" };
 
 /**
- * Whether lol may fetch from a source. All three gates must pass, and a source that is not `permitted` can never be
- * fetched whatever the operator switch says. Manual entry is not a fetch and never goes through here.
+ * Whether lol may fetch from a source. All three gates must pass: approval (the registry says permitted, or an
+ * operator recorded an approval for an approvable entry), an adapter, and the operator switch. A prohibited source or
+ * the arbitrary-link reader is never allowed by a stored approval. Manual entry is not a fetch and never comes here.
  */
-export function canFetchFrom(id: string, operatorEnabled: boolean): FetchDecision {
+export function canFetchFrom(
+	id: string,
+	operatorEnabled: boolean,
+	stored: StoredApproval | null = null,
+): FetchDecision {
 	const entry = getJobSource(id);
 	if (!entry) return { allowed: false, reason: "unknown-source" };
-	if (entry.approval.status !== "permitted") return { allowed: false, reason: "not-approved" };
+	const approved =
+		entry.approval.status === "permitted" ||
+		(stored !== null &&
+			stored.registryId === id &&
+			isApprovable(entry) &&
+			(entry.approval.status !== "licence-required" || Boolean(stored.licenceReference?.trim())));
+	if (!approved) return { allowed: false, reason: "not-approved" };
 	if (entry.technical.adapter !== "available") return { allowed: false, reason: "no-adapter" };
 	if (!operatorEnabled) return { allowed: false, reason: "operator-off" };
 	return { allowed: true };

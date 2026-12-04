@@ -248,7 +248,8 @@ export const listingViewSchema = z.strictObject({
 	applicantCount: applicantCountSchema.nullable(),
 	status: listingStatusSchema,
 	isSample: z.boolean(),
-	source: z.strictObject({ id: z.string(), label: z.string(), adapter: z.string() }),
+	/** `registryId` names the registry entry, for its attribution and terms. */
+	source: z.strictObject({ id: z.string(), label: z.string(), adapter: z.string(), registryId: z.string() }),
 	firstSeenAt: z.string(),
 	lastSeenAt: z.string(),
 	lastCheckedAt: z.string(),

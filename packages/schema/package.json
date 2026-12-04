@@ -24,6 +24,7 @@
 		"./webhook-signature": "./src/webhook-signature.ts",
 		"./job-sources": "./src/job-sources.ts",
 		"./listings": "./src/listings.ts",
+		"./source-admin": "./src/source-admin.ts",
 		"./markets": "./src/markets.ts",
 		"./teams": "./src/teams.ts",
 		"./resume/stylesheet": "./src/resume/stylesheet.ts",
