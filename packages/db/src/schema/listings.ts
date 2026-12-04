@@ -5,6 +5,7 @@ import type {
 	ListingSalary,
 	SponsorshipEvidence,
 } from "@reactive-resume/schema/listings";
+import { sql } from "drizzle-orm";
 import * as pg from "drizzle-orm/pg-core";
 import { generateId } from "@reactive-resume/utils/string";
 import { application } from "./applications";
@@ -44,6 +45,39 @@ export const jobSource = pg.pgTable(
 		createdAt: pg.timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 	},
 	(t) => [pg.uniqueIndex().on(t.adapter, t.boardToken), pg.index().on(t.nextPollAt)],
+);
+
+/**
+ * An operator's recorded approval of one job-source registry entry (docs/decisions.md D-087). The registry in code
+ * keeps the terms, restrictions and evidence; this row records that an admin read them and approved use, with what
+ * scope, when, and (for licensed sources) the licence reference. Rows are never edited: revoking sets `revokedAt`,
+ * and approving again adds a row, so the history stays. At most one active row per registry entry.
+ */
+export const jobSourceApproval = pg.pgTable(
+	"job_source_approval",
+	{
+		id: id(),
+		registryId: pg.text("registry_id").notNull(),
+		/** What the approval covers: which data, how much, for what use. */
+		scope: pg.text("scope").notNull(),
+		/** The licence or written permission relied on, for sources that need one. */
+		licenceReference: pg.text("licence_reference"),
+		/** Anything else the approver wants on record (what they checked). */
+		note: pg.text("note"),
+		approvedBy: pg.text("approved_by").references(() => user.id, { onDelete: "set null" }),
+		/** The approver's name when they approved, kept if the account is later deleted. */
+		approvedByName: pg.text("approved_by_name").notNull(),
+		approvedAt: pg.timestamp("approved_at", { withTimezone: true }).notNull().defaultNow(),
+		revokedAt: pg.timestamp("revoked_at", { withTimezone: true }),
+		revokedBy: pg.text("revoked_by").references(() => user.id, { onDelete: "set null" }),
+	},
+	(t) => [
+		pg.index().on(t.registryId, t.approvedAt),
+		pg
+			.uniqueIndex("job_source_approval_active_unique")
+			.on(t.registryId)
+			.where(sql`${t.revokedAt} is null`),
+	],
 );
 
 /**
