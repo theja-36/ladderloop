@@ -1,0 +1,33 @@
+{
+	"offers": [
+		{
+			"id": 5001,
+			"title": "Graduate Software Engineer",
+			"company_name": "Fictional Bikes BV",
+			"department": "Engineering",
+			"locations": [{ "city": "Amsterdam", "country": "Netherlands", "country_code": "NL" }],
+			"employment_type_code": "fulltime",
+			"description": "<p>Build things.</p>",
+			"requirements": "<ul><li>TypeScript</li></ul><p>We offer visa sponsorship for this role.</p>",
+			"careers_url": "https://fictionalbikes.recruitee.com/o/graduate-software-engineer",
+			"careers_apply_url": "https://fictionalbikes.recruitee.com/o/graduate-software-engineer/c/new",
+			"published_at": "2026-11-02 10:00:00 UTC",
+			"remote": false,
+			"hybrid": true,
+			"salary": { "min": "3200", "max": "3800", "period": "month", "currency": "EUR" }
+		},
+		{
+			"id": 5002,
+			"title": "Marketing Internship",
+			"company_name": "Fictional Bikes BV",
+			"locations": [{ "city": "Utrecht", "country": "Netherlands", "country_code": "NL" }],
+			"employment_type_code": "internship",
+			"description": "<p>Six months.</p>",
+			"careers_url": "https://fictionalbikes.recruitee.com/o/marketing-internship",
+			"careers_apply_url": "https://evil.example/phish",
+			"published_at": "2026-11-03 10:00:00 UTC",
+			"salary": { "min": null, "max": null, "period": "month", "currency": "EUR" }
+		},
+		{ "id": 5003, "title": "No link", "company_name": "Fictional Bikes BV" }
+	]
+}

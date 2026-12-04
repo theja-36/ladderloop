@@ -1,0 +1,32 @@
+{
+	"name": "Imaginary Robotics",
+	"jobs": [
+		{
+			"shortcode": "AB12CD34",
+			"title": "Junior Robotics Engineer",
+			"department": "R&D",
+			"country": "Ireland",
+			"city": "Dublin",
+			"state": "",
+			"telecommuting": false,
+			"workplace_type": "hybrid",
+			"employment_type": "Full-time",
+			"description": "<p>ROS and C++.</p>",
+			"url": "https://apply.workable.com/j/AB12CD34",
+			"application_url": "https://apply.workable.com/j/AB12CD34/apply",
+			"published_on": "2026-11-20",
+			"created_at": "2026-11-19"
+		},
+		{
+			"shortcode": "EF56GH78",
+			"title": "Operations Intern",
+			"country": "United Kingdom",
+			"city": "Manchester",
+			"telecommuting": true,
+			"employment_type": "Internship",
+			"url": "https://apply.workable.com/j/EF56GH78",
+			"published_on": "2026-11-21"
+		},
+		{ "shortcode": "XX", "title": "Elsewhere", "url": "https://example.com/job" }
+	]
+}

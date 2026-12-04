@@ -1,12 +1,17 @@
 import type { AdapterId, SourceAdapter } from "./types";
 import { adzuna } from "./adzuna";
+import { apprenticeships } from "./apprenticeships";
 import { arbeitnow } from "./arbeitnow";
 import { ashby } from "./ashby";
 import { greenhouse } from "./greenhouse";
 import { himalayas } from "./himalayas";
+import { jobicy } from "./jobicy";
+import { jobtech } from "./jobtech";
 import { lever } from "./lever";
+import { recruitee } from "./recruitee";
 import { reed } from "./reed";
 import { usajobs } from "./usajobs";
+import { workable } from "./workable";
 
 export type NetworkAdapterId =
 	| "greenhouse"
@@ -16,7 +21,12 @@ export type NetworkAdapterId =
 	| "himalayas"
 	| "adzuna"
 	| "reed"
-	| "arbeitnow";
+	| "arbeitnow"
+	| "jobicy"
+	| "jobtech"
+	| "recruitee"
+	| "workable"
+	| "apprenticeships";
 
 export const NETWORK_ADAPTERS: Record<NetworkAdapterId, SourceAdapter> = {
 	greenhouse,
@@ -27,6 +37,11 @@ export const NETWORK_ADAPTERS: Record<NetworkAdapterId, SourceAdapter> = {
 	adzuna,
 	reed,
 	arbeitnow,
+	jobicy,
+	jobtech,
+	recruitee,
+	workable,
+	apprenticeships,
 };
 
 export function getNetworkAdapter(id: string): SourceAdapter | null {

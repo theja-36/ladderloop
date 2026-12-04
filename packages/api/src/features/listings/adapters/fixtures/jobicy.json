@@ -1,0 +1,40 @@
+{
+	"apiVersion": "2.4.1",
+	"jobCount": 3,
+	"nextCursor": "fixture-cursor",
+	"hasMore": true,
+	"jobs": [
+		{
+			"id": 900001,
+			"url": "https://jobicy.com/jobs/900001-junior-data-analyst",
+			"jobTitle": "Junior Data Analyst",
+			"companyName": "Fictional Maps Ltd",
+			"jobIndustry": ["Data Science"],
+			"jobType": ["Full-Time"],
+			"jobGeo": "UK",
+			"jobDescription": "<p>Work with SQL and dashboards.</p><script>alert(1)</script>",
+			"pubDate": "2026-12-01T09:00:00+00:00",
+			"expiryDate": "2026-12-31T23:59:59+00:00",
+			"salaryMin": 30000,
+			"salaryMax": 36000,
+			"salaryCurrency": "GBP",
+			"salaryPeriod": "yearly"
+		},
+		{
+			"id": 900002,
+			"url": "https://jobicy.com/jobs/900002-design-intern",
+			"jobTitle": "Product Design Intern",
+			"companyName": "Imaginary Studio",
+			"jobType": ["Internship"],
+			"jobGeo": "Germany,  Netherlands,  UK",
+			"jobDescription": "<p>Visa sponsorship is not available.</p>",
+			"pubDate": "2026-12-02T09:00:00+00:00"
+		},
+		{
+			"id": 900003,
+			"url": "https://example.com/elsewhere",
+			"jobTitle": "Off-site link",
+			"companyName": "Nobody"
+		}
+	]
+}

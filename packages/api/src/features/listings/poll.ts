@@ -225,6 +225,7 @@ export async function pollDueSources(deps: Deps = {}): Promise<PollOutcome[]> {
 				usajobsApiKey: env.USAJOBS_API_KEY,
 				usajobsContactEmail: env.USAJOBS_CONTACT_EMAIL,
 				reedApiKey: env.REED_API_KEY,
+				apprenticeshipsApiKey: env.APPRENTICESHIPS_API_KEY,
 			});
 			if (!built) {
 				// Credentials the source requires are not set: nothing is fetched and nothing has failed.

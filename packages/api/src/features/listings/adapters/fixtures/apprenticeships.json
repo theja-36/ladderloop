@@ -1,0 +1,38 @@
+{
+	"total": 412,
+	"totalFiltered": 412,
+	"totalPages": 5,
+	"vacancies": [
+		{
+			"vacancyReference": "VAC1000000001",
+			"title": "Software Developer Apprentice",
+			"employerName": "Fictional Councils Ltd",
+			"addresses": [{ "addressLine1": "1 Example Street", "addressLine3": "Leeds", "postcode": "LS1 1AA" }],
+			"description": "Learn to build services.",
+			"fullDescription": "Level 4 apprenticeship.",
+			"vacancyUrl": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC1000000001",
+			"applicationUrl": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC1000000001/apply",
+			"postedDate": "2026-12-01T09:00:00Z",
+			"closingDate": "2027-01-15T23:59:59Z",
+			"wage": { "wageType": "Custom", "wageAmount": 21000, "wageUnit": "Annually" }
+		},
+		{
+			"vacancyReference": "VAC1000000002",
+			"title": "Business Administration Apprentice",
+			"employerName": "Imaginary Logistics",
+			"isNationalVacancy": true,
+			"addresses": [],
+			"description": "Office work.",
+			"vacancyUrl": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC1000000002",
+			"postedDate": "2026-12-02T09:00:00Z",
+			"closingDate": "2027-01-20T23:59:59Z",
+			"wage": { "wageType": "NationalMinimumWageForApprentices", "wageUnit": "Annually" }
+		},
+		{
+			"vacancyReference": "VAC1000000003",
+			"title": "Off-site",
+			"employerName": "Nobody",
+			"vacancyUrl": "https://example.com/x"
+		}
+	]
+}

@@ -1,0 +1,41 @@
+{
+	"total": { "value": 250 },
+	"hits": [
+		{
+			"id": "77000001",
+			"headline": "Dataanalytiker",
+			"webpage_url": "https://arbetsformedlingen.se/platsbanken/annonser/77000001",
+			"application_deadline": "2026-12-20T23:59:59",
+			"description": { "text": "Vi söker en analytiker som kan SQL." },
+			"working_hours_type": { "label": "Heltid" },
+			"employer": { "name": "Fiktiva Kartor AB" },
+			"application_details": { "url": "https://jobs.fiktiva.example/apply/1" },
+			"workplace_address": {
+				"municipality": "Solna",
+				"region": "Stockholms län",
+				"country": "Sverige",
+				"city": "Solna"
+			},
+			"publication_date": "2026-12-03T10:25:05",
+			"last_publication_date": "2026-07-01T12:00:00",
+			"removed": false
+		},
+		{
+			"id": "77000002",
+			"headline": "Praktikant inom design",
+			"webpage_url": "https://arbetsformedlingen.se/platsbanken/annonser/77000002",
+			"description": { "text": "Deltid under våren." },
+			"working_hours_type": { "label": "Deltid" },
+			"employer": { "name": "Påhittad Design AB" },
+			"workplace_address": { "municipality": "Malmö", "region": "Skåne län", "country": "Sverige" },
+			"publication_date": "2026-12-02T08:00:00"
+		},
+		{
+			"id": "77000003",
+			"headline": "Removed ad",
+			"webpage_url": "https://arbetsformedlingen.se/platsbanken/annonser/77000003",
+			"employer": { "name": "Borta AB" },
+			"removed": true
+		}
+	]
+}

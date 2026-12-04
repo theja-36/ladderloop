@@ -11,6 +11,11 @@ export type AdapterId =
 	| "adzuna"
 	| "reed"
 	| "arbeitnow"
+	| "jobicy"
+	| "jobtech"
+	| "recruitee"
+	| "workable"
+	| "apprenticeships"
 	| "sample";
 
 export type SourceAdapter = {
@@ -40,6 +45,7 @@ export type SourceCredentials = {
 	adzunaAppId?: string | undefined;
 	adzunaAppKey?: string | undefined;
 	reedApiKey?: string | undefined;
+	apprenticeshipsApiKey?: string | undefined;
 };
 
 export const asRecord = (value: unknown): Record<string, unknown> | null =>

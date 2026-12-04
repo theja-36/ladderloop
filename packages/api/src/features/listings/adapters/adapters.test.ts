@@ -1,21 +1,31 @@
 import { describe, expect, it } from "vite-plus/test";
 import { normalizedListingSchema } from "@reactive-resume/schema/listings";
 import { adzuna, adzunaBoard } from "./adzuna";
+import { apprenticeships } from "./apprenticeships";
 import { arbeitnow } from "./arbeitnow";
 import { ashby } from "./ashby";
 import adzunaFixture from "./fixtures/adzuna.json";
+import apprenticeshipsFixture from "./fixtures/apprenticeships.json";
 import arbeitnowFixture from "./fixtures/arbeitnow.json";
 import ashbyFixture from "./fixtures/ashby.json";
 import greenhouseFixture from "./fixtures/greenhouse.json";
 import himalayasFixture from "./fixtures/himalayas.json";
+import jobicyFixture from "./fixtures/jobicy.json";
+import jobtechFixture from "./fixtures/jobtech.json";
 import leverFixture from "./fixtures/lever.json";
+import recruiteeFixture from "./fixtures/recruitee.json";
 import reedFixture from "./fixtures/reed.json";
 import usajobsFixture from "./fixtures/usajobs.json";
+import workableFixture from "./fixtures/workable.json";
 import { greenhouse } from "./greenhouse";
 import { himalayas } from "./himalayas";
+import { jobicy } from "./jobicy";
+import { jobtech, stockholmToIso } from "./jobtech";
 import { lever } from "./lever";
+import { recruitee } from "./recruitee";
 import { reed, reedBoard } from "./reed";
 import { usajobs } from "./usajobs";
+import { workable } from "./workable";
 
 const valid = (rows: unknown[]) => rows.map((row) => normalizedListingSchema.parse(row));
 
@@ -281,5 +291,132 @@ describe("arbeitnow adapter (shape from the documented response, not checked liv
 			"https://www.arbeitnow.com/api/job-board-api?visa_sponsorship=true",
 		);
 		expect(arbeitnow.requestHeaders).toBeUndefined();
+	});
+});
+
+describe("jobicy adapter (field names from a live response, values synthetic)", () => {
+	const rows = valid(jobicy.normalize(jobicyFixture, { token: "uk" }));
+	it("keeps jobs with a Jobicy link, and reads the cursor", () => {
+		expect(rows.map((row) => row.externalId)).toEqual(["900001", "900002"]);
+		expect(jobicy.countEntries(jobicyFixture)).toBe(3);
+		expect(jobicy.isComplete?.(jobicyFixture)).toBe(false);
+	});
+	it("reads remote work, one place, pay with its period, expiry and the plain text", () => {
+		expect(rows[0]).toMatchObject({
+			country: "GB",
+			arrangement: "remote",
+			employmentType: "full-time",
+			salary: { min: 30000, max: 36000, currency: "GBP", period: "year" },
+			expiresAt: "2026-12-31T23:59:59.000Z",
+			description: "Work with SQL and dashboards.",
+			applyUrl: "https://jobicy.com/jobs/900001-junior-data-analyst",
+		});
+	});
+	it("does not pick one country from a list of accepted countries", () => {
+		expect(rows[1]).toMatchObject({ country: null, kind: "internship", salary: null });
+		expect(rows[1]?.locations).toEqual(["Germany", "Netherlands", "UK"]);
+		expect(rows[1]?.sponsorship[0]?.state).toBe("denies");
+	});
+	it("only accepts UK and European place slugs", () => {
+		expect(jobicy.validBoard?.("germany")).toBe(true);
+		expect(jobicy.validBoard?.("usa")).toBe(false);
+		expect(jobicy.boardUrl({ token: "uk" })).toBe("https://jobicy.com/api/jobs?count=100&geo=uk");
+	});
+});
+
+describe("jobtech adapter (Sweden; field names from a live response, values synthetic)", () => {
+	const rows = valid(jobtech.normalize(jobtechFixture, { token: "latest" }));
+	it("skips removed ads and reads totals", () => {
+		expect(rows.map((row) => row.externalId)).toEqual(["77000001", "77000002"]);
+		expect(jobtech.isComplete?.(jobtechFixture)).toBe(false);
+	});
+	it("reads Swedish local time with the right offset, hours, place and apply link", () => {
+		expect(rows[0]).toMatchObject({
+			country: "SE",
+			city: "Solna",
+			employmentType: "full-time",
+			postedAt: "2026-12-03T09:25:05.000Z",
+			expiresAt: "2026-07-01T10:00:00.000Z",
+			deadline: "2026-12-20",
+			applyUrl: "https://jobs.fiktiva.example/apply/1",
+		});
+		expect(rows[1]).toMatchObject({ kind: "internship", employmentType: "part-time", city: "Malmö" });
+		expect(stockholmToIso("not a time")).toBeNull();
+	});
+	it("searches by keyword or lists the newest ads", () => {
+		expect(jobtech.boardUrl({ token: "latest" })).toBe(
+			"https://jobsearch.api.jobtechdev.se/search?limit=100&sort=pubdate-desc",
+		);
+		expect(jobtech.boardUrl({ token: "data-analyst" })).toContain("q=data+analyst");
+	});
+});
+
+describe("recruitee adapter (shape from the reference, not checked live)", () => {
+	const rows = valid(recruitee.normalize(recruiteeFixture, { token: "fictionalbikes" }));
+	it("keeps offers with a careers link", () => {
+		expect(rows.map((row) => row.externalId)).toEqual(["5001", "5002"]);
+	});
+	it("reads place, arrangement, type, pay and time, and quotes sponsorship", () => {
+		expect(rows[0]).toMatchObject({
+			country: "NL",
+			city: "Amsterdam",
+			arrangement: "hybrid",
+			employmentType: "full-time",
+			team: "Engineering",
+			salary: { min: 3200, max: 3800, currency: "EUR", period: "month" },
+			postedAt: "2026-11-02T10:00:00.000Z",
+		});
+		expect(rows[0]?.sponsorship[0]?.state).toBe("offers");
+	});
+	it("never uses an apply link off the employer's Recruitee site, and leaves empty pay out", () => {
+		expect(rows[1]).toMatchObject({
+			kind: "internship",
+			applyUrl: "https://fictionalbikes.recruitee.com/o/marketing-internship",
+			salary: null,
+		});
+		expect(recruitee.validBoard?.("bad.host/x")).toBe(false);
+	});
+});
+
+describe("workable adapter (shape from the reference, not checked live)", () => {
+	const rows = valid(workable.normalize(workableFixture, { token: "imaginaryrobotics" }));
+	it("keeps jobs on Workable, with the account name as employer", () => {
+		expect(rows.map((row) => row.externalId)).toEqual(["AB12CD34", "EF56GH78"]);
+		expect(rows[0]?.company).toBe("Imaginary Robotics");
+	});
+	it("reads place, arrangement and type", () => {
+		expect(rows[0]).toMatchObject({
+			country: "IE",
+			city: "Dublin",
+			arrangement: "hybrid",
+			employmentType: "full-time",
+			postedAt: "2026-11-20T00:00:00.000Z",
+		});
+		expect(rows[1]).toMatchObject({ country: "GB", arrangement: "remote", kind: "internship" });
+	});
+});
+
+describe("find an apprenticeship adapter (field names from the documentation, container unverified)", () => {
+	const rows = valid(apprenticeships.normalize(apprenticeshipsFixture, { token: "latest" }));
+	it("keeps vacancies on gov.uk and reads paging", () => {
+		expect(rows.map((row) => row.externalId)).toEqual(["VAC1000000001", "VAC1000000002"]);
+		expect(apprenticeships.isComplete?.(apprenticeshipsFixture)).toBe(false);
+	});
+	it("shows a stated wage, never a minimum-wage label as an amount", () => {
+		expect(rows[0]).toMatchObject({
+			country: "GB",
+			employmentType: "apprenticeship",
+			salary: { min: 21000, max: 21000, currency: "GBP", period: "year" },
+			deadline: "2027-01-15",
+			locations: ["Leeds, LS1 1AA"],
+		});
+		expect(rows[1]).toMatchObject({ salary: null, locations: ["Across England"] });
+	});
+	it("needs the operator's key", () => {
+		expect(apprenticeships.requestHeaders?.({})).toBeNull();
+		expect(apprenticeships.requestHeaders?.({ apprenticeshipsApiKey: "key" })).toEqual({
+			"Ocp-Apim-Subscription-Key": "key",
+			"X-Version": "2",
+		});
 	});
 });
