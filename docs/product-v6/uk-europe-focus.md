@@ -66,3 +66,8 @@ configured but are not the priority. This is a plan; nothing below is done unles
 6. **European job sources:** Adzuna pay in each European site's currency; an Arbeitnow adapter (Germany and Europe,
    no key, commercial licence needed); Job Market Finland recorded in the registry with its terms, but not built
    because it needs KEHA credentials and a POST stream interface.
+
+## More sources, 2026-12-04
+
+Thirty UK and European sources were checked against their official pages; see `uk-europe-sources.md`. Five new
+adapters were built (Find an apprenticeship, Jobicy, JobTech Sweden, Recruitee, Workable), all off until approved.

@@ -1,5 +1,15 @@
 # Progress Log
 
+## 2026-12-04: More UK and European job sources
+
+- Researched 30 UK and European sources against their official pages (`docs/product-v6/uk-europe-sources.md`).
+- New adapters, all off until the owner approves each source: Find an apprenticeship (England, DfE, needs
+  `APPRENTICESHIPS_API_KEY`), Jobicy (remote jobs for the UK and Europe), JobTech (Sweden, CC0), Recruitee and
+  Workable (per-employer boards popular in Europe).
+- Registry-only entries with their terms: SmartRecruiters and Personio (planned), NAV Norway, Le Forem, NHS Jobs,
+  France Travail, EURES, Careerjet, Jooble.
+- Checks: typecheck 21/21, lint, boundaries; schema 260, env 73, api 3,386 tests passing (adapters 56).
+
 ## 2026-12-04: UK and Europe, steps 4 to 6 (visa figures, Europass, European sources)
 
 - Visa figures (`visa-facts.ts`, listing detail "Published visa figures"): UK, Netherlands and Ireland, each from its
