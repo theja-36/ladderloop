@@ -19,6 +19,7 @@ import { deviceTimeZone, useSaveTimezone } from "./use-save-timezone";
 import { List, ListRow } from "@/components/calm/list-row";
 import { Combobox } from "@/components/ui/combobox";
 import { InstallSetting } from "@/features/install/install-setting";
+import { PushSetting } from "@/features/install/push-setting";
 import { useShortcutSettings } from "@/features/keyboard-shortcuts/settings";
 import { showKeyboardShortcuts } from "@/features/keyboard-shortcuts/store";
 import { LocaleCombobox } from "@/features/locale/combobox";
@@ -76,6 +77,7 @@ export function PreferencesSettings() {
 			</SettingsSection>
 
 			<InstallSetting />
+			<PushSetting />
 		</>
 	);
 }

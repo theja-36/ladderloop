@@ -23,14 +23,32 @@ self.addEventListener("fetch", (event) => {
 	event.respondWith(fetch(request).catch(async () => (await caches.match(OFFLINE)) ?? Response.error()));
 });
 
-// Groundwork for notifications. lol asks for no permission and sends nothing yet. The words are fixed here, so a push
-// message can never put a name, an employer or other record text on a lock screen.
+// Notifications the person turned on in Settings. A message carries only a kind, a count and a link; the words are fixed
+// here, so a push can never put a name, an employer or other record text on a lock screen.
+const WORDS = {
+	matches: (count) => [
+		"New matches",
+		count === 1 ? "1 new job matches your search." : `${count} new jobs match your searches.`,
+	],
+	autopilot: (count) => [
+		"Ready for you",
+		count === 1 ? "1 application is ready for your review." : `${count} applications are ready for your review.`,
+	],
+	reply: () => ["An employer replied", "Open the app to read it."],
+	followup: () => ["Follow-up sent", "One polite follow-up was sent, as you allowed."],
+};
+
 self.addEventListener("push", (event) => {
+	const message = readMessage(event.data);
+	const [title, body] = (WORDS[message.kind] ?? (() => ["LadderLoop", "Something in your job search needs a look."]))(
+		message.count,
+	);
 	event.waitUntil(
-		self.registration.showNotification("LadderLoop", {
-			body: "Something in your job search needs a look.",
+		self.registration.showNotification(title, {
+			body,
 			icon: "/pwa-192x192.png",
-			data: { path: pathIn(event.data) },
+			tag: message.kind,
+			data: { path: message.path },
 		}),
 	);
 });
@@ -40,13 +58,17 @@ self.addEventListener("notificationclick", (event) => {
 	event.waitUntil(self.clients.openWindow(event.notification.data?.path ?? "/dashboard"));
 });
 
-/** A path inside the signed-in app, and nothing else. */
-function pathIn(data) {
+/** The kind, a whole count and a path inside the signed-in app, and nothing else. */
+function readMessage(data) {
+	const message = { kind: "", count: 1, path: "/dashboard" };
 	try {
-		const { path } = data.json();
-		if (/^\/dashboard(\/[A-Za-z0-9_-]+)*$/.test(path)) return path;
+		const parsed = data.json();
+		if (typeof parsed.kind === "string") message.kind = parsed.kind;
+		if (Number.isInteger(parsed.count) && parsed.count > 0 && parsed.count < 1000) message.count = parsed.count;
+		const path = parsed.url ?? parsed.path;
+		if (/^\/dashboard(\/[A-Za-z0-9_-]+)*$/.test(path)) message.path = path;
 	} catch {
 		// No message, or one that isn't JSON.
 	}
-	return "/dashboard";
+	return message;
 }

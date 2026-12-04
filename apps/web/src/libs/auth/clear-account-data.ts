@@ -3,6 +3,7 @@ import { broadcastAccountChange, invalidateAccountScope, subscribeAccountChange 
 import { useSessionRecovery } from "./session-recovery";
 import { useNewDocumentsStore } from "@/features/documents/new-documents";
 import { clearStoredThumbnails } from "@/features/documents/thumbnail-store";
+import { unsubscribe } from "@/features/install/push";
 import { useLetterEditorStore } from "@/features/letters/store";
 import { clearResumeDrafts } from "@/features/resume/builder/draft";
 
@@ -19,6 +20,8 @@ export function clearAccountData(queryClient: QueryClient) {
 export function clearAccountState(queryClient: QueryClient) {
 	forgetAccountState(queryClient);
 	void clearStoredThumbnails();
+	// This browser stops receiving the old account's notifications; the server drops it on its next send.
+	void unsubscribe().catch(() => null);
 }
 
 /**
