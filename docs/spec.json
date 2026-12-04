@@ -104847,6 +104847,81 @@
 																	"type": "integer",
 																	"minimum": -9007199254740991,
 																	"maximum": 9007199254740991
+																},
+																"backoffUntil": {
+																	"anyOf": [
+																		{
+																			"type": "string"
+																		},
+																		{
+																			"type": "null"
+																		}
+																	]
+																},
+																"lastRun": {
+																	"anyOf": [
+																		{
+																			"type": "object",
+																			"properties": {
+																				"at": {
+																					"type": "string"
+																				},
+																				"outcome": {
+																					"type": "string"
+																				},
+																				"reason": {
+																					"anyOf": [
+																						{
+																							"type": "string"
+																						},
+																						{
+																							"type": "null"
+																						}
+																					]
+																				},
+																				"inserted": {
+																					"type": "integer",
+																					"minimum": -9007199254740991,
+																					"maximum": 9007199254740991
+																				},
+																				"updated": {
+																					"type": "integer",
+																					"minimum": -9007199254740991,
+																					"maximum": 9007199254740991
+																				},
+																				"closed": {
+																					"type": "integer",
+																					"minimum": -9007199254740991,
+																					"maximum": 9007199254740991
+																				},
+																				"parsed": {
+																					"anyOf": [
+																						{
+																							"type": "integer",
+																							"minimum": -9007199254740991,
+																							"maximum": 9007199254740991
+																						},
+																						{
+																							"type": "null"
+																						}
+																					]
+																				}
+																			},
+																			"required": [
+																				"at",
+																				"outcome",
+																				"reason",
+																				"inserted",
+																				"updated",
+																				"closed",
+																				"parsed"
+																			],
+																			"additionalProperties": false
+																		},
+																		{
+																			"type": "null"
+																		}
+																	]
 																}
 															},
 															"required": [
@@ -104857,7 +104932,9 @@
 																"pausedAt",
 																"lastStatus",
 																"lastPolledAt",
-																"openCount"
+																"openCount",
+																"backoffUntil",
+																"lastRun"
 															],
 															"additionalProperties": false
 														}
@@ -105340,6 +105417,214 @@
 						"lang": "bash",
 						"label": "cURL",
 						"source": "curl --request POST \"http://localhost:3000/api/openapi/discover/sources/boards\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"adapter\": \"<string>\",\n  \"token\": \"<string>\",\n  \"label\": \"<string>\"\n}'"
+					}
+				]
+			}
+		},
+		"/discover/sources/boards/{id}/read": {
+			"post": {
+				"operationId": "readSourceBoardNow",
+				"summary": "Read one board now (operators only)",
+				"description": "Reads one board straight away instead of waiting for its schedule. The approval, reader, operator switch, settings and host budget still apply; a pause, a block, a source's back-off and a read already in progress are respected.",
+				"tags": [
+					"Discover"
+				],
+				"parameters": [
+					{
+						"name": "id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 64
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"anyOf": [
+										{
+											"type": "object",
+											"properties": {
+												"sourceId": {
+													"type": "string"
+												},
+												"status": {
+													"const": "skipped"
+												},
+												"reason": {
+													"type": "string"
+												}
+											},
+											"required": [
+												"sourceId",
+												"status",
+												"reason"
+											],
+											"additionalProperties": false
+										},
+										{
+											"type": "object",
+											"properties": {
+												"sourceId": {
+													"type": "string"
+												},
+												"status": {
+													"const": "unchanged"
+												}
+											},
+											"required": [
+												"sourceId",
+												"status"
+											],
+											"additionalProperties": false
+										},
+										{
+											"type": "object",
+											"properties": {
+												"sourceId": {
+													"type": "string"
+												},
+												"status": {
+													"const": "quarantined"
+												},
+												"reason": {
+													"type": "string"
+												},
+												"failures": {
+													"type": "integer",
+													"minimum": -9007199254740991,
+													"maximum": 9007199254740991
+												},
+												"blocked": {
+													"type": "boolean"
+												}
+											},
+											"required": [
+												"sourceId",
+												"status",
+												"reason",
+												"failures",
+												"blocked"
+											],
+											"additionalProperties": false
+										},
+										{
+											"type": "object",
+											"properties": {
+												"sourceId": {
+													"type": "string"
+												},
+												"status": {
+													"enum": [
+														"ok",
+														"partial"
+													],
+													"type": "string"
+												},
+												"inserted": {
+													"type": "integer",
+													"minimum": -9007199254740991,
+													"maximum": 9007199254740991
+												},
+												"closed": {
+													"type": "integer",
+													"minimum": -9007199254740991,
+													"maximum": 9007199254740991
+												}
+											},
+											"required": [
+												"sourceId",
+												"status",
+												"inserted",
+												"closed"
+											],
+											"additionalProperties": false
+										},
+										{
+											"type": "object",
+											"properties": {
+												"sourceId": {
+													"type": "string"
+												},
+												"status": {
+													"const": "error"
+												},
+												"failures": {
+													"type": "integer",
+													"minimum": -9007199254740991,
+													"maximum": 9007199254740991
+												},
+												"blocked": {
+													"type": "boolean"
+												}
+											},
+											"required": [
+												"sourceId",
+												"status",
+												"failures",
+												"blocked"
+											],
+											"additionalProperties": false
+										}
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"http://localhost:3000/api/openapi/discover/sources/boards/<id>/read\" --header \"x-api-key: <api-key>\""
 					}
 				]
 			}

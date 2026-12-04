@@ -1189,10 +1189,11 @@ msgid "{0} open"
 msgstr "{0} open"
 
 #. placeholder {0}: board.openCount
-#. placeholder {1}: new Date(board.lastPolledAt).toLocaleString()
+#. placeholder {1}: new Date(board.lastRun.at).toLocaleString()
+#. placeholder {2}: runText(board.lastRun.outcome)
 #: src/features/settings/sources.tsx
-msgid "{0} open · last read {1}"
-msgstr "{0} open · last read {1}"
+msgid "{0} open · last read {1}, {2}"
+msgstr "{0} open · last read {1}, {2}"
 
 #. placeholder {0}: coverage.staleLiveOpen
 #: src/features/discover/coverage-sheet.tsx
@@ -7760,6 +7761,10 @@ msgstr "Couldn't change the queue. Try again."
 msgid "Couldn't change the schedule. Try again."
 msgstr "Couldn't change the schedule. Try again."
 
+#: src/features/settings/sources.tsx
+msgid "Couldn't change this board. Try again."
+msgstr "Couldn't change this board. Try again."
+
 #: src/features/career/schedules.tsx
 #: src/features/career/today.tsx
 msgid "Couldn't change this schedule. Try again."
@@ -8294,6 +8299,10 @@ msgstr "Couldn't read the whole PDF. Check that all pages have readable text, or
 #: src/features/settings/ai/assistant-access.tsx
 msgid "Couldn't read these settings. Reload to try again."
 msgstr "Couldn't read these settings. Reload to try again."
+
+#: src/features/settings/sources.tsx
+msgid "Couldn't read this board. Try again."
+msgstr "Couldn't read this board. Try again."
 
 #. placeholder {0}: part.errorText
 #: src/features/assistant/conversation.tsx
@@ -11409,6 +11418,7 @@ msgid "Facts, stories and preferences that are switched on in Knowledge"
 msgstr "Facts, stories and preferences that are switched on in Knowledge"
 
 #: src/features/discover/coverage-sheet.tsx
+#: src/features/settings/sources.tsx
 msgid "failed"
 msgstr "failed"
 
@@ -18026,12 +18036,44 @@ msgid "Not re-checked for {STALE_AFTER_DAYS}+ days"
 msgstr "Not re-checked for {STALE_AFTER_DAYS}+ days"
 
 #: src/features/settings/sources.tsx
-msgid "not read yet"
-msgstr "not read yet"
+msgid "Not read ({reason})."
+msgstr "Not read ({reason})."
+
+#: src/features/settings/sources.tsx
+msgid "Not read yet"
+msgstr "Not read yet"
 
 #: src/features/documents/import/import-page.tsx
 msgid "not read, and not sent anywhere"
 msgstr "not read, and not sent anywhere"
+
+#: src/features/settings/sources.tsx
+msgid "Not read: a setting this source needs isn't set."
+msgstr "Not read: a setting this source needs isn't set."
+
+#: src/features/settings/sources.tsx
+msgid "Not read: reading is switched off for this deployment."
+msgstr "Not read: reading is switched off for this deployment."
+
+#: src/features/settings/sources.tsx
+msgid "Not read: the reader doesn't accept this board name, so the board was paused."
+msgstr "Not read: the reader doesn't accept this board name, so the board was paused."
+
+#: src/features/settings/sources.tsx
+msgid "Not read: there is no reader for it."
+msgstr "Not read: there is no reader for it."
+
+#: src/features/settings/sources.tsx
+msgid "Not read: this board's reader isn't known."
+msgstr "Not read: this board's reader isn't known."
+
+#: src/features/settings/sources.tsx
+msgid "Not read: this source isn't approved."
+msgstr "Not read: this source isn't approved."
+
+#: src/features/settings/sources.tsx
+msgid "Not read: this source's request budget is used up for now. Try again in a minute."
+msgstr "Not read: this source's request budget is used up for now. Try again in a minute."
 
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/detail/activity.tsx
@@ -19718,6 +19760,14 @@ msgstr "Part-time"
 msgid "partly read, nothing closed because of it"
 msgstr "partly read, nothing closed because of it"
 
+#: src/features/settings/sources.tsx
+msgid "partly read; nothing was closed because of it"
+msgstr "partly read; nothing was closed because of it"
+
+#: src/features/settings/sources.tsx
+msgid "Partly read: {added} new, {closed} closed. Some postings wait for the next read."
+msgstr "Partly read: {added} new, {closed} closed. Some postings wait for the next read."
+
 #: src/features/career/workspace/fit.tsx
 #: src/features/homepage/prepare.tsx
 msgid "Partly supported"
@@ -19883,6 +19933,7 @@ msgstr "Pasting fills the fields automatically."
 
 #: src/features/discover/discover-page.tsx
 #: src/features/settings/alerts.tsx
+#: src/features/settings/sources.tsx
 msgid "Pause"
 msgstr "Pause"
 
@@ -21251,9 +21302,21 @@ msgstr "Read aloud by {0}, which may use tokens on that account."
 msgid "Read aloud by your browser's voice."
 msgstr "Read aloud by your browser's voice."
 
+#: src/features/settings/sources.tsx
+msgid "Read but not trusted ({why}); nothing was stored or closed."
+msgstr "Read but not trusted ({why}); nothing was stored or closed."
+
+#: src/features/settings/sources.tsx
+msgid "Read but not trusted ({why}). After repeated failures the board was stopped."
+msgstr "Read but not trusted ({why}). After repeated failures the board was stopped."
+
 #: src/features/discover/coverage-sheet.tsx
 msgid "read but not trusted, nothing was stored"
 msgstr "read but not trusted, nothing was stored"
+
+#: src/features/settings/sources.tsx
+msgid "read but not trusted; nothing was stored"
+msgstr "read but not trusted; nothing was stored"
 
 #: src/features/discover/describe-search.tsx
 msgid "Read by simple word rules, not a model. Check each line before using it."
@@ -21272,6 +21335,7 @@ msgid "Read filters"
 msgstr "Read filters"
 
 #: src/features/discover/coverage-sheet.tsx
+#: src/features/settings/sources.tsx
 msgid "read fine"
 msgstr "read fine"
 
@@ -21315,6 +21379,10 @@ msgstr "Read it sends the posting text to {0} · {1}. It never opens links."
 #: src/features/workspace/updates-page.tsx
 msgid "Read message"
 msgstr "Read message"
+
+#: src/features/settings/sources.tsx
+msgid "Read now"
+msgstr "Read now"
 
 #: src/features/documents/import/import-page.tsx
 msgid "Read on this device"
@@ -21404,6 +21472,14 @@ msgstr "Read, change and delete documents and applications (legacy connection)."
 #: src/features/settings/ai/api-keys.tsx
 msgid "Read, write and delete"
 msgstr "Read, write and delete"
+
+#: src/features/settings/sources.tsx
+msgid "Read: {added} new, {closed} closed."
+msgstr "Read: {added} new, {closed} closed."
+
+#: src/features/settings/sources.tsx
+msgid "Read: nothing changed since the last read."
+msgstr "Read: nothing changed since the last read."
 
 #: src/features/ats-checker/messages.ts
 msgid "Readability"
@@ -21534,6 +21610,10 @@ msgstr "Reading your answer"
 #: src/features/career/shared.tsx
 msgid "Reading your notes"
 msgstr "Reading your notes"
+
+#: src/features/settings/sources.tsx
+msgid "Reading…"
+msgstr "Reading…"
 
 #: src/features/workspace/evidence-page.tsx
 msgid "README"
@@ -22606,6 +22686,7 @@ msgstr "resume"
 #: src/features/feedback/review-page.tsx
 #: src/features/linkedin/consistency-page.tsx
 #: src/features/settings/alerts.tsx
+#: src/features/settings/sources.tsx
 #: src/features/teams/labels.ts
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Resume"
@@ -25986,6 +26067,10 @@ msgstr "Stop reviewing"
 msgid "Stop when you're done. Nothing is sent until then."
 msgstr "Stop when you're done. Nothing is sent until then."
 
+#: src/features/settings/sources.tsx
+msgid "Stopped after failures"
+msgstr "Stopped after failures"
+
 #. placeholder {0}: clock(seconds, i18n.locale)
 #: src/features/career/workspace/practise.tsx
 msgid "Stopped at {0}"
@@ -27514,6 +27599,14 @@ msgstr "The questions, typing, speaking and Hear it work without it."
 msgid "The queue is full."
 msgstr "The queue is full."
 
+#: src/features/settings/sources.tsx
+msgid "The read failed again, so the board was stopped. Fix the cause, then resume it."
+msgstr "The read failed again, so the board was stopped. Fix the cause, then resume it."
+
+#: src/features/settings/sources.tsx
+msgid "The read failed. It will be retried later."
+msgstr "The read failed. It will be retried later."
+
 #: src/features/career/ask-records.tsx
 msgid "The readiness rules found nothing to fix on it."
 msgstr "The readiness rules found nothing to fix on it."
@@ -27640,6 +27733,11 @@ msgstr "The sheet holds personal details and stops working after {FILL_SHEET_HOU
 #: src/features/linkedin/coach-text.ts
 msgid "The skills list fits LinkedIn's limit."
 msgstr "The skills list fits LinkedIn's limit."
+
+#. placeholder {0}: new Date(board.backoffUntil).toLocaleString()
+#: src/features/settings/sources.tsx
+msgid "the source asked to wait until {0}"
+msgstr "the source asked to wait until {0}"
 
 #: src/features/discover/listing-detail.tsx
 msgid "The source gave no description."
@@ -29149,6 +29247,7 @@ msgid "Unavailable"
 msgstr "Unavailable"
 
 #: src/features/discover/coverage-sheet.tsx
+#: src/features/settings/sources.tsx
 msgid "unchanged since the last read"
 msgstr "unchanged since the last read"
 

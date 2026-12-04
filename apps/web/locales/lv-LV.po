@@ -1189,9 +1189,10 @@ msgid "{0} open"
 msgstr ""
 
 #. placeholder {0}: board.openCount
-#. placeholder {1}: new Date(board.lastPolledAt).toLocaleString()
+#. placeholder {1}: new Date(board.lastRun.at).toLocaleString()
+#. placeholder {2}: runText(board.lastRun.outcome)
 #: src/features/settings/sources.tsx
-msgid "{0} open · last read {1}"
+msgid "{0} open · last read {1}, {2}"
 msgstr ""
 
 #. placeholder {0}: coverage.staleLiveOpen
@@ -7760,6 +7761,10 @@ msgstr ""
 msgid "Couldn't change the schedule. Try again."
 msgstr "Nevarēja mainīt grafiku. Mēģiniet vēlreiz."
 
+#: src/features/settings/sources.tsx
+msgid "Couldn't change this board. Try again."
+msgstr ""
+
 #: src/features/career/schedules.tsx
 #: src/features/career/today.tsx
 msgid "Couldn't change this schedule. Try again."
@@ -8293,6 +8298,10 @@ msgstr "Neizdevās nolasīt visu PDF. Pārbaudiet, vai visās lapās ir lasāms 
 
 #: src/features/settings/ai/assistant-access.tsx
 msgid "Couldn't read these settings. Reload to try again."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Couldn't read this board. Try again."
 msgstr ""
 
 #. placeholder {0}: part.errorText
@@ -11409,6 +11418,7 @@ msgid "Facts, stories and preferences that are switched on in Knowledge"
 msgstr "Fakti, stāsti un preferences, kas ieslēgti Zināšanās"
 
 #: src/features/discover/coverage-sheet.tsx
+#: src/features/settings/sources.tsx
 msgid "failed"
 msgstr ""
 
@@ -18026,12 +18036,44 @@ msgid "Not re-checked for {STALE_AFTER_DAYS}+ days"
 msgstr ""
 
 #: src/features/settings/sources.tsx
-msgid "not read yet"
+msgid "Not read ({reason})."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Not read yet"
 msgstr ""
 
 #: src/features/documents/import/import-page.tsx
 msgid "not read, and not sent anywhere"
 msgstr "netiek nolasīts un nekur nosūtīts"
+
+#: src/features/settings/sources.tsx
+msgid "Not read: a setting this source needs isn't set."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Not read: reading is switched off for this deployment."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Not read: the reader doesn't accept this board name, so the board was paused."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Not read: there is no reader for it."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Not read: this board's reader isn't known."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Not read: this source isn't approved."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Not read: this source's request budget is used up for now. Try again in a minute."
+msgstr ""
 
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/detail/activity.tsx
@@ -19718,6 +19760,14 @@ msgstr ""
 msgid "partly read, nothing closed because of it"
 msgstr ""
 
+#: src/features/settings/sources.tsx
+msgid "partly read; nothing was closed because of it"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Partly read: {added} new, {closed} closed. Some postings wait for the next read."
+msgstr ""
+
 #: src/features/career/workspace/fit.tsx
 #: src/features/homepage/prepare.tsx
 msgid "Partly supported"
@@ -19883,6 +19933,7 @@ msgstr "Ielīmējot lauki tiek aizpildīti automātiski."
 
 #: src/features/discover/discover-page.tsx
 #: src/features/settings/alerts.tsx
+#: src/features/settings/sources.tsx
 msgid "Pause"
 msgstr ""
 
@@ -21251,8 +21302,20 @@ msgstr "Nolasa {0}, un tas var izmantot šī konta žetonus."
 msgid "Read aloud by your browser's voice."
 msgstr "Nolasa jūsu pārlūkprogrammas balss."
 
+#: src/features/settings/sources.tsx
+msgid "Read but not trusted ({why}); nothing was stored or closed."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Read but not trusted ({why}). After repeated failures the board was stopped."
+msgstr ""
+
 #: src/features/discover/coverage-sheet.tsx
 msgid "read but not trusted, nothing was stored"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "read but not trusted; nothing was stored"
 msgstr ""
 
 #: src/features/discover/describe-search.tsx
@@ -21272,6 +21335,7 @@ msgid "Read filters"
 msgstr ""
 
 #: src/features/discover/coverage-sheet.tsx
+#: src/features/settings/sources.tsx
 msgid "read fine"
 msgstr ""
 
@@ -21314,6 +21378,10 @@ msgstr ""
 
 #: src/features/workspace/updates-page.tsx
 msgid "Read message"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Read now"
 msgstr ""
 
 #: src/features/documents/import/import-page.tsx
@@ -21404,6 +21472,14 @@ msgstr "Lasīt, mainīt un dzēst dokumentus un pieteikumus (mantojuma savienoju
 #: src/features/settings/ai/api-keys.tsx
 msgid "Read, write and delete"
 msgstr "Lasīt, rakstīt un dzēst"
+
+#: src/features/settings/sources.tsx
+msgid "Read: {added} new, {closed} closed."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Read: nothing changed since the last read."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Readability"
@@ -21534,6 +21610,10 @@ msgstr "Lasa jūsu atbildi"
 #: src/features/career/shared.tsx
 msgid "Reading your notes"
 msgstr "Lasa jūsu piezīmes"
+
+#: src/features/settings/sources.tsx
+msgid "Reading…"
+msgstr ""
 
 #: src/features/workspace/evidence-page.tsx
 msgid "README"
@@ -22606,6 +22686,7 @@ msgstr "CV"
 #: src/features/feedback/review-page.tsx
 #: src/features/linkedin/consistency-page.tsx
 #: src/features/settings/alerts.tsx
+#: src/features/settings/sources.tsx
 #: src/features/teams/labels.ts
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Resume"
@@ -25986,6 +26067,10 @@ msgstr ""
 msgid "Stop when you're done. Nothing is sent until then."
 msgstr "Kad pabeidzat, apturiet. Līdz tam nekas netiek sūtīts."
 
+#: src/features/settings/sources.tsx
+msgid "Stopped after failures"
+msgstr ""
+
 #. placeholder {0}: clock(seconds, i18n.locale)
 #: src/features/career/workspace/practise.tsx
 msgid "Stopped at {0}"
@@ -27514,6 +27599,14 @@ msgstr "Jautājumi, rakstīšana, runāšana un Noklausīties darbojas bez tā."
 msgid "The queue is full."
 msgstr ""
 
+#: src/features/settings/sources.tsx
+msgid "The read failed again, so the board was stopped. Fix the cause, then resume it."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "The read failed. It will be retried later."
+msgstr ""
+
 #: src/features/career/ask-records.tsx
 msgid "The readiness rules found nothing to fix on it."
 msgstr ""
@@ -27639,6 +27732,11 @@ msgstr ""
 
 #: src/features/linkedin/coach-text.ts
 msgid "The skills list fits LinkedIn's limit."
+msgstr ""
+
+#. placeholder {0}: new Date(board.backoffUntil).toLocaleString()
+#: src/features/settings/sources.tsx
+msgid "the source asked to wait until {0}"
 msgstr ""
 
 #: src/features/discover/listing-detail.tsx
@@ -29149,6 +29247,7 @@ msgid "Unavailable"
 msgstr ""
 
 #: src/features/discover/coverage-sheet.tsx
+#: src/features/settings/sources.tsx
 msgid "unchanged since the last read"
 msgstr ""
 
