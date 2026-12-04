@@ -1,0 +1,44 @@
+{
+	"__CLASS__": "Adzuna::API::Response::JobSearchResults",
+	"results": [
+		{
+			"__CLASS__": "Adzuna::API::Response::Job",
+			"id": "9000001",
+			"title": "Junior Data Analyst",
+			"description": "Synthetic posting. You will build weekly reports in SQL and Excel. To apply, use the link.",
+			"redirect_url": "https://www.adzuna.example.test/land/ad/9000001",
+			"created": "2026-12-01T09:00:00Z",
+			"company": { "__CLASS__": "Adzuna::API::Response::Company", "display_name": "Fictional Harbour Ltd" },
+			"location": {
+				"__CLASS__": "Adzuna::API::Response::Location",
+				"area": ["UK", "Yorkshire", "West Yorkshire", "Leeds"],
+				"display_name": "Leeds, West Yorkshire"
+			},
+			"salary_min": 26000,
+			"salary_max": 30000,
+			"salary_is_predicted": 0,
+			"contract_type": "permanent",
+			"contract_time": "full_time",
+			"category": { "__CLASS__": "Adzuna::API::Response::Category", "label": "IT Jobs", "tag": "it-jobs" },
+			"latitude": 53.8,
+			"longitude": -1.55
+		},
+		{
+			"__CLASS__": "Adzuna::API::Response::Job",
+			"id": 9000002,
+			"title": "Marketing Intern",
+			"description": "Synthetic internship for a summer.",
+			"redirect_url": "https://www.adzuna.example.test/land/ad/9000002",
+			"created": "2026-12-02T09:00:00Z",
+			"company": { "display_name": "Fictional Studio" },
+			"location": { "area": ["UK", "London"], "display_name": "London" },
+			"salary_min": 22000,
+			"salary_max": 22000,
+			"salary_is_predicted": 1,
+			"contract_time": "part_time"
+		},
+		{ "id": "9000003", "title": "", "redirect_url": "https://www.adzuna.example.test/land/ad/9000003" },
+		{ "id": "9000004", "title": "No link" },
+		"not an object"
+	]
+}

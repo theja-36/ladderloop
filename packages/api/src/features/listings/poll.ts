@@ -233,7 +233,19 @@ export async function pollDueSources(deps: Deps = {}): Promise<PollOutcome[]> {
 			}
 			headers = built;
 		}
-		const url = adapter.boardUrl({ token: source.boardToken });
+		let url = adapter.boardUrl({ token: source.boardToken });
+		if (adapter.credentialQuery) {
+			const query = adapter.credentialQuery({ adzunaAppId: env.ADZUNA_APP_ID, adzunaAppKey: env.ADZUNA_APP_KEY });
+			if (!query) {
+				await release({ nextPollAt: new Date(now.getTime() + source.pollIntervalSeconds * 1000) });
+				outcomes.push({ sourceId: source.id, status: "skipped", reason: "not-configured" });
+				continue;
+			}
+			// The keys travel in the query, as the API requires; the URL is never stored or logged.
+			const withKeys = new URL(url);
+			for (const [name, value] of Object.entries(query)) withKeys.searchParams.set(name, value);
+			url = withKeys.toString();
+		}
 		// Courtesy limits per host. Over budget: nothing is fetched and nothing has failed; the board stays due for the next tick.
 		if (!(await hostGate.acquire(new URL(url).host, requestPolicyFor(adapter.registryId)))) {
 			await release();

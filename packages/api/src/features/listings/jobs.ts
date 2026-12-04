@@ -1,3 +1,5 @@
+import { runLinkedinWeekly } from "../autopilot/linkedin-weekly";
+import { runMailJobs } from "../autopilot/mail-jobs";
 import { runAutopilot } from "../autopilot/run";
 import { runInstantAlerts } from "./alerts";
 import { runSavedSearchDigests } from "./digest";
@@ -17,4 +19,6 @@ export async function runListingJobs() {
 	await step("digests", runSavedSearchDigests);
 	await step("alerts", runInstantAlerts);
 	await step("autopilot", runAutopilot);
+	await step("replies and follow-ups", runMailJobs);
+	await step("linkedin weekly", runLinkedinWeekly);
 }

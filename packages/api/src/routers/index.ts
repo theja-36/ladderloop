@@ -18,6 +18,7 @@ import { flagsRouter } from "../features/flags/router";
 import { guideRouter } from "../features/guide/router";
 import { linkedinRouter } from "../features/linkedin/router";
 import { listingsRouter } from "../features/listings/router";
+import { mailRouter } from "../features/mail/router";
 import { outreachRouter } from "../features/outreach/router";
 import { portfolioRouter } from "../features/portfolio/router";
 import { readinessRouter } from "../features/readiness/router";
@@ -50,6 +51,7 @@ export default {
 	flags: flagsRouter,
 	guide: guideRouter,
 	linkedin: linkedinRouter,
+	mail: mailRouter,
 	outreach: outreachRouter,
 	portfolio: portfolioRouter,
 	readiness: readinessRouter,

@@ -27,6 +27,26 @@ export function noticeText(notice: CareerNotice): { title: string; body: string 
 						: `${notice.count} applications are ready for your review`,
 				body: "Autopilot prepared them from your saved searches. Nothing has been sent: open each one, check the drafts and approve it yourself.",
 			};
+		case "reply":
+			return {
+				title: `${notice.company} replied`,
+				body: [
+					`${notice.company} · ${notice.role}`,
+					notice.status ? `It reads like: ${notice.status}. Open the application to confirm the stage.` : null,
+				]
+					.filter(Boolean)
+					.join("\n"),
+			};
+		case "followup-sent":
+			return {
+				title: `Follow-up sent to ${notice.company}`,
+				body: `${notice.company} · ${notice.role}. One polite follow-up, in the same thread, as you allowed. No more will be sent.`,
+			};
+		case "linkedin-week":
+			return {
+				title: "Your LinkedIn list for this week",
+				body: "A few small things to keep your profile current. Open the LinkedIn coach to see them.",
+			};
 		case "briefing":
 			return { title: `Your ${notice.company} briefing is ready`, body: `${notice.company} · ${notice.role}` };
 		case "followup":

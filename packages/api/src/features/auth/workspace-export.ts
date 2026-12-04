@@ -45,6 +45,8 @@ export const workspaceExportShape = {
 				countries: z.array(z.string()),
 				quietHours: z.unknown(),
 				excludedEmployers: z.array(z.unknown()),
+				autoSend: z.unknown(),
+				followUp: z.unknown(),
 			}).omit({ userId: true }),
 		)
 		.optional(),
@@ -54,6 +56,7 @@ export const workspaceExportShape = {
 				why: z.unknown(),
 				proposals: z.array(z.unknown()),
 				questions: z.array(z.unknown()),
+				scores: z.unknown(),
 			}).omit({ userId: true }),
 		)
 		.optional(),
@@ -62,6 +65,13 @@ export const workspaceExportShape = {
 		.optional(),
 	listingStates: z.array(createSelectSchema(schema.jobListingState).omit({ userId: true })).optional(),
 	listingAlerts: z.array(createSelectSchema(schema.listingAlert).omit({ userId: true })).optional(),
+	autopilotSends: z
+		.array(createSelectSchema(schema.autopilotSend).omit({ userId: true, payloadHash: true }))
+		.optional(),
+	/** The connected mailbox's address and dates only; its tokens never leave the server. */
+	mailConnections: z
+		.array(createSelectSchema(schema.mailConnection).pick({ address: true, provider: true, connectedAt: true }))
+		.optional(),
 	...teamExportShape,
 };
 
@@ -84,6 +94,8 @@ export async function exportWorkspaceData(userId: string) {
 		savedSearches,
 		listingStates,
 		listingAlerts,
+		autopilotSends,
+		mailConnections,
 	] = await Promise.all([
 		db.select().from(schema.employerNote).where(eq(schema.employerNote.userId, userId)),
 		db.select().from(schema.statusSignal).where(eq(schema.statusSignal.userId, userId)),
@@ -102,6 +114,15 @@ export async function exportWorkspaceData(userId: string) {
 		db.select().from(schema.savedSearch).where(eq(schema.savedSearch.userId, userId)),
 		db.select().from(schema.jobListingState).where(eq(schema.jobListingState.userId, userId)),
 		db.select().from(schema.listingAlert).where(eq(schema.listingAlert.userId, userId)),
+		db.select().from(schema.autopilotSend).where(eq(schema.autopilotSend.userId, userId)),
+		db
+			.select({
+				address: schema.mailConnection.address,
+				provider: schema.mailConnection.provider,
+				connectedAt: schema.mailConnection.connectedAt,
+			})
+			.from(schema.mailConnection)
+			.where(eq(schema.mailConnection.userId, userId)),
 	]);
 	// The output schema drops owner ids and hashes; they are removed here too, so no caller can pass them on.
 	return {
@@ -122,6 +143,8 @@ export async function exportWorkspaceData(userId: string) {
 		savedSearches: savedSearches.map(({ userId: _owner, ...row }) => row),
 		listingStates: listingStates.map(({ userId: _owner, ...row }) => row),
 		listingAlerts: listingAlerts.map(({ userId: _owner, ...row }) => row),
+		autopilotSends: autopilotSends.map(({ userId: _owner, payloadHash: _hash, ...row }) => row),
+		mailConnections,
 		...(await exportTeamData(userId)),
 	};
 }

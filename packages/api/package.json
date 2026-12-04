@@ -10,6 +10,7 @@
 		"./features/assistant-access": "./src/features/assistant-access/service.ts",
 		"./features/billing": "./src/features/billing/index.ts",
 		"./features/custom-domain": "./src/features/custom-domain/service.ts",
+		"./features/mail/connection": "./src/features/mail/connection.ts",
 		"./features/flags": "./src/features/flags/index.ts",
 		"./features/listings/digest-email": "./src/features/listings/digest-email.ts",
 		"./features/listings/jobs": "./src/features/listings/jobs.ts",

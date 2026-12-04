@@ -4,6 +4,7 @@ import type {
 	AutopilotItemState,
 	AutopilotProposal,
 } from "@reactive-resume/schema/autopilot";
+import { createHash } from "node:crypto";
 import { ORPCError } from "@orpc/client";
 import { and, asc, desc, eq, gte, inArray, isNull } from "drizzle-orm";
 import { db } from "@reactive-resume/db/client";
@@ -40,6 +41,7 @@ type Joined = {
 	};
 	applicationStatus: string | null;
 	queue: { id: string; approvedAt: Date | null; takenAt: Date | null } | null;
+	send?: { toAddress: string; sentAt: Date; followUpAt: Date | null; replyAt: Date | null } | null;
 };
 
 /** Items with their listing, their application's stage and their apply-queue row, all read through the owner. */
@@ -90,13 +92,28 @@ async function read(
 				)
 		: [];
 	const byApplication = new Map(queued.map((entry) => [entry.applicationId, entry]));
+	const itemIds = rows.map((row) => row.item.id);
+	const sends = itemIds.length
+		? await db
+				.select({
+					itemId: tables.autopilotSend.itemId,
+					toAddress: tables.autopilotSend.toAddress,
+					sentAt: tables.autopilotSend.sentAt,
+					followUpAt: tables.autopilotSend.followUpAt,
+					replyAt: tables.autopilotSend.replyAt,
+				})
+				.from(tables.autopilotSend)
+				.where(and(eq(tables.autopilotSend.userId, userId), inArray(tables.autopilotSend.itemId, itemIds)))
+		: [];
+	const byItem = new Map(sends.map((entry) => [entry.itemId, entry]));
 	return rows.map((row) => ({
 		...row,
+		send: byItem.get(row.item.id) ?? null,
 		queue: row.item.applicationId ? (byApplication.get(row.item.applicationId) ?? null) : null,
 	}));
 }
 
-function toItem({ item, listing, applicationStatus, queue }: Joined): AutopilotItem {
+function toItem({ item, listing, applicationStatus, queue, send }: Joined): AutopilotItem {
 	const queueState: AutopilotItem["queueState"] = !queue
 		? applicationStatus && applicationStatus !== "saved"
 			? "recorded"
@@ -129,6 +146,16 @@ function toItem({ item, listing, applicationStatus, queue }: Joined): AutopilotI
 		never: [...AUTOPILOT_NEVER],
 		dismissReason: item.dismissReason,
 		preparedAt: item.createdAt.toISOString(),
+		scores: item.scores ?? null,
+		sent: send
+			? {
+					to: send.toAddress,
+					at: send.sentAt.toISOString(),
+					followUpAt: send.followUpAt?.toISOString() ?? null,
+					replyAt: send.replyAt?.toISOString() ?? null,
+				}
+			: null,
+		notSentBecause: item.notSentBecause,
 	};
 }
 
@@ -145,6 +172,16 @@ export const autopilotInbox = {
 		const items = rows.map(toItem);
 		// The default view is what still needs the person; finished packets are on the queue and in Applications.
 		return input.state ? items : items.filter((item) => isAwaitingReview(item) || isAskingInput(item));
+	},
+
+	/** Applications autopilot sent by email, newest first, with their follow-up and reply (D-084 to D-086). */
+	async sent(userId: string, limit: number) {
+		const sentItems = db
+			.select({ id: tables.autopilotSend.itemId })
+			.from(tables.autopilotSend)
+			.where(eq(tables.autopilotSend.userId, userId));
+		const rows = await read(userId, inArray(tables.autopilotItem.id, sentItems), limit, "desc");
+		return rows.map(toItem);
 	},
 
 	async get(userId: string, id: string): Promise<AutopilotItem> {
@@ -391,6 +428,23 @@ export const autopilotInbox = {
 					.update(tables.application)
 					.set({ resumeId: resume.id })
 					.where(and(eq(tables.application.id, row.applicationId), eq(tables.application.userId, userId)));
+			} else if (question.kind === "skill-confirm") {
+				const answer = input.answer.trim().toLowerCase();
+				if (answer !== "yes" && answer !== "no") throw new ORPCError("BAD_REQUEST", { message: "Answer yes or no." });
+				// Yes is the person confirming the skill: it joins their Knowledge and later tailoring may use it (D-083).
+				if (answer === "yes" && question.subject) {
+					const quote = `Yes, I have ${question.subject}.`;
+					await tx
+						.insert(tables.careerFact)
+						.values({
+							userId,
+							text: question.subject,
+							category: "skill",
+							source: { kind: "manual", id: row.id, quote },
+							sourceKey: createHash("sha256").update(`manual:${row.id}:${quote.toLowerCase()}`).digest("hex"),
+						})
+						.onConflictDoNothing();
+				}
 			} else
 				throw new ORPCError("BAD_REQUEST", { message: "This one is settled outside the inbox: see the question." });
 			const questions = row.questions.map((entry) => (entry.id === question.id ? { ...entry, answered: true } : entry));

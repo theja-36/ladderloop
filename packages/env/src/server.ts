@@ -283,15 +283,19 @@ export const env = createEnv({
 		// `usajobs` registry entry is permitted and the switch above is on.
 		USAJOBS_API_KEY: z.string().trim().min(1).optional(),
 		USAJOBS_CONTACT_EMAIL: z.email().optional(),
+		// Adzuna reads need the operator's app id and key, and Adzuna's licence for a product that earns money (E-2). Used
+		// only when the `adzuna` registry entry is permitted and FLAG_ENABLE_JOB_SOURCE_FETCH is on.
+		ADZUNA_APP_ID: z.string().trim().min(1).optional(),
+		ADZUNA_APP_KEY: z.string().trim().min(1).optional(),
 		// Serves the synthetic "Sample listings" used for local review (docs/decisions.md D-033). Off by default: the
 		// rows are invented, always labelled, and never counted as coverage. Not a source and needs no approval.
 		FLAG_ENABLE_SAMPLE_LISTINGS: z.stringbool().default(false),
 		// Lets a person ask this server to read one public GitHub repository (D-053). Off by default. Without a token
 		// GitHub allows 60 requests an hour for the whole server.
 		FLAG_ENABLE_GITHUB_READ: z.stringbool().default(false),
-		// Lets the switched-off Gmail reader run (docs/product-v3/email-status-design.md). Off by default. Turning it on
-		// needs the owner's approval, Google's verification of the restricted scope and a security assessment; there is
-		// also no Google sign-in flow yet, so the flag alone reads nothing.
+		// Lets people connect their own Gmail (D-084 to D-086): autopilot then sends applications to apply-by-email postings,
+		// one follow-up and reply alerts, each under the person's consent. Off by default. Needs GOOGLE_CLIENT_ID/SECRET,
+		// ENCRYPTION_SECRET, and, for public use, Google's verification of the scopes and a security assessment (O-26).
 		FLAG_ENABLE_GMAIL: z.stringbool().default(false),
 		// Saved-search digest email (docs/product-v2/digest-email.md). `off` writes in-app notices only. `outbox` renders
 		// the email and saves it to a folder on this machine, sending nothing: for local review. `smtp` sends through the

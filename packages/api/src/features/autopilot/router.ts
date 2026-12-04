@@ -14,9 +14,10 @@ import {
 } from "@reactive-resume/schema/autopilot";
 import { protectedProcedure } from "../../context";
 import { resumeMutationRateLimit } from "../../middleware/rate-limit";
+import { isMailConnected } from "../mail/connection";
 import { autopilotInbox } from "./inbox";
 import { runNow } from "./run";
-import { getSettings, setPaused, updateSettings } from "./settings";
+import { getSettings, setPaused, updateSettings, widensSending } from "./settings";
 
 const tags = ["Autopilot"];
 const idInput = z.strictObject({ id: z.string().min(1).max(64) });
@@ -53,10 +54,12 @@ export const autopilotRouter = {
 			.use(resumeMutationRateLimit)
 			.input(autopilotSettingsInputSchema)
 			.output(autopilotSettingsSchema)
-			.handler(({ context, input }) => {
-				if (input.enabled === true && context.authentication?.method !== "session")
-					throw new ORPCError("FORBIDDEN", { message: "Turn autopilot on from the app, signed in." });
-				return updateSettings(context.user.id, input);
+			.handler(async ({ context, input }) => {
+				if (context.authentication?.method !== "session" && widensSending(input, await getSettings(context.user.id)))
+					throw new ORPCError("FORBIDDEN", {
+						message: "Turn this on from the web app, signed in: it lets autopilot act for you.",
+					});
+				return updateSettings(context.user.id, input, { mailConnected: await isMailConnected(context.user.id) });
 			}),
 	},
 
@@ -116,6 +119,20 @@ export const autopilotRouter = {
 		.input(autopilotInboxInputSchema)
 		.output(z.array(autopilotItemSchema))
 		.handler(({ context, input }) => autopilotInbox.list(context.user.id, input)),
+
+	sent: protectedProcedure
+		.route({
+			method: "GET",
+			path: "/autopilot/sent",
+			tags,
+			operationId: "listAutopilotSent",
+			summary: "Applications autopilot sent by email",
+			description:
+				"Only applications to employers that asked for them by email, sent from your Gmail under your consent. Each shows where it went, any follow-up and whether the employer replied.",
+		})
+		.input(z.object({ limit: z.number().int().min(1).max(100).default(50) }).optional())
+		.output(z.array(autopilotItemSchema))
+		.handler(({ context, input }) => autopilotInbox.sent(context.user.id, input?.limit ?? 50)),
 
 	item: protectedProcedure
 		.route({

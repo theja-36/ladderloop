@@ -678,10 +678,16 @@ describe.skipIf(!databaseUrl)("product-v3 records", () => {
 		);
 		await pool.query(`insert into job_listing_state (user_id, listing_id, state) values ('alice', 'l2', 'hidden')`);
 		await pool.query(`insert into listing_alert (user_id, listing_id, batch_key) values ('alice', 'l1', 'run1')`);
+		await pool.query(
+			`insert into autopilot_send (id, user_id, item_id, application_id, to_address, subject, payload_hash, sent_at) values ('s-1', 'alice', 'ap1', 'alice-app', 'jobs@northwind.test', 'Application', 'h', now())`,
+		);
+		await pool.query(
+			`insert into mail_connection (user_id, address, access_token) values ('alice', 'alice@example.test', 'sealed-token')`,
+		);
 
 		const exported = await exportWorkspaceData("alice");
 		for (const [key, rows] of Object.entries(exported)) expect(rows.length, key).toBeGreaterThan(0);
-		expect(JSON.stringify(exported)).not.toMatch(/userId|emailHash|approvedHash|fingerprint/);
+		expect(JSON.stringify(exported)).not.toMatch(/userId|emailHash|approvedHash|fingerprint|sealed-token|payloadHash/);
 		for (const rows of Object.values(await exportWorkspaceData("bob"))) expect(rows).toEqual([]);
 
 		await pool.query(`delete from "user" where id = 'alice'`);
@@ -711,6 +717,8 @@ describe.skipIf(!databaseUrl)("product-v3 records", () => {
 			"saved_search",
 			"job_listing_state",
 			"listing_alert",
+			"autopilot_send",
+			"mail_connection",
 		])
 			expect((await pool.query(`select count(*)::int as n from ${table}`)).rows[0], table).toEqual({ n: 0 });
 	});

@@ -1,5 +1,6 @@
 import type {
 	AutopilotItemState,
+	AutopilotSettings,
 	AutopilotProposal,
 	AutopilotQuestion,
 	AutopilotWhy,
@@ -8,6 +9,7 @@ import type { ListingView } from "@reactive-resume/schema/listings";
 import { and, count, desc, eq, gte, isNull, sql } from "drizzle-orm";
 import { db } from "@reactive-resume/db/client";
 import * as tables from "@reactive-resume/db/schema";
+import { tailorForJob } from "@reactive-resume/resume/job-tailor";
 import { buildMarkdown } from "@reactive-resume/resume/markdown";
 import { QUEUE_LIMITS } from "@reactive-resume/schema/applications/queue";
 import { generateId } from "@reactive-resume/utils/string";
@@ -19,6 +21,7 @@ import { listingService } from "../listings/service";
 import { resumeService } from "../resume/service";
 import { type AiDrafter } from "./ai-draft";
 import { AI_FAILED_NOTE, AI_LIMIT_NOTE, AI_NOTE, NO_AI_NOTE, localDraft, type DraftFact } from "./draft";
+import { type SendDeps, sendableLetter, sendItem } from "./send";
 
 export const stateOf = (questions: readonly AutopilotQuestion[]): AutopilotItemState =>
 	questions.some((question) => question.blocking && !question.answered) ? "needs-input" : "ready";
@@ -52,6 +55,24 @@ export async function loadFacts(userId: string): Promise<DraftFact[]> {
 	return rows;
 }
 
+const MAX_SKILL_QUESTIONS = 5;
+
+/** The skills the person confirmed: their active Knowledge facts in the skill category (D-083). */
+export async function loadConfirmedSkills(userId: string): Promise<string[]> {
+	const rows = await db
+		.select({ text: tables.careerFact.text })
+		.from(tables.careerFact)
+		.where(
+			and(
+				eq(tables.careerFact.userId, userId),
+				eq(tables.careerFact.status, "active"),
+				eq(tables.careerFact.category, "skill"),
+			),
+		)
+		.limit(300);
+	return rows.map((row) => row.text.trim()).filter((text) => text.length > 0 && text.length <= 60);
+}
+
 const queueFullQuestion = (): AutopilotQuestion => ({
 	id: generateId(),
 	kind: "queue-full",
@@ -67,12 +88,17 @@ export type PrepareInput = {
 };
 export type PrepareDeps = {
 	ai: AiDrafter | null;
+	/** The person's settings: sending by email is tried only when they turned it on (D-084). */
+	settings?: AutopilotSettings;
+	send?: SendDeps;
 	now: Date;
 	signal?: AbortSignal;
 	/** Re-checked under the person's lock, so a manual run and a scheduled run cannot pass it together. */
 	maxPerDay?: number;
 };
-export type PrepareResult = { outcome: "skipped" } | { outcome: "prepared"; itemId: string; state: AutopilotItemState };
+export type PrepareResult =
+	| { outcome: "skipped" }
+	| { outcome: "prepared"; itemId: string; state: AutopilotItemState; sentTo?: string };
 
 const DAY_MS = 86_400_000;
 
@@ -89,6 +115,23 @@ export async function prepareOne(input: PrepareInput, deps: PrepareDeps): Promis
 		loadFacts(userId),
 		resumeId ? resumeService.getById({ id: resumeId, userId }).catch(() => null) : null,
 	]);
+	// Tailoring from confirmed skills only, and the two scores (D-083, D-084). Nothing is invented: a posting skill the
+	// person has not confirmed becomes a yes/no question.
+	const confirmedSkills = await loadConfirmedSkills(userId);
+	// The design the person chose for applications, if any: only the template changes, never the words.
+	const design = deps.settings?.template;
+	const base =
+		resume && design ? { ...resume.data, metadata: { ...resume.data.metadata, template: design } } : resume?.data;
+	const tailoring = base
+		? tailorForJob({
+				resume: base,
+				jobDescription: view.description,
+				confirmedSkills,
+				company: view.company,
+				role: view.title,
+				location: view.city ?? undefined,
+			})
+		: null;
 	const draft = localDraft({
 		listing: view,
 		facts,
@@ -111,6 +154,24 @@ export async function prepareOne(input: PrepareInput, deps: PrepareDeps): Promis
 			answered: false,
 			blocking: false,
 		});
+	for (const skill of tailoring?.toAsk.slice(0, MAX_SKILL_QUESTIONS) ?? [])
+		questions.push({
+			id: generateId(),
+			kind: "skill-confirm",
+			subject: skill,
+			text: `This job asks for ${skill}. Do you have it? Yes adds it to your confirmed skills; no leaves it off.`,
+			answered: false,
+			blocking: false,
+		});
+	const scores = tailoring
+		? {
+				match: tailoring.match.after,
+				matchBefore: tailoring.match.before,
+				format: tailoring.format,
+				added: tailoring.added,
+				toAsk: tailoring.toAsk.slice(0, MAX_SKILL_QUESTIONS),
+			}
+		: null;
 	const aiReady = deps.ai ? await deps.ai.available(userId) : false;
 	const note = aiReady ? null : NO_AI_NOTE;
 
@@ -158,6 +219,7 @@ export async function prepareOne(input: PrepareInput, deps: PrepareDeps): Promis
 					proposals: draft.proposals,
 					questions,
 					note,
+					scores,
 					createdAt: deps.now,
 				})
 				.onConflictDoNothing()
@@ -173,6 +235,26 @@ export async function prepareOne(input: PrepareInput, deps: PrepareDeps): Promis
 	// The queue holds it as "ready for review". A queue that is full leaves a question, not a lost item.
 	let state = stateOf(questions);
 	if (state === "ready") state = await queueIt(userId, created.itemId, created.applicationId, deps.now);
+
+	// Sent by email when the person allowed it and everything passes, with the local letter, before any model rewrite.
+	if (deps.settings?.autoSend.enabled && state === "ready") {
+		const sent = await sendItem(
+			{
+				userId,
+				itemId: created.itemId,
+				applicationId: created.applicationId,
+				settings: deps.settings,
+				listing: view,
+				resume: resume ? { id: resume.id, name: resume.name, data: resume.data } : null,
+				tailored: tailoring && (tailoring.added.length > 0 || design) ? tailoring.resume : null,
+				scores,
+				letter: sendableLetter(draft.proposals),
+				blockingQuestions: questions.filter((question) => question.blocking && !question.answered).length,
+			},
+			{ ...deps.send, now: deps.now },
+		);
+		if (sent.sent) return { outcome: "prepared", itemId: created.itemId, state, sentTo: sent.to };
+	}
 
 	if (deps.ai && aiReady && resume)
 		state = (await enrich(userId, created, resume.id, draft.proposals, questions, deps)) ?? state;

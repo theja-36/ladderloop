@@ -4,8 +4,8 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vite-plus/test";
 
 /**
- * D-037: lol sends nothing to an employer and submits nothing on a person's behalf, because the exact-payload approval
- * record and audit trail that would have to come first do not exist. This test fails when a new place that can send
+ * D-037, narrowed by D-084 and D-085: nothing is submitted on a person's behalf, except an application to an employer
+ * that asks for applications by email, and one follow-up, both from the person's own Gmail under a stored consent. This test fails when a new place that can send
  * email or submit an application appears, so adding one is a deliberate act that must also add that mechanism (or
  * update this list in the same change, where a reviewer will see it).
  */
@@ -50,6 +50,31 @@ describe("outbound actions stay limited to what is approved", () => {
 			"packages/auth/src/config.ts", // sign-in, verification and password emails
 			"packages/email/src/transport.ts", // the one SMTP transport
 		]);
+	});
+
+	it("sends to employers only from the person's own Gmail, and only under their stored consent (D-084, D-085)", () => {
+		// Server code only: the web app's chat screens have their own, unrelated sendMessage.
+		const callers = sources
+			.filter((file) => !relative(root, file).startsWith("apps/web") && /\bsendMessage\(/.test(read(file)))
+			.map((file) => relative(root, file))
+			.sort();
+		expect(callers).toEqual([
+			"packages/api/src/features/autopilot/mail-jobs.ts", // one follow-up per application, followUp.consentAt
+			"packages/api/src/features/autopilot/send.ts", // an application to an apply-by-email address, autoSend.consentAt
+			"packages/api/src/features/mail/gmail.ts", // the Gmail API call itself
+		]);
+		const send = read(join(root, "packages/api/src/features/autopilot/send.ts"));
+		expect(send).toMatch(/autoSend\.consentAt/);
+		expect(send).toMatch(/applyByEmail\(/);
+		expect(send).toMatch(/passesThresholds\(/);
+		const followUps = read(join(root, "packages/api/src/features/autopilot/mail-jobs.ts"));
+		expect(followUps).toMatch(/followUp\.consentAt/);
+		expect(followUps).toMatch(/settings\.paused/);
+		// Nothing fills an employer's form or signs in to a job board.
+		const boards = sources.filter(
+			(file) => /playwright|puppeteer|selenium/i.test(read(file)) && file.includes("packages/api"),
+		);
+		expect(boards.map((file) => relative(root, file))).toEqual([]);
 	});
 
 	it("has no way to send an application, follow-up or message to an employer", () => {

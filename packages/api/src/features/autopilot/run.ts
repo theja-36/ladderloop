@@ -1,3 +1,4 @@
+import type { SendDeps } from "./send";
 import type { AutopilotItemState, AutopilotRunResult, AutopilotWhy } from "@reactive-resume/schema/autopilot";
 import type { ListingQuery, ListingView } from "@reactive-resume/schema/listings";
 import { ORPCError } from "@orpc/client";
@@ -29,7 +30,7 @@ const PER_RUN = 3;
 const PER_MANUAL_RUN = 10;
 const SEARCH_PAGES = 2;
 
-export type RunDeps = { ai?: AiDrafter | null; signal?: AbortSignal };
+export type RunDeps = { ai?: AiDrafter | null; signal?: AbortSignal; send?: SendDeps };
 
 type Candidate = { view: ListingView; searchNames: string[]; queries: ListingQuery[] };
 
@@ -193,7 +194,14 @@ export async function runAutopilotForUser(
 		};
 		const prepared = await prepareOne(
 			{ userId, view, why },
-			{ ai, now, maxPerDay: settings.maxPerDay, ...(options.signal ? { signal: options.signal } : {}) },
+			{
+				ai,
+				now,
+				maxPerDay: settings.maxPerDay,
+				settings,
+				...(options.send ? { send: options.send } : {}),
+				...(options.signal ? { signal: options.signal } : {}),
+			},
 		);
 		if (prepared.outcome !== "prepared") continue;
 		remaining--;

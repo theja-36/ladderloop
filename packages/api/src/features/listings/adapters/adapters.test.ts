@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vite-plus/test";
 import { normalizedListingSchema } from "@reactive-resume/schema/listings";
+import { adzuna, adzunaBoard } from "./adzuna";
 import { ashby } from "./ashby";
+import adzunaFixture from "./fixtures/adzuna.json";
 import ashbyFixture from "./fixtures/ashby.json";
 import greenhouseFixture from "./fixtures/greenhouse.json";
 import himalayasFixture from "./fixtures/himalayas.json";
@@ -172,5 +174,38 @@ describe("himalayas adapter (shape from the published specification, not the liv
 		expect(himalayas.countEntries({})).toBeNull();
 		expect(himalayas.validBoard?.("browse")).toBe(true);
 		expect(himalayas.validBoard?.("other")).toBe(false);
+	});
+});
+
+describe("adzuna adapter (shape from the documented example response, not the live API)", () => {
+	const rows = valid(adzuna.normalize(adzunaFixture, { token: "gb.data-analyst" }));
+	it("keeps well-formed jobs, skips malformed ones and never throws", () => {
+		expect(rows.map((row) => row.externalId)).toEqual(["9000001", "9000002"]);
+		expect(adzuna.normalize({}, { token: "gb.x" })).toEqual([]);
+		expect(adzuna.countEntries(adzunaFixture)).toBe(5);
+		expect(adzuna.countEntries({})).toBeNull();
+	});
+	it("keeps published pay only, never a predicted one, and reads type and place", () => {
+		expect(rows[0]).toMatchObject({
+			company: "Fictional Harbour Ltd",
+			country: "GB",
+			city: "Leeds",
+			employmentType: "full-time",
+			salary: { min: 26000, max: 30000, currency: "GBP", period: "year" },
+		});
+		expect(rows[1]).toMatchObject({ kind: "internship", employmentType: "part-time", salary: null });
+	});
+	it("reads a board as one country and one search, and needs the operator's keys", () => {
+		expect(adzunaBoard("gb.data-analyst")).toEqual({ country: "gb", what: "data analyst" });
+		expect(adzuna.validBoard?.("data-analyst")).toBe(false);
+		expect(adzuna.boardUrl({ token: "de.werkstudent" })).toMatch(
+			/^https:\/\/api\.adzuna\.com\/v1\/api\/jobs\/de\/search\/1\?.*what=werkstudent/,
+		);
+		expect(adzuna.boardUrl({ token: "gb.data-analyst" })).not.toMatch(/app_key/);
+		expect(adzuna.credentialQuery?.({})).toBeNull();
+		expect(adzuna.credentialQuery?.({ adzunaAppId: "id", adzunaAppKey: "key" })).toEqual({
+			app_id: "id",
+			app_key: "key",
+		});
 	});
 });

@@ -39,6 +39,7 @@ import { handleCareerJobs } from "./career-jobs";
 import { handleCustomDomain, handleTraefikProvider } from "./custom-domain";
 import { handleDigestUnsubscribe } from "./digest-unsubscribe";
 import { handleHealth, handleLiveness } from "./health";
+import { handleMailCallback } from "./mail-callback";
 import { handlePublicResumeDownload } from "./public-resume-download";
 import { handleResumePdfDownload } from "./resume-pdf";
 
@@ -136,6 +137,7 @@ export function createApp(options: AppOptions = {}) {
 	app.get("/api/internal/traefik", (c) => handleTraefikProvider(c.req.raw));
 	app.on(["GET", "POST"], "/api/career/run", (c) => handleCareerJobs(c.req.raw));
 	app.on(["GET", "POST"], "/api/digest/unsubscribe", (c) => handleDigestUnsubscribe(c.req.raw));
+	app.get("/api/mail/google/callback", (c) => handleMailCallback(c.req.raw));
 	app.post("/api/billing/webhook/:provider", (c) => handleBillingWebhook(c.req.raw, c.req.param("provider")));
 	app.get("/api/resumes/:username/:slug/pdf", (c) =>
 		handlePublicResumeDownload(c.req.raw, c.req.param("username"), c.req.param("slug"), client(c)),

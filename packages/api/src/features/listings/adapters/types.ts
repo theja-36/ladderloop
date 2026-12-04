@@ -2,7 +2,7 @@ import type { NormalizedListing } from "@reactive-resume/schema/listings";
 
 export type Board = { token: string };
 
-export type AdapterId = "greenhouse" | "lever" | "ashby" | "usajobs" | "himalayas" | "sample";
+export type AdapterId = "greenhouse" | "lever" | "ashby" | "usajobs" | "himalayas" | "adzuna" | "sample";
 
 export type SourceAdapter = {
 	id: AdapterId;
@@ -18,12 +18,19 @@ export type SourceAdapter = {
 	validBoard?(token: string): boolean;
 	/** Optional: headers a source requires, built from operator-held credentials. Null means credentials are not configured, so nothing is fetched. */
 	requestHeaders?(credentials: SourceCredentials): Record<string, string> | null;
+	/** Optional: query parameters a source requires from operator-held credentials (Adzuna's app id and key). Null means not configured. */
+	credentialQuery?(credentials: SourceCredentials): Record<string, string> | null;
 	/** Optional: false when the payload says there are more results than it returned. An incomplete read closes nothing. */
 	isComplete?(raw: unknown): boolean;
 };
 
 /** Operator-held credentials, read from the deployment's environment. Never stored in the database or logged. */
-export type SourceCredentials = { usajobsApiKey?: string | undefined; usajobsContactEmail?: string | undefined };
+export type SourceCredentials = {
+	usajobsApiKey?: string | undefined;
+	usajobsContactEmail?: string | undefined;
+	adzunaAppId?: string | undefined;
+	adzunaAppKey?: string | undefined;
+};
 
 export const asRecord = (value: unknown): Record<string, unknown> | null =>
 	typeof value === "object" && value !== null && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
