@@ -297,9 +297,116 @@ const resultText = (result: ReadResult) => {
 		: t`Read: ${added} new, ${closed} closed.`;
 };
 
-function BoardRow({ board, onHistory }: { board: Board; onHistory: () => void }) {
+const INTERVALS = [15, 30, 60, 180, 360, 720, 1440, 10_080] as const;
+
+const intervalText = (minutes: number) =>
+	minutes < 60
+		? t`every ${minutes} minutes`
+		: minutes < 1440
+			? minutes === 60
+				? t`every hour`
+				: t`every ${minutes / 60} hours`
+			: minutes === 1440
+				? t`every day`
+				: t`every ${Math.round(minutes / 1440)} days`;
+
+function EditBoardDialog({ board, onClose }: { board: Board; onClose: () => void }) {
 	const refresh = useRefresh();
+	const current = Math.round(board.pollIntervalSeconds / 60);
+	const [label, setLabel] = useState(board.label);
+	const [minutes, setMinutes] = useState(current);
+	const save = useMutation({
+		...orpc.discover.sources.updateBoard.mutationOptions(),
+		onSuccess: async () => {
+			await refresh();
+			onClose();
+		},
+		onError: (error) => toastError(error, t`Couldn't save this board. Try again.`),
+	});
+	const options = (INTERVALS as readonly number[]).includes(current)
+		? INTERVALS
+		: [...INTERVALS, current].sort((a, b) => a - b);
+	return (
+		<Dialog open onOpenChange={(open) => !open && !save.isPending && onClose()}>
+			<DialogContent closeLabel={t`Close`} className="sm:max-w-[480px]">
+				<DialogHeader>
+					<DialogTitle>
+						<Trans>Edit board {board.token}</Trans>
+					</DialogTitle>
+					<DialogDescription>
+						<Trans>The board name itself can't change; add a new board for a different search or employer.</Trans>
+					</DialogDescription>
+				</DialogHeader>
+				<form
+					className="grid gap-4"
+					onSubmit={(event) => {
+						event.preventDefault();
+						if (label.trim()) save.mutate({ id: board.id, label: label.trim(), intervalMinutes: minutes });
+					}}
+				>
+					<div className="grid gap-1.5">
+						<Label htmlFor="board-edit-label">
+							<Trans>Name</Trans>
+						</Label>
+						<Input id="board-edit-label" value={label} onChange={(event) => setLabel(event.target.value)} />
+					</div>
+					<div className="grid gap-1.5">
+						<Label htmlFor="board-edit-interval">
+							<Trans>How often to read it</Trans>
+						</Label>
+						<NativeSelect
+							id="board-edit-interval"
+							value={String(minutes)}
+							onChange={(event) => setMinutes(Number(event.target.value))}
+						>
+							{options.map((value) => (
+								<option key={value} value={value}>
+									{intervalText(value)}
+								</option>
+							))}
+						</NativeSelect>
+					</div>
+					<DialogFooter>
+						<Button type="button" variant="ghost" onClick={onClose} disabled={save.isPending}>
+							<Trans>Cancel</Trans>
+						</Button>
+						<Button type="submit" disabled={!label.trim() || save.isPending}>
+							<Trans>Save</Trans>
+						</Button>
+					</DialogFooter>
+				</form>
+			</DialogContent>
+		</Dialog>
+	);
+}
+
+function BoardRow({
+	board,
+	onHistory,
+	sourceLabel,
+}: {
+	board: Board;
+	onHistory: () => void;
+	/** Shown in the all-boards list, where rows from every source sit together. */
+	sourceLabel?: string;
+}) {
+	const [editing, setEditing] = useState(false);
+	const refreshBoards = useRefresh();
 	const [result, setResult] = useState<string | null>(null);
+	const retire = useMutation({
+		...orpc.discover.sources.retireBoard.mutationOptions(),
+		onSuccess: async (done) => {
+			setResult(t`Stopped. ${done.closed} open listings were closed; saved and applied ones stay with their owners.`);
+			await refreshBoards();
+		},
+		onError: (error) => toastError(error, t`Couldn't stop this board. Try again.`),
+	});
+	const remove = useMutation({
+		...orpc.discover.sources.removeBoard.mutationOptions(),
+		onSuccess: () => refreshBoards(),
+		onError: (error) => toastError(error, t`Couldn't remove this board.`),
+	});
+	const refresh = refreshBoards;
 	const read = useMutation({
 		...orpc.discover.sources.readNow.mutationOptions(),
 		onSuccess: async (outcome) => {
@@ -321,6 +428,7 @@ function BoardRow({ board, onHistory }: { board: Board; onHistory: () => void })
 		<li className="grid gap-1 rounded-xl border border-line p-3" data-testid={`board-${board.token}`}>
 			<div className="flex flex-wrap items-center justify-between gap-2">
 				<span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+					{sourceLabel && <span className="font-medium text-ink">{sourceLabel}</span>}
 					<code className="text-[13px] [overflow-wrap:anywhere]">{board.token}</code>
 					{board.label !== board.token && <span className="text-ink-3">{board.label}</span>}
 					{paused && (
@@ -357,8 +465,59 @@ function BoardRow({ board, onHistory }: { board: Board; onHistory: () => void })
 					<Button size="sm" variant="ghost" onClick={onHistory}>
 						<Trans>History</Trans>
 					</Button>
+					<Button size="sm" variant="ghost" onClick={() => setEditing(true)}>
+						<Trans>Edit</Trans>
+					</Button>
+					{!paused && (
+						<Button
+							size="sm"
+							variant="ghost"
+							disabled={retire.isPending}
+							onClick={() => {
+								if (
+									window.confirm(
+										t`Stop ${board.token} and close its open listings? People keep what they saved or applied to. You can resume it later.`,
+									)
+								)
+									retire.mutate({ id: board.id });
+							}}
+						>
+							<Trans>Stop and close</Trans>
+						</Button>
+					)}
+					<Button
+						size="sm"
+						variant="ghost"
+						disabled={remove.isPending || board.inUse > 0}
+						title={
+							board.inUse > 0
+								? t`People have saved or applied to listings from this board. Stop and close it instead.`
+								: undefined
+						}
+						onClick={() => {
+							if (
+								window.confirm(
+									t`Remove ${board.token} with its ${board.listingCount} listings and its read history? This can't be undone.`,
+								)
+							)
+								remove.mutate({ id: board.id });
+						}}
+					>
+						<Trans>Remove</Trans>
+					</Button>
 				</span>
 			</div>
+			<span className="text-[13px]/[18px] text-ink-3">
+				{[
+					intervalText(Math.round(board.pollIntervalSeconds / 60)),
+					!paused && board.nextPollAt ? t`next read ${new Date(board.nextPollAt).toLocaleString()}` : null,
+					t`${board.listingCount} listings stored`,
+					board.inUse > 0 ? t`${board.inUse} people have saved or applied to them` : null,
+					board.consecutiveFailures > 0 ? t`${board.consecutiveFailures} failed reads in a row` : null,
+				]
+					.filter(Boolean)
+					.join(" · ")}
+			</span>
 			<span className="text-[13px]/[18px] text-ink-3">
 				{board.lastRun
 					? t`${board.openCount} open · last read ${new Date(board.lastRun.at).toLocaleString()}, ${runText(board.lastRun.outcome)}`
@@ -375,7 +534,76 @@ function BoardRow({ board, onHistory }: { board: Board; onHistory: () => void })
 					{result}
 				</p>
 			)}
+			{editing && <EditBoardDialog board={board} onClose={() => setEditing(false)} />}
 		</li>
+	);
+}
+
+function AllBoards({
+	boards,
+	onHistory,
+}: {
+	boards: (Board & { sourceLabel: string })[];
+	onHistory: (boardId: string) => void;
+}) {
+	const [query, setQuery] = useState("");
+	const [filter, setFilter] = useState<"all" | "attention" | "paused">("all");
+	const needle = query.trim().toLowerCase();
+	const shown = boards.filter((board) => {
+		if (needle && !`${board.sourceLabel} ${board.token} ${board.label}`.toLowerCase().includes(needle)) return false;
+		if (filter === "paused") return board.pausedAt !== null;
+		if (filter === "attention")
+			return board.lastStatus === "blocked" || board.lastStatus === "quarantined" || board.consecutiveFailures > 0;
+		return true;
+	});
+	return (
+		<SettingsSection
+			id="all-boards"
+			title={<Trans>Boards</Trans>}
+			description={<Trans>Every board from every source. A board is one employer or one search.</Trans>}
+		>
+			{boards.length === 0 ? (
+				<p className="card p-4 text-sm/5 text-ink-3">
+					<Trans>No boards yet. Open a source's details below to add one.</Trans>
+				</p>
+			) : (
+				<div className="grid gap-3">
+					<div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_200px]">
+						<Input
+							aria-label={t`Search boards`}
+							placeholder={t`Search boards`}
+							value={query}
+							onChange={(event) => setQuery(event.target.value)}
+						/>
+						<NativeSelect
+							aria-label={t`Show`}
+							value={filter}
+							onChange={(event) => setFilter(event.target.value as typeof filter)}
+						>
+							<option value="all">{t`All boards`}</option>
+							<option value="attention">{t`Needing attention`}</option>
+							<option value="paused">{t`Paused`}</option>
+						</NativeSelect>
+					</div>
+					{shown.length === 0 ? (
+						<p className="text-sm/5 text-ink-3">
+							<Trans>No boards match.</Trans>
+						</p>
+					) : (
+						<ul className="grid gap-2" data-testid="all-boards">
+							{shown.map((board) => (
+								<BoardRow
+									key={board.id}
+									board={board}
+									sourceLabel={board.sourceLabel}
+									onHistory={() => onHistory(board.id)}
+								/>
+							))}
+						</ul>
+					)}
+				</div>
+			)}
+		</SettingsSection>
 	);
 }
 
@@ -760,6 +988,8 @@ export function SourcesSettings() {
 					))}
 				</ul>
 			</SettingsSection>
+
+			<AllBoards boards={boards} onHistory={showHistory} />
 
 			<RecentReads boards={boards} board={historyBoard} onBoard={setHistoryBoard} />
 

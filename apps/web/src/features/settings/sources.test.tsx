@@ -26,6 +26,9 @@ vi.mock("@/libs/orpc/client", () => ({
 				revoke: { mutationOptions: api.mutation },
 				addBoard: { mutationOptions: api.mutation },
 				readNow: { mutationOptions: api.mutation },
+				updateBoard: { mutationOptions: api.mutation },
+				retireBoard: { mutationOptions: api.mutation },
+				removeBoard: { mutationOptions: api.mutation },
 				runs: {
 					queryOptions: ({ input }: { input: unknown }) => ({
 						queryKey: ["source-runs", input],
@@ -126,6 +129,12 @@ describe("job sources settings", () => {
 							lastPolledAt: "2026-12-04T10:00:00.000Z",
 							openCount: 12,
 							backoffUntil: null,
+							nextPollAt: "2026-12-04T16:00:00.000Z",
+							pollIntervalSeconds: 21_600,
+							consecutiveFailures: 0,
+							listingCount: 20,
+							inUse: 2,
+							createdAt: "2026-12-01T10:00:00.000Z",
 							lastRun: {
 								at: "2026-12-04T10:00:00.000Z",
 								outcome: "ok",
@@ -141,10 +150,17 @@ describe("job sources settings", () => {
 			],
 		});
 		view();
-		(await screen.findByRole("button", { name: "Details" })).click();
-		expect(await screen.findByRole("button", { name: "Read now" })).toBeTruthy();
-		expect(screen.getByRole("button", { name: "Pause" })).toBeTruthy();
-		expect(screen.getByTestId("board-uk").textContent).toContain("read fine");
+		// The all-boards list shows it without opening the source.
+		const row = await screen.findByTestId("board-uk");
+		expect(row.textContent).toContain("read fine");
+		expect(row.textContent).toContain("every 6 hours");
+		expect(row.textContent).toContain("2 people have saved or applied to them");
+		expect(screen.getAllByRole("button", { name: "Read now" }).length).toBeGreaterThan(0);
+		expect(screen.getAllByRole("button", { name: "Pause" }).length).toBeGreaterThan(0);
+		expect(screen.getAllByRole("button", { name: "Stop and close" }).length).toBeGreaterThan(0);
+		// Removing would delete people's saved listings, so it is off.
+		for (const button of screen.getAllByRole("button", { name: "Remove" }))
+			expect((button as HTMLButtonElement).disabled).toBe(true);
 	});
 
 	it("lists recent reads with their counts and says why one failed", async () => {
