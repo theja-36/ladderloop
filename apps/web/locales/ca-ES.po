@@ -2878,6 +2878,10 @@ msgstr "Un nom us ajuda a distingir les claus d'accés, com ara «Portàtil de l
 msgid "A new fact is saved to Knowledge only after you agree"
 msgstr "Un fet nou només es desa a Coneixements després que hi estiguis d'acord"
 
+#: src/features/settings/sources.tsx
+msgid "A new version is saved with your name and the time; the earlier ones stay in the history. Approval is separate: saving terms never approves a source."
+msgstr ""
+
 #: src/features/assistant/assistant-panel.tsx
 msgid "A new version of the whole letter, as edits to accept"
 msgstr "Una versió nova de tota la carta, com a edicions per acceptar"
@@ -2905,6 +2909,10 @@ msgstr "Una programació en pausa conserva la seva configuració."
 #. placeholder {0}: str(p.level)
 #: src/features/linkedin/coach-text.ts
 msgid "A photo on a resume here is \"{0}\". LinkedIn is not a resume, so this is only a hint about local habits."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "A prohibited source can't be approved and stops being read at the next poll."
 msgstr ""
 
 #: src/features/linkedin/coach-text.ts
@@ -3519,6 +3527,10 @@ msgstr "Afegeix les condicions de cada oferta per comparar-la"
 #: src/features/resume/editor/write/section-view.tsx
 msgid "Add entry"
 msgstr "Afegeix una entrada"
+
+#: src/features/settings/sources.tsx
+msgid "Add evidence"
+msgstr ""
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Add experience"
@@ -8552,6 +8564,10 @@ msgstr "No s'ha pogut desar la història. Torneu-ho a provar."
 msgid "Couldn't save the tags. Try again."
 msgstr "No s'han pogut desar les etiquetes. Torneu-ho a provar."
 
+#: src/features/settings/sources.tsx
+msgid "Couldn't save the terms. Try again."
+msgstr ""
+
 #: src/features/settings/use-save-timezone.ts
 msgid "Couldn't save the timezone. Try again."
 msgstr "No s'ha pogut desar el fus horari. Torneu-ho a provar."
@@ -9152,6 +9168,10 @@ msgstr "Creatiu"
 msgid "Credit"
 msgstr "Crèdit"
 
+#: src/features/settings/sources.tsx
+msgid "Credit line shown with each listing"
+msgstr ""
+
 #: src/features/settings/plan.tsx
 msgid "Credits used"
 msgstr ""
@@ -9356,6 +9376,10 @@ msgstr "Format de data"
 
 #: src/features/discover/listing-detail.tsx
 msgid "Date not stated"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Date read"
 msgstr ""
 
 #: src/features/applications/components/detail/activity.tsx
@@ -10425,6 +10449,10 @@ msgstr ""
 msgid "e.g. Manchester"
 msgstr ""
 
+#: src/features/settings/sources.tsx
+msgid "e.g. re-read the terms page; commercial use now needs a licence"
+msgstr ""
+
 #: src/features/discover/filters.tsx
 msgid "e.g. SQL"
 msgstr ""
@@ -10679,6 +10707,7 @@ msgid "Edit story"
 msgstr "Edita la història"
 
 #: src/features/career/offers.tsx
+#: src/features/settings/sources.tsx
 msgid "Edit terms"
 msgstr "Edita les condicions"
 
@@ -10689,6 +10718,11 @@ msgstr "Editeu el correu electrònic"
 #: src/features/resume/editor/check/issues.ts
 msgid "Edit the link"
 msgstr "Editeu l'enllaç"
+
+#. placeholder {0}: source.label
+#: src/features/settings/sources.tsx
+msgid "Edit the terms for {0}"
+msgstr ""
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "Edit this interview…"
@@ -14584,6 +14618,10 @@ msgstr "Khmer"
 msgid "Kind"
 msgstr "Tipus"
 
+#: src/features/settings/sources.tsx
+msgid "Kind of evidence"
+msgstr ""
+
 #: src/features/letters/compose.ts
 msgid "Kind regards,"
 msgstr "Salutacions cordials,"
@@ -15300,6 +15338,14 @@ msgstr ""
 #: src/features/documents/new-document-dialog.tsx
 msgid "Link one later"
 msgstr "Vincula'n un més tard"
+
+#: src/features/settings/sources.tsx
+msgid "Link or document"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Link or file in docs/"
+msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Link or posting text"
@@ -18369,6 +18415,7 @@ msgstr "Encara no escrit · no es pot incloure"
 #: src/features/guide/copy.ts
 #: src/features/linkedin/coach-consistency.tsx
 #: src/features/linkedin/consistency-page.tsx
+#: src/features/settings/sources.tsx
 msgid "Note"
 msgstr "Informació"
 
@@ -22819,6 +22866,10 @@ msgstr "Restringit a la seva empresa o candidatura."
 msgid "Restrictions"
 msgstr ""
 
+#: src/features/settings/sources.tsx
+msgid "Restrictions, one per line"
+msgstr ""
+
 #: src/features/assistant/tool-approvals.tsx
 #: src/features/ats-checker/checker.tsx
 #: src/features/career/knowledge/stories.tsx
@@ -23724,6 +23775,10 @@ msgstr "Desa l'SVG"
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
 msgid "Save tags"
 msgstr "Desa les etiquetes"
+
+#: src/features/settings/sources.tsx
+msgid "Save terms"
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Save the file with every page upright."
@@ -26163,6 +26218,7 @@ msgid "Statistics"
 msgstr "Estadístiques"
 
 #: src/features/command-palette/pages/navigation.tsx
+#: src/features/settings/sources.tsx
 msgid "Status"
 msgstr ""
 
@@ -26880,6 +26936,21 @@ msgstr ""
 #: src/features/settings/sources.tsx
 msgid "Terms"
 msgstr "Condicions"
+
+#: src/features/settings/sources.tsx
+msgid "Terms as written in the registry."
+msgstr ""
+
+#. placeholder {0}: source.termsEdit.editedByName
+#. placeholder {1}: new Date(source.termsEdit.editedAt).toLocaleDateString()
+#. placeholder {2}: source.termsEdit.note
+#: src/features/settings/sources.tsx
+msgid "Terms edited by {0} on {1}: {2}"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Terms history"
+msgstr ""
 
 #: src/features/settings/sources.tsx
 msgid "Terms not yet reviewed"
@@ -27990,6 +28061,10 @@ msgstr ""
 #: src/features/applications/components/manage-lanes-sheet.tsx
 msgid "The steps your applications move through. Each one counts as a standard step, so reminders and Insights keep working."
 msgstr "Els passos per on passen les teves candidatures. Cadascun compta com un pas estàndard, així els recordatoris i les Perspectives continuen funcionant."
+
+#: src/features/settings/sources.tsx
+msgid "The terms changed after this source was approved. Re-read them, then revoke and approve again if the approval no longer fits."
+msgstr ""
 
 #: src/features/settings/ai/providers.tsx
 msgid "The test didn't run. Try again."
@@ -29940,6 +30015,10 @@ msgstr "Utilitza la versió desada"
 msgid "Use the Europass CV headings for {country}"
 msgstr ""
 
+#: src/features/settings/sources.tsx
+msgid "Use the registry's text"
+msgstr ""
+
 #: src/features/resume/editor/check/issues.ts
 msgid "Use the standard heading"
 msgstr "Utilitzeu l'encapçalament estàndard"
@@ -30733,6 +30812,10 @@ msgstr "De què depèn, quan es paga"
 msgid "What it may read"
 msgstr "Què pot llegir"
 
+#: src/features/settings/sources.tsx
+msgid "What it says (optional)"
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 msgid "What it sends to {providerLabel}"
 msgstr "Què envia a {providerLabel}"
@@ -31173,6 +31256,10 @@ msgstr "Per què voleu aquest lloc a {company}?"
 
 #: src/features/discover/listing-detail.tsx
 msgid "Why isn't it relevant?"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Why the terms changed"
 msgstr ""
 
 #: src/features/linkedin/profile-text-panel.tsx

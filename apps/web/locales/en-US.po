@@ -2878,6 +2878,10 @@ msgstr "A name helps you tell passkeys apart, like “Work laptop”."
 msgid "A new fact is saved to Knowledge only after you agree"
 msgstr "A new fact is saved to Knowledge only after you agree"
 
+#: src/features/settings/sources.tsx
+msgid "A new version is saved with your name and the time; the earlier ones stay in the history. Approval is separate: saving terms never approves a source."
+msgstr "A new version is saved with your name and the time; the earlier ones stay in the history. Approval is separate: saving terms never approves a source."
+
 #: src/features/assistant/assistant-panel.tsx
 msgid "A new version of the whole letter, as edits to accept"
 msgstr "A new version of the whole letter, as edits to accept"
@@ -2906,6 +2910,10 @@ msgstr "A paused schedule keeps its settings."
 #: src/features/linkedin/coach-text.ts
 msgid "A photo on a resume here is \"{0}\". LinkedIn is not a resume, so this is only a hint about local habits."
 msgstr "A photo on a resume here is \"{0}\". LinkedIn is not a resume, so this is only a hint about local habits."
+
+#: src/features/settings/sources.tsx
+msgid "A prohibited source can't be approved and stops being read at the next poll."
+msgstr "A prohibited source can't be approved and stops being read at the next poll."
 
 #: src/features/linkedin/coach-text.ts
 msgid "A project, a post or a link to your work. Only things you are happy to have people open."
@@ -3519,6 +3527,10 @@ msgstr "Add each offer's terms to compare it"
 #: src/features/resume/editor/write/section-view.tsx
 msgid "Add entry"
 msgstr "Add entry"
+
+#: src/features/settings/sources.tsx
+msgid "Add evidence"
+msgstr "Add evidence"
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Add experience"
@@ -8552,6 +8564,10 @@ msgstr "Couldn't save the story. Try again."
 msgid "Couldn't save the tags. Try again."
 msgstr "Couldn't save the tags. Try again."
 
+#: src/features/settings/sources.tsx
+msgid "Couldn't save the terms. Try again."
+msgstr "Couldn't save the terms. Try again."
+
 #: src/features/settings/use-save-timezone.ts
 msgid "Couldn't save the timezone. Try again."
 msgstr "Couldn't save the timezone. Try again."
@@ -9152,6 +9168,10 @@ msgstr "Creative"
 msgid "Credit"
 msgstr "Credit"
 
+#: src/features/settings/sources.tsx
+msgid "Credit line shown with each listing"
+msgstr "Credit line shown with each listing"
+
 #: src/features/settings/plan.tsx
 msgid "Credits used"
 msgstr "Credits used"
@@ -9357,6 +9377,10 @@ msgstr "Date format"
 #: src/features/discover/listing-detail.tsx
 msgid "Date not stated"
 msgstr "Date not stated"
+
+#: src/features/settings/sources.tsx
+msgid "Date read"
+msgstr "Date read"
 
 #: src/features/applications/components/detail/activity.tsx
 msgid "Dated updates. For things to remember and share with the coach, use Notes."
@@ -10425,6 +10449,10 @@ msgstr "e.g. Lisbon"
 msgid "e.g. Manchester"
 msgstr "e.g. Manchester"
 
+#: src/features/settings/sources.tsx
+msgid "e.g. re-read the terms page; commercial use now needs a licence"
+msgstr "e.g. re-read the terms page; commercial use now needs a licence"
+
 #: src/features/discover/filters.tsx
 msgid "e.g. SQL"
 msgstr "e.g. SQL"
@@ -10679,6 +10707,7 @@ msgid "Edit story"
 msgstr "Edit story"
 
 #: src/features/career/offers.tsx
+#: src/features/settings/sources.tsx
 msgid "Edit terms"
 msgstr "Edit terms"
 
@@ -10689,6 +10718,11 @@ msgstr "Edit the email"
 #: src/features/resume/editor/check/issues.ts
 msgid "Edit the link"
 msgstr "Edit the link"
+
+#. placeholder {0}: source.label
+#: src/features/settings/sources.tsx
+msgid "Edit the terms for {0}"
+msgstr "Edit the terms for {0}"
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "Edit this interview…"
@@ -14584,6 +14618,10 @@ msgstr "Khmer"
 msgid "Kind"
 msgstr "Kind"
 
+#: src/features/settings/sources.tsx
+msgid "Kind of evidence"
+msgstr "Kind of evidence"
+
 #: src/features/letters/compose.ts
 msgid "Kind regards,"
 msgstr "Kind regards,"
@@ -15300,6 +15338,14 @@ msgstr "Link of item {0} in {title}"
 #: src/features/documents/new-document-dialog.tsx
 msgid "Link one later"
 msgstr "Link one later"
+
+#: src/features/settings/sources.tsx
+msgid "Link or document"
+msgstr "Link or document"
+
+#: src/features/settings/sources.tsx
+msgid "Link or file in docs/"
+msgstr "Link or file in docs/"
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Link or posting text"
@@ -18369,6 +18415,7 @@ msgstr "Not written yet · can't be included"
 #: src/features/guide/copy.ts
 #: src/features/linkedin/coach-consistency.tsx
 #: src/features/linkedin/consistency-page.tsx
+#: src/features/settings/sources.tsx
 msgid "Note"
 msgstr "Note"
 
@@ -22819,6 +22866,10 @@ msgstr "Restricted to its employer or application."
 msgid "Restrictions"
 msgstr "Restrictions"
 
+#: src/features/settings/sources.tsx
+msgid "Restrictions, one per line"
+msgstr "Restrictions, one per line"
+
 #: src/features/assistant/tool-approvals.tsx
 #: src/features/ats-checker/checker.tsx
 #: src/features/career/knowledge/stories.tsx
@@ -23724,6 +23775,10 @@ msgstr "Save SVG"
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
 msgid "Save tags"
 msgstr "Save tags"
+
+#: src/features/settings/sources.tsx
+msgid "Save terms"
+msgstr "Save terms"
 
 #: src/features/ats-checker/messages.ts
 msgid "Save the file with every page upright."
@@ -26163,6 +26218,7 @@ msgid "Statistics"
 msgstr "Statistics"
 
 #: src/features/command-palette/pages/navigation.tsx
+#: src/features/settings/sources.tsx
 msgid "Status"
 msgstr "Status"
 
@@ -26880,6 +26936,21 @@ msgstr "Temporary"
 #: src/features/settings/sources.tsx
 msgid "Terms"
 msgstr "Terms"
+
+#: src/features/settings/sources.tsx
+msgid "Terms as written in the registry."
+msgstr "Terms as written in the registry."
+
+#. placeholder {0}: source.termsEdit.editedByName
+#. placeholder {1}: new Date(source.termsEdit.editedAt).toLocaleDateString()
+#. placeholder {2}: source.termsEdit.note
+#: src/features/settings/sources.tsx
+msgid "Terms edited by {0} on {1}: {2}"
+msgstr "Terms edited by {0} on {1}: {2}"
+
+#: src/features/settings/sources.tsx
+msgid "Terms history"
+msgstr "Terms history"
 
 #: src/features/settings/sources.tsx
 msgid "Terms not yet reviewed"
@@ -27990,6 +28061,10 @@ msgstr "The stated closing date has passed."
 #: src/features/applications/components/manage-lanes-sheet.tsx
 msgid "The steps your applications move through. Each one counts as a standard step, so reminders and Insights keep working."
 msgstr "The steps your applications move through. Each one counts as a standard step, so reminders and Insights keep working."
+
+#: src/features/settings/sources.tsx
+msgid "The terms changed after this source was approved. Re-read them, then revoke and approve again if the approval no longer fits."
+msgstr "The terms changed after this source was approved. Re-read them, then revoke and approve again if the approval no longer fits."
 
 #: src/features/settings/ai/providers.tsx
 msgid "The test didn't run. Try again."
@@ -29940,6 +30015,10 @@ msgstr "Use saved version"
 msgid "Use the Europass CV headings for {country}"
 msgstr "Use the Europass CV headings for {country}"
 
+#: src/features/settings/sources.tsx
+msgid "Use the registry's text"
+msgstr "Use the registry's text"
+
 #: src/features/resume/editor/check/issues.ts
 msgid "Use the standard heading"
 msgstr "Use the standard heading"
@@ -30733,6 +30812,10 @@ msgstr "What it depends on, when it is paid"
 msgid "What it may read"
 msgstr "What it may read"
 
+#: src/features/settings/sources.tsx
+msgid "What it says (optional)"
+msgstr "What it says (optional)"
+
 #: src/features/career/schedule-sheet.tsx
 msgid "What it sends to {providerLabel}"
 msgstr "What it sends to {providerLabel}"
@@ -31174,6 +31257,10 @@ msgstr "Why do you want this role at {company}?"
 #: src/features/discover/listing-detail.tsx
 msgid "Why isn't it relevant?"
 msgstr "Why isn't it relevant?"
+
+#: src/features/settings/sources.tsx
+msgid "Why the terms changed"
+msgstr "Why the terms changed"
 
 #: src/features/linkedin/profile-text-panel.tsx
 msgid "Why them, in your words"

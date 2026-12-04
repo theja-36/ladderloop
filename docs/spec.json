@@ -101398,13 +101398,24 @@
 															},
 															"registryId": {
 																"type": "string"
+															},
+															"attribution": {
+																"anyOf": [
+																	{
+																		"type": "string"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
 															}
 														},
 														"required": [
 															"id",
 															"label",
 															"adapter",
-															"registryId"
+															"registryId",
+															"attribution"
 														],
 														"additionalProperties": false
 													},
@@ -102543,13 +102554,24 @@
 												},
 												"registryId": {
 													"type": "string"
+												},
+												"attribution": {
+													"anyOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "null"
+														}
+													]
 												}
 											},
 											"required": [
 												"id",
 												"label",
 												"adapter",
-												"registryId"
+												"registryId",
+												"attribution"
 											],
 											"additionalProperties": false
 										},
@@ -104689,6 +104711,150 @@
 														],
 														"type": "string"
 													},
+													"termsEditable": {
+														"type": "boolean"
+													},
+													"termsEdit": {
+														"anyOf": [
+															{
+																"type": "object",
+																"properties": {
+																	"editedByName": {
+																		"type": "string"
+																	},
+																	"editedAt": {
+																		"type": "string"
+																	},
+																	"note": {
+																		"type": "string"
+																	},
+																	"changedSinceApproval": {
+																		"type": "boolean"
+																	}
+																},
+																"required": [
+																	"editedByName",
+																	"editedAt",
+																	"note",
+																	"changedSinceApproval"
+																],
+																"additionalProperties": false
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"registryTerms": {
+														"type": "object",
+														"properties": {
+															"status": {
+																"enum": [
+																	"not-applicable",
+																	"unreviewed",
+																	"permitted",
+																	"licence-required",
+																	"prohibited"
+																],
+																"type": "string"
+															},
+															"restrictions": {
+																"type": "array",
+																"items": {
+																	"type": "string"
+																}
+															},
+															"evidence": {
+																"type": "array",
+																"items": {
+																	"type": "object",
+																	"properties": {
+																		"kind": {
+																			"type": "string"
+																		},
+																		"reference": {
+																			"type": "string"
+																		},
+																		"date": {
+																			"type": "string"
+																		},
+																		"note": {
+																			"anyOf": [
+																				{
+																					"type": "string"
+																				},
+																				{
+																					"type": "null"
+																				}
+																			]
+																		}
+																	},
+																	"required": [
+																		"kind",
+																		"reference",
+																		"date",
+																		"note"
+																	],
+																	"additionalProperties": false
+																}
+															},
+															"attribution": {
+																"anyOf": [
+																	{
+																		"type": "string"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															}
+														},
+														"required": [
+															"status",
+															"restrictions",
+															"evidence",
+															"attribution"
+														],
+														"additionalProperties": false
+													},
+													"termsHistory": {
+														"type": "array",
+														"items": {
+															"type": "object",
+															"properties": {
+																"id": {
+																	"type": "string"
+																},
+																"status": {
+																	"anyOf": [
+																		{
+																			"type": "string"
+																		},
+																		{
+																			"type": "null"
+																		}
+																	]
+																},
+																"note": {
+																	"type": "string"
+																},
+																"editedByName": {
+																	"type": "string"
+																},
+																"editedAt": {
+																	"type": "string"
+																}
+															},
+															"required": [
+																"id",
+																"status",
+																"note",
+																"editedByName",
+																"editedAt"
+															],
+															"additionalProperties": false
+														}
+													},
 													"approvable": {
 														"type": "boolean"
 													},
@@ -104988,6 +105154,10 @@
 													"evidence",
 													"attribution",
 													"adapter",
+													"termsEditable",
+													"termsEdit",
+													"registryTerms",
+													"termsHistory",
 													"approvable",
 													"needsLicence",
 													"approval",
@@ -105254,6 +105424,194 @@
 						"lang": "bash",
 						"label": "cURL",
 						"source": "curl --request POST \"http://localhost:3000/api/openapi/discover/sources/approvals\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"registryId\": \"<string>\",\n  \"scope\": \"<string>\"\n}'"
+					}
+				]
+			}
+		},
+		"/discover/sources/{registryId}/terms": {
+			"put": {
+				"operationId": "updateSourceTerms",
+				"summary": "Edit a job source's terms (operators only)",
+				"description": "Records a new version of a source's status (not reviewed, licence required or prohibited; never permitted), restrictions, evidence and credit line, with why. The newest version replaces the registry's text. A prohibited source stops reading at the next poll.",
+				"tags": [
+					"Discover"
+				],
+				"parameters": [
+					{
+						"name": "registryId",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 64
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"status": {
+										"enum": [
+											"unreviewed",
+											"licence-required",
+											"prohibited"
+										],
+										"type": "string"
+									},
+									"restrictions": {
+										"type": "array",
+										"maxItems": 20,
+										"items": {
+											"type": "string",
+											"minLength": 1,
+											"maxLength": 300
+										}
+									},
+									"evidence": {
+										"type": "array",
+										"maxItems": 10,
+										"items": {
+											"type": "object",
+											"properties": {
+												"kind": {
+													"enum": [
+														"vendor-docs",
+														"terms",
+														"licence",
+														"written-permission"
+													],
+													"type": "string"
+												},
+												"reference": {
+													"type": "string",
+													"minLength": 1,
+													"maxLength": 500
+												},
+												"date": {
+													"type": "string",
+													"format": "date"
+												},
+												"note": {
+													"anyOf": [
+														{
+															"type": "string",
+															"maxLength": 600
+														},
+														{
+															"type": "null"
+														}
+													]
+												}
+											},
+											"required": [
+												"kind",
+												"reference",
+												"date"
+											],
+											"additionalProperties": false
+										}
+									},
+									"attribution": {
+										"anyOf": [
+											{
+												"type": "string",
+												"maxLength": 200
+											},
+											{
+												"type": "null"
+											}
+										]
+									},
+									"note": {
+										"type": "string",
+										"minLength": 10,
+										"maxLength": 600
+									}
+								},
+								"required": [
+									"status",
+									"restrictions",
+									"evidence",
+									"attribution",
+									"note"
+								],
+								"additionalProperties": false
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"ok": {
+											"const": true
+										}
+									},
+									"required": [
+										"ok"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request PUT \"http://localhost:3000/api/openapi/discover/sources/<registryId>/terms\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"status\": \"unreviewed\",\n  \"restrictions\": [\n    \"<string>\"\n  ],\n  \"evidence\": [\n    {\n      \"kind\": \"vendor-docs\",\n      \"reference\": \"<string>\",\n      \"date\": \"<string>\"\n    }\n  ],\n  \"attribution\": \"<string>\",\n  \"note\": \"<string>\"\n}'"
 					}
 				]
 			}

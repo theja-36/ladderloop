@@ -2878,6 +2878,10 @@ msgstr "“ୱାର୍କ ଲାପଟପ୍” ପରି ଏକ ନାମ ଆ�
 msgid "A new fact is saved to Knowledge only after you agree"
 msgstr "ଆପଣ ସହମତ ହେବା ପରେ ହିଁ ନୂଆ ତଥ୍ୟ ଜ୍ଞାନରେ ସେଭ୍ ହୁଏ"
 
+#: src/features/settings/sources.tsx
+msgid "A new version is saved with your name and the time; the earlier ones stay in the history. Approval is separate: saving terms never approves a source."
+msgstr ""
+
 #: src/features/assistant/assistant-panel.tsx
 msgid "A new version of the whole letter, as edits to accept"
 msgstr "ସମ୍ପୂର୍ଣ୍ଣ ଚିଠିର ଏକ ନୂତନ ସଂସ୍କରଣ, ଗ୍ରହଣ କରିବାକୁ ଥିବା ସମ୍ପାଦନ ଭାବରେ"
@@ -2905,6 +2909,10 @@ msgstr "ବିରତ ସମୟସୂଚୀ ଏହାର ସେଟିଂସ୍ �
 #. placeholder {0}: str(p.level)
 #: src/features/linkedin/coach-text.ts
 msgid "A photo on a resume here is \"{0}\". LinkedIn is not a resume, so this is only a hint about local habits."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "A prohibited source can't be approved and stops being read at the next poll."
 msgstr ""
 
 #: src/features/linkedin/coach-text.ts
@@ -3519,6 +3527,10 @@ msgstr "ତୁଳନା କରିବାକୁ ପ୍ରତ୍ୟେକ ଅଫର
 #: src/features/resume/editor/write/section-view.tsx
 msgid "Add entry"
 msgstr "ଏଣ୍ଟ୍ରି ଯୋଡନ୍ତୁ |"
+
+#: src/features/settings/sources.tsx
+msgid "Add evidence"
+msgstr ""
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Add experience"
@@ -8552,6 +8564,10 @@ msgstr "କାହାଣୀ ସେଭ୍ କରିହେଲା ନାହିଁ।
 msgid "Couldn't save the tags. Try again."
 msgstr "ଟ୍ୟାଗ୍ ସେଭ୍ କରିହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
 
+#: src/features/settings/sources.tsx
+msgid "Couldn't save the terms. Try again."
+msgstr ""
+
 #: src/features/settings/use-save-timezone.ts
 msgid "Couldn't save the timezone. Try again."
 msgstr "ସମୟ ମଣ୍ଡଳ ସେଭ୍ କରିହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
@@ -9152,6 +9168,10 @@ msgstr "ସୃଜନଶୀଳ"
 msgid "Credit"
 msgstr "କ୍ରେଡିଟ୍"
 
+#: src/features/settings/sources.tsx
+msgid "Credit line shown with each listing"
+msgstr ""
+
 #: src/features/settings/plan.tsx
 msgid "Credits used"
 msgstr ""
@@ -9356,6 +9376,10 @@ msgstr "ତାରିଖ ଫର୍ମାଟ୍ |"
 
 #: src/features/discover/listing-detail.tsx
 msgid "Date not stated"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Date read"
 msgstr ""
 
 #: src/features/applications/components/detail/activity.tsx
@@ -10425,6 +10449,10 @@ msgstr ""
 msgid "e.g. Manchester"
 msgstr ""
 
+#: src/features/settings/sources.tsx
+msgid "e.g. re-read the terms page; commercial use now needs a licence"
+msgstr ""
+
 #: src/features/discover/filters.tsx
 msgid "e.g. SQL"
 msgstr ""
@@ -10679,6 +10707,7 @@ msgid "Edit story"
 msgstr "କାହାଣୀ ସମ୍ପାଦନ କରନ୍ତୁ"
 
 #: src/features/career/offers.tsx
+#: src/features/settings/sources.tsx
 msgid "Edit terms"
 msgstr "ଶର୍ତ୍ତ ସମ୍ପାଦନ କରନ୍ତୁ"
 
@@ -10689,6 +10718,11 @@ msgstr "ଇମେଲ୍ ସଂପାଦନ କରନ୍ତୁ |"
 #: src/features/resume/editor/check/issues.ts
 msgid "Edit the link"
 msgstr "ଲିଙ୍କ୍ ସଂପାଦନ କରନ୍ତୁ |"
+
+#. placeholder {0}: source.label
+#: src/features/settings/sources.tsx
+msgid "Edit the terms for {0}"
+msgstr ""
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "Edit this interview…"
@@ -14585,6 +14619,10 @@ msgstr "ଖ୍ମେର୍"
 msgid "Kind"
 msgstr "ପ୍ରକାର"
 
+#: src/features/settings/sources.tsx
+msgid "Kind of evidence"
+msgstr ""
+
 #: src/features/letters/compose.ts
 msgid "Kind regards,"
 msgstr "ଦୟାକରି,"
@@ -15301,6 +15339,14 @@ msgstr ""
 #: src/features/documents/new-document-dialog.tsx
 msgid "Link one later"
 msgstr "ପରେ ଗୋଟିଏ ଲିଙ୍କ୍ କରନ୍ତୁ"
+
+#: src/features/settings/sources.tsx
+msgid "Link or document"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Link or file in docs/"
+msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Link or posting text"
@@ -18370,6 +18416,7 @@ msgstr "ଏପର୍ଯ୍ୟନ୍ତ ଲେଖାଯାଇନାହିଁ · �
 #: src/features/guide/copy.ts
 #: src/features/linkedin/coach-consistency.tsx
 #: src/features/linkedin/consistency-page.tsx
+#: src/features/settings/sources.tsx
 msgid "Note"
 msgstr "ସୂଚନା"
 
@@ -22821,6 +22868,10 @@ msgstr "ଏହାର ନିଯୁକ୍ତକର୍ତ୍ତା ବା ଆବେ
 msgid "Restrictions"
 msgstr ""
 
+#: src/features/settings/sources.tsx
+msgid "Restrictions, one per line"
+msgstr ""
+
 #: src/features/assistant/tool-approvals.tsx
 #: src/features/ats-checker/checker.tsx
 #: src/features/career/knowledge/stories.tsx
@@ -23726,6 +23777,10 @@ msgstr "SVG ସେଭ୍ କରନ୍ତୁ"
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
 msgid "Save tags"
 msgstr "ଟ୍ୟାଗ୍ ସେଭ୍ କରନ୍ତୁ"
+
+#: src/features/settings/sources.tsx
+msgid "Save terms"
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Save the file with every page upright."
@@ -26165,6 +26220,7 @@ msgid "Statistics"
 msgstr "ସଂଖ୍ୟାତ୍ମକ ତଥ୍ୟ"
 
 #: src/features/command-palette/pages/navigation.tsx
+#: src/features/settings/sources.tsx
 msgid "Status"
 msgstr ""
 
@@ -26882,6 +26938,21 @@ msgstr ""
 #: src/features/settings/sources.tsx
 msgid "Terms"
 msgstr "ସର୍ତ୍ତ"
+
+#: src/features/settings/sources.tsx
+msgid "Terms as written in the registry."
+msgstr ""
+
+#. placeholder {0}: source.termsEdit.editedByName
+#. placeholder {1}: new Date(source.termsEdit.editedAt).toLocaleDateString()
+#. placeholder {2}: source.termsEdit.note
+#: src/features/settings/sources.tsx
+msgid "Terms edited by {0} on {1}: {2}"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Terms history"
+msgstr ""
 
 #: src/features/settings/sources.tsx
 msgid "Terms not yet reviewed"
@@ -27992,6 +28063,10 @@ msgstr ""
 #: src/features/applications/components/manage-lanes-sheet.tsx
 msgid "The steps your applications move through. Each one counts as a standard step, so reminders and Insights keep working."
 msgstr "ଆପଣଙ୍କ ଆବେଦନ ଦେଇ ଯାଉଥିବା ପଦକ୍ଷେପ। ପ୍ରତ୍ୟେକ ଏକ ମାନକ ପଦକ୍ଷେପ ଭାବେ ଗଣାଯାଏ, ତେଣୁ ସ୍ମାରକ ଓ ଅନ୍ତର୍ଦୃଷ୍ଟି କାମ କରିଚାଲେ।"
+
+#: src/features/settings/sources.tsx
+msgid "The terms changed after this source was approved. Re-read them, then revoke and approve again if the approval no longer fits."
+msgstr ""
 
 #: src/features/settings/ai/providers.tsx
 msgid "The test didn't run. Try again."
@@ -29943,6 +30018,10 @@ msgstr "ସେଭ୍ ହୋଇଥିବା ସଂସ୍କରଣ ବ୍ୟବହ
 msgid "Use the Europass CV headings for {country}"
 msgstr ""
 
+#: src/features/settings/sources.tsx
+msgid "Use the registry's text"
+msgstr ""
+
 #: src/features/resume/editor/check/issues.ts
 msgid "Use the standard heading"
 msgstr "ମାନକ ହେଡିଙ୍ଗ୍ ବ୍ୟବହାର କରନ୍ତୁ |"
@@ -30736,6 +30815,10 @@ msgstr "ଏହା କାହା ଉପରେ ନିର୍ଭର କରେ, କେ
 msgid "What it may read"
 msgstr "ଏହା କ’ଣ ପଢ଼ିପାରେ"
 
+#: src/features/settings/sources.tsx
+msgid "What it says (optional)"
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 msgid "What it sends to {providerLabel}"
 msgstr "ଏହା {providerLabel} କୁ କ’ଣ ପଠାଏ"
@@ -31176,6 +31259,10 @@ msgstr "ଆପଣ {company}ରେ ଏହି ଭୂମିକା କାହିଁ�
 
 #: src/features/discover/listing-detail.tsx
 msgid "Why isn't it relevant?"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Why the terms changed"
 msgstr ""
 
 #: src/features/linkedin/profile-text-panel.tsx

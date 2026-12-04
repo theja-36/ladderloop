@@ -2878,6 +2878,10 @@ msgstr "'n Naam help jou om pasleutels van mekaar te onderskei, soos “Werkskoo
 msgid "A new fact is saved to Knowledge only after you agree"
 msgstr "’n Nuwe feit word eers in Kennis bewaar nadat jy instem"
 
+#: src/features/settings/sources.tsx
+msgid "A new version is saved with your name and the time; the earlier ones stay in the history. Approval is separate: saving terms never approves a source."
+msgstr ""
+
 #: src/features/assistant/assistant-panel.tsx
 msgid "A new version of the whole letter, as edits to accept"
 msgstr "’n Nuwe weergawe van die hele brief, as wysigings om te aanvaar"
@@ -2905,6 +2909,10 @@ msgstr "’n Onderbreekte skedule behou sy instellings."
 #. placeholder {0}: str(p.level)
 #: src/features/linkedin/coach-text.ts
 msgid "A photo on a resume here is \"{0}\". LinkedIn is not a resume, so this is only a hint about local habits."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "A prohibited source can't be approved and stops being read at the next poll."
 msgstr ""
 
 #: src/features/linkedin/coach-text.ts
@@ -3519,6 +3527,10 @@ msgstr "Voeg elke aanbod se voorwaardes by om dit te vergelyk"
 #: src/features/resume/editor/write/section-view.tsx
 msgid "Add entry"
 msgstr "Voeg inskrywing by"
+
+#: src/features/settings/sources.tsx
+msgid "Add evidence"
+msgstr ""
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Add experience"
@@ -8552,6 +8564,10 @@ msgstr "Kon nie die storie bewaar nie. Probeer weer."
 msgid "Couldn't save the tags. Try again."
 msgstr "Kon nie die merkers stoor nie. Probeer weer."
 
+#: src/features/settings/sources.tsx
+msgid "Couldn't save the terms. Try again."
+msgstr ""
+
 #: src/features/settings/use-save-timezone.ts
 msgid "Couldn't save the timezone. Try again."
 msgstr "Kon nie die tydsone bewaar nie. Probeer weer."
@@ -9152,6 +9168,10 @@ msgstr "Kreatief"
 msgid "Credit"
 msgstr "Erkenning"
 
+#: src/features/settings/sources.tsx
+msgid "Credit line shown with each listing"
+msgstr ""
+
 #: src/features/settings/plan.tsx
 msgid "Credits used"
 msgstr ""
@@ -9356,6 +9376,10 @@ msgstr "Datum formaat"
 
 #: src/features/discover/listing-detail.tsx
 msgid "Date not stated"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Date read"
 msgstr ""
 
 #: src/features/applications/components/detail/activity.tsx
@@ -10425,6 +10449,10 @@ msgstr ""
 msgid "e.g. Manchester"
 msgstr ""
 
+#: src/features/settings/sources.tsx
+msgid "e.g. re-read the terms page; commercial use now needs a licence"
+msgstr ""
+
 #: src/features/discover/filters.tsx
 msgid "e.g. SQL"
 msgstr ""
@@ -10679,6 +10707,7 @@ msgid "Edit story"
 msgstr "Wysig storie"
 
 #: src/features/career/offers.tsx
+#: src/features/settings/sources.tsx
 msgid "Edit terms"
 msgstr "Wysig voorwaardes"
 
@@ -10689,6 +10718,11 @@ msgstr "Wysig die e-pos"
 #: src/features/resume/editor/check/issues.ts
 msgid "Edit the link"
 msgstr "Wysig die skakel"
+
+#. placeholder {0}: source.label
+#: src/features/settings/sources.tsx
+msgid "Edit the terms for {0}"
+msgstr ""
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "Edit this interview…"
@@ -14584,6 +14618,10 @@ msgstr "Khmer"
 msgid "Kind"
 msgstr "Soort"
 
+#: src/features/settings/sources.tsx
+msgid "Kind of evidence"
+msgstr ""
+
 #: src/features/letters/compose.ts
 msgid "Kind regards,"
 msgstr "Vriendelike groete,"
@@ -15300,6 +15338,14 @@ msgstr ""
 #: src/features/documents/new-document-dialog.tsx
 msgid "Link one later"
 msgstr "Koppel later een"
+
+#: src/features/settings/sources.tsx
+msgid "Link or document"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Link or file in docs/"
+msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Link or posting text"
@@ -18369,6 +18415,7 @@ msgstr "Nog nie geskryf nie · kan nie ingesluit word nie"
 #: src/features/guide/copy.ts
 #: src/features/linkedin/coach-consistency.tsx
 #: src/features/linkedin/consistency-page.tsx
+#: src/features/settings/sources.tsx
 msgid "Note"
 msgstr "Inligting"
 
@@ -22819,6 +22866,10 @@ msgstr "Beperk tot sy werkgewer of aansoek."
 msgid "Restrictions"
 msgstr ""
 
+#: src/features/settings/sources.tsx
+msgid "Restrictions, one per line"
+msgstr ""
+
 #: src/features/assistant/tool-approvals.tsx
 #: src/features/ats-checker/checker.tsx
 #: src/features/career/knowledge/stories.tsx
@@ -23724,6 +23775,10 @@ msgstr "Bewaar SVG"
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
 msgid "Save tags"
 msgstr "Stoor merkers"
+
+#: src/features/settings/sources.tsx
+msgid "Save terms"
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Save the file with every page upright."
@@ -26163,6 +26218,7 @@ msgid "Statistics"
 msgstr "Statistiek"
 
 #: src/features/command-palette/pages/navigation.tsx
+#: src/features/settings/sources.tsx
 msgid "Status"
 msgstr ""
 
@@ -26880,6 +26936,21 @@ msgstr ""
 #: src/features/settings/sources.tsx
 msgid "Terms"
 msgstr "Voorwaardes"
+
+#: src/features/settings/sources.tsx
+msgid "Terms as written in the registry."
+msgstr ""
+
+#. placeholder {0}: source.termsEdit.editedByName
+#. placeholder {1}: new Date(source.termsEdit.editedAt).toLocaleDateString()
+#. placeholder {2}: source.termsEdit.note
+#: src/features/settings/sources.tsx
+msgid "Terms edited by {0} on {1}: {2}"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Terms history"
+msgstr ""
 
 #: src/features/settings/sources.tsx
 msgid "Terms not yet reviewed"
@@ -27990,6 +28061,10 @@ msgstr ""
 #: src/features/applications/components/manage-lanes-sheet.tsx
 msgid "The steps your applications move through. Each one counts as a standard step, so reminders and Insights keep working."
 msgstr "Die stappe waardeur jou aansoeke beweeg. Elkeen tel as ’n standaardstap, sodat herinneringe en Insigte bly werk."
+
+#: src/features/settings/sources.tsx
+msgid "The terms changed after this source was approved. Re-read them, then revoke and approve again if the approval no longer fits."
+msgstr ""
 
 #: src/features/settings/ai/providers.tsx
 msgid "The test didn't run. Try again."
@@ -29940,6 +30015,10 @@ msgstr "Gebruik bewaarde weergawe"
 msgid "Use the Europass CV headings for {country}"
 msgstr ""
 
+#: src/features/settings/sources.tsx
+msgid "Use the registry's text"
+msgstr ""
+
 #: src/features/resume/editor/check/issues.ts
 msgid "Use the standard heading"
 msgstr "Gebruik die standaardopskrif"
@@ -30733,6 +30812,10 @@ msgstr "Waarvan dit afhang, wanneer dit betaal word"
 msgid "What it may read"
 msgstr "Wat dit mag lees"
 
+#: src/features/settings/sources.tsx
+msgid "What it says (optional)"
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 msgid "What it sends to {providerLabel}"
 msgstr "Wat dit na {providerLabel} stuur"
@@ -31173,6 +31256,10 @@ msgstr "Waarom wil jy hierdie pos by {company} hê?"
 
 #: src/features/discover/listing-detail.tsx
 msgid "Why isn't it relevant?"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Why the terms changed"
 msgstr ""
 
 #: src/features/linkedin/profile-text-panel.tsx
