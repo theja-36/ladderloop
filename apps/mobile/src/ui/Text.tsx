@@ -7,8 +7,11 @@ import { runsBox, untranslatedBox, useDesignTag } from "@/dev/storyboard/harness
 
 const uiFamily = { 400: fonts.ui400, 500: fonts.ui500, 600: fonts.ui600, 700: fonts.ui700 } as const;
 
-/** Serif titles stop growing at 150% of the system text size; everything else follows it to 200% (Reach board). */
-const maxScale = (family: string) => (family === fonts.display ? 1.5 : 2);
+/**
+ * Display titles of 24 pt and up stop growing at 150% of the system text size; everything else, section headings in the
+ * display face included, follows it to 200% (Reach board).
+ */
+const maxScale = (family: string, size: number) => (family === fonts.display && size >= 24 ? 1.5 : 2);
 
 /**
  * Measured glyph offsets inside the line box, in dp per platform and text style, so glyphs sit where the storyboard's
@@ -17,10 +20,10 @@ const maxScale = (family: string) => (family === fonts.display ? 1.5 : 2);
  */
 const glyphShift: Partial<Record<TypeToken, number>> =
 	Platform.select<Partial<Record<TypeToken, number>>>({
-		// Instrument Serif's ink sits higher than CSS puts it when the line height is under its own line (A1, B10, B13,
-		// J4, W1).
-		ios: { statNumber: 3, bigNumber: 4.5 },
-		android: { rootTitle: -1, pageTitle: -1, sheetTitle: -1, keyLine: -1, ui: -0.5 },
+		// The v4 serif's title offsets (iOS bigNumber and statNumber, Android root, page and sheet titles) went with it on
+		// 4 Dec 2026; Bricolage Grotesque has not been measured yet.
+		ios: {},
+		android: { keyLine: -1, ui: -0.5 },
 		default: {},
 	}) ?? {};
 
@@ -33,11 +36,11 @@ const glyphShift: Partial<Record<TypeToken, number>> =
 const iosLineBox = (lineHeight: number) => (Platform.OS === "ios" ? { lineHeight: lineHeight - 0.01 } : null);
 
 /**
- * iOS rootTitle: Instrument Serif's ink sits higher in the line box than in the storyboard's CSS. The box is measured
- * with any transform, so a translate moves box and ink together; this moves the ink only (padding inside the box, the
- * same amount taken back below so the layout flow is unchanged). FIDELITY-LOG.md has the measurements.
+ * Ink-only offsets: padding inside the box, the same amount taken back below so the layout flow is unchanged (a
+ * translate would move box and ink together). The v4 serif needed one for the iOS rootTitle (FIDELITY-LOG.md); none yet
+ * for Bricolage Grotesque.
  */
-const inkOffset: Partial<Record<TypeToken, number>> = Platform.OS === "ios" ? { rootTitle: 2 / 3 } : {};
+const inkOffset: Partial<Record<TypeToken, number>> = {};
 
 /**
  * A Text taller than its lines (stretched by a row, like C2's list markers) keeps its lines at the top, as CSS does.
@@ -57,7 +60,7 @@ const flatten = (children: ReactNode): string => {
 export type TextProps = Omit<RNTextProps, "style"> & {
 	variant?: TypeToken;
 	color?: ColorToken;
-	/** Figtree weight override (400, 500, 600, 700). Never for the serif or mono faces. */
+	/** Figtree weight override (400, 500, 600, 700). Never for the display or mono faces. */
 	weight?: 400 | 500 | 600 | 700;
 	align?: TextStyle["textAlign"];
 	style?: RNTextProps["style"];
@@ -132,9 +135,9 @@ export function Text({
 	const text = (
 		<RNText
 			ref={after ? undefined : ref}
-			maxFontSizeMultiplier={maxScale(fontFamily)}
+			maxFontSizeMultiplier={maxScale(fontFamily, own.fontSize ?? base.fontSize)}
 			// Android balances paragraph lines by default ("highQuality"); CSS breaks greedily, as "simple" does (L1's
-			// letter wrapped "grow" a line early). Serif titles keep the default: "simple" split Instrument Serif words
+			// letter wrapped "grow" a line early). Display titles keep the default: "simple" split the v4 serif's words
 			// at their own measured width (J1's "Applie|d", the "d" clipped). Android-only prop: iOS never reads it.
 			textBreakStrategy={fontFamily === fonts.display ? "highQuality" : "simple"}
 			{...rest}
@@ -150,7 +153,7 @@ export function Text({
 				{text}
 				{clamp.width > 0 ? (
 					<RNText
-						maxFontSizeMultiplier={maxScale(fontFamily)}
+						maxFontSizeMultiplier={maxScale(fontFamily, own.fontSize ?? base.fontSize)}
 						style={[textStyle, { position: "absolute", top: 0, start: 0, width: clamp.width, opacity: 0 }]}
 						onTextLayout={(e) => clamp.result(e.nativeEvent.lines.length)}
 						accessibilityElementsHidden

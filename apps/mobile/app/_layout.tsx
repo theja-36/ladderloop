@@ -16,6 +16,7 @@ import { StoryboardInsets } from "@/dev/storyboard/harness";
 import { registerFirstSend } from "@/features/settings/first-send";
 import { TodayNotifications } from "@/features/system/notifications";
 import { i18n, initI18n } from "@/i18n";
+import { ConfettiHost } from "@/ui/Confetti";
 import { DevHost } from "@/ui/DevMenu";
 import { HeroOverlay } from "@/ui/Hero";
 import { useScreenOptions } from "@/ui/navigation";
@@ -37,7 +38,7 @@ export default function RootLayout() {
 		[fonts.ui500]: require("../assets/fonts/Figtree-Medium.ttf"),
 		[fonts.ui600]: require("../assets/fonts/Figtree-SemiBold.ttf"),
 		[fonts.ui700]: require("../assets/fonts/Figtree-Bold.ttf"),
-		[fonts.display]: require("../assets/fonts/InstrumentSerif-Regular.ttf"),
+		[fonts.display]: require("../assets/fonts/BricolageGrotesque-SemiBold.ttf"),
 		[fonts.mono]: require("../assets/fonts/GeistMono-Regular.ttf"),
 	});
 	const { name, colors } = useTheme();
@@ -75,6 +76,7 @@ export default function RootLayout() {
 										<Stack.Screen name="(dev)/storyboard/[id]" options={{ animation: "none" }} />
 									</Stack>
 								</ThemeProvider>
+								<ConfettiHost />
 								<ToastHost />
 								<TodayNotifications />
 								<HeroOverlay />

@@ -215,7 +215,7 @@ function ScopedTrashScreen() {
 									name: `${app.company} · ${app.role}`,
 								},
 								t`Removal date: ${date}`,
-								<Monogram letters={app.company.slice(0, 2).toUpperCase()} />,
+								<Monogram letters={app.company.slice(0, 2).toUpperCase()} seed={app.company} />,
 								index === applications.length - 1,
 							);
 						})}

@@ -17,6 +17,7 @@ import {
 	type Rect,
 	motion,
 	Radio,
+	radius,
 	selectRadio,
 	Skeleton,
 	Text,
@@ -60,7 +61,7 @@ export function RowPlaceholders({ count = 3 }: { count?: number }) {
 		<View style={{ paddingHorizontal: layout.screenMargin }}>
 			{Array.from({ length: count }, (_, i) => (
 				<View key={i} style={{ height: 71, flexDirection: "row", alignItems: "center", gap: 16 }}>
-					<Skeleton width={40} height={40} radius={10} />
+					<Skeleton width={40} height={40} radius={radius.md} />
 					<View style={{ flex: 1, gap: 6 }}>
 						<Skeleton width="50%" height={16} />
 						<Skeleton width="70%" height={14} />

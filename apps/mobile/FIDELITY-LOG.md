@@ -1,5 +1,14 @@
 # Fidelity log
 
+## 2026-12-04 · Baseline stale: v5 "morning post" look
+
+The app now takes the web's v5 colours, warm shadows, softer corners (6 · 10 · 12 · 14 · 18 · 24) and Bricolage
+Grotesque SemiBold titles about 2 pt under the storyboard's serif sizes. The v4 boards in the handoff bundle no longer
+describe the app, so `fidelity:ios` and `fidelity:android` scores against them are expected to drop. The serif-specific
+glyph offsets below (iOS `bigNumber`, `statNumber`, `rootTitle`; Android root, page and sheet titles) were removed from
+`src/ui/Text.tsx`; Bricolage Grotesque has not been measured on a device yet. Layout, spacing and motion still follow
+the boards.
+
 ## 2026-11-10 · Pass 1 · text metrics, iOS (iPhone 14 simulator, iOS 27.2, debug storyboard build)
 
 Method: `app/(dev)/metrics/[set].tsx` draws storyboard texts at their dumped positions; `scripts/text-metrics.py`

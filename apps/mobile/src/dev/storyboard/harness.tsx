@@ -248,7 +248,7 @@ const familyOf = (fontFamily: string): { family: string; weight: number } => {
 		case fonts.ui700:
 			return { family: "Figtree", weight: 700 };
 		case fonts.display:
-			return { family: "Instrument Serif", weight: 400 };
+			return { family: "Bricolage Grotesque", weight: 600 };
 		case fonts.mono:
 			return { family: "Geist Mono", weight: 500 }; // the boards set mono at 500; the shipped face is Regular
 		default:

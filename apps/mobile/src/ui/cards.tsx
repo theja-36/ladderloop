@@ -3,6 +3,7 @@ import type { StyleProp, ViewStyle } from "react-native";
 import { type ReactNode, useState } from "react";
 import { Platform, Text as RNText, View } from "react-native";
 import { Box, Ring, Touch } from "./base";
+import { Doodle, type DoodleName } from "./Doodle";
 import { Icon, type IconName } from "./Icon";
 import { hitSlopFor } from "./motion";
 import { type Stage, StageDot } from "./rows";
@@ -23,6 +24,7 @@ export function HeroCard({
 	children,
 	dashed = false,
 	bg = "surface",
+	art,
 	style,
 }: {
 	keyLine?: string | undefined;
@@ -36,6 +38,8 @@ export function HeroCard({
 	body?: string | undefined;
 	/** The body is a link (J6: an interview's meeting link opens in the browser); it looks the same. */
 	onBodyPress?: (() => void) | undefined;
+	/** A watercolour doodle over the title: full empty states only (design-system rule 5). */
+	art?: DoodleName | undefined;
 	/** The button (8 dp extra top margin is added) and an optional centred link under it. */
 	children?: ReactNode | undefined;
 	/** The dashed drop target (D4 empty, P2): no shadow, content centred. */
@@ -58,7 +62,7 @@ export function HeroCard({
 							alignItems: "center",
 							paddingVertical: 40,
 						}
-					: { borderWidth: 1, borderColor: colors.line, boxShadow: shadows.sh1 },
+					: { borderWidth: 1, borderColor: colors.line, boxShadow: shadows.shCard },
 				style,
 			]}
 		>
@@ -72,6 +76,11 @@ export function HeroCard({
 					<Text variant="keyLine" color="ink3">
 						{keyLine}
 					</Text>
+				</View>
+			) : null}
+			{art ? (
+				<View style={{ alignSelf: dashed ? "center" : "flex-start", marginBottom: 4 }}>
+					<Doodle name={art} />
 				</View>
 			) : null}
 			{title ? (

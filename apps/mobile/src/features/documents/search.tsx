@@ -257,7 +257,7 @@ function ScopedSearchScreen() {
 										key={app.id}
 										title={app.company}
 										secondary={`${app.role} · ${app.status === "interview" ? t`Interviewing` : app.status}`}
-										leading={<Monogram letters={app.company.slice(0, 2).toUpperCase()} />}
+										leading={<Monogram letters={app.company.slice(0, 2).toUpperCase()} seed={app.company} />}
 										trailing="caret"
 										last={index === Math.min(applications.length, allApplications ? applications.length : 3) - 1}
 										onPress={() => {

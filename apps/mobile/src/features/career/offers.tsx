@@ -12,14 +12,15 @@ import {
 	BottomSheet,
 	Button,
 	Card,
+	Doodle,
 	FooterBar,
 	IconButton,
 	ListRow,
 	PushScreen,
+	RowLink,
 	Text,
 	TextField,
 	Touch,
-	RowLink,
 	useTheme,
 } from "@/ui";
 
@@ -183,6 +184,7 @@ function ScopedOffersScreen() {
 				<ResourceState pending={query.isPending} error={query.isError} retry={() => void query.refetch()}>
 					{!offers.length ? (
 						<View style={{ padding: 24, gap: 12 }}>
+							<Doodle name="jar" />
 							<Text variant="heading">{t`No offers to compare yet`}</Text>
 							<Text variant="body">{t`Add each offer's terms to compare it. Nothing is filled in for you.`}</Text>
 						</View>

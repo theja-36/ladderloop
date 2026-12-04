@@ -296,7 +296,7 @@ export function RecordButton({ recording, onPress }: { recording: boolean; onPre
 		>
 			<Box
 				component="RecordButton"
-				bg={recording ? "danger" : "accent"}
+				bg={recording ? "dangerFill" : "accent"}
 				radius={radius.dialog}
 				style={{ width: 72, height: 72, alignItems: "center", justifyContent: "center" }}
 			>

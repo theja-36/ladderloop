@@ -39,3 +39,6 @@ export * from "./Crossfade";
 export * from "./ChatFollow";
 export * from "./large-text";
 export * from "./Logo";
+export * from "./Stamp";
+export * from "./Doodle";
+export { celebrate, ConfettiHost } from "./Confetti";

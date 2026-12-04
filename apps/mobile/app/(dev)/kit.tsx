@@ -59,12 +59,12 @@ const Row = ({ children, gap = 8 }: { children: ReactNode; gap?: number }) => (
 );
 
 const typeSamples: [TypeToken, string, ColorToken?][] = [
-	["rootTitle", "Root title 34 · Documents"],
-	["bigNumber", "Big number 40 · 86"],
-	["pageTitle", "Page title 28 · Application profile"],
-	["sheetTitle", "Sheet title 22 · Share resume"],
+	["rootTitle", "Root title 30 · Documents"],
+	["bigNumber", "Big number 36 · 86"],
+	["pageTitle", "Page title 26 · Application profile"],
+	["sheetTitle", "Sheet title 20 · Share resume"],
 	["heading", "Heading 20 · Experience"],
-	["sectionHeading", "Section 17 · Work history"],
+	["sectionHeading", "Section 18 · Work history"],
 	["label", "Label 15 · Senior product designer"],
 	["body", "Body 15/24 · Edits save as you type."],
 	["ui", "UI 14/20 · Duplicate · Rename"],

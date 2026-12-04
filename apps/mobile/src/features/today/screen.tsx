@@ -466,7 +466,7 @@ export function TodayScreen() {
 										selectingRoles ? (
 											<Checkbox value={selectedRoles.includes(role.id)} interactive={false} />
 										) : (
-											<Monogram letters={monogram(role.company)} />
+											<Monogram letters={monogram(role.company)} seed={role.company} />
 										)
 									}
 									trailing="caret"

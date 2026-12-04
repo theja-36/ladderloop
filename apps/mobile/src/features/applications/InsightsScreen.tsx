@@ -59,6 +59,7 @@ export function InsightsScreen() {
 				</View>
 			) : data.sent === 0 ? (
 				<HeroCard
+					art="curve"
 					title={t`No replies to chart yet`}
 					body={t`No replies to chart yet. Once you've sent a few applications, this shows how far they get and how quickly people reply.`}
 				>

@@ -9,16 +9,17 @@ import { screenTexts, useCareerFacts, useCareerActions, useForgottenFacts, useDa
 import {
 	BottomSheet,
 	Button,
+	Doodle,
 	FooterBar,
+	haptic,
 	IconButton,
 	ListRow,
 	PushScreen,
 	SectionHeading,
 	Segmented,
+	showToast,
 	Text,
 	TextField,
-	haptic,
-	showToast,
 } from "@/ui";
 
 export function FactsScreen() {
@@ -156,6 +157,7 @@ function ScopedFactsScreen() {
 				<ResourceState pending={query.isPending} error={query.isError} retry={() => void query.refetch()}>
 					{!query.data?.length ? (
 						<View style={{ padding: 24, gap: 20 }}>
+							<Doodle name="note" />
 							<Text variant="heading">{t`No facts yet`}</Text>
 							<Button label={t`Add a fact`} onPress={() => open("")} />
 							<Button label={t`Pull facts from my resume`} onPress={() => void pull()} />

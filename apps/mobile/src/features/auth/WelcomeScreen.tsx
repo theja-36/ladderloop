@@ -44,7 +44,7 @@ export function WelcomeScreen() {
 					</Text>
 				</Animated.View>
 				<Animated.View style={title}>
-					<Text variant="bigNumber" accessibilityRole="header" style={{ letterSpacing: -0.4 }}>
+					<Text variant="bigNumber" accessibilityRole="header">
 						{t`Your resume, from first draft to the offer.`}
 					</Text>
 					<View style={{ paddingTop: 16 }}>

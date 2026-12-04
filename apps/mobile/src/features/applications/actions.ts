@@ -9,7 +9,7 @@ import { PIPELINE, stageLabel } from "./model";
 import { closeApplication, moveToTrash, reopenApplication, restore, useDataActions } from "@/data";
 import { now, zonedParts } from "@/data/clock";
 import { allApplicationTrash } from "@/data/trash";
-import { haptic, showToast } from "@/ui";
+import { celebrate, haptic, showToast } from "@/ui";
 
 type Moveable = { id: string; status: ApplicationStatus };
 export type ClosedReason = (typeof CLOSED_REASONS)[number];
@@ -60,6 +60,10 @@ export function useApplicationActions() {
 			});
 			return false;
 		}
+		if (status === "offer") {
+			haptic("success");
+			celebrate();
+		}
 		showToast({
 			message: t`Moved to ${stageLabel(status)}.`,
 			action: {
@@ -101,6 +105,10 @@ export function useApplicationActions() {
 				if (app.status === "closed") await reopenApplication(app.id, status);
 				else await setStage(app.id, status);
 			await refresh();
+			if (status === "offer" && moving.length) {
+				haptic("success");
+				celebrate();
+			}
 			showToast({ message: t`Moved to ${stageLabel(status)}.` });
 		} catch {
 			showToast({ message: t`Couldn't update the application. Try again.` });
@@ -139,7 +147,10 @@ export function useApplicationActions() {
 	async function close(id: string, reason: ClosedReason, note?: string, before?: ApplicationStatus, toast = true) {
 		await closeApplication(id, reason, note);
 		await refresh();
-		if (reason === "accepted") haptic("success");
+		if (reason === "accepted") {
+			haptic("success");
+			celebrate();
+		}
 		if (toast)
 			showToast({
 				message: t`Closed`,

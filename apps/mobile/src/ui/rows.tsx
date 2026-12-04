@@ -5,6 +5,7 @@ import { View } from "react-native";
 import { Box, Ring, Touch } from "./base";
 import { HeroSource } from "./Hero";
 import { Icon, type IconName } from "./Icon";
+import { Stamp } from "./Stamp";
 import { Text } from "./Text";
 import { useTheme } from "./theme";
 import { type ColorToken, fonts, layout, radius, type TypeToken } from "./tokens";
@@ -39,8 +40,25 @@ export function IconTile({
 	);
 }
 
-/** 40 × 40 company monogram. `numeral`: a step number in the serif at 18 (T2's "How it works"). */
-export function Monogram({ letters, numeral = false }: { letters: string; numeral?: boolean | undefined }) {
+/**
+ * 40 × 40 monogram. With `seed` (the employer's name) the letters are printed on a postage stamp in that employer's
+ * ink, as on the web. `numeral`: a step number in the display face at 18 (T2's "How it works").
+ */
+export function Monogram({
+	letters,
+	seed,
+	numeral = false,
+}: {
+	letters: string;
+	seed?: string | undefined;
+	numeral?: boolean | undefined;
+}) {
+	if (seed !== undefined && !numeral)
+		return (
+			<Box component="Monogram" style={{ width: 40, height: 40 }}>
+				<Stamp seed={seed} letters={letters} size={40} />
+			</Box>
+		);
 	return (
 		<Box
 			component="Monogram"
@@ -60,8 +78,9 @@ export function Monogram({ letters, numeral = false }: { letters: string; numera
 }
 
 /**
- * The boards set the step numeral 18/16, but a line box shorter than Instrument Serif's glyphs clips their tops on iOS
- * ("2" read "Z"). The numeral draws at 18/22, centred like the CSS line box, inside a 16 dp box that carries its tag.
+ * The boards set the step numeral 18/16, but a line box shorter than the display face's glyphs clipped their tops on
+ * iOS (the v4 serif's "2" read "Z"). The numeral draws at 18/22, centred like the CSS line box, inside a 16 dp box that
+ * carries its tag.
  */
 const numeralStyle = { fontFamily: fonts.display, fontSize: 18, lineHeight: 16 };
 function Numeral({ children }: { children: string }) {

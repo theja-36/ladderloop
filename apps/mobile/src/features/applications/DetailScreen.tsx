@@ -48,6 +48,7 @@ import {
 	motion,
 	PageSubtitle,
 	PushScreen,
+	radius,
 	SectionHeading,
 	Skeleton,
 	StageDot,
@@ -126,7 +127,7 @@ export function DetailScreen() {
 				<View style={{ paddingHorizontal: 24, paddingTop: 20, gap: 12 }}>
 					<Skeleton width="40%" height={34} />
 					<Skeleton width="80%" height={24} />
-					<Skeleton height={232} radius={16} />
+					<Skeleton height={232} radius={radius.xl} />
 				</View>
 			</PushScreen>
 		);

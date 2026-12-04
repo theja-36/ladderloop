@@ -336,6 +336,7 @@ function ListView({
 	if (rows.length === 0)
 		return (
 			<HeroCard
+				art="plane"
 				title={t`Track your first job`}
 				body={t`Paste a job link. We'll save the posting so Check, the assistant and your letter can use it.`}
 			>
@@ -381,7 +382,7 @@ function ListView({
 					selecting ? (
 						<Checkbox value={selected.has(app.id)} interactive={false} saves={false} />
 					) : (
-						<Monogram letters={storyboard?.monograms[app.id] ?? monogram(app.company)} />
+						<Monogram letters={storyboard?.monograms[app.id] ?? monogram(app.company)} seed={app.company} />
 					)
 				}
 				trailing={selecting ? undefined : "caret"}
@@ -879,6 +880,7 @@ function CalendarView({
 			</View>
 			{items.length === 0 ? (
 				<HeroCard
+					art="pencil"
 					title={t`Nothing scheduled yet`}
 					body={t`Nothing scheduled yet. Add screening calls and technical interviews to see them here and on the calendar.`}
 				/>
