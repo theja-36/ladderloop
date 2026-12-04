@@ -135,7 +135,8 @@ const config: ExpoConfig = {
 			},
 		],
 	],
-	extra: { variant },
+	// EXPO_PROJECT_ID turns on push from the server (Expo's push service); without it the app shows push as not set up.
+	extra: { variant, ...(process.env.EXPO_PROJECT_ID ? { eas: { projectId: process.env.EXPO_PROJECT_ID } } : {}) },
 };
 
 export default config;

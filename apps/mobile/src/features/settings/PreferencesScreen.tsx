@@ -5,15 +5,18 @@ import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import * as Notifications from "expo-notifications";
 import { useRouter } from "expo-router";
+import { useState } from "react";
 import { Linking, View } from "react-native";
 import { useStoryboardView } from "./storyboard-view";
-import { type Settings, useSettings } from "@/data";
+import { type Settings, useDataBackend, useSettings } from "@/data";
 import { timeZone } from "@/data/clock";
+import { forgetThisPhone, pushAvailable, registerThisPhone, registeredToken } from "@/data/push";
 import {
 	haptic,
 	ListRow,
 	PushScreen,
 	SectionHeading,
+	showToast,
 	Segmented,
 	Switch,
 	useSwitchRow,
@@ -118,6 +121,7 @@ export function PreferencesScreen() {
 				boxHidden
 				{...hapticsRow}
 			/>
+			<PushRow />
 			<SectionHeading title={t`Notify me about`} />
 			{channels.map((channel, i) => (
 				<ChannelRow
@@ -152,5 +156,50 @@ function ChannelRow({
 			boxHidden={last}
 			{...row}
 		/>
+	);
+}
+
+/** Push from the server: new matches, applications ready, employer replies. Fixed words only, no names. */
+function PushRow() {
+	const { scope } = useDataBackend();
+	const [on, setOn] = useState(() => Boolean(registeredToken()));
+	const [busy, setBusy] = useState(false);
+	const available = pushAvailable();
+	const toggle = async () => {
+		if (!available || busy) return;
+		setBusy(true);
+		try {
+			if (on) {
+				await forgetThisPhone(scope ?? undefined);
+				setOn(false);
+			} else {
+				const registered = await registerThisPhone(scope ?? undefined);
+				setOn(registered);
+				if (!registered) showToast({ message: t`Notifications are off for this app in your phone's settings.` });
+			}
+		} catch {
+			showToast({ message: t`Couldn't change notifications. Try again.` });
+		} finally {
+			setBusy(false);
+		}
+	};
+	return (
+		<>
+			<SectionHeading title={t`Push notifications`} />
+			<ListRow
+				title={t`New matches, replies and applications ready`}
+				secondary={
+					available
+						? t`Sent to this phone without job or employer names.`
+						: t`Not set up for this build of the app yet.`
+				}
+				trailing={<Switch value={on} interactive={false} />}
+				disabled={!available || busy}
+				last
+				onPress={() => void toggle()}
+				accessibilityRole="switch"
+				accessibilityState={{ checked: on }}
+			/>
+		</>
 	);
 }

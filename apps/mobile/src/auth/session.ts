@@ -462,6 +462,11 @@ export async function signOut({ discard = false }: { discard?: boolean } = {}): 
 			}
 		};
 
+		// This phone stops receiving the account's notifications while the session still allows the request.
+		await attempt(async () => {
+			const { forgetThisPhone } = await import("@/data/push");
+			await forgetThisPhone(departing.scope ?? undefined);
+		});
 		await revoke(departing.server, departing.tokens?.refreshToken);
 		await attempt(async () => {
 			const { clearAccountData } = await import("@/data/account");
