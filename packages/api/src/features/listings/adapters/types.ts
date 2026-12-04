@@ -1,6 +1,7 @@
 import type { NormalizedListing } from "@reactive-resume/schema/listings";
 
-export type Board = { token: string };
+/** One board: its token, and the name the operator gave it (used only where a feed omits the employer's name). */
+export type Board = { token: string; label?: string };
 
 export type AdapterId =
 	| "greenhouse"
@@ -16,6 +17,8 @@ export type AdapterId =
 	| "recruitee"
 	| "workable"
 	| "apprenticeships"
+	| "personio"
+	| "smartrecruiters"
 	| "sample";
 
 export type SourceAdapter = {
@@ -36,6 +39,16 @@ export type SourceAdapter = {
 	credentialQuery?(credentials: SourceCredentials): Record<string, string> | null;
 	/** Optional: false when the payload says there are more results than it returned. An incomplete read closes nothing. */
 	isComplete?(raw: unknown): boolean;
+	/** Optional: the feed's format. XML bodies reach `normalize` as an element tree (`../xml`). Default JSON. */
+	format?: "json" | "xml";
+	/** Optional: a second request per new listing, for sources whose list omits the job text (`../details`). */
+	details?: {
+		/** At most this many detail requests in one read; the rest wait for a later read. */
+		maxPerRead: number;
+		url(listing: NormalizedListing, board: Board): string | null;
+		/** The listing completed from the detail payload, or null when the payload is unusable. */
+		merge(listing: NormalizedListing, raw: unknown): NormalizedListing | null;
+	};
 };
 
 /** Operator-held credentials, read from the deployment's environment. Never stored in the database or logged. */

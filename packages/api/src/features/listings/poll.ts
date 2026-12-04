@@ -7,9 +7,11 @@ import { canFetchFrom } from "@reactive-resume/schema/job-sources";
 import { normalizedListingSchema } from "@reactive-resume/schema/listings";
 import { getNetworkAdapter, type NetworkAdapterId } from "./adapters";
 import { createHostGate, realSleep, requestPolicyFor, type Sleep } from "./budget";
+import { withDetails, type StoredDetail } from "./details";
 import { nextSourceState, parseRetryAfter } from "./lifecycle";
 import { assessRead, type QuarantineReason } from "./quality";
 import { applyBoardRead, touchSource } from "./store";
+import { parseXml, XmlError } from "./xml";
 
 /** One poll tick reads at most this many boards. Shared across users, so cost does not grow with user count. */
 const PER_TICK = 3;
@@ -34,6 +36,7 @@ export class SourceFetchError extends Error {
 
 export type BoardFetch =
 	| { kind: "not-modified"; status: 304; bytes: 0 }
+	/** `json` is the parsed body: a JSON value, or an element tree for an XML feed. */
 	| { kind: "ok"; json: unknown; status: number; bytes: number; etag: string | null; lastModified: string | null };
 
 /**
@@ -47,6 +50,7 @@ export async function fetchBoard(
 	now: Date,
 	extraHeaders: Record<string, string> = {},
 	validators: { etag?: string | null; lastModified?: string | null } = {},
+	format: "json" | "xml" = "json",
 ): Promise<BoardFetch> {
 	const conditional: Record<string, string> = {};
 	if (validators.etag) conditional["if-none-match"] = validators.etag;
@@ -55,7 +59,12 @@ export async function fetchBoard(
 		method: "GET",
 		redirect: "error",
 		signal: AbortSignal.timeout(TIMEOUT_MS),
-		headers: { accept: "application/json", "user-agent": "lol-job-discovery/1.0", ...conditional, ...extraHeaders },
+		headers: {
+			accept: format === "xml" ? "application/xml, text/xml" : "application/json",
+			"user-agent": "lol-job-discovery/1.0",
+			...conditional,
+			...extraHeaders,
+		},
 	});
 	if (response.status === 304) return { kind: "not-modified", status: 304, bytes: 0 };
 	if (response.status === 429 || response.status === 503)
@@ -74,8 +83,11 @@ export async function fetchBoard(
 	if (text.length > MAX_BYTES) throw new SourceFetchError("Response too large", null, response.status, "too-large");
 	let json: unknown;
 	try {
-		json = JSON.parse(text) as unknown;
-	} catch {
+		json = format === "xml" ? parseXml(text) : (JSON.parse(text) as unknown);
+	} catch (error) {
+		if (format === "xml" && error instanceof XmlError)
+			throw new SourceFetchError("Response was not XML", null, response.status, "not-xml");
+		if (format === "xml") throw error;
 		throw new SourceFetchError("Response was not JSON", null, response.status, "not-json");
 	}
 	return {
@@ -282,10 +294,14 @@ export async function pollDueSources(deps: Deps = {}): Promise<PollOutcome[]> {
 			return { failures: next.consecutiveFailures, blocked: next.lastStatus === "blocked" };
 		};
 		try {
-			const result = await fetchBoard(url, fetchImpl, now, headers, {
-				etag: source.etag,
-				lastModified: source.lastModified,
-			});
+			const result = await fetchBoard(
+				url,
+				fetchImpl,
+				now,
+				headers,
+				{ etag: source.etag, lastModified: source.lastModified },
+				adapter.format ?? "json",
+			);
 			if (result.kind === "not-modified") {
 				await db.transaction((tx) => touchSource(tx, source.id, now));
 				const next = nextSourceState(source, { kind: "ok", partial: false }, now, random());
@@ -300,8 +316,9 @@ export async function pollDueSources(deps: Deps = {}): Promise<PollOutcome[]> {
 				outcomes.push({ sourceId: source.id, status: "unchanged" });
 				continue;
 			}
-			const listings: NormalizedListing[] = [];
-			for (const candidate of adapter.normalize(result.json, { token: source.boardToken })) {
+			const board = { token: source.boardToken, label: source.label };
+			let listings: NormalizedListing[] = [];
+			for (const candidate of adapter.normalize(result.json, board)) {
 				const parsed = normalizedListingSchema.safeParse(candidate);
 				if (parsed.success) listings.push(parsed.data);
 			}
@@ -317,7 +334,35 @@ export async function pollDueSources(deps: Deps = {}): Promise<PollOutcome[]> {
 				outcomes.push({ sourceId: source.id, status: "quarantined", reason: verdict.reason, ...outcome });
 				continue;
 			}
-			const complete = adapter.isComplete ? adapter.isComplete(result.json) : true;
+			let complete = adapter.isComplete ? adapter.isComplete(result.json) : true;
+			if (adapter.details) {
+				// Sources whose list omits the job text: stored listings keep theirs, new ones get one detail call each.
+				const stored = new Map<string, StoredDetail>(
+					(
+						await db
+							.select({
+								externalId: tables.jobListing.externalId,
+								description: tables.jobListing.description,
+								listingUrl: tables.jobListing.listingUrl,
+								applyUrl: tables.jobListing.applyUrl,
+								sponsorship: tables.jobListing.sponsorship,
+							})
+							.from(tables.jobListing)
+							.where(eq(tables.jobListing.sourceId, source.id))
+					).map(({ externalId, ...detail }) => [externalId, detail]),
+				);
+				const policy = requestPolicyFor(adapter.registryId);
+				const detailed = await withDetails(listings, adapter, board, stored, async (detailUrl) => {
+					if (!(await hostGate.acquire(new URL(detailUrl).host, policy))) return null;
+					const detail = await fetchBoard(detailUrl, fetchImpl, now, headers);
+					return detail.kind === "ok" ? detail.json : null;
+				});
+				listings = detailed.listings.flatMap((listing) => {
+					const parsed = normalizedListingSchema.safeParse(listing);
+					return parsed.success ? [parsed.data] : [];
+				});
+				complete = complete && detailed.complete && listings.length === detailed.listings.length;
+			}
 			const applied = await db.transaction((tx) => applyBoardRead(tx, source, listings, complete, now));
 			const partial = applied.untrusted !== null;
 			const next = nextSourceState(source, { kind: "ok", partial }, now, random());
@@ -398,7 +443,8 @@ export async function registerBoard(adapter: NetworkAdapterId, token: string, la
 			adapter,
 			boardToken: token,
 			label: label.slice(0, 120),
-			registryId: adapter,
+			// The registry entry the adapter answers to (JobTech's is `jobtech-sweden`), so approval and attribution match.
+			registryId: getNetworkAdapter(adapter)?.registryId ?? adapter,
 			pollIntervalSeconds: Math.max(900, intervalSeconds),
 			nextPollAt: new Date(),
 		})

@@ -11,6 +11,8 @@ const DEFAULT_POLICY: RequestPolicy = { maxPerTick: 2, minIntervalMs: 2000 };
 const POLICIES: Record<string, RequestPolicy> = {
 	// Rate limits are not stated by OPM and it may limit without notice: one read per tick, spaced out.
 	usajobs: { maxPerTick: 1, minIntervalMs: 5000 },
+	// One list read plus up to 20 detail calls for new postings; SmartRecruiters states 10 requests a second per credential.
+	smartrecruiters: { maxPerTick: 21, minIntervalMs: 500 },
 };
 
 export const requestPolicyFor = (registryId: string): RequestPolicy => POLICIES[registryId] ?? DEFAULT_POLICY;

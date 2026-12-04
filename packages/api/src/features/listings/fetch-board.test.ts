@@ -40,6 +40,14 @@ describe("fetchBoard against a local fixture server", () => {
 			if (req.url === "/down") return send(503, {});
 			if (req.url === "/gone") return send(404, {});
 			if (req.url === "/redirect") return send(302, { location: "/ok" });
+			if (req.url === "/xml")
+				return send(
+					200,
+					{ "content-type": "text/xml" },
+					'<?xml version="1.0"?><jobs><job id="1">A &amp; B</job></jobs>',
+				);
+			if (req.url === "/xml-doctype")
+				return send(200, { "content-type": "text/xml" }, '<!DOCTYPE x [<!ENTITY a "aaaa">]><jobs>&a;</jobs>');
 			if (req.url === "/html") return send(200, { "content-type": "text/html" }, "<html>blocked</html>");
 			if (req.url === "/huge-declared") return send(200, { "content-length": String(6 * 1024 * 1024) }, "x");
 			send(404, {});
@@ -100,5 +108,17 @@ describe("fetchBoard against a local fixture server", () => {
 		await expect(fetchBoard(`${base}/huge-declared`, fetch, now)).rejects.toMatchObject({
 			message: "Response too large",
 		});
+	});
+	it("reads an XML feed as an element tree, asks for XML, and refuses a document type declaration", async () => {
+		const result = await fetchBoard(`${base}/xml`, fetch, now, {}, {}, "xml");
+		expect(result.kind === "ok" && result.json).toMatchObject({
+			name: "jobs",
+			children: [{ name: "job", attributes: { id: "1" }, text: "A & B" }],
+		});
+		expect(seen.at(-1)?.headers.accept).toBe("application/xml, text/xml");
+		await expect(fetchBoard(`${base}/xml-doctype`, fetch, now, {}, {}, "xml")).rejects.toMatchObject({
+			code: "not-xml",
+		});
+		await expect(fetchBoard(`${base}/xml`, fetch, now)).rejects.toMatchObject({ code: "not-json" });
 	});
 });
