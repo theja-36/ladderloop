@@ -1,5 +1,5 @@
 import type { AutopilotItem } from "@reactive-resume/schema/autopilot";
-import { autopilotSummary, dismissReasons, questionIsAnswerable, runMessage, stateOf } from "./model";
+import { autopilotSummary, dismissReasons, notSentText, questionIsAnswerable, runMessage, stateOf } from "./model";
 import { autopilotGroups } from "@/data/autopilot";
 
 const item = (values: Partial<AutopilotItem>): AutopilotItem =>
@@ -78,6 +78,7 @@ it("takes answers only to the letter questions, and offers every dismiss reason"
 		blocking: true,
 	});
 	expect(questionIsAnswerable(question("letter-reason"))).toBe(true);
+	expect(questionIsAnswerable(question("skill-confirm"))).toBe(true);
 	expect(questionIsAnswerable(question("application-profile"))).toBe(false);
 	expect(dismissReasons().map((reason) => reason.value)).toEqual([
 		"not-my-field",
@@ -87,4 +88,10 @@ it("takes answers only to the letter questions, and offers every dismiss reason"
 		"pay",
 		"other",
 	]);
+});
+
+it("explains why a packet was not sent for the person", () => {
+	expect(notSentText("not-by-email")).toContain("on its own page");
+	expect(notSentText("scores")).toContain("below what you set");
+	expect(notSentText("something-new")).toBe("it needs your review.");
 });

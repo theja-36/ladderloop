@@ -50,6 +50,26 @@ export function useAutopilotItem(id: string) {
 	});
 }
 
+export function useAutopilotSent() {
+	const { scope } = useDataBackend();
+	const available = useAutopilotAvailable();
+	return useQuery({
+		queryKey: key(scope, "sent"),
+		queryFn: () => client.autopilot.sent({ limit: 50 }, { context: { scope: scope ?? undefined } }),
+		enabled: available,
+	});
+}
+
+export function useMailStatus() {
+	const { scope } = useDataBackend();
+	const available = useAutopilotAvailable();
+	return useQuery({
+		queryKey: key(scope, "mail"),
+		queryFn: () => client.mail.status({}, { context: { scope: scope ?? undefined } }),
+		enabled: available,
+	});
+}
+
 /** The groups the inbox shows, with the same rule as the web and the server (`isAwaitingReview`, `isAskingInput`). */
 export function autopilotGroups(items: readonly AutopilotItem[]) {
 	return {

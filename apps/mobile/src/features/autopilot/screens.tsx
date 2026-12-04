@@ -4,7 +4,7 @@ import { t } from "@lingui/core/macro";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { View } from "react-native";
-import { autopilotSummary, dismissReasons, questionIsAnswerable, runMessage, stateOf } from "./model";
+import { autopilotSummary, dismissReasons, notSentText, questionIsAnswerable, runMessage, stateOf } from "./model";
 import {
 	autopilotGroups,
 	needsWebSession,
@@ -13,6 +13,8 @@ import {
 	useAutopilotCounts,
 	useAutopilotInbox,
 	useAutopilotItem,
+	useAutopilotSent,
+	useMailStatus,
 } from "@/data/autopilot";
 import { ResourceState } from "@/features/career/shared";
 import { Badge, Button, Card, ListRow, PushScreen, SectionHeading, Text, TextField, showToast } from "@/ui";
@@ -44,6 +46,8 @@ function AutopilotInboxScreen() {
 	const router = useRouter();
 	const counts = useAutopilotCounts();
 	const inbox = useAutopilotInbox();
+	const sent = useAutopilotSent();
+	const mail = useMailStatus();
 	const actions = useAutopilotActions();
 	const state = counts.data ? stateOf(counts.data) : null;
 	const groups = autopilotGroups(inbox.data ?? []);
@@ -135,8 +139,33 @@ function AutopilotInboxScreen() {
 						/>
 					))
 				)}
+				<SectionHeading title={t`Sent for you`} count={String(sent.data?.length ?? 0)} />
+				{(sent.data?.length ?? 0) === 0 ? (
+					<Text variant="small" color="ink2" style={{ paddingHorizontal: 24 }}>
+						{t`Nothing sent yet. Only applications to employers that ask for them by email are sent for you.`}
+					</Text>
+				) : (
+					sent.data?.map((item, index) => (
+						<ListRow
+							key={item.id}
+							title={item.listing.title}
+							secondary={
+								item.sent?.replyAt
+									? t`${item.listing.company} · replied`
+									: item.sent?.followUpAt
+										? t`${item.listing.company} · followed up`
+										: t`${item.listing.company} · sent to ${item.sent?.to ?? ""}`
+							}
+							trailing="caret"
+							last={index === (sent.data?.length ?? 0) - 1}
+							onPress={() => router.push(`/career/autopilot/${item.id}`)}
+						/>
+					))
+				)}
 				<Text variant="caption" color="ink3" style={{ padding: 24 }}>
-					{t`Autopilot only prepares. You approve each packet on the queue, then apply on the employer's site yourself.`}
+					{mail.data?.canSend
+						? t`Gmail connected: ${mail.data.address ?? ""}. Only postings that ask for applications by email are sent for you; everything else waits for your approval. Change this on the web app.`
+						: t`Autopilot prepares and you approve each packet. To have applications sent by email for you, connect Gmail on the web app, signed in.`}
 				</Text>
 			</ResourceState>
 		</PushScreen>
@@ -200,6 +229,32 @@ function ItemDetail({ item }: { item: AutopilotItem }) {
 					</Text>
 				) : null}
 			</View>
+
+			{item.scores && (
+				<>
+					<SectionHeading title={t`Scores`} />
+					<View style={{ paddingHorizontal: 24, gap: 4 }}>
+						<Text variant="body">{t`Match ${item.scores.match} (was ${item.scores.matchBefore}) · format ${item.scores.format}, out of 100`}</Text>
+						{item.scores.added.length > 0 && (
+							<Text variant="small" color="ink2">
+								{t`Added from your confirmed skills: ${item.scores.added.join(", ")}.`}
+							</Text>
+						)}
+						{item.sent ? (
+							<Text variant="small" color="accentText">
+								{t`Sent for you to ${item.sent.to}.`}
+							</Text>
+						) : item.notSentBecause ? (
+							<Text variant="small" color="ink3">
+								{t`Not sent for you: ${notSentText(item.notSentBecause)}`}
+							</Text>
+						) : null}
+						<Text variant="caption" color="ink3">
+							{t`A guide to how well your resume covers the posting and how plainly it reads, not a prediction of any employer's decision.`}
+						</Text>
+					</View>
+				</>
+			)}
 
 			{openQuestions.length > 0 && <SectionHeading title={t`Questions for you`} />}
 			{openQuestions.map((question) => (
@@ -313,7 +368,32 @@ function QuestionCard({ itemId, question }: { itemId: string; question: Autopilo
 		<View style={{ paddingHorizontal: 24, paddingBottom: 12 }}>
 			<Card gap={8} tone="infoSoft">
 				<Text variant="body">{question.text}</Text>
-				{questionIsAnswerable(question) ? (
+				{question.kind === "skill-confirm" ? (
+					<View style={{ flexDirection: "row", gap: 8 }}>
+						<Button
+							label={t`Yes, I have it`}
+							tone="primary"
+							disabled={actions.answer.isPending}
+							onPress={() =>
+								actions.answer.mutate(
+									{ id: itemId, questionId: question.id, answer: "yes" },
+									{ onError: () => showToast({ message: t`Couldn't save your answer. Try again.` }) },
+								)
+							}
+						/>
+						<Button
+							label={t`No`}
+							tone="secondary"
+							disabled={actions.answer.isPending}
+							onPress={() =>
+								actions.answer.mutate(
+									{ id: itemId, questionId: question.id, answer: "no" },
+									{ onError: () => showToast({ message: t`Couldn't save your answer. Try again.` }) },
+								)
+							}
+						/>
+					</View>
+				) : questionIsAnswerable(question) ? (
 					<>
 						<TextField
 							label={t`Your answer, in your own words`}

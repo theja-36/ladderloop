@@ -27,7 +27,30 @@ export function runMessage(result: AutopilotRunResult): string {
 }
 
 /** The questions the phone can take an answer to; the others are settled on the web. Same list as the web inbox. */
-const ANSWERABLE: ReadonlySet<AutopilotQuestion["kind"]> = new Set(["letter-reason", "letter-experience"]);
+const ANSWERABLE: ReadonlySet<AutopilotQuestion["kind"]> = new Set([
+	"letter-reason",
+	"letter-experience",
+	"skill-confirm",
+]);
+
+/** Why autopilot did not send a packet by itself (codes from the server's send step). */
+export function notSentText(code: string): string {
+	const texts: Record<string, string> = {
+		off: t`sending by email is off.`,
+		paused: t`autopilot is paused.`,
+		"no-consent": t`sending by email has not been agreed to.`,
+		"mail-not-connected": t`Gmail is not connected.`,
+		"not-by-email": t`this employer takes applications on its own page, so you apply there.`,
+		"listing-check": t`the posting has warning signs, so it is left for you to check.`,
+		scores: t`the match or format score is below what you set.`,
+		letter: t`the letter still needs your words.`,
+		questions: t`a question needs your answer first.`,
+		"no-resume": t`there is no resume to send.`,
+		"daily-limit": t`today's limit is reached.`,
+		failed: t`sending failed, so nothing was sent.`,
+	};
+	return texts[code] ?? t`it needs your review.`;
+}
 export const questionIsAnswerable = (question: AutopilotQuestion) => ANSWERABLE.has(question.kind);
 
 export const dismissReasons = (): { value: DismissReason; label: string }[] => [
