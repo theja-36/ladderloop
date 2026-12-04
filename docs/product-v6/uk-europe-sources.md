@@ -6,13 +6,15 @@ on `FLAG_ENABLE_JOB_SOURCE_FETCH`. Nothing here is legal advice; re-read the ter
 
 ## Built (adapter exists, off)
 
-| Source                                 | Countries                              | Key                   | Terms in short                                                                   | Adapter notes                                         |
-| -------------------------------------- | -------------------------------------- | --------------------- | -------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| Find an apprenticeship (DfE)           | England                                | Free self-serve key   | OGL v3.0; 150 requests per 5 minutes; do not mislead                             | `apprenticeships.ts`; list container name unverified  |
-| Jobicy                                 | Remote, UK and 30 European slugs       | None                  | Commercial use allowed; credit Jobicy, apply via Jobicy's link, mark closed jobs | `jobicy.ts`; field names from a live response         |
-| JobTech JobSearch (Arbetsförmedlingen) | Sweden                                 | None needed in a test | Ads under CC0                                                                    | `jobtech.ts`; times converted from Swedish local time |
-| Recruitee                              | Per employer (common in NL and Europe) | None                  | Not stated                                                                       | `recruitee.ts`; from the reference                    |
-| Workable                               | Per employer                           | None                  | Not stated                                                                       | `workable.ts`; from the reference                     |
+| Source                                 | Countries                                   | Key                      | Terms in short                                                                   | Adapter notes                                                                                  |
+| -------------------------------------- | ------------------------------------------- | ------------------------ | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Find an apprenticeship (DfE)           | England                                     | Free self-serve key      | OGL v3.0; 150 requests per 5 minutes; do not mislead                             | `apprenticeships.ts`; list container name unverified                                           |
+| Jobicy                                 | Remote, UK and 30 European slugs            | None                     | Commercial use allowed; credit Jobicy, apply via Jobicy's link, mark closed jobs | `jobicy.ts`; field names from a live response                                                  |
+| JobTech JobSearch (Arbetsförmedlingen) | Sweden                                      | None needed in a test    | Ads under CC0                                                                    | `jobtech.ts`; times converted from Swedish local time                                          |
+| Recruitee                              | Per employer (common in NL and Europe)      | None                     | Not stated                                                                       | `recruitee.ts`; from the reference                                                             |
+| Workable                               | Per employer                                | None                     | Not stated                                                                       | `workable.ts`; from the reference                                                              |
+| SmartRecruiters                        | Per employer (large European employers)     | None for public postings | Not stated; 10 requests a second per credential                                  | `smartrecruiters.ts`; one detail call per new posting, at most 20 per read; shape checked live |
+| Personio                               | Per employer (common in Germany and Europe) | None                     | Not stated                                                                       | `personio.ts`; read as XML (`listings/xml.ts`); shape checked against Personio's own feed      |
 
 Built earlier: Reed (UK), Adzuna (UK and Europe), Arbeitnow (Germany and Europe), Himalayas, Greenhouse, Lever, Ashby.
 
@@ -20,8 +22,6 @@ Built earlier: Reed (UK), Adzuna (UK and Europe), Arbeitnow (Germany and Europe)
 
 | Source                              | Why not yet                                                                       |
 | ----------------------------------- | --------------------------------------------------------------------------------- |
-| SmartRecruiters                     | Public postings list has no description; needs a second call per job              |
-| Personio                            | XML feed; the poller reads JSON. No apply URL field                               |
 | NAV pam-stilling-feed (Norway)      | Production token by email with written agreement; feed plus one call per ad       |
 | Le Forem (Wallonia)                 | CC BY-SA 4.0 open data, but no description field and a shared anonymous daily cap |
 | NHS Jobs (England, Wales)           | XML/RSS self-serve feed; terms not found                                          |

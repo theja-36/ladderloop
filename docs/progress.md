@@ -1,5 +1,16 @@
 # Progress Log
 
+## 2026-12-04: SmartRecruiters and Personio adapters
+
+- The poller can read XML feeds (`listings/xml.ts`: no package, document type declarations refused) and complete a
+  list with one detail call per new posting (`listings/details.ts`; stored postings keep their text, so an unchanged
+  board costs one request). Postings left for later make the read incomplete, so nothing is closed because of them.
+- Personio adapter (XML, per employer; the board's name is used when a position has no subcompany) and SmartRecruiters
+  adapter (list plus up to 20 detail calls per read; host budget 21 requests per tick). Both checked against real
+  public responses; fixtures are synthetic. Both stay off until approved.
+- Fix: `registerBoard` now stores the adapter's registry id (JobTech's is `jobtech-sweden`, apprenticeships'
+  `find-an-apprenticeship`), so approval and attribution match.
+
 ## 2026-12-04: More UK and European job sources
 
 - Researched 30 UK and European sources against their official pages (`docs/product-v6/uk-europe-sources.md`).
