@@ -126,15 +126,31 @@ msgstr "{0} · स्वचालित"
 msgid "{0} · default"
 msgstr "{0} · डिफ़ॉल्ट"
 
+#. placeholder {0}: item.listing.company
+#: src/features/autopilot/screens.tsx
+msgid "{0} · followed up"
+msgstr ""
+
 #. placeholder {0}: app.company
 #: src/features/applications/model.ts
 msgid "{0} · Offer deadline"
 msgstr "{0} · ऑफ़र की समय सीमा"
 
+#. placeholder {0}: item.listing.company
+#: src/features/autopilot/screens.tsx
+msgid "{0} · replied"
+msgstr ""
+
 #. placeholder {0}: sectionName(data, section)
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "{0} · saved once you start typing"
 msgstr "{0} · टाइप करते ही सहेजा जाएगा"
+
+#. placeholder {0}: item.listing.company
+#. placeholder {1}: item.sent?.to ?? ""
+#: src/features/autopilot/screens.tsx
+msgid "{0} · sent to {1}"
+msgstr ""
 
 #. placeholder {0}: request.destination
 #: src/features/auth/ConsentScreen.tsx
@@ -640,6 +656,10 @@ msgstr "एक फ़ुल-हाइट गैप इस पेज को द�
 msgid "A gap is not a problem. Add a one-line explanation if you want to; many strong resumes simply do not."
 msgstr "गैप कोई समस्या नहीं है। चाहें तो एक-पंक्ति स्पष्टीकरण जोड़ें; कई मज़बूत बायोडाटा ऐसा करते ही नहीं।"
 
+#: src/features/autopilot/screens.tsx
+msgid "A guide to how well your resume covers the posting and how plainly it reads, not a prediction of any employer's decision."
+msgstr ""
+
 #: src/features/linkedin/coach.tsx
 msgid "A guide to what LinkedIn readers notice, not a ranking or a prediction."
 msgstr ""
@@ -663,6 +683,10 @@ msgstr "एक अंकीय तारीख अलग-अलग देशो�
 #: src/features/public/ats-messages.ts
 msgid "A page is rotated."
 msgstr "एक पेज घुमाया हुआ है।"
+
+#: src/features/autopilot/model.ts
+msgid "a question needs your answer first."
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 msgid "A role has no description"
@@ -988,6 +1012,11 @@ msgstr "आपके द्वारा जोड़ा गया"
 #: src/features/career/facts.tsx
 msgid "Added facts from your resume. Edit or forget any of them."
 msgstr "आपके रेज़्यूमे से तथ्य जोड़े गए। इनमें से किसी को भी संपादित करें या हटाएँ।"
+
+#. placeholder {0}: item.scores.added.join(", ")
+#: src/features/autopilot/screens.tsx
+msgid "Added from your confirmed skills: {0}."
+msgstr ""
 
 #: src/features/builder/share/share-screen.tsx
 #: src/features/builder/share/web-page-screen.tsx
@@ -1329,11 +1358,15 @@ msgid "Autopilot is off. Turn it on in the web app, signed in, under Application
 msgstr ""
 
 #: src/features/autopilot/model.ts
+msgid "autopilot is paused."
+msgstr ""
+
+#: src/features/autopilot/model.ts
 msgid "Autopilot is paused."
 msgstr ""
 
 #: src/features/autopilot/screens.tsx
-msgid "Autopilot only prepares. You approve each packet on the queue, then apply on the employer's site yourself."
+msgid "Autopilot prepares and you approve each packet. To have applications sent by email for you, connect Gmail on the web app, signed in."
 msgstr ""
 
 #: src/features/autopilot/screens.tsx
@@ -3616,6 +3649,15 @@ msgstr "हर भूमिका को एक अवधि दें, जै�
 msgid "Give every role and qualification a date range."
 msgstr "हर भूमिका और योग्यता को एक तारीख सीमा दें।"
 
+#. placeholder {0}: mail.data.address ?? ""
+#: src/features/autopilot/screens.tsx
+msgid "Gmail connected: {0}. Only postings that ask for applications by email are sent for you; everything else waits for your approval. Change this on the web app."
+msgstr ""
+
+#: src/features/autopilot/model.ts
+msgid "Gmail is not connected."
+msgstr ""
+
 #: src/features/public/feedback.tsx
 msgid "Go to Reactive Resume"
 msgstr "Reactive Resume पर जाएँ"
@@ -3986,6 +4028,10 @@ msgstr ""
 #: src/features/settings/AccessScreens.tsx
 msgid "It loses access now. To use it again, connect it from the app. This cannot be undone."
 msgstr "इसकी पहुँच अब समाप्त। इसे दोबारा उपयोग करने के लिए ऐप से इसे कनेक्ट करें। इसे पूर्ववत नहीं किया जा सकता।"
+
+#: src/features/autopilot/model.ts
+msgid "it needs your review."
+msgstr ""
 
 #: src/features/autopilot/screens.tsx
 msgid "It still has a [blank]. Answer the question about it first."
@@ -4497,6 +4543,13 @@ msgstr "पूरा चिह्नित किया"
 msgid "Match"
 msgstr "मिलान"
 
+#. placeholder {0}: item.scores.match
+#. placeholder {1}: item.scores.matchBefore
+#. placeholder {2}: item.scores.format
+#: src/features/autopilot/screens.tsx
+msgid "Match {0} (was {1}) · format {2}, out of 100"
+msgstr ""
+
 #: src/features/letters/design-screen.tsx
 msgid "Match my resume"
 msgstr "मेरा रिज़्यूमे मिलाएँ"
@@ -4942,6 +4995,7 @@ msgstr "अगला हफ़्ता"
 msgid "Nice to have"
 msgstr "हो तो अच्छा"
 
+#: src/features/autopilot/screens.tsx
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "No"
 msgstr "नहीं"
@@ -5254,6 +5308,11 @@ msgstr "अभी सहेजा नहीं गया: आप ऑफ़ला
 msgid "Not selected"
 msgstr "चयनित नहीं"
 
+#. placeholder {0}: notSentText(item.notSentBecause)
+#: src/features/autopilot/screens.tsx
+msgid "Not sent for you: {0}"
+msgstr ""
+
 #: src/features/settings/security.ts
 #: src/features/settings/SettingsScreen.tsx
 msgid "Not set up"
@@ -5336,6 +5395,10 @@ msgstr "अभी तक कुछ भी निर्धारित नही�
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Nothing scheduled yet. Add screening calls and technical interviews to see them here and on the calendar."
 msgstr "अभी कुछ तय नहीं है। स्क्रीनिंग कॉल और तकनीकी इंटरव्यू जोड़ें ताकि वे यहाँ और कैलेंडर में दिखें।"
+
+#: src/features/autopilot/screens.tsx
+msgid "Nothing sent yet. Only applications to employers that ask for them by email are sent for you."
+msgstr ""
 
 #: src/features/linkedin/coach.tsx
 msgid "Nothing to change here."
@@ -6819,6 +6882,10 @@ msgstr "इस सर्वर पर निर्धारित कार्�
 msgid "School"
 msgstr "स्कूल"
 
+#: src/features/autopilot/screens.tsx
+msgid "Scores"
+msgstr ""
+
 #: src/features/career/home.tsx
 msgid "Scores your profile text and suggests rewrites"
 msgstr ""
@@ -6938,6 +7005,18 @@ msgstr "पोर्टफ़ोलियो रैपर के बजाय �
 msgid "Send to {label}?"
 msgstr "{label} को भेजें?"
 
+#: src/features/autopilot/model.ts
+msgid "sending by email has not been agreed to."
+msgstr ""
+
+#: src/features/autopilot/model.ts
+msgid "sending by email is off."
+msgstr ""
+
+#: src/features/autopilot/model.ts
+msgid "sending failed, so nothing was sent."
+msgstr ""
+
 #. placeholder {0}: provider.label
 #: src/features/applications/InterviewSheet.tsx
 msgid "Sends the posting and resume to {0}, which may charge"
@@ -6946,6 +7025,15 @@ msgstr "विज्ञापन और रिज़्यूमे {0} को �
 #: src/features/settings/AIScreen.tsx
 msgid "Sent before"
 msgstr "पहले भेजा गया"
+
+#: src/features/autopilot/screens.tsx
+msgid "Sent for you"
+msgstr ""
+
+#. placeholder {0}: item.sent.to
+#: src/features/autopilot/screens.tsx
+msgid "Sent for you to {0}."
+msgstr ""
 
 #. placeholder {0}: longDay(sentOn, ws.zone)
 #: src/features/workspace/ApplyScreen.tsx
@@ -7876,9 +7964,17 @@ msgstr "नौकरी का विज्ञापन"
 msgid "The key was rejected. Check the key and test again."
 msgstr "कुंजी अस्वीकार कर दी गई। कुंजी जाँचकर दोबारा टेस्ट करें।"
 
+#: src/features/autopilot/model.ts
+msgid "the letter still needs your words."
+msgstr ""
+
 #: src/features/builder/description/DescriptionScreen.tsx
 msgid "The line changed since you asked, so it wasn't replaced."
 msgstr "आपके पूछने के बाद से लाइन बदल गई, इसलिए इसे बदला नहीं गया।"
+
+#: src/features/autopilot/model.ts
+msgid "the match or format score is below what you set."
+msgstr ""
 
 #: src/features/workspace/Recorder.tsx
 msgid "The microphone is off for Reactive Resume. Type your answer, or turn it on in Settings."
@@ -7906,6 +8002,10 @@ msgstr "पासवर्ड मेल नहीं खाते।"
 
 #: src/features/autopilot/model.ts
 msgid "The pay"
+msgstr ""
+
+#: src/features/autopilot/model.ts
+msgid "the posting has warning signs, so it is left for you to check."
 msgstr ""
 
 #: src/api/ai-consent.ts
@@ -7996,6 +8096,10 @@ msgstr ""
 msgid "There is no link to a profile, portfolio or repository."
 msgstr "किसी प्रोफ़ाइल, पोर्टफ़ोलियो या रिपॉज़िटरी का कोई लिंक नहीं है।"
 
+#: src/features/autopilot/model.ts
+msgid "there is no resume to send."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "There is no summary paragraph."
 msgstr "कोई सारांश पैराग्राफ नहीं है।"
@@ -8040,6 +8144,10 @@ msgstr "यह आपके दस्तावेज़, आवेदन, कर
 #: src/features/applications/SaveJobScreen.tsx
 msgid "This description is clipped or incomplete. Review it or paste the full description before preparing."
 msgstr "यह विवरण काट दिया गया है या अधूरा है। तैयारी से पहले इसकी समीक्षा करें या पूरा विवरण चिपकाएँ।"
+
+#: src/features/autopilot/model.ts
+msgid "this employer takes applications on its own page, so you apply there."
+msgstr ""
 
 #: src/api/ai-consent.ts
 msgid "This enables recurring processing while the schedule is on, using your server's selected providers. Turn the schedule off to stop future runs."
@@ -8277,6 +8385,10 @@ msgstr "आज"
 #: src/features/workspace/PracticeScreen.tsx
 msgid "Today, {0}"
 msgstr "आज, {0}"
+
+#: src/features/autopilot/model.ts
+msgid "today's limit is reached."
+msgstr ""
 
 #: src/features/workspace/PrepScreen.tsx
 msgid "tomorrow"
@@ -9026,6 +9138,10 @@ msgstr ""
 #: src/features/builder/entry/MonthPickerSheet.tsx
 msgid "Year"
 msgstr "वर्ष"
+
+#: src/features/autopilot/screens.tsx
+msgid "Yes, I have it"
+msgstr ""
 
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Yes, I led it"

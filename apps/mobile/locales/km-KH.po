@@ -126,15 +126,31 @@ msgstr "{0} · ស្វ័យប្រវត្តិ"
 msgid "{0} · default"
 msgstr "{0} · លំនាំដើម"
 
+#. placeholder {0}: item.listing.company
+#: src/features/autopilot/screens.tsx
+msgid "{0} · followed up"
+msgstr ""
+
 #. placeholder {0}: app.company
 #: src/features/applications/model.ts
 msgid "{0} · Offer deadline"
 msgstr "{0} · ថ្ងៃកំណត់សំណើការងារ"
 
+#. placeholder {0}: item.listing.company
+#: src/features/autopilot/screens.tsx
+msgid "{0} · replied"
+msgstr ""
+
 #. placeholder {0}: sectionName(data, section)
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "{0} · saved once you start typing"
 msgstr "{0} · រក្សាទុកពេលចាប់ផ្តើមវាយ"
+
+#. placeholder {0}: item.listing.company
+#. placeholder {1}: item.sent?.to ?? ""
+#: src/features/autopilot/screens.tsx
+msgid "{0} · sent to {1}"
+msgstr ""
 
 #. placeholder {0}: request.destination
 #: src/features/auth/ConsentScreen.tsx
@@ -640,6 +656,10 @@ msgstr "ចន្លោះពេញកម្ពស់មួយបំបែកទ
 msgid "A gap is not a problem. Add a one-line explanation if you want to; many strong resumes simply do not."
 msgstr "ចន្លោះមួយមិនមែនជាបញ្ហាទេ។ បន្ថែមការពន្យល់មួយបន្ទាត់ប្រសិនបើអ្នកចង់; ប្រវត្តិរូបសង្ខេបល្អៗជាច្រើនគ្មានការពន្យល់នេះទេ។"
 
+#: src/features/autopilot/screens.tsx
+msgid "A guide to how well your resume covers the posting and how plainly it reads, not a prediction of any employer's decision."
+msgstr ""
+
 #: src/features/linkedin/coach.tsx
 msgid "A guide to what LinkedIn readers notice, not a ranking or a prediction."
 msgstr ""
@@ -663,6 +683,10 @@ msgstr "កាលបរិច្ឆេទជាលេខអានខុសគ្
 #: src/features/public/ats-messages.ts
 msgid "A page is rotated."
 msgstr "ទំព័រមួយត្រូវបានបង្វិល។"
+
+#: src/features/autopilot/model.ts
+msgid "a question needs your answer first."
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 msgid "A role has no description"
@@ -988,6 +1012,11 @@ msgstr "បន្ថែមដោយអ្នក"
 #: src/features/career/facts.tsx
 msgid "Added facts from your resume. Edit or forget any of them."
 msgstr "បានបន្ថែមព័ត៌មានពីប្រវត្តិរូបសង្ខេបរបស់អ្នក។ អាចកែសម្រួល ឬលុបព័ត៌មានណាមួយបាន។"
+
+#. placeholder {0}: item.scores.added.join(", ")
+#: src/features/autopilot/screens.tsx
+msgid "Added from your confirmed skills: {0}."
+msgstr ""
 
 #: src/features/builder/share/share-screen.tsx
 #: src/features/builder/share/web-page-screen.tsx
@@ -1329,11 +1358,15 @@ msgid "Autopilot is off. Turn it on in the web app, signed in, under Application
 msgstr ""
 
 #: src/features/autopilot/model.ts
+msgid "autopilot is paused."
+msgstr ""
+
+#: src/features/autopilot/model.ts
 msgid "Autopilot is paused."
 msgstr ""
 
 #: src/features/autopilot/screens.tsx
-msgid "Autopilot only prepares. You approve each packet on the queue, then apply on the employer's site yourself."
+msgid "Autopilot prepares and you approve each packet. To have applications sent by email for you, connect Gmail on the web app, signed in."
 msgstr ""
 
 #: src/features/autopilot/screens.tsx
@@ -3616,6 +3649,15 @@ msgstr "ផ្តល់ចន្លោះពេលដល់តួនាទីន
 msgid "Give every role and qualification a date range."
 msgstr "ផ្តល់ចន្លោះកាលបរិច្ឆេទដល់តួនាទី និងគុណវុឌ្ឍិនីមួយៗ។"
 
+#. placeholder {0}: mail.data.address ?? ""
+#: src/features/autopilot/screens.tsx
+msgid "Gmail connected: {0}. Only postings that ask for applications by email are sent for you; everything else waits for your approval. Change this on the web app."
+msgstr ""
+
+#: src/features/autopilot/model.ts
+msgid "Gmail is not connected."
+msgstr ""
+
 #: src/features/public/feedback.tsx
 msgid "Go to Reactive Resume"
 msgstr "ចូលទៅកាន់ Reactive Resume"
@@ -3986,6 +4028,10 @@ msgstr ""
 #: src/features/settings/AccessScreens.tsx
 msgid "It loses access now. To use it again, connect it from the app. This cannot be undone."
 msgstr "វាបាត់បង់សិទ្ធិចូលប្រើឥឡូវនេះ។ ដើម្បីប្រើវាម្ដងទៀត សូមតភ្ជាប់វាពីកម្មវិធី។ សកម្មភាពនេះមិនអាចមិនធ្វើវិញបានទេ។"
+
+#: src/features/autopilot/model.ts
+msgid "it needs your review."
+msgstr ""
 
 #: src/features/autopilot/screens.tsx
 msgid "It still has a [blank]. Answer the question about it first."
@@ -4497,6 +4543,13 @@ msgstr "បានសម្គាល់ថារួច"
 msgid "Match"
 msgstr "ភាពត្រូវគ្នា"
 
+#. placeholder {0}: item.scores.match
+#. placeholder {1}: item.scores.matchBefore
+#. placeholder {2}: item.scores.format
+#: src/features/autopilot/screens.tsx
+msgid "Match {0} (was {1}) · format {2}, out of 100"
+msgstr ""
+
 #: src/features/letters/design-screen.tsx
 msgid "Match my resume"
 msgstr "កែប្រវត្តិរូបខ្ញុំឱ្យត្រូវ"
@@ -4942,6 +4995,7 @@ msgstr "សប្តាហ៍ក្រោយ"
 msgid "Nice to have"
 msgstr "មានកាន់តែល្អ"
 
+#: src/features/autopilot/screens.tsx
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "No"
 msgstr "ទេ"
@@ -5254,6 +5308,11 @@ msgstr "មិនទាន់រក្សាទុក៖ អ្នកគ្ម�
 msgid "Not selected"
 msgstr "មិនបានជ្រើសរើស"
 
+#. placeholder {0}: notSentText(item.notSentBecause)
+#: src/features/autopilot/screens.tsx
+msgid "Not sent for you: {0}"
+msgstr ""
+
 #: src/features/settings/security.ts
 #: src/features/settings/SettingsScreen.tsx
 msgid "Not set up"
@@ -5336,6 +5395,10 @@ msgstr "មិន​ទាន់​មាន​អ្វី​បាន​គ្
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Nothing scheduled yet. Add screening calls and technical interviews to see them here and on the calendar."
 msgstr "មិនទាន់មានកាលវិភាគ។ បន្ថែមការហៅជម្រុះដំបូងនិងសម្ភាសន៍បច្ចេកទេស ដើម្បីឃើញទីនេះនិងក្នុងប្រតិទិន។"
+
+#: src/features/autopilot/screens.tsx
+msgid "Nothing sent yet. Only applications to employers that ask for them by email are sent for you."
+msgstr ""
 
 #: src/features/linkedin/coach.tsx
 msgid "Nothing to change here."
@@ -6819,6 +6882,10 @@ msgstr "ការងារដែលបានកំណត់ពេលមិនម
 msgid "School"
 msgstr "សាលា"
 
+#: src/features/autopilot/screens.tsx
+msgid "Scores"
+msgstr ""
+
 #: src/features/career/home.tsx
 msgid "Scores your profile text and suggests rewrites"
 msgstr ""
@@ -6938,6 +7005,18 @@ msgstr "ផ្ញើប្រវត្តិរូបសង្ខេបខ្ល
 msgid "Send to {label}?"
 msgstr "ផ្ញើទៅ {label}?"
 
+#: src/features/autopilot/model.ts
+msgid "sending by email has not been agreed to."
+msgstr ""
+
+#: src/features/autopilot/model.ts
+msgid "sending by email is off."
+msgstr ""
+
+#: src/features/autopilot/model.ts
+msgid "sending failed, so nothing was sent."
+msgstr ""
+
 #. placeholder {0}: provider.label
 #: src/features/applications/InterviewSheet.tsx
 msgid "Sends the posting and resume to {0}, which may charge"
@@ -6946,6 +7025,15 @@ msgstr "ផ្ញើប្រកាសនិងប្រវត្តិរូប
 #: src/features/settings/AIScreen.tsx
 msgid "Sent before"
 msgstr "បានផ្ញើពីមុន"
+
+#: src/features/autopilot/screens.tsx
+msgid "Sent for you"
+msgstr ""
+
+#. placeholder {0}: item.sent.to
+#: src/features/autopilot/screens.tsx
+msgid "Sent for you to {0}."
+msgstr ""
 
 #. placeholder {0}: longDay(sentOn, ws.zone)
 #: src/features/workspace/ApplyScreen.tsx
@@ -7876,9 +7964,17 @@ msgstr "ប្រកាសការងារ"
 msgid "The key was rejected. Check the key and test again."
 msgstr "កូនសោត្រូវបានបដិសេធ។ ពិនិត្យកូនសោ ហើយសាកល្បងម្ដងទៀត។"
 
+#: src/features/autopilot/model.ts
+msgid "the letter still needs your words."
+msgstr ""
+
 #: src/features/builder/description/DescriptionScreen.tsx
 msgid "The line changed since you asked, so it wasn't replaced."
 msgstr "បន្ទាត់បានផ្លាស់ប្តូរចាប់តាំងពីអ្នកបានសួរ ដូច្នេះវាមិនត្រូវបានជំនួសទេ។"
+
+#: src/features/autopilot/model.ts
+msgid "the match or format score is below what you set."
+msgstr ""
 
 #: src/features/workspace/Recorder.tsx
 msgid "The microphone is off for Reactive Resume. Type your answer, or turn it on in Settings."
@@ -7906,6 +8002,10 @@ msgstr "ពាក្យសម្ងាត់មិនត្រូវគ្នា
 
 #: src/features/autopilot/model.ts
 msgid "The pay"
+msgstr ""
+
+#: src/features/autopilot/model.ts
+msgid "the posting has warning signs, so it is left for you to check."
 msgstr ""
 
 #: src/api/ai-consent.ts
@@ -7996,6 +8096,10 @@ msgstr ""
 msgid "There is no link to a profile, portfolio or repository."
 msgstr "គ្មានតំណភ្ជាប់ទៅកាន់ប្រវត្តិរូប ផលប័ត្រ ឬឃ្លាំងកូដទេ។"
 
+#: src/features/autopilot/model.ts
+msgid "there is no resume to send."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "There is no summary paragraph."
 msgstr "គ្មានកថាខណ្ឌសង្ខេបទេ។"
@@ -8040,6 +8144,10 @@ msgstr "វាលុបឯកសារ ពាក្យសុំ ចំណេះ�
 #: src/features/applications/SaveJobScreen.tsx
 msgid "This description is clipped or incomplete. Review it or paste the full description before preparing."
 msgstr "ការពិពណ៌នានេះត្រូវបានកាត់ត ឬមិនពេញលេញ។ ពិនិត្យមើលវា ឬបិទភ្ជាប់ការពិពណ៌នាពេញលេញ មុនពេលរៀបចំ។"
+
+#: src/features/autopilot/model.ts
+msgid "this employer takes applications on its own page, so you apply there."
+msgstr ""
 
 #: src/api/ai-consent.ts
 msgid "This enables recurring processing while the schedule is on, using your server's selected providers. Turn the schedule off to stop future runs."
@@ -8277,6 +8385,10 @@ msgstr "ថ្ងៃនេះ"
 #: src/features/workspace/PracticeScreen.tsx
 msgid "Today, {0}"
 msgstr "ថ្ងៃនេះ {0}"
+
+#: src/features/autopilot/model.ts
+msgid "today's limit is reached."
+msgstr ""
 
 #: src/features/workspace/PrepScreen.tsx
 msgid "tomorrow"
@@ -9026,6 +9138,10 @@ msgstr ""
 #: src/features/builder/entry/MonthPickerSheet.tsx
 msgid "Year"
 msgstr "ឆ្នាំ"
+
+#: src/features/autopilot/screens.tsx
+msgid "Yes, I have it"
+msgstr ""
 
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Yes, I led it"

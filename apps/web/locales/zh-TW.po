@@ -1198,6 +1198,11 @@ msgstr ""
 msgid "{0} posting"
 msgstr "{0} 職缺發布"
 
+#. placeholder {0}: isolate(notice.company)
+#: src/features/career/today.tsx
+msgid "{0} replied"
+msgstr ""
+
 #. placeholder {0}: row.requests
 #. placeholder {1}: row.inputTokens
 #. placeholder {2}: row.outputTokens
@@ -1708,6 +1713,10 @@ msgstr "{days, plural, other {進辦公室 # 天，剛好是您的上限}}"
 #: src/features/career/knowledge/preferences.tsx
 msgid "{days, plural, one {at most # office day a week} other {at most # office days a week}}"
 msgstr "{days, plural, other {每週最多進辦公室 # 天}}"
+
+#: src/features/autopilot/sending-panel.tsx
+msgid "{days} days"
+msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "{deadlineDays, plural, one {in # day} other {in # days}}"
@@ -2702,6 +2711,10 @@ msgstr "此故事使用的一項事實已停用或發生變更。請編輯故事
 msgid "A fact you've since forgotten"
 msgstr "您後來選擇忘記的事實"
 
+#: src/features/career/today.tsx
+msgid "A few small changes, made by you."
+msgstr ""
+
 #: src/features/documents/import/import-page.tsx
 msgid "A file exported from this app, version 4 included. Comes in exactly as it is."
 msgstr "從本應用程式匯出的檔案，包含第 4 版。會原封不動匯入。"
@@ -2747,6 +2760,10 @@ msgstr "一道貫穿整頁的空白把這一頁分成了兩欄。"
 #: src/features/ats-checker/messages.ts
 msgid "A gap is not a problem. Add a one-line explanation if you want to; many strong resumes simply do not."
 msgstr "空檔本身不是問題。想的話可以加一行說明；許多出色的履歷根本沒有說明。"
+
+#: src/features/autopilot/item-detail.tsx
+msgid "A guide to how well your resume covers the posting and how plainly it reads, not a prediction of any employer's decision."
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "A high bar for accessibility"
@@ -2847,6 +2864,10 @@ msgid "A project, a post or a link to your work. Only things you are happy to ha
 msgstr ""
 
 #: src/features/autopilot/item-detail.tsx
+msgid "a question needs your answer first."
+msgstr ""
+
+#: src/features/autopilot/item-detail.tsx
 msgid "A register shows that an employer holds a licence. It does not say this role can be sponsored, and it is not an immigration decision."
 msgstr ""
 
@@ -2903,6 +2924,10 @@ msgstr "多一雙眼睛。"
 #: src/features/applications/next-step.ts
 msgid "A short follow-up is usually fine now"
 msgstr "現在通常進行簡短的跟進就可以了"
+
+#: src/features/autopilot/sending-panel.tsx
+msgid "A short list each week to keep your LinkedIn current. You make each change yourself."
+msgstr ""
 
 #: src/features/resume/share/share-panel.tsx
 msgid "A shorter address that opens your primary resume."
@@ -3719,6 +3744,11 @@ msgstr ""
 #: src/features/career/workspace/fit.tsx
 msgid "Added by you"
 msgstr "由您新增"
+
+#. placeholder {0}: item.scores.added.join(", ")
+#: src/features/autopilot/item-detail.tsx
+msgid "Added from your confirmed skills: {0}."
+msgstr ""
 
 #: src/features/career/coach-chat.tsx
 msgid "Added to Knowledge as a preference."
@@ -5056,6 +5086,10 @@ msgstr ""
 
 #: src/features/autopilot/inbox-page.tsx
 msgid "Autopilot is off. When you turn it on it looks at new listings that match your saved searches, writes draft letters from your own saved facts and lines up a packet for each. It starts from that moment, not from listings seen earlier."
+msgstr ""
+
+#: src/features/autopilot/item-detail.tsx
+msgid "autopilot is paused."
 msgstr ""
 
 #: src/features/autopilot/inbox-page.tsx
@@ -7132,6 +7166,10 @@ msgstr "連接搜尋服務"
 msgid "Connect a search service in Settings to research the web. The coach can still read public links you paste."
 msgstr "在「設定」中連結搜尋服務即可搜尋網路。教練仍可讀取您貼上的公開連結。"
 
+#: src/features/autopilot/sending-panel.tsx
+msgid "Connect again"
+msgstr ""
+
 #: src/features/command-palette/pages/ask.tsx
 msgid "Connect an AI provider"
 msgstr "連接人工智慧提供者"
@@ -7148,6 +7186,14 @@ msgstr "連接應用程式"
 msgid "Connect another…"
 msgstr "連接另一個…"
 
+#: src/features/autopilot/sending-panel.tsx
+msgid "Connect Gmail"
+msgstr ""
+
+#: src/features/autopilot/sending-panel.tsx
+msgid "Connect Gmail to send applications to employers that ask for them by email, to follow up, and to hear at once when an employer replies. Only those threads are read."
+msgstr ""
+
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/providers.tsx
 msgid "Connected"
@@ -7162,6 +7208,11 @@ msgstr "連結於 {0}"
 #: src/features/settings/ai/connected-apps.tsx
 msgid "Connected applications"
 msgstr "已連結的應用程式"
+
+#. placeholder {0}: status.address
+#: src/features/autopilot/sending-panel.tsx
+msgid "Connected: {0}. Applications and follow-ups go from here."
+msgstr ""
 
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "Connected. Your domain opens your primary resume."
@@ -7828,6 +7879,10 @@ msgstr ""
 msgid "Couldn't delete your account. Try again."
 msgstr "無法刪除您的帳戶。請再試一次。"
 
+#: src/features/autopilot/sending-panel.tsx
+msgid "Couldn't disconnect Gmail. Try again."
+msgstr ""
+
 #. Fallback toast when unlinking a social authentication provider fails
 #: src/features/settings/account/auth-hooks.ts
 msgid "Couldn't disconnect your {providerName} account. Try again."
@@ -8438,6 +8493,10 @@ msgstr "無法儲存。若其他裝置變更了資料，請重新載入頁面再
 msgid "Couldn't save. Nothing changed."
 msgstr ""
 
+#: src/features/autopilot/sending-panel.tsx
+msgid "Couldn't save. Try again; nothing changed."
+msgstr ""
+
 #: src/features/settings/account/profile.tsx
 msgid "Couldn't save. Try again."
 msgstr "無法保存。再試一次。"
@@ -8504,6 +8563,10 @@ msgstr "無法登出。請再試一次。"
 #: src/features/auth/pages/error.tsx
 msgid "Couldn't sign you in."
 msgstr "無法讓你登入。"
+
+#: src/features/autopilot/sending-panel.tsx
+msgid "Couldn't start connecting Gmail. Try again."
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "Couldn't start recording. Choose an audio file, or type your answer."
@@ -9551,6 +9614,10 @@ msgstr "角色描述 {0}"
 msgid "Design"
 msgstr "設計"
 
+#: src/features/autopilot/sending-panel.tsx
+msgid "Design {name}"
+msgstr ""
+
 #: src/components/calm/category-strip.tsx
 msgid "Design categories"
 msgstr "設計類別"
@@ -9688,6 +9755,7 @@ msgstr "捨棄變更？"
 msgid "Discard unsaved changes?"
 msgstr "捨棄未儲存的變更？"
 
+#: src/features/autopilot/sending-panel.tsx
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/connected-apps.tsx
 msgid "Disconnect"
@@ -9812,6 +9880,10 @@ msgstr ""
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "Domain connected"
 msgstr "網域已連結"
+
+#: src/features/autopilot/sending-panel.tsx
+msgid "Don't like how your resume looks? Pick a design; only the look changes, never the words."
+msgstr ""
 
 #. placeholder {0}: chip.label
 #: src/features/assistant/conversation.tsx
@@ -10608,6 +10680,10 @@ msgstr ""
 msgid "Email is off until you switch it on and your address is verified. {appName} sends nothing else."
 msgstr ""
 
+#: src/features/autopilot/sending-panel.tsx
+msgid "Email me a copy"
+msgstr ""
+
 #: src/features/autopilot/instant-note.tsx
 msgid "Email needs a verified address first, so for now they stay in the app."
 msgstr ""
@@ -10660,6 +10736,10 @@ msgstr ""
 
 #: src/features/discover/result-row.tsx
 msgid "Employer on a sponsor register"
+msgstr ""
+
+#: src/features/career/today.tsx
+msgid "Employer reply"
 msgstr ""
 
 #: src/features/career/workspace/application-packet.tsx
@@ -11659,6 +11739,10 @@ msgstr "於 {0} 跟進"
 msgid "Follow up on {followUpOn}"
 msgstr ""
 
+#: src/features/autopilot/sending-panel.tsx
+msgid "Follow up once if nobody replies"
+msgstr ""
+
 #. placeholder {0}: item.application.company
 #: src/features/career/career-page.tsx
 msgid "follow up with {0}"
@@ -11692,6 +11776,11 @@ msgstr "跟進備註"
 msgid "Follow-up reminder"
 msgstr "跟進提醒"
 
+#. placeholder {0}: isolate(notice.company)
+#: src/features/career/today.tsx
+msgid "Follow-up sent to {0}"
+msgstr ""
+
 #. placeholder {0}: day(change.at)
 #: src/features/career/workspace/messages.tsx
 msgid "Follow-up set for {0}"
@@ -11702,6 +11791,11 @@ msgstr "已設定於 {0} 追蹤"
 #: src/features/applications/use-application-actions.ts
 msgid "Followed up"
 msgstr "已追蹤聯繫"
+
+#. placeholder {0}: date(item.sent.followUpAt)
+#: src/features/autopilot/sent-list.tsx
+msgid "Followed up {0}"
+msgstr ""
 
 #: src/features/discover/result-row.tsx
 #: src/features/workspace/employer-page.tsx
@@ -12276,6 +12370,14 @@ msgstr "名字"
 msgid "Gmail"
 msgstr ""
 
+#: src/features/autopilot/item-detail.tsx
+msgid "Gmail is not connected."
+msgstr ""
+
+#: src/features/autopilot/sending-panel.tsx
+msgid "Gmail isn't set up on this server yet, so nothing can be sent or read for you."
+msgstr ""
+
 #: src/components/layout/not-found-screen.tsx
 msgid "Go home"
 msgstr "回家"
@@ -12334,6 +12436,11 @@ msgstr ""
 #: src/features/settings/account/auth-hooks.ts
 msgid "Google"
 msgstr "Google"
+
+#. placeholder {0}: status.address
+#: src/features/autopilot/sending-panel.tsx
+msgid "Google stopped accepting the connection for {0}. Connect again."
+msgstr ""
 
 #: src/features/resume/editor/write/entries.tsx
 msgid "Grade"
@@ -13693,8 +13800,24 @@ msgstr ""
 msgid "It names {quoted} and not this one. Check it isn't a copy."
 msgstr ""
 
+#: src/features/autopilot/item-detail.tsx
+msgid "it needs your review."
+msgstr ""
+
 #: src/features/discover/posting-checks.tsx
 msgid "It promises a guaranteed job or fixed high earnings. Real employers don't."
+msgstr ""
+
+#: src/features/career/today.tsx
+msgid "It reads like a no. Open the application to confirm."
+msgstr ""
+
+#: src/features/career/today.tsx
+msgid "It reads like an interview invitation. Open the application to confirm."
+msgstr ""
+
+#: src/features/career/today.tsx
+msgid "It reads like an offer. Open the application to confirm."
 msgstr ""
 
 #: src/features/resume/editor/check/rubric-note.tsx
@@ -13999,6 +14122,10 @@ msgstr "保留目前連線"
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "Keep domain"
 msgstr "保留網域"
+
+#: src/features/autopilot/sending-panel.tsx
+msgid "Keep each resume's own"
+msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/resume/editor/save-status.tsx
@@ -14987,6 +15114,7 @@ msgstr ""
 msgid "LinkedIn capabilities"
 msgstr ""
 
+#: src/features/career/today.tsx
 #: src/features/linkedin/linkedin-page.tsx
 msgid "LinkedIn coach"
 msgstr ""
@@ -15420,6 +15548,14 @@ msgstr "低的"
 msgid "Lower the design sheet"
 msgstr "降低設計表"
 
+#: src/features/autopilot/sending-panel.tsx
+msgid "Lowest format score (50-100)"
+msgstr ""
+
+#: src/features/autopilot/sending-panel.tsx
+msgid "Lowest match score (30-100)"
+msgstr ""
+
 #. placeholder {0}: number(made)
 #. placeholder {1}: number(total)
 #: src/features/documents/document-actions.tsx
@@ -15697,6 +15833,19 @@ msgstr ""
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "Match “{0}”"
 msgstr "匹配“{0}”"
+
+#. placeholder {0}: item.scores.match
+#. placeholder {1}: item.scores.matchBefore
+#. placeholder {2}: item.scores.format
+#: src/features/autopilot/item-detail.tsx
+msgid "Match {0} (was {1}) · format {2}, out of 100"
+msgstr ""
+
+#. placeholder {0}: item.scores.match
+#. placeholder {1}: item.scores.format
+#: src/features/autopilot/sent-list.tsx
+msgid "match {0}, format {1}"
+msgstr ""
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Match against a job"
@@ -16715,6 +16864,7 @@ msgstr "下次，我會在第一個原型之前就先講定如何衡量成功。
 msgid "Next version"
 msgstr "下一個版本"
 
+#: src/features/autopilot/item-detail.tsx
 #: src/features/onboarding/onboarding-page.tsx
 #: src/features/settings/profile.tsx
 msgid "No"
@@ -17772,6 +17922,11 @@ msgstr "未選擇"
 msgid "Not sent"
 msgstr "未寄出"
 
+#. placeholder {0}: notSentText(item.notSentBecause)
+#: src/features/autopilot/item-detail.tsx
+msgid "Not sent for you: {0}"
+msgstr ""
+
 #: src/features/onboarding/onboarding-page.tsx
 #: src/features/settings/account/profile.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -18040,6 +18195,10 @@ msgstr ""
 #: src/features/career/today.tsx
 msgid "Nothing scheduled yet."
 msgstr "尚無排程。"
+
+#: src/features/autopilot/sent-list.tsx
+msgid "Nothing sent yet. Only applications to employers that ask for them by email are sent for you."
+msgstr ""
 
 #: src/features/discover/discover-page.tsx
 msgid "Nothing set aside"
@@ -18428,6 +18587,14 @@ msgstr "目前只有一份錄取通知。再新增一份即可<0>並排比較</0
 msgid "one per line · edit freely"
 msgstr "每行一個 · 可自由編輯"
 
+#: src/features/career/today.tsx
+msgid "One polite follow-up, as you allowed. No more will be sent."
+msgstr ""
+
+#: src/features/autopilot/sending-panel.tsx
+msgid "One polite message in the same thread, from your Gmail. Never more than one, and never after a reply."
+msgstr ""
+
 #: src/features/documents/import/import-page.tsx
 msgid "One request to your AI connection. The file was sent to it."
 msgstr "向你的 AI 連線發出一次請求。檔案已傳送給它。"
@@ -18488,6 +18655,10 @@ msgstr ""
 #: src/features/assistant/remember-message.tsx
 msgid "Only for {company}"
 msgstr "僅限 {company}"
+
+#: src/features/autopilot/sending-panel.tsx
+msgid "Only for postings that ask for applications by email, to the employer's own address, when both scores reach your limits and the letter needs nothing from you. Everything else waits for your approval. Uses your daily limit."
+msgstr ""
 
 #: src/features/homepage/faq.tsx
 msgid "Only if you want it to. Add your own key from OpenAI, Anthropic, Google Gemini, OpenRouter, Ollama or another provider for sharper lines, tailoring to a job posting, coaching for applications and interviews, and reading Word files. Without a key, nothing is sent to an AI service."
@@ -18650,6 +18821,7 @@ msgid "Open an attempt to compare it with this one and see what improved."
 msgstr "開啟一次嘗試，與這次比較並查看進步之處。"
 
 #: src/features/career/offers.tsx
+#: src/features/career/today.tsx
 #: src/features/discover/listing-detail.tsx
 #: src/features/guide/next-step.tsx
 #: src/features/workspace/queue-page.tsx
@@ -18665,6 +18837,10 @@ msgstr ""
 #: src/features/career/workspace/saved.tsx
 msgid "Open briefing"
 msgstr "開啟簡報"
+
+#: src/features/career/today.tsx
+msgid "Open coach"
+msgstr ""
 
 #: src/features/guide/readiness.tsx
 msgid "Open details"
@@ -21891,6 +22067,11 @@ msgstr "只有在您選擇「使用」後才會取代目標職位。開啟新的
 msgid "Replied"
 msgstr "已回覆"
 
+#. placeholder {0}: date(item.sent.replyAt)
+#: src/features/autopilot/sent-list.tsx
+msgid "Replied {0}"
+msgstr ""
+
 #: src/features/ai/usage.tsx
 #: src/features/career/workspace/saved.tsx
 #: src/features/homepage/remember.tsx
@@ -22231,6 +22412,10 @@ msgstr "這份履歷在此次審閱後已變更。請將這些建議視為已過
 #: src/features/resume/preview/preview.browser.tsx
 msgid "Resume content"
 msgstr "履歷內容"
+
+#: src/features/autopilot/sending-panel.tsx
+msgid "Resume design for applications"
+msgstr ""
 
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Resume details"
@@ -23434,6 +23619,10 @@ msgstr ""
 msgid "School"
 msgstr "學校"
 
+#: src/features/autopilot/item-detail.tsx
+msgid "Scores"
+msgstr ""
+
 #: src/features/linkedin/linkedin-page.tsx
 msgid "Scrape LinkedIn, use bots or browser add-ons, or reuse your login or cookies"
 msgstr ""
@@ -23865,6 +24054,10 @@ msgstr "傳送新連結"
 msgid "Send again"
 msgstr "再次寄送"
 
+#: src/features/autopilot/sending-panel.tsx
+msgid "Send applications by email for me"
+msgstr ""
+
 #: src/features/feedback/review-page.tsx
 msgid "Send comment"
 msgstr "傳送留言"
@@ -23902,9 +24095,25 @@ msgstr "寄件人"
 msgid "Sender details copied into the letter"
 msgstr "寄件者詳細資料複製到信件中"
 
+#: src/features/autopilot/item-detail.tsx
+msgid "sending by email has not been agreed to."
+msgstr ""
+
+#: src/features/autopilot/item-detail.tsx
+msgid "sending by email is off."
+msgstr ""
+
+#: src/features/autopilot/item-detail.tsx
+msgid "sending failed, so nothing was sent."
+msgstr ""
+
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Sending password reset email…"
 msgstr "正在傳送重設密碼電子郵件…"
+
+#: src/features/autopilot/sent-list.tsx
+msgid "Sending, follow-ups and design"
+msgstr ""
 
 #: src/features/resume/share/download-menu.tsx
 msgid "Sends the PDF to your printer."
@@ -23966,6 +24175,15 @@ msgstr ""
 msgid "Sent again. It can take a minute to arrive."
 msgstr "已重新寄送。可能需要一分鐘左右才會收到。"
 
+#: src/features/autopilot/sent-list.tsx
+msgid "Sent for you"
+msgstr ""
+
+#. placeholder {0}: item.sent.to
+#: src/features/autopilot/item-detail.tsx
+msgid "Sent for you to {0}."
+msgstr ""
+
 #: src/features/documents/document-actions.tsx
 msgid "Sent on {sentOn} and locked. Unlock it to rename, tag, relink or move it to Trash."
 msgstr "已於 {sentOn} 寄出並鎖定。解鎖後才能重新命名、加標籤、重新連結或移至垃圾箱。"
@@ -23974,6 +24192,12 @@ msgstr "已於 {sentOn} 寄出並鎖定。解鎖後才能重新命名、加標�
 #: src/features/resume/share/format.ts
 msgid "Sent to {0}"
 msgstr "發送至{0}"
+
+#. placeholder {0}: item.sent.to
+#. placeholder {1}: date(item.sent.at)
+#: src/features/autopilot/sent-list.tsx
+msgid "Sent to {0} on {1}"
+msgstr ""
 
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
@@ -26737,6 +26961,10 @@ msgstr "這封信將這個設計保留為自己的設計"
 msgid "The letter matches the resume's design again"
 msgstr "這封信再次與履歷的設計相匹配"
 
+#: src/features/autopilot/item-detail.tsx
+msgid "the letter still needs your words."
+msgstr ""
+
 #: src/features/resume/editor/write/improve.tsx
 msgid "The line changed since you asked, so it wasn't replaced."
 msgstr "此行在你提出要求後已變更，因此未被取代。"
@@ -26787,6 +27015,10 @@ msgstr ""
 
 #: src/features/settings/ai/routing.tsx
 msgid "The local model server isn't answering"
+msgstr ""
+
+#: src/features/autopilot/item-detail.tsx
+msgid "the match or format score is below what you set."
 msgstr ""
 
 #: src/features/applications/components/opportunity-fields.tsx
@@ -26905,6 +27137,10 @@ msgstr ""
 msgid "The posting couldn't be read. Fill in the role and company."
 msgstr "無法閱讀招募資訊。填寫角色和公司。"
 
+#: src/features/autopilot/item-detail.tsx
+msgid "the posting has warning signs, so it is left for you to check."
+msgstr ""
+
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "the posting page"
@@ -27004,6 +27240,10 @@ msgstr "履歷編輯器。"
 #: src/features/career/workspace/fit-local.tsx
 msgid "The resume linked to this job"
 msgstr "連結至此工作的履歷"
+
+#: src/features/autopilot/sending-panel.tsx
+msgid "The resume that was sent and the skills that were added, to your own Gmail."
+msgstr ""
 
 #: src/features/career/workspace/fit-local.tsx
 msgid "The resume you sent {sent}"
@@ -27212,6 +27452,10 @@ msgstr ""
 #: src/features/ats-checker/messages.ts
 msgid "There is no link to a profile, portfolio or repository."
 msgstr "沒有指向個人檔案、作品集或程式碼庫的連結。"
+
+#: src/features/autopilot/item-detail.tsx
+msgid "there is no resume to send."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "There is no summary paragraph."
@@ -27440,6 +27684,10 @@ msgstr ""
 #: src/features/career/workspace/answer-library.tsx
 msgid "This employer"
 msgstr "此雇主"
+
+#: src/features/autopilot/item-detail.tsx
+msgid "this employer takes applications on its own page, so you apply there."
+msgstr ""
 
 #: src/features/resume/editor/check/issues.ts
 msgid "This entry"
@@ -28067,6 +28315,10 @@ msgstr "今天 {time}"
 msgid "Today, Knowledge, offers and schedules work without it."
 msgstr "今天、知識庫、錄取通知和排程不需要它也能使用。"
 
+#: src/features/autopilot/item-detail.tsx
+msgid "today's limit is reached."
+msgstr ""
+
 #: src/routes/builder/letter/-components/letter-assist.tsx
 msgid "Tone"
 msgstr ""
@@ -28375,6 +28627,10 @@ msgstr "開啟兩步驟驗證"
 #: src/features/resume/share/web-page-preview.tsx
 msgid "Turn Public link on to share it."
 msgstr "開啟公共連結即可分享。"
+
+#: src/features/autopilot/sending-panel.tsx
+msgid "Turn this on from the web app, signed in."
+msgstr ""
 
 #: src/features/resume/share/share-panel.tsx
 msgid "Turn this on to open this resume at your short link and custom domain."
@@ -29417,6 +29673,14 @@ msgstr "志工服務"
 msgid "Wait a minute, then try again."
 msgstr ""
 
+#: src/features/autopilot/sending-panel.tsx
+msgid "Wait before following up"
+msgstr ""
+
+#: src/features/autopilot/sent-list.tsx
+msgid "Waiting for a reply"
+msgstr ""
+
 #: src/features/teams/labels.ts
 msgid "Waiting for a reviewer"
 msgstr ""
@@ -29600,6 +29864,10 @@ msgstr "每週 {clock} · 下次 {next}"
 
 #: src/features/discover/discover-page.tsx
 msgid "Weekly digest"
+msgstr ""
+
+#: src/features/autopilot/sending-panel.tsx
+msgid "Weekly LinkedIn list"
 msgstr ""
 
 #: src/features/settings/alerts.tsx
@@ -30676,6 +30944,10 @@ msgstr "年"
 msgid "Yes"
 msgstr "是"
 
+#: src/features/autopilot/item-detail.tsx
+msgid "Yes, I have it"
+msgstr ""
+
 #: src/features/onboarding/onboarding-page.tsx
 msgid "Yes, I want to write a short statement"
 msgstr ""
@@ -31245,6 +31517,10 @@ msgstr ""
 msgid "Your focus"
 msgstr "您的重點"
 
+#: src/features/autopilot/sending-panel.tsx
+msgid "Your Gmail"
+msgstr ""
+
 #: src/features/auth/components/guest-banner.tsx
 msgid "Your guest documents and applications are in this account."
 msgstr "您的訪客文件和應徵都已在此帳戶中。"
@@ -31297,6 +31573,10 @@ msgstr ""
 #: src/features/ats-checker/messages.ts
 msgid "Your lines are packed very tightly."
 msgstr "你的線路排得很緊。"
+
+#: src/features/career/today.tsx
+msgid "Your LinkedIn list for this week"
+msgstr ""
 
 #: src/features/linkedin/coach-consistency.tsx
 #: src/features/linkedin/consistency-page.tsx

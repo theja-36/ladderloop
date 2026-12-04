@@ -126,15 +126,31 @@ msgstr "{0} · 자동"
 msgid "{0} · default"
 msgstr "{0} · 기본"
 
+#. placeholder {0}: item.listing.company
+#: src/features/autopilot/screens.tsx
+msgid "{0} · followed up"
+msgstr ""
+
 #. placeholder {0}: app.company
 #: src/features/applications/model.ts
 msgid "{0} · Offer deadline"
 msgstr "{0} · 제안 응답 기한"
 
+#. placeholder {0}: item.listing.company
+#: src/features/autopilot/screens.tsx
+msgid "{0} · replied"
+msgstr ""
+
 #. placeholder {0}: sectionName(data, section)
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "{0} · saved once you start typing"
 msgstr "{0} · 입력을 시작하면 저장됨"
+
+#. placeholder {0}: item.listing.company
+#. placeholder {1}: item.sent?.to ?? ""
+#: src/features/autopilot/screens.tsx
+msgid "{0} · sent to {1}"
+msgstr ""
 
 #. placeholder {0}: request.destination
 #: src/features/auth/ConsentScreen.tsx
@@ -640,6 +656,10 @@ msgstr "전체 높이의 간격이 이 페이지를 두 개의 열로 나누고 
 msgid "A gap is not a problem. Add a one-line explanation if you want to; many strong resumes simply do not."
 msgstr "공백 기간 자체는 문제가 아닙니다. 원한다면 한 줄로 설명을 덧붙이세요. 훌륭한 이력서 중에도 그렇게 하지 않는 경우가 많습니다."
 
+#: src/features/autopilot/screens.tsx
+msgid "A guide to how well your resume covers the posting and how plainly it reads, not a prediction of any employer's decision."
+msgstr ""
+
 #: src/features/linkedin/coach.tsx
 msgid "A guide to what LinkedIn readers notice, not a ranking or a prediction."
 msgstr ""
@@ -663,6 +683,10 @@ msgstr "숫자로만 된 날짜는 국가마다 다르게 해석됩니다."
 #: src/features/public/ats-messages.ts
 msgid "A page is rotated."
 msgstr "페이지가 회전되어 있습니다."
+
+#: src/features/autopilot/model.ts
+msgid "a question needs your answer first."
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 msgid "A role has no description"
@@ -988,6 +1012,11 @@ msgstr "직접 추가함"
 #: src/features/career/facts.tsx
 msgid "Added facts from your resume. Edit or forget any of them."
 msgstr "이력서에서 사실을 추가했습니다. 원하는 사실을 수정하거나 삭제할 수 있습니다."
+
+#. placeholder {0}: item.scores.added.join(", ")
+#: src/features/autopilot/screens.tsx
+msgid "Added from your confirmed skills: {0}."
+msgstr ""
 
 #: src/features/builder/share/share-screen.tsx
 #: src/features/builder/share/web-page-screen.tsx
@@ -1329,11 +1358,15 @@ msgid "Autopilot is off. Turn it on in the web app, signed in, under Application
 msgstr ""
 
 #: src/features/autopilot/model.ts
+msgid "autopilot is paused."
+msgstr ""
+
+#: src/features/autopilot/model.ts
 msgid "Autopilot is paused."
 msgstr ""
 
 #: src/features/autopilot/screens.tsx
-msgid "Autopilot only prepares. You approve each packet on the queue, then apply on the employer's site yourself."
+msgid "Autopilot prepares and you approve each packet. To have applications sent by email for you, connect Gmail on the web app, signed in."
 msgstr ""
 
 #: src/features/autopilot/screens.tsx
@@ -3616,6 +3649,15 @@ msgstr "타임라인을 재구성할 수 있도록 각 직무에 \"2020년 1월 
 msgid "Give every role and qualification a date range."
 msgstr "모든 직무와 자격 사항에 날짜 범위를 추가하세요."
 
+#. placeholder {0}: mail.data.address ?? ""
+#: src/features/autopilot/screens.tsx
+msgid "Gmail connected: {0}. Only postings that ask for applications by email are sent for you; everything else waits for your approval. Change this on the web app."
+msgstr ""
+
+#: src/features/autopilot/model.ts
+msgid "Gmail is not connected."
+msgstr ""
+
 #: src/features/public/feedback.tsx
 msgid "Go to Reactive Resume"
 msgstr "Reactive Resume로 이동"
@@ -3986,6 +4028,10 @@ msgstr ""
 #: src/features/settings/AccessScreens.tsx
 msgid "It loses access now. To use it again, connect it from the app. This cannot be undone."
 msgstr "지금 즉시 액세스 권한이 사라집니다. 다시 사용하려면 해당 앱에서 연결하세요. 이 작업은 실행 취소할 수 없습니다."
+
+#: src/features/autopilot/model.ts
+msgid "it needs your review."
+msgstr ""
 
 #: src/features/autopilot/screens.tsx
 msgid "It still has a [blank]. Answer the question about it first."
@@ -4497,6 +4543,13 @@ msgstr "완료로 표시됨"
 msgid "Match"
 msgstr "일치"
 
+#. placeholder {0}: item.scores.match
+#. placeholder {1}: item.scores.matchBefore
+#. placeholder {2}: item.scores.format
+#: src/features/autopilot/screens.tsx
+msgid "Match {0} (was {1}) · format {2}, out of 100"
+msgstr ""
+
 #: src/features/letters/design-screen.tsx
 msgid "Match my resume"
 msgstr "이력서 맞추기"
@@ -4942,6 +4995,7 @@ msgstr "다음 주"
 msgid "Nice to have"
 msgstr "우대 조건"
 
+#: src/features/autopilot/screens.tsx
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "No"
 msgstr "아니요"
@@ -5254,6 +5308,11 @@ msgstr "아직 저장 안 됨: 오프라인"
 msgid "Not selected"
 msgstr "선택되지 않음"
 
+#. placeholder {0}: notSentText(item.notSentBecause)
+#: src/features/autopilot/screens.tsx
+msgid "Not sent for you: {0}"
+msgstr ""
+
 #: src/features/settings/security.ts
 #: src/features/settings/SettingsScreen.tsx
 msgid "Not set up"
@@ -5336,6 +5395,10 @@ msgstr "아직 예정된 것이 없습니다"
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Nothing scheduled yet. Add screening calls and technical interviews to see them here and on the calendar."
 msgstr "아직 일정이 없습니다. 사전 통화와 기술 면접을 추가하면 여기와 캘린더에 표시됩니다."
+
+#: src/features/autopilot/screens.tsx
+msgid "Nothing sent yet. Only applications to employers that ask for them by email are sent for you."
+msgstr ""
 
 #: src/features/linkedin/coach.tsx
 msgid "Nothing to change here."
@@ -6819,6 +6882,10 @@ msgstr "이 서버에서는 예약 작업을 사용할 수 없습니다. 서버 
 msgid "School"
 msgstr "학교"
 
+#: src/features/autopilot/screens.tsx
+msgid "Scores"
+msgstr ""
+
 #: src/features/career/home.tsx
 msgid "Scores your profile text and suggests rewrites"
 msgstr ""
@@ -6938,6 +7005,18 @@ msgstr "포트폴리오 표지가 아닌 이력서 자체를 보내세요."
 msgid "Send to {label}?"
 msgstr "{label}에 보낼까요?"
 
+#: src/features/autopilot/model.ts
+msgid "sending by email has not been agreed to."
+msgstr ""
+
+#: src/features/autopilot/model.ts
+msgid "sending by email is off."
+msgstr ""
+
+#: src/features/autopilot/model.ts
+msgid "sending failed, so nothing was sent."
+msgstr ""
+
 #. placeholder {0}: provider.label
 #: src/features/applications/InterviewSheet.tsx
 msgid "Sends the posting and resume to {0}, which may charge"
@@ -6946,6 +7025,15 @@ msgstr "공고와 이력서를 {0}에 전송하며 요금이 발생할 수 있�
 #: src/features/settings/AIScreen.tsx
 msgid "Sent before"
 msgstr "이전에 보냄"
+
+#: src/features/autopilot/screens.tsx
+msgid "Sent for you"
+msgstr ""
+
+#. placeholder {0}: item.sent.to
+#: src/features/autopilot/screens.tsx
+msgid "Sent for you to {0}."
+msgstr ""
 
 #. placeholder {0}: longDay(sentOn, ws.zone)
 #: src/features/workspace/ApplyScreen.tsx
@@ -7876,9 +7964,17 @@ msgstr "채용 공고"
 msgid "The key was rejected. Check the key and test again."
 msgstr "키가 거부되었습니다. 키를 확인하고 다시 테스트하세요."
 
+#: src/features/autopilot/model.ts
+msgid "the letter still needs your words."
+msgstr ""
+
 #: src/features/builder/description/DescriptionScreen.tsx
 msgid "The line changed since you asked, so it wasn't replaced."
 msgstr "요청한 이후 줄이 변경되었으므로 교체되지 않았습니다."
+
+#: src/features/autopilot/model.ts
+msgid "the match or format score is below what you set."
+msgstr ""
 
 #: src/features/workspace/Recorder.tsx
 msgid "The microphone is off for Reactive Resume. Type your answer, or turn it on in Settings."
@@ -7906,6 +8002,10 @@ msgstr "비밀번호가 일치하지 않습니다."
 
 #: src/features/autopilot/model.ts
 msgid "The pay"
+msgstr ""
+
+#: src/features/autopilot/model.ts
+msgid "the posting has warning signs, so it is left for you to check."
 msgstr ""
 
 #: src/api/ai-consent.ts
@@ -7996,6 +8096,10 @@ msgstr ""
 msgid "There is no link to a profile, portfolio or repository."
 msgstr "프로필, 포트폴리오 또는 저장소로 연결되는 링크가 없습니다."
 
+#: src/features/autopilot/model.ts
+msgid "there is no resume to send."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "There is no summary paragraph."
 msgstr "요약 문단이 없습니다."
@@ -8040,6 +8144,10 @@ msgstr "{0}에서 문서, 지원 내역, 경력 지식 정보, 공개 페이지�
 #: src/features/applications/SaveJobScreen.tsx
 msgid "This description is clipped or incomplete. Review it or paste the full description before preparing."
 msgstr "이 설명은 잘렸거나 불완전합니다. 준비하기 전에 검토하거나 전체 설명을 붙여넣으세요."
+
+#: src/features/autopilot/model.ts
+msgid "this employer takes applications on its own page, so you apply there."
+msgstr ""
 
 #: src/api/ai-consent.ts
 msgid "This enables recurring processing while the schedule is on, using your server's selected providers. Turn the schedule off to stop future runs."
@@ -8277,6 +8385,10 @@ msgstr "오늘"
 #: src/features/workspace/PracticeScreen.tsx
 msgid "Today, {0}"
 msgstr "오늘, {0}"
+
+#: src/features/autopilot/model.ts
+msgid "today's limit is reached."
+msgstr ""
 
 #: src/features/workspace/PrepScreen.tsx
 msgid "tomorrow"
@@ -9026,6 +9138,10 @@ msgstr ""
 #: src/features/builder/entry/MonthPickerSheet.tsx
 msgid "Year"
 msgstr "연"
+
+#: src/features/autopilot/screens.tsx
+msgid "Yes, I have it"
+msgstr ""
 
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Yes, I led it"

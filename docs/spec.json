@@ -52298,6 +52298,107 @@
 												"additionalProperties": false
 											}
 										},
+										"template": {
+											"anyOf": [
+												{
+													"enum": [
+														"azurill",
+														"bronzor",
+														"chikorita",
+														"ditgar",
+														"ditto",
+														"gengar",
+														"glalie",
+														"kakuna",
+														"lapras",
+														"leafish",
+														"meowth",
+														"onyx",
+														"persian",
+														"pikachu",
+														"porygon",
+														"rhyhorn",
+														"scizor",
+														"smeargle"
+													],
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"autoSend": {
+											"type": "object",
+											"properties": {
+												"enabled": {
+													"type": "boolean"
+												},
+												"minMatch": {
+													"type": "integer",
+													"minimum": 30,
+													"maximum": 100
+												},
+												"minFormat": {
+													"type": "integer",
+													"minimum": 50,
+													"maximum": 100
+												},
+												"copyToMe": {
+													"type": "boolean"
+												},
+												"consentAt": {
+													"anyOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "null"
+														}
+													]
+												}
+											},
+											"required": [
+												"enabled",
+												"minMatch",
+												"minFormat",
+												"copyToMe",
+												"consentAt"
+											],
+											"additionalProperties": false
+										},
+										"followUp": {
+											"type": "object",
+											"properties": {
+												"enabled": {
+													"type": "boolean"
+												},
+												"afterDays": {
+													"type": "integer",
+													"minimum": 3,
+													"maximum": 21
+												},
+												"consentAt": {
+													"anyOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "null"
+														}
+													]
+												}
+											},
+											"required": [
+												"enabled",
+												"afterDays",
+												"consentAt"
+											],
+											"additionalProperties": false
+										},
+										"linkedinWeekly": {
+											"type": "boolean"
+										},
 										"lastRunAt": {
 											"anyOf": [
 												{
@@ -52320,6 +52421,10 @@
 										"onlySponsorRegister",
 										"quietHours",
 										"excludedEmployers",
+										"template",
+										"autoSend",
+										"followUp",
+										"linkedinWeekly",
 										"lastRunAt"
 									],
 									"additionalProperties": false
@@ -52467,6 +52572,75 @@
 											"type": "string",
 											"maxLength": 200
 										}
+									},
+									"template": {
+										"anyOf": [
+											{
+												"enum": [
+													"azurill",
+													"bronzor",
+													"chikorita",
+													"ditgar",
+													"ditto",
+													"gengar",
+													"glalie",
+													"kakuna",
+													"lapras",
+													"leafish",
+													"meowth",
+													"onyx",
+													"persian",
+													"pikachu",
+													"porygon",
+													"rhyhorn",
+													"scizor",
+													"smeargle"
+												],
+												"type": "string"
+											},
+											{
+												"type": "null"
+											}
+										]
+									},
+									"autoSend": {
+										"type": "object",
+										"properties": {
+											"enabled": {
+												"type": "boolean"
+											},
+											"minMatch": {
+												"type": "integer",
+												"minimum": 30,
+												"maximum": 100
+											},
+											"minFormat": {
+												"type": "integer",
+												"minimum": 50,
+												"maximum": 100
+											},
+											"copyToMe": {
+												"type": "boolean"
+											}
+										},
+										"additionalProperties": false
+									},
+									"followUp": {
+										"type": "object",
+										"properties": {
+											"enabled": {
+												"type": "boolean"
+											},
+											"afterDays": {
+												"type": "integer",
+												"minimum": 3,
+												"maximum": 21
+											}
+										},
+										"additionalProperties": false
+									},
+									"linkedinWeekly": {
+										"type": "boolean"
 									}
 								},
 								"additionalProperties": false
@@ -52585,6 +52759,107 @@
 												"additionalProperties": false
 											}
 										},
+										"template": {
+											"anyOf": [
+												{
+													"enum": [
+														"azurill",
+														"bronzor",
+														"chikorita",
+														"ditgar",
+														"ditto",
+														"gengar",
+														"glalie",
+														"kakuna",
+														"lapras",
+														"leafish",
+														"meowth",
+														"onyx",
+														"persian",
+														"pikachu",
+														"porygon",
+														"rhyhorn",
+														"scizor",
+														"smeargle"
+													],
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"autoSend": {
+											"type": "object",
+											"properties": {
+												"enabled": {
+													"type": "boolean"
+												},
+												"minMatch": {
+													"type": "integer",
+													"minimum": 30,
+													"maximum": 100
+												},
+												"minFormat": {
+													"type": "integer",
+													"minimum": 50,
+													"maximum": 100
+												},
+												"copyToMe": {
+													"type": "boolean"
+												},
+												"consentAt": {
+													"anyOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "null"
+														}
+													]
+												}
+											},
+											"required": [
+												"enabled",
+												"minMatch",
+												"minFormat",
+												"copyToMe",
+												"consentAt"
+											],
+											"additionalProperties": false
+										},
+										"followUp": {
+											"type": "object",
+											"properties": {
+												"enabled": {
+													"type": "boolean"
+												},
+												"afterDays": {
+													"type": "integer",
+													"minimum": 3,
+													"maximum": 21
+												},
+												"consentAt": {
+													"anyOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "null"
+														}
+													]
+												}
+											},
+											"required": [
+												"enabled",
+												"afterDays",
+												"consentAt"
+											],
+											"additionalProperties": false
+										},
+										"linkedinWeekly": {
+											"type": "boolean"
+										},
 										"lastRunAt": {
 											"anyOf": [
 												{
@@ -52607,6 +52882,10 @@
 										"onlySponsorRegister",
 										"quietHours",
 										"excludedEmployers",
+										"template",
+										"autoSend",
+										"followUp",
+										"linkedinWeekly",
 										"lastRunAt"
 									],
 									"additionalProperties": false
@@ -52795,6 +53074,107 @@
 												"additionalProperties": false
 											}
 										},
+										"template": {
+											"anyOf": [
+												{
+													"enum": [
+														"azurill",
+														"bronzor",
+														"chikorita",
+														"ditgar",
+														"ditto",
+														"gengar",
+														"glalie",
+														"kakuna",
+														"lapras",
+														"leafish",
+														"meowth",
+														"onyx",
+														"persian",
+														"pikachu",
+														"porygon",
+														"rhyhorn",
+														"scizor",
+														"smeargle"
+													],
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"autoSend": {
+											"type": "object",
+											"properties": {
+												"enabled": {
+													"type": "boolean"
+												},
+												"minMatch": {
+													"type": "integer",
+													"minimum": 30,
+													"maximum": 100
+												},
+												"minFormat": {
+													"type": "integer",
+													"minimum": 50,
+													"maximum": 100
+												},
+												"copyToMe": {
+													"type": "boolean"
+												},
+												"consentAt": {
+													"anyOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "null"
+														}
+													]
+												}
+											},
+											"required": [
+												"enabled",
+												"minMatch",
+												"minFormat",
+												"copyToMe",
+												"consentAt"
+											],
+											"additionalProperties": false
+										},
+										"followUp": {
+											"type": "object",
+											"properties": {
+												"enabled": {
+													"type": "boolean"
+												},
+												"afterDays": {
+													"type": "integer",
+													"minimum": 3,
+													"maximum": 21
+												},
+												"consentAt": {
+													"anyOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "null"
+														}
+													]
+												}
+											},
+											"required": [
+												"enabled",
+												"afterDays",
+												"consentAt"
+											],
+											"additionalProperties": false
+										},
+										"linkedinWeekly": {
+											"type": "boolean"
+										},
 										"lastRunAt": {
 											"anyOf": [
 												{
@@ -52817,6 +53197,10 @@
 										"onlySponsorRegister",
 										"quietHours",
 										"excludedEmployers",
+										"template",
+										"autoSend",
+										"followUp",
+										"linkedinWeekly",
 										"lastRunAt"
 									],
 									"additionalProperties": false
@@ -53004,6 +53388,107 @@
 												"additionalProperties": false
 											}
 										},
+										"template": {
+											"anyOf": [
+												{
+													"enum": [
+														"azurill",
+														"bronzor",
+														"chikorita",
+														"ditgar",
+														"ditto",
+														"gengar",
+														"glalie",
+														"kakuna",
+														"lapras",
+														"leafish",
+														"meowth",
+														"onyx",
+														"persian",
+														"pikachu",
+														"porygon",
+														"rhyhorn",
+														"scizor",
+														"smeargle"
+													],
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"autoSend": {
+											"type": "object",
+											"properties": {
+												"enabled": {
+													"type": "boolean"
+												},
+												"minMatch": {
+													"type": "integer",
+													"minimum": 30,
+													"maximum": 100
+												},
+												"minFormat": {
+													"type": "integer",
+													"minimum": 50,
+													"maximum": 100
+												},
+												"copyToMe": {
+													"type": "boolean"
+												},
+												"consentAt": {
+													"anyOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "null"
+														}
+													]
+												}
+											},
+											"required": [
+												"enabled",
+												"minMatch",
+												"minFormat",
+												"copyToMe",
+												"consentAt"
+											],
+											"additionalProperties": false
+										},
+										"followUp": {
+											"type": "object",
+											"properties": {
+												"enabled": {
+													"type": "boolean"
+												},
+												"afterDays": {
+													"type": "integer",
+													"minimum": 3,
+													"maximum": 21
+												},
+												"consentAt": {
+													"anyOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "null"
+														}
+													]
+												}
+											},
+											"required": [
+												"enabled",
+												"afterDays",
+												"consentAt"
+											],
+											"additionalProperties": false
+										},
+										"linkedinWeekly": {
+											"type": "boolean"
+										},
 										"lastRunAt": {
 											"anyOf": [
 												{
@@ -53026,6 +53511,10 @@
 										"onlySponsorRegister",
 										"quietHours",
 										"excludedEmployers",
+										"template",
+										"autoSend",
+										"followUp",
+										"linkedinWeekly",
 										"lastRunAt"
 									],
 									"additionalProperties": false
@@ -53506,12 +53995,17 @@
 																"letter-experience",
 																"choose-resume",
 																"application-profile",
-																"queue-full"
+																"queue-full",
+																"skill-confirm"
 															],
 															"type": "string"
 														},
 														"text": {
 															"type": "string"
+														},
+														"subject": {
+															"type": "string",
+															"maxLength": 100
 														},
 														"answered": {
 															"type": "boolean"
@@ -53565,6 +54059,108 @@
 											},
 											"preparedAt": {
 												"type": "string"
+											},
+											"scores": {
+												"anyOf": [
+													{
+														"type": "object",
+														"properties": {
+															"match": {
+																"type": "integer",
+																"minimum": -9007199254740991,
+																"maximum": 9007199254740991
+															},
+															"matchBefore": {
+																"type": "integer",
+																"minimum": -9007199254740991,
+																"maximum": 9007199254740991
+															},
+															"format": {
+																"type": "integer",
+																"minimum": -9007199254740991,
+																"maximum": 9007199254740991
+															},
+															"added": {
+																"type": "array",
+																"items": {
+																	"type": "string"
+																}
+															},
+															"toAsk": {
+																"type": "array",
+																"items": {
+																	"type": "string"
+																}
+															}
+														},
+														"required": [
+															"match",
+															"matchBefore",
+															"format",
+															"added",
+															"toAsk"
+														],
+														"additionalProperties": false
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"sent": {
+												"anyOf": [
+													{
+														"type": "object",
+														"properties": {
+															"to": {
+																"type": "string"
+															},
+															"at": {
+																"type": "string"
+															},
+															"followUpAt": {
+																"anyOf": [
+																	{
+																		"type": "string"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
+															"replyAt": {
+																"anyOf": [
+																	{
+																		"type": "string"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															}
+														},
+														"required": [
+															"to",
+															"at",
+															"followUpAt",
+															"replyAt"
+														],
+														"additionalProperties": false
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"notSentBecause": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
 											}
 										},
 										"required": [
@@ -53581,7 +54177,10 @@
 											"note",
 											"never",
 											"dismissReason",
-											"preparedAt"
+											"preparedAt",
+											"scores",
+											"sent",
+											"notSentBecause"
 										],
 										"additionalProperties": false
 									}
@@ -53657,6 +54256,547 @@
 						"lang": "bash",
 						"label": "cURL",
 						"source": "curl \"http://localhost:3000/api/openapi/autopilot/inbox\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
+		"/autopilot/sent": {
+			"get": {
+				"operationId": "listAutopilotSent",
+				"summary": "Applications autopilot sent by email",
+				"description": "Only applications to employers that asked for them by email, sent from your Gmail under your consent. Each shows where it went, any follow-up and whether the employer replied.",
+				"tags": [
+					"Autopilot"
+				],
+				"parameters": [
+					{
+						"name": "limit",
+						"in": "query",
+						"schema": {
+							"type": "integer",
+							"minimum": 1,
+							"maximum": 100,
+							"default": 50
+						},
+						"allowEmptyValue": true,
+						"allowReserved": true
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"id": {
+												"type": "string"
+											},
+											"state": {
+												"enum": [
+													"ready",
+													"needs-input",
+													"dismissed"
+												],
+												"type": "string"
+											},
+											"queueState": {
+												"anyOf": [
+													{
+														"enum": [
+															"needs-review",
+															"approved",
+															"taken",
+															"recorded"
+														],
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"queueItemId": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"applicationId": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"listing": {
+												"type": "object",
+												"properties": {
+													"id": {
+														"type": "string"
+													},
+													"title": {
+														"type": "string"
+													},
+													"company": {
+														"type": "string"
+													},
+													"place": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"listingUrl": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"id",
+													"title",
+													"company",
+													"place",
+													"listingUrl"
+												],
+												"additionalProperties": false
+											},
+											"why": {
+												"type": "object",
+												"properties": {
+													"sentence": {
+														"type": "string"
+													},
+													"searchNames": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													},
+													"strength": {
+														"enum": [
+															"any",
+															"good",
+															"strong"
+														],
+														"type": "string"
+													},
+													"reasons": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													},
+													"gaps": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													},
+													"unknowns": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													},
+													"sponsorRegister": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													}
+												},
+												"required": [
+													"sentence",
+													"searchNames",
+													"strength",
+													"reasons",
+													"gaps",
+													"unknowns",
+													"sponsorRegister"
+												],
+												"additionalProperties": false
+											},
+											"proposals": {
+												"type": "array",
+												"items": {
+													"type": "object",
+													"properties": {
+														"id": {
+															"type": "string"
+														},
+														"kind": {
+															"enum": [
+																"cover-letter",
+																"resume-tailoring"
+															],
+															"type": "string"
+														},
+														"status": {
+															"enum": [
+																"pending",
+																"accepted",
+																"rejected"
+															],
+															"type": "string"
+														},
+														"title": {
+															"type": "string"
+														},
+														"body": {
+															"type": "string"
+														},
+														"html": {
+															"anyOf": [
+																{
+																	"type": "string"
+																},
+																{
+																	"type": "null"
+																}
+															]
+														},
+														"factIds": {
+															"type": "array",
+															"items": {
+																"type": "string"
+															}
+														},
+														"origin": {
+															"enum": [
+																"local",
+																"ai"
+															],
+															"type": "string"
+														},
+														"resumeId": {
+															"anyOf": [
+																{
+																	"type": "string"
+																},
+																{
+																	"type": "null"
+																}
+															]
+														},
+														"threadId": {
+															"anyOf": [
+																{
+																	"type": "string"
+																},
+																{
+																	"type": "null"
+																}
+															]
+														}
+													},
+													"required": [
+														"id",
+														"kind",
+														"status",
+														"title",
+														"body",
+														"html",
+														"factIds",
+														"origin",
+														"resumeId",
+														"threadId"
+													],
+													"additionalProperties": false
+												}
+											},
+											"questions": {
+												"type": "array",
+												"items": {
+													"type": "object",
+													"properties": {
+														"id": {
+															"type": "string"
+														},
+														"kind": {
+															"enum": [
+																"letter-reason",
+																"letter-experience",
+																"choose-resume",
+																"application-profile",
+																"queue-full",
+																"skill-confirm"
+															],
+															"type": "string"
+														},
+														"text": {
+															"type": "string"
+														},
+														"subject": {
+															"type": "string",
+															"maxLength": 100
+														},
+														"answered": {
+															"type": "boolean"
+														},
+														"blocking": {
+															"type": "boolean"
+														}
+													},
+													"required": [
+														"id",
+														"kind",
+														"text",
+														"answered",
+														"blocking"
+													],
+													"additionalProperties": false
+												}
+											},
+											"engine": {
+												"enum": [
+													"local",
+													"ai"
+												],
+												"type": "string"
+											},
+											"note": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"never": {
+												"type": "array",
+												"items": {
+													"type": "string"
+												}
+											},
+											"dismissReason": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"preparedAt": {
+												"type": "string"
+											},
+											"scores": {
+												"anyOf": [
+													{
+														"type": "object",
+														"properties": {
+															"match": {
+																"type": "integer",
+																"minimum": -9007199254740991,
+																"maximum": 9007199254740991
+															},
+															"matchBefore": {
+																"type": "integer",
+																"minimum": -9007199254740991,
+																"maximum": 9007199254740991
+															},
+															"format": {
+																"type": "integer",
+																"minimum": -9007199254740991,
+																"maximum": 9007199254740991
+															},
+															"added": {
+																"type": "array",
+																"items": {
+																	"type": "string"
+																}
+															},
+															"toAsk": {
+																"type": "array",
+																"items": {
+																	"type": "string"
+																}
+															}
+														},
+														"required": [
+															"match",
+															"matchBefore",
+															"format",
+															"added",
+															"toAsk"
+														],
+														"additionalProperties": false
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"sent": {
+												"anyOf": [
+													{
+														"type": "object",
+														"properties": {
+															"to": {
+																"type": "string"
+															},
+															"at": {
+																"type": "string"
+															},
+															"followUpAt": {
+																"anyOf": [
+																	{
+																		"type": "string"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
+															"replyAt": {
+																"anyOf": [
+																	{
+																		"type": "string"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															}
+														},
+														"required": [
+															"to",
+															"at",
+															"followUpAt",
+															"replyAt"
+														],
+														"additionalProperties": false
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"notSentBecause": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											}
+										},
+										"required": [
+											"id",
+											"state",
+											"queueState",
+											"queueItemId",
+											"applicationId",
+											"listing",
+											"why",
+											"proposals",
+											"questions",
+											"engine",
+											"note",
+											"never",
+											"dismissReason",
+											"preparedAt",
+											"scores",
+											"sent",
+											"notSentBecause"
+										],
+										"additionalProperties": false
+									}
+								}
+							}
+						},
+						"headers": {
+							"X-Total-Count": {
+								"description": "Total matching results before pagination.",
+								"schema": {
+									"type": "integer"
+								}
+							},
+							"X-Limit": {
+								"description": "Page size, when pagination is requested.",
+								"schema": {
+									"type": "integer"
+								}
+							},
+							"X-Offset": {
+								"description": "Zero-based offset, when pagination is requested.",
+								"schema": {
+									"type": "integer"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl \"http://localhost:3000/api/openapi/autopilot/sent\" --header \"x-api-key: <api-key>\""
 					}
 				]
 			}
@@ -53932,12 +55072,17 @@
 															"letter-experience",
 															"choose-resume",
 															"application-profile",
-															"queue-full"
+															"queue-full",
+															"skill-confirm"
 														],
 														"type": "string"
 													},
 													"text": {
 														"type": "string"
+													},
+													"subject": {
+														"type": "string",
+														"maxLength": 100
 													},
 													"answered": {
 														"type": "boolean"
@@ -53991,6 +55136,108 @@
 										},
 										"preparedAt": {
 											"type": "string"
+										},
+										"scores": {
+											"anyOf": [
+												{
+													"type": "object",
+													"properties": {
+														"match": {
+															"type": "integer",
+															"minimum": -9007199254740991,
+															"maximum": 9007199254740991
+														},
+														"matchBefore": {
+															"type": "integer",
+															"minimum": -9007199254740991,
+															"maximum": 9007199254740991
+														},
+														"format": {
+															"type": "integer",
+															"minimum": -9007199254740991,
+															"maximum": 9007199254740991
+														},
+														"added": {
+															"type": "array",
+															"items": {
+																"type": "string"
+															}
+														},
+														"toAsk": {
+															"type": "array",
+															"items": {
+																"type": "string"
+															}
+														}
+													},
+													"required": [
+														"match",
+														"matchBefore",
+														"format",
+														"added",
+														"toAsk"
+													],
+													"additionalProperties": false
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"sent": {
+											"anyOf": [
+												{
+													"type": "object",
+													"properties": {
+														"to": {
+															"type": "string"
+														},
+														"at": {
+															"type": "string"
+														},
+														"followUpAt": {
+															"anyOf": [
+																{
+																	"type": "string"
+																},
+																{
+																	"type": "null"
+																}
+															]
+														},
+														"replyAt": {
+															"anyOf": [
+																{
+																	"type": "string"
+																},
+																{
+																	"type": "null"
+																}
+															]
+														}
+													},
+													"required": [
+														"to",
+														"at",
+														"followUpAt",
+														"replyAt"
+													],
+													"additionalProperties": false
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"notSentBecause": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
 										}
 									},
 									"required": [
@@ -54007,7 +55254,10 @@
 										"note",
 										"never",
 										"dismissReason",
-										"preparedAt"
+										"preparedAt",
+										"scores",
+										"sent",
+										"notSentBecause"
 									],
 									"additionalProperties": false
 								}
@@ -54332,12 +55582,17 @@
 																			"letter-experience",
 																			"choose-resume",
 																			"application-profile",
-																			"queue-full"
+																			"queue-full",
+																			"skill-confirm"
 																		],
 																		"type": "string"
 																	},
 																	"text": {
 																		"type": "string"
+																	},
+																	"subject": {
+																		"type": "string",
+																		"maxLength": 100
 																	},
 																	"answered": {
 																		"type": "boolean"
@@ -54391,6 +55646,108 @@
 														},
 														"preparedAt": {
 															"type": "string"
+														},
+														"scores": {
+															"anyOf": [
+																{
+																	"type": "object",
+																	"properties": {
+																		"match": {
+																			"type": "integer",
+																			"minimum": -9007199254740991,
+																			"maximum": 9007199254740991
+																		},
+																		"matchBefore": {
+																			"type": "integer",
+																			"minimum": -9007199254740991,
+																			"maximum": 9007199254740991
+																		},
+																		"format": {
+																			"type": "integer",
+																			"minimum": -9007199254740991,
+																			"maximum": 9007199254740991
+																		},
+																		"added": {
+																			"type": "array",
+																			"items": {
+																				"type": "string"
+																			}
+																		},
+																		"toAsk": {
+																			"type": "array",
+																			"items": {
+																				"type": "string"
+																			}
+																		}
+																	},
+																	"required": [
+																		"match",
+																		"matchBefore",
+																		"format",
+																		"added",
+																		"toAsk"
+																	],
+																	"additionalProperties": false
+																},
+																{
+																	"type": "null"
+																}
+															]
+														},
+														"sent": {
+															"anyOf": [
+																{
+																	"type": "object",
+																	"properties": {
+																		"to": {
+																			"type": "string"
+																		},
+																		"at": {
+																			"type": "string"
+																		},
+																		"followUpAt": {
+																			"anyOf": [
+																				{
+																					"type": "string"
+																				},
+																				{
+																					"type": "null"
+																				}
+																			]
+																		},
+																		"replyAt": {
+																			"anyOf": [
+																				{
+																					"type": "string"
+																				},
+																				{
+																					"type": "null"
+																				}
+																			]
+																		}
+																	},
+																	"required": [
+																		"to",
+																		"at",
+																		"followUpAt",
+																		"replyAt"
+																	],
+																	"additionalProperties": false
+																},
+																{
+																	"type": "null"
+																}
+															]
+														},
+														"notSentBecause": {
+															"anyOf": [
+																{
+																	"type": "string"
+																},
+																{
+																	"type": "null"
+																}
+															]
 														}
 													},
 													"required": [
@@ -54407,7 +55764,10 @@
 														"note",
 														"never",
 														"dismissReason",
-														"preparedAt"
+														"preparedAt",
+														"scores",
+														"sent",
+														"notSentBecause"
 													],
 													"additionalProperties": false
 												},
@@ -54913,12 +56273,17 @@
 															"letter-experience",
 															"choose-resume",
 															"application-profile",
-															"queue-full"
+															"queue-full",
+															"skill-confirm"
 														],
 														"type": "string"
 													},
 													"text": {
 														"type": "string"
+													},
+													"subject": {
+														"type": "string",
+														"maxLength": 100
 													},
 													"answered": {
 														"type": "boolean"
@@ -54972,6 +56337,108 @@
 										},
 										"preparedAt": {
 											"type": "string"
+										},
+										"scores": {
+											"anyOf": [
+												{
+													"type": "object",
+													"properties": {
+														"match": {
+															"type": "integer",
+															"minimum": -9007199254740991,
+															"maximum": 9007199254740991
+														},
+														"matchBefore": {
+															"type": "integer",
+															"minimum": -9007199254740991,
+															"maximum": 9007199254740991
+														},
+														"format": {
+															"type": "integer",
+															"minimum": -9007199254740991,
+															"maximum": 9007199254740991
+														},
+														"added": {
+															"type": "array",
+															"items": {
+																"type": "string"
+															}
+														},
+														"toAsk": {
+															"type": "array",
+															"items": {
+																"type": "string"
+															}
+														}
+													},
+													"required": [
+														"match",
+														"matchBefore",
+														"format",
+														"added",
+														"toAsk"
+													],
+													"additionalProperties": false
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"sent": {
+											"anyOf": [
+												{
+													"type": "object",
+													"properties": {
+														"to": {
+															"type": "string"
+														},
+														"at": {
+															"type": "string"
+														},
+														"followUpAt": {
+															"anyOf": [
+																{
+																	"type": "string"
+																},
+																{
+																	"type": "null"
+																}
+															]
+														},
+														"replyAt": {
+															"anyOf": [
+																{
+																	"type": "string"
+																},
+																{
+																	"type": "null"
+																}
+															]
+														}
+													},
+													"required": [
+														"to",
+														"at",
+														"followUpAt",
+														"replyAt"
+													],
+													"additionalProperties": false
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"notSentBecause": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
 										}
 									},
 									"required": [
@@ -54988,7 +56455,10 @@
 										"note",
 										"never",
 										"dismissReason",
-										"preparedAt"
+										"preparedAt",
+										"scores",
+										"sent",
+										"notSentBecause"
 									],
 									"additionalProperties": false
 								}
@@ -55346,12 +56816,17 @@
 															"letter-experience",
 															"choose-resume",
 															"application-profile",
-															"queue-full"
+															"queue-full",
+															"skill-confirm"
 														],
 														"type": "string"
 													},
 													"text": {
 														"type": "string"
+													},
+													"subject": {
+														"type": "string",
+														"maxLength": 100
 													},
 													"answered": {
 														"type": "boolean"
@@ -55405,6 +56880,108 @@
 										},
 										"preparedAt": {
 											"type": "string"
+										},
+										"scores": {
+											"anyOf": [
+												{
+													"type": "object",
+													"properties": {
+														"match": {
+															"type": "integer",
+															"minimum": -9007199254740991,
+															"maximum": 9007199254740991
+														},
+														"matchBefore": {
+															"type": "integer",
+															"minimum": -9007199254740991,
+															"maximum": 9007199254740991
+														},
+														"format": {
+															"type": "integer",
+															"minimum": -9007199254740991,
+															"maximum": 9007199254740991
+														},
+														"added": {
+															"type": "array",
+															"items": {
+																"type": "string"
+															}
+														},
+														"toAsk": {
+															"type": "array",
+															"items": {
+																"type": "string"
+															}
+														}
+													},
+													"required": [
+														"match",
+														"matchBefore",
+														"format",
+														"added",
+														"toAsk"
+													],
+													"additionalProperties": false
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"sent": {
+											"anyOf": [
+												{
+													"type": "object",
+													"properties": {
+														"to": {
+															"type": "string"
+														},
+														"at": {
+															"type": "string"
+														},
+														"followUpAt": {
+															"anyOf": [
+																{
+																	"type": "string"
+																},
+																{
+																	"type": "null"
+																}
+															]
+														},
+														"replyAt": {
+															"anyOf": [
+																{
+																	"type": "string"
+																},
+																{
+																	"type": "null"
+																}
+															]
+														}
+													},
+													"required": [
+														"to",
+														"at",
+														"followUpAt",
+														"replyAt"
+													],
+													"additionalProperties": false
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"notSentBecause": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
 										}
 									},
 									"required": [
@@ -55421,7 +56998,10 @@
 										"note",
 										"never",
 										"dismissReason",
-										"preparedAt"
+										"preparedAt",
+										"scores",
+										"sent",
+										"notSentBecause"
 									],
 									"additionalProperties": false
 								}
@@ -64414,6 +65994,33 @@
 																	]
 																}
 															},
+															"template": {
+																"anyOf": [
+																	{
+																		"type": "string"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
+															"autoSend": {},
+															"followUp": {},
+															"linkedinWeekly": {
+																"type": "boolean"
+															},
+															"lastLinkedinNoticeAt": {
+																"anyOf": [
+																	{
+																		"type": "string",
+																		"format": "date-time",
+																		"x-native-type": "date"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
 															"lastRunAt": {
 																"anyOf": [
 																	{
@@ -64459,6 +66066,9 @@
 															"countries",
 															"onlySponsorRegister",
 															"excludedEmployers",
+															"template",
+															"linkedinWeekly",
+															"lastLinkedinNoticeAt",
 															"lastRunAt",
 															"lastManualRunAt",
 															"createdAt",
@@ -64526,6 +66136,17 @@
 																	}
 																]
 															},
+															"scores": {},
+															"notSentBecause": {
+																"anyOf": [
+																	{
+																		"type": "string"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
 															"dismissReason": {
 																"anyOf": [
 																	{
@@ -64568,6 +66189,7 @@
 															"proposals",
 															"questions",
 															"note",
+															"notSentBecause",
 															"dismissReason",
 															"dismissedAt",
 															"createdAt",
@@ -64721,6 +66343,151 @@
 															"searchId",
 															"batchKey",
 															"createdAt"
+														]
+													}
+												},
+												"autopilotSends": {
+													"type": "array",
+													"items": {
+														"type": "object",
+														"properties": {
+															"id": {
+																"type": "string"
+															},
+															"itemId": {
+																"type": "string"
+															},
+															"applicationId": {
+																"anyOf": [
+																	{
+																		"type": "string"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
+															"toAddress": {
+																"type": "string"
+															},
+															"subject": {
+																"type": "string"
+															},
+															"resumeId": {
+																"anyOf": [
+																	{
+																		"type": "string"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
+															"messageId": {
+																"anyOf": [
+																	{
+																		"type": "string"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
+															"threadId": {
+																"anyOf": [
+																	{
+																		"type": "string"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
+															"sentAt": {
+																"type": "string",
+																"format": "date-time",
+																"x-native-type": "date"
+															},
+															"followUpAt": {
+																"anyOf": [
+																	{
+																		"type": "string",
+																		"format": "date-time",
+																		"x-native-type": "date"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
+															"replyAt": {
+																"anyOf": [
+																	{
+																		"type": "string",
+																		"format": "date-time",
+																		"x-native-type": "date"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
+															"stoppedAt": {
+																"anyOf": [
+																	{
+																		"type": "string",
+																		"format": "date-time",
+																		"x-native-type": "date"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
+															"createdAt": {
+																"type": "string",
+																"format": "date-time",
+																"x-native-type": "date"
+															}
+														},
+														"required": [
+															"id",
+															"itemId",
+															"applicationId",
+															"toAddress",
+															"subject",
+															"resumeId",
+															"messageId",
+															"threadId",
+															"sentAt",
+															"followUpAt",
+															"replyAt",
+															"stoppedAt",
+															"createdAt"
+														]
+													}
+												},
+												"mailConnections": {
+													"type": "array",
+													"items": {
+														"type": "object",
+														"properties": {
+															"address": {
+																"type": "string"
+															},
+															"provider": {
+																"type": "string"
+															},
+															"connectedAt": {
+																"type": "string",
+																"format": "date-time",
+																"x-native-type": "date"
+															}
+														},
+														"required": [
+															"address",
+															"provider",
+															"connectedAt"
 														]
 													}
 												},
@@ -67367,6 +69134,73 @@
 																		"required": [
 																			"type",
 																			"count"
+																		]
+																	},
+																	{
+																		"type": "object",
+																		"properties": {
+																			"type": {
+																				"const": "reply"
+																			},
+																			"company": {
+																				"type": "string"
+																			},
+																			"role": {
+																				"type": "string"
+																			},
+																			"status": {
+																				"anyOf": [
+																					{
+																						"enum": [
+																							"applied",
+																							"screening",
+																							"interview",
+																							"offer",
+																							"closed"
+																						],
+																						"type": "string"
+																					},
+																					{
+																						"type": "null"
+																					}
+																				]
+																			}
+																		},
+																		"required": [
+																			"type",
+																			"company",
+																			"role",
+																			"status"
+																		]
+																	},
+																	{
+																		"type": "object",
+																		"properties": {
+																			"type": {
+																				"const": "followup-sent"
+																			},
+																			"company": {
+																				"type": "string"
+																			},
+																			"role": {
+																				"type": "string"
+																			}
+																		},
+																		"required": [
+																			"type",
+																			"company",
+																			"role"
+																		]
+																	},
+																	{
+																		"type": "object",
+																		"properties": {
+																			"type": {
+																				"const": "linkedin-week"
+																			}
+																		},
+																		"required": [
+																			"type"
 																		]
 																	},
 																	{
@@ -71269,6 +73103,73 @@
 														"required": [
 															"type",
 															"count"
+														]
+													},
+													{
+														"type": "object",
+														"properties": {
+															"type": {
+																"const": "reply"
+															},
+															"company": {
+																"type": "string"
+															},
+															"role": {
+																"type": "string"
+															},
+															"status": {
+																"anyOf": [
+																	{
+																		"enum": [
+																			"applied",
+																			"screening",
+																			"interview",
+																			"offer",
+																			"closed"
+																		],
+																		"type": "string"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															}
+														},
+														"required": [
+															"type",
+															"company",
+															"role",
+															"status"
+														]
+													},
+													{
+														"type": "object",
+														"properties": {
+															"type": {
+																"const": "followup-sent"
+															},
+															"company": {
+																"type": "string"
+															},
+															"role": {
+																"type": "string"
+															}
+														},
+														"required": [
+															"type",
+															"company",
+															"role"
+														]
+													},
+													{
+														"type": "object",
+														"properties": {
+															"type": {
+																"const": "linkedin-week"
+															}
+														},
+														"required": [
+															"type"
 														]
 													},
 													{
@@ -118773,6 +120674,339 @@
 						"lang": "bash",
 						"label": "cURL",
 						"source": "curl --request POST \"http://localhost:3000/api/openapi/linkedin/rewrite\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"profile\": {\n    \"headline\": \"<string>\",\n    \"about\": \"<string>\",\n    \"experience\": [\n      {\n        \"id\": \"<string>\",\n        \"title\": \"<string>\",\n        \"company\": \"<string>\",\n        \"period\": \"<string>\",\n        \"description\": \"<string>\"\n      }\n    ],\n    \"skills\": [\n      \"<string>\"\n    ],\n    \"education\": [\n      {\n        \"id\": \"<string>\",\n        \"school\": \"<string>\",\n        \"degree\": \"<string>\",\n        \"description\": \"<string>\"\n      }\n    ],\n    \"customUrl\": \"<string>\",\n    \"location\": \"<string>\",\n    \"self\": {\n      \"photo\": true,\n      \"photoClear\": true,\n      \"banner\": true,\n      \"featured\": 123,\n      \"openToWorkReviewed\": true\n    }\n  },\n  \"section\": \"headline\"\n}'"
+					}
+				]
+			}
+		},
+		"/mail/status": {
+			"get": {
+				"operationId": "getMailStatus",
+				"summary": "Whether Gmail is connected for sending and reply alerts",
+				"tags": [
+					"Mail"
+				],
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"available": {
+											"type": "boolean"
+										},
+										"connected": {
+											"type": "boolean"
+										},
+										"address": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"canSend": {
+											"type": "boolean"
+										},
+										"broken": {
+											"type": "boolean"
+										},
+										"connectedAt": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										}
+									},
+									"required": [
+										"available",
+										"connected",
+										"address",
+										"canSend",
+										"broken",
+										"connectedAt"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl \"http://localhost:3000/api/openapi/mail/status\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
+		"/mail/connect": {
+			"post": {
+				"operationId": "connectMail",
+				"summary": "Start connecting Gmail",
+				"description": "Signed-in session only. Returns Google's consent address; the browser goes there and comes back.",
+				"tags": [
+					"Mail"
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"returnTo": {
+										"type": "string",
+										"maxLength": 200,
+										"pattern": "^\\/(?!\\/)[\\w\\-/?=&.]*$",
+										"default": "/dashboard/autopilot"
+									}
+								}
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"url": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"url"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"http://localhost:3000/api/openapi/mail/connect\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{}'"
+					}
+				]
+			}
+		},
+		"/mail/disconnect": {
+			"post": {
+				"operationId": "disconnectMail",
+				"summary": "Disconnect Gmail",
+				"description": "Any credential may disconnect. Sending and follow-ups stop at once.",
+				"tags": [
+					"Mail"
+				],
+				"requestBody": {
+					"required": false,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"available": {
+											"type": "boolean"
+										},
+										"connected": {
+											"type": "boolean"
+										},
+										"address": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"canSend": {
+											"type": "boolean"
+										},
+										"broken": {
+											"type": "boolean"
+										},
+										"connectedAt": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										}
+									},
+									"required": [
+										"available",
+										"connected",
+										"address",
+										"canSend",
+										"broken",
+										"connectedAt"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"http://localhost:3000/api/openapi/mail/disconnect\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{}'"
 					}
 				]
 			}

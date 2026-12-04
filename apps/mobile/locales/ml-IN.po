@@ -126,15 +126,31 @@ msgstr "{0} · സ്വയമേവ"
 msgid "{0} · default"
 msgstr "{0} · സ്ഥിരസ്ഥിതി"
 
+#. placeholder {0}: item.listing.company
+#: src/features/autopilot/screens.tsx
+msgid "{0} · followed up"
+msgstr ""
+
 #. placeholder {0}: app.company
 #: src/features/applications/model.ts
 msgid "{0} · Offer deadline"
 msgstr "{0} · ഓഫർ സമയപരിധി"
 
+#. placeholder {0}: item.listing.company
+#: src/features/autopilot/screens.tsx
+msgid "{0} · replied"
+msgstr ""
+
 #. placeholder {0}: sectionName(data, section)
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "{0} · saved once you start typing"
 msgstr "{0} · എഴുതിത്തുടങ്ങുമ്പോൾ സംരക്ഷിക്കും"
+
+#. placeholder {0}: item.listing.company
+#. placeholder {1}: item.sent?.to ?? ""
+#: src/features/autopilot/screens.tsx
+msgid "{0} · sent to {1}"
+msgstr ""
 
 #. placeholder {0}: request.destination
 #: src/features/auth/ConsentScreen.tsx
@@ -640,6 +656,10 @@ msgstr "പൂർണ്ണ ഉയരമുള്ള ഒരു വിടവ് �
 msgid "A gap is not a problem. Add a one-line explanation if you want to; many strong resumes simply do not."
 msgstr "ഒരു വിടവ് ഒരു പ്രശ്നമല്ല. നിങ്ങൾക്ക് വേണമെങ്കിൽ ഒറ്റവരി വിശദീകരണം ചേർക്കാം; മികച്ച പല റിസ്യൂമുകളും അങ്ങനെ ചെയ്യാറില്ല."
 
+#: src/features/autopilot/screens.tsx
+msgid "A guide to how well your resume covers the posting and how plainly it reads, not a prediction of any employer's decision."
+msgstr ""
+
 #: src/features/linkedin/coach.tsx
 msgid "A guide to what LinkedIn readers notice, not a ranking or a prediction."
 msgstr ""
@@ -663,6 +683,10 @@ msgstr "ഒരു അക്ക തീയതി വ്യത്യസ്ത ര�
 #: src/features/public/ats-messages.ts
 msgid "A page is rotated."
 msgstr "ഒരു പേജ് തിരിഞ്ഞിരിക്കുന്നു."
+
+#: src/features/autopilot/model.ts
+msgid "a question needs your answer first."
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 msgid "A role has no description"
@@ -988,6 +1012,11 @@ msgstr "നിങ്ങൾ ചേർത്തത്"
 #: src/features/career/facts.tsx
 msgid "Added facts from your resume. Edit or forget any of them."
 msgstr "നിങ്ങളുടെ റെസ്യൂമെയിൽ നിന്ന് വസ്തുതകൾ ചേർത്തു. അവയിൽ ഏതും തിരുത്തുകയോ നീക്കുകയോ ചെയ്യാം."
+
+#. placeholder {0}: item.scores.added.join(", ")
+#: src/features/autopilot/screens.tsx
+msgid "Added from your confirmed skills: {0}."
+msgstr ""
 
 #: src/features/builder/share/share-screen.tsx
 #: src/features/builder/share/web-page-screen.tsx
@@ -1329,11 +1358,15 @@ msgid "Autopilot is off. Turn it on in the web app, signed in, under Application
 msgstr ""
 
 #: src/features/autopilot/model.ts
+msgid "autopilot is paused."
+msgstr ""
+
+#: src/features/autopilot/model.ts
 msgid "Autopilot is paused."
 msgstr ""
 
 #: src/features/autopilot/screens.tsx
-msgid "Autopilot only prepares. You approve each packet on the queue, then apply on the employer's site yourself."
+msgid "Autopilot prepares and you approve each packet. To have applications sent by email for you, connect Gmail on the web app, signed in."
 msgstr ""
 
 #: src/features/autopilot/screens.tsx
@@ -3616,6 +3649,15 @@ msgstr "നിങ്ങളുടെ ടൈംലൈൻ പുനർനിർമ�
 msgid "Give every role and qualification a date range."
 msgstr "ഓരോ റോളിനും യോഗ്യതയ്ക്കും ഒരു തീയതി പരിധി നൽകുക."
 
+#. placeholder {0}: mail.data.address ?? ""
+#: src/features/autopilot/screens.tsx
+msgid "Gmail connected: {0}. Only postings that ask for applications by email are sent for you; everything else waits for your approval. Change this on the web app."
+msgstr ""
+
+#: src/features/autopilot/model.ts
+msgid "Gmail is not connected."
+msgstr ""
+
 #: src/features/public/feedback.tsx
 msgid "Go to Reactive Resume"
 msgstr "Reactive Resume-ലേക്ക് പോകുക"
@@ -3986,6 +4028,10 @@ msgstr ""
 #: src/features/settings/AccessScreens.tsx
 msgid "It loses access now. To use it again, connect it from the app. This cannot be undone."
 msgstr "ഇതിൻ്റെ ആക്സസ് ഇപ്പോൾ നഷ്ടപ്പെടും. വീണ്ടും ഉപയോഗിക്കാൻ, ആപ്പിൽ നിന്ന് അത് കണക്ട് ചെയ്യുക. ഇത് പഴയപടിയാക്കാനാവില്ല."
+
+#: src/features/autopilot/model.ts
+msgid "it needs your review."
+msgstr ""
 
 #: src/features/autopilot/screens.tsx
 msgid "It still has a [blank]. Answer the question about it first."
@@ -4497,6 +4543,13 @@ msgstr "പൂർത്തിയായതായി അടയാളപ്പെ�
 msgid "Match"
 msgstr "പൊരുത്തം"
 
+#. placeholder {0}: item.scores.match
+#. placeholder {1}: item.scores.matchBefore
+#. placeholder {2}: item.scores.format
+#: src/features/autopilot/screens.tsx
+msgid "Match {0} (was {1}) · format {2}, out of 100"
+msgstr ""
+
 #: src/features/letters/design-screen.tsx
 msgid "Match my resume"
 msgstr "എന്റെ റെസ്യൂമെ പൊരുത്തപ്പെടുത്തുക"
@@ -4942,6 +4995,7 @@ msgstr "അടുത്ത ആഴ്ച"
 msgid "Nice to have"
 msgstr "ഉണ്ടെങ്കിൽ നല്ലത്"
 
+#: src/features/autopilot/screens.tsx
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "No"
 msgstr "വേണ്ട"
@@ -5254,6 +5308,11 @@ msgstr "സംരക്ഷിച്ചിട്ടില്ല: ഓഫ്‌ല�
 msgid "Not selected"
 msgstr "തിരഞ്ഞെടുത്തിട്ടില്ല"
 
+#. placeholder {0}: notSentText(item.notSentBecause)
+#: src/features/autopilot/screens.tsx
+msgid "Not sent for you: {0}"
+msgstr ""
+
 #: src/features/settings/security.ts
 #: src/features/settings/SettingsScreen.tsx
 msgid "Not set up"
@@ -5336,6 +5395,10 @@ msgstr "ഇതുവരെ ഒന്നും ഷെഡ്യൂൾ ചെയ്
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Nothing scheduled yet. Add screening calls and technical interviews to see them here and on the calendar."
 msgstr "പരിപാടികളില്ല. പ്രാഥമിക കോളുകളും സാങ്കേതിക അഭിമുഖങ്ങളും ചേർത്താൽ ഇവിടെയും കലണ്ടറിലും കാണാം."
+
+#: src/features/autopilot/screens.tsx
+msgid "Nothing sent yet. Only applications to employers that ask for them by email are sent for you."
+msgstr ""
 
 #: src/features/linkedin/coach.tsx
 msgid "Nothing to change here."
@@ -6819,6 +6882,10 @@ msgstr "ഈ സെർവറിൽ ഷെഡ്യൂൾ ചെയ്ത ജോ�
 msgid "School"
 msgstr "സ്കൂൾ"
 
+#: src/features/autopilot/screens.tsx
+msgid "Scores"
+msgstr ""
+
 #: src/features/career/home.tsx
 msgid "Scores your profile text and suggests rewrites"
 msgstr ""
@@ -6938,6 +7005,18 @@ msgstr "ഒരു പോർട്ട്‌ഫോളിയോ റാപ്പറ�
 msgid "Send to {label}?"
 msgstr "{label} ലേക്ക് അയയ്ക്കണോ?"
 
+#: src/features/autopilot/model.ts
+msgid "sending by email has not been agreed to."
+msgstr ""
+
+#: src/features/autopilot/model.ts
+msgid "sending by email is off."
+msgstr ""
+
+#: src/features/autopilot/model.ts
+msgid "sending failed, so nothing was sent."
+msgstr ""
+
 #. placeholder {0}: provider.label
 #: src/features/applications/InterviewSheet.tsx
 msgid "Sends the posting and resume to {0}, which may charge"
@@ -6946,6 +7025,15 @@ msgstr "പരസ്യവും റെസ്യൂമെയും {0} ലേക
 #: src/features/settings/AIScreen.tsx
 msgid "Sent before"
 msgstr "മുമ്പ് അയച്ചത്"
+
+#: src/features/autopilot/screens.tsx
+msgid "Sent for you"
+msgstr ""
+
+#. placeholder {0}: item.sent.to
+#: src/features/autopilot/screens.tsx
+msgid "Sent for you to {0}."
+msgstr ""
 
 #. placeholder {0}: longDay(sentOn, ws.zone)
 #: src/features/workspace/ApplyScreen.tsx
@@ -7876,9 +7964,17 @@ msgstr "ജോലി പരസ്യം"
 msgid "The key was rejected. Check the key and test again."
 msgstr "കീ നിരസിക്കപ്പെട്ടു. കീ പരിശോധിച്ച് വീണ്ടും ടെസ്റ്റ് ചെയ്യുക."
 
+#: src/features/autopilot/model.ts
+msgid "the letter still needs your words."
+msgstr ""
+
 #: src/features/builder/description/DescriptionScreen.tsx
 msgid "The line changed since you asked, so it wasn't replaced."
 msgstr "നിങ്ങൾ ചോദിച്ചതിന് ശേഷം ലൈൻ മാറിയതിനാൽ അത് മാറ്റിസ്ഥാപിച്ചില്ല."
+
+#: src/features/autopilot/model.ts
+msgid "the match or format score is below what you set."
+msgstr ""
 
 #: src/features/workspace/Recorder.tsx
 msgid "The microphone is off for Reactive Resume. Type your answer, or turn it on in Settings."
@@ -7906,6 +8002,10 @@ msgstr "പാസ്‌വേഡുകൾ പൊരുത്തപ്പെട�
 
 #: src/features/autopilot/model.ts
 msgid "The pay"
+msgstr ""
+
+#: src/features/autopilot/model.ts
+msgid "the posting has warning signs, so it is left for you to check."
 msgstr ""
 
 #: src/api/ai-consent.ts
@@ -7996,6 +8096,10 @@ msgstr ""
 msgid "There is no link to a profile, portfolio or repository."
 msgstr "പ്രൊഫൈൽ, പോർട്ട്‌ഫോളിയോ അല്ലെങ്കിൽ റിപ്പോസിറ്ററി എന്നിവയിലേക്ക് ലിങ്കില്ല."
 
+#: src/features/autopilot/model.ts
+msgid "there is no resume to send."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "There is no summary paragraph."
 msgstr "സംഗ്രഹ ഖണ്ഡിക ഇല്ല."
@@ -8040,6 +8144,10 @@ msgstr "{0} ൽ നിന്ന് രേഖകൾ, അപേക്ഷകൾ, �
 #: src/features/applications/SaveJobScreen.tsx
 msgid "This description is clipped or incomplete. Review it or paste the full description before preparing."
 msgstr "ഈ വിവരണം ക്ലിപ്പ് ചെയ്തതോ അപൂർണ്ണമായതോ ആണ്. തയ്യാറാക്കുന്നതിന് മുമ്പ് ഇത് അവലോകനം ചെയ്യുക അല്ലെങ്കിൽ മുഴുവൻ വിവരണവും ഒട്ടിക്കുക."
+
+#: src/features/autopilot/model.ts
+msgid "this employer takes applications on its own page, so you apply there."
+msgstr ""
 
 #: src/api/ai-consent.ts
 msgid "This enables recurring processing while the schedule is on, using your server's selected providers. Turn the schedule off to stop future runs."
@@ -8277,6 +8385,10 @@ msgstr "ഇന്ന്"
 #: src/features/workspace/PracticeScreen.tsx
 msgid "Today, {0}"
 msgstr "ഇന്ന്, {0}"
+
+#: src/features/autopilot/model.ts
+msgid "today's limit is reached."
+msgstr ""
 
 #: src/features/workspace/PrepScreen.tsx
 msgid "tomorrow"
@@ -9026,6 +9138,10 @@ msgstr ""
 #: src/features/builder/entry/MonthPickerSheet.tsx
 msgid "Year"
 msgstr "വർഷം"
+
+#: src/features/autopilot/screens.tsx
+msgid "Yes, I have it"
+msgstr ""
 
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Yes, I led it"
