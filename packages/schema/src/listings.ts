@@ -67,6 +67,8 @@ export const normalizedListingSchema = z.strictObject({
 	salary: listingSalarySchema.nullable(),
 	postedAt: z.iso.datetime().nullable(),
 	deadline: z.iso.date().nullable(),
+	/** When the source says the posting stops being shown. Closed on time by the scheduler; absent for most sources. */
+	expiresAt: z.iso.datetime().nullable().optional(),
 	internship: internshipDetailsSchema.nullable(),
 	listingUrl: z.url().max(2000),
 	applyUrl: z.url().max(2000).nullable(),

@@ -102,6 +102,8 @@ export const jobListing = pg.pgTable(
 		salary: pg.jsonb("salary").$type<ListingSalary>(),
 		postedAt: pg.timestamp("posted_at", { withTimezone: true }),
 		deadline: pg.date("deadline"),
+		/** The source's own expiry (Himalayas): the listing is closed when it passes. */
+		expiresAt: pg.timestamp("expires_at", { withTimezone: true }),
 		internship: pg.jsonb("internship").$type<InternshipDetails>(),
 		listingUrl: pg.text("listing_url").notNull(),
 		applyUrl: pg.text("apply_url"),
@@ -120,6 +122,7 @@ export const jobListing = pg.pgTable(
 	(t) => [
 		pg.uniqueIndex().on(t.sourceId, t.externalId),
 		pg.index().on(t.status, t.isSample, t.firstSeenAt),
+		pg.index().on(t.status, t.expiresAt),
 		pg.index().on(t.dedupeKey),
 		pg.index().on(t.country),
 	],

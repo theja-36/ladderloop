@@ -192,7 +192,7 @@ export const JOB_SOURCES: readonly JobSource[] = [
 			restrictions: [
 				"Keep each apply link unchanged and show a link to Himalayas as the source",
 				"Show jobs only in this product: never pass them to other boards, aggregators, feeds or structured data",
-				"Remove jobs once they expire: closing stored listings at expiry must be built before activation",
+				"Remove jobs once they expire (stored listings are closed when their expiry passes)",
 				"Honour the rate limits",
 			],
 			evidence: [
