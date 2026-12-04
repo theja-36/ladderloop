@@ -292,6 +292,9 @@ export const env = createEnv({
 		REED_API_KEY: z.string().trim().min(1).optional(),
 		// Department for Education "Find an apprenticeship" Display Advert API v2 subscription key (free, self-serve).
 		APPRENTICESHIPS_API_KEY: z.string().trim().min(1).optional(),
+		// NAV (Norway) job feed token, sent as a bearer token. A production token comes from NAV by email with written
+		// agreement to its terms; the public test token rotates and is not for production.
+		NAV_API_TOKEN: z.string().trim().min(1).optional(),
 		// Browser push (Web Push with VAPID). Generate the pair once with `node tooling/ops/vapid-keys.mjs`; keep the
 		// private key secret. The subject is a mailto: or https: contact for the push services.
 		VAPID_PUBLIC_KEY: z.string().trim().min(40).optional(),
