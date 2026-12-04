@@ -68,6 +68,12 @@ export const workspaceExportShape = {
 	autopilotSends: z
 		.array(createSelectSchema(schema.autopilotSend).omit({ userId: true, payloadHash: true }))
 		.optional(),
+	/** Devices with notifications on: kind, label and dates only, never the push token or endpoint. */
+	pushDevices: z
+		.array(
+			createSelectSchema(schema.pushSubscription).pick({ kind: true, label: true, createdAt: true, lastSentAt: true }),
+		)
+		.optional(),
 	/** The connected mailbox's address and dates only; its tokens never leave the server. */
 	mailConnections: z
 		.array(createSelectSchema(schema.mailConnection).pick({ address: true, provider: true, connectedAt: true }))
@@ -96,6 +102,7 @@ export async function exportWorkspaceData(userId: string) {
 		listingAlerts,
 		autopilotSends,
 		mailConnections,
+		pushDevices,
 	] = await Promise.all([
 		db.select().from(schema.employerNote).where(eq(schema.employerNote.userId, userId)),
 		db.select().from(schema.statusSignal).where(eq(schema.statusSignal.userId, userId)),
@@ -123,6 +130,15 @@ export async function exportWorkspaceData(userId: string) {
 			})
 			.from(schema.mailConnection)
 			.where(eq(schema.mailConnection.userId, userId)),
+		db
+			.select({
+				kind: schema.pushSubscription.kind,
+				label: schema.pushSubscription.label,
+				createdAt: schema.pushSubscription.createdAt,
+				lastSentAt: schema.pushSubscription.lastSentAt,
+			})
+			.from(schema.pushSubscription)
+			.where(eq(schema.pushSubscription.userId, userId)),
 	]);
 	// The output schema drops owner ids and hashes; they are removed here too, so no caller can pass them on.
 	return {
@@ -145,6 +161,7 @@ export async function exportWorkspaceData(userId: string) {
 		listingAlerts: listingAlerts.map(({ userId: _owner, ...row }) => row),
 		autopilotSends: autopilotSends.map(({ userId: _owner, payloadHash: _hash, ...row }) => row),
 		mailConnections,
+		pushDevices,
 		...(await exportTeamData(userId)),
 	};
 }

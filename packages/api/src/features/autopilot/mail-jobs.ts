@@ -3,6 +3,7 @@ import { db } from "@reactive-resume/db/client";
 import * as tables from "@reactive-resume/db/schema";
 import { accessToken } from "../mail/connection";
 import { addressOf, type Fetcher, sendMessage, threadMessages } from "../mail/gmail";
+import { sendPush } from "../push/service";
 import { classifyMessage } from "../status-signals/classifier";
 import { inQuietHours } from "./rules";
 import { readSettingsRow, toSettings } from "./settings";
@@ -62,6 +63,11 @@ async function checkReply(row: SendRow, token: string, own: string, deps: MailJo
 			url: row.applicationId ? `/dashboard/applications?applicationId=${row.applicationId}` : "/dashboard/applications",
 		})
 		.onConflictDoNothing();
+	await sendPush(
+		row.userId,
+		{ kind: "reply", url: "/dashboard/applications" },
+		{ ...(deps.fetcher ? { fetcher: deps.fetcher } : {}), now },
+	).catch(() => 0);
 	return true;
 }
 
@@ -154,6 +160,11 @@ export async function runMailJobs(deps: MailJobDeps = {}) {
 						: "/dashboard/applications",
 				})
 				.onConflictDoNothing();
+			await sendPush(
+				row.userId,
+				{ kind: "followup", url: "/dashboard/applications" },
+				{ ...(deps.fetcher ? { fetcher: deps.fetcher } : {}), now },
+			).catch(() => 0);
 			result.followUps++;
 		} catch (error) {
 			console.error("[autopilot] Mail job failed for one send", { sendId: row.id, reason: (error as Error)?.name });

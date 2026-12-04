@@ -573,6 +573,8 @@ describe.skipIf(!databaseUrl)("Autopilot: prepares for review, never submits, ow
 				"resume",
 				"reviewNext",
 				"runNow",
+				// Applications already sent by email (D-084): a read-only list.
+				"sent",
 				"settings",
 			].sort(),
 		);

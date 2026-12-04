@@ -21,6 +21,7 @@ import { listingsRouter } from "../features/listings/router";
 import { mailRouter } from "../features/mail/router";
 import { outreachRouter } from "../features/outreach/router";
 import { portfolioRouter } from "../features/portfolio/router";
+import { pushRouter } from "../features/push/router";
 import { readinessRouter } from "../features/readiness/router";
 import { resumeRouter } from "../features/resume/router";
 import { sponsorsRouter } from "../features/sponsors/router";
@@ -52,6 +53,7 @@ export default {
 	guide: guideRouter,
 	linkedin: linkedinRouter,
 	mail: mailRouter,
+	push: pushRouter,
 	outreach: outreachRouter,
 	portfolio: portfolioRouter,
 	readiness: readinessRouter,

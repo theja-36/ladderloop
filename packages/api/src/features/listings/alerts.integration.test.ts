@@ -377,8 +377,9 @@ describe.skipIf(!databaseUrl)("Instant alerts: one per run, capped, safe and pri
 		});
 	});
 
-	it("hands the same payload to a push channel when one exists, and to none by default", async () => {
-		expect(alerts.alertPushChannel).toBeNull();
+	it("hands the count and link to the push channel, and sends nothing to a person with no device", async () => {
+		expect(alerts.alertPushChannel?.name).toBe("push");
+		expect(await alerts.alertPushChannel?.send("alice", { title: "", body: "", url: "/", count: 1 })).toBe(false);
 		await instant("alice", "Mine");
 		await add([listing(1)]);
 		const sent: unknown[] = [];
@@ -393,7 +394,7 @@ describe.skipIf(!databaseUrl)("Instant alerts: one per run, capped, safe and pri
 			},
 		});
 		expect(sent).toEqual([
-			{ userId: "alice", alert: { title: "1 new match", body: "From Mine", url: "/dashboard/discover" } },
+			{ userId: "alice", alert: { title: "1 new match", body: "From Mine", url: "/dashboard/discover", count: 1 } },
 		]);
 	});
 });

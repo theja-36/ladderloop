@@ -25,8 +25,8 @@ const fromSeconds = (value: unknown) => {
 /**
  * Himalayas remote jobs (himalayas.app/docs/openapi.json, read 2026-11-27): `GET himalayas.app/jobs/api`, one feed of
  * remote roles, at most 20 a page. Its terms ask for the apply link unchanged, a visible link to the source, no passing
- * of jobs to other boards, and removal on expiry. Entries past their expiry are not read; closing stored ones at
- * expiry is still to be built before this source may be activated.
+ * of jobs to other boards, and removal on expiry. Entries past their expiry are not read, and stored ones are closed
+ * when their expiry passes (`expiry.ts`, run by the scheduler).
  */
 export const himalayas: SourceAdapter = {
 	id: "himalayas",
@@ -82,6 +82,7 @@ export const himalayas: SourceAdapter = {
 						: null,
 				postedAt: fromSeconds(job.pubDate),
 				deadline: null,
+				expiresAt: expires,
 				internship: null,
 				listingUrl: url,
 				applyUrl: url,

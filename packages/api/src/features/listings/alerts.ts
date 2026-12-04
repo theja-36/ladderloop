@@ -7,6 +7,7 @@ import { env } from "@reactive-resume/env/server";
 import { listingQuerySchema } from "@reactive-resume/schema/listings";
 import { APP_NAME } from "@reactive-resume/utils/brand";
 import { lockUser } from "../documents/ownership";
+import { sendPush } from "../push/service";
 import { canEmailUser, deliverPendingDigests, ITEMS_PER_SEARCH, toDigestItem, unsubscribeUrl } from "./digest-email";
 import { listingService } from "./service";
 import { isSafeToAct } from "./verdict";
@@ -25,19 +26,21 @@ const USERS_PER_TICK = 100;
 const MAX_NEW_PER_RUN = 50;
 const SEARCH_PAGES = 3;
 
-export type AlertPayload = { title: string; body: string; url: string };
+export type AlertPayload = { title: string; body: string; url: string; count: number };
 
 /**
- * A push channel (browser or phone notification). There is no implementation: it needs a push provider and keys that
- * only the owner can supply (docs/external-dependencies.md, E-7). When one exists it is passed to `runInstantAlerts`
- * and gets the same payload as the in-app notice; nothing else changes.
+ * The push channel (phones through Expo, browsers through Web Push). It gets a count and a link only: the words on
+ * the device are fixed ("New matches"), never the job or employer. A person with no device turned on gets nothing.
  */
 export type AlertPushChannel = {
 	name: "push";
 	/** True when the provider accepted the message. Must not throw for a person without a subscription. */
 	send(userId: string, alert: AlertPayload): Promise<boolean>;
 };
-export const alertPushChannel: AlertPushChannel | null = null;
+export const alertPushChannel: AlertPushChannel | null = {
+	name: "push",
+	send: async (userId, alert) => (await sendPush(userId, { kind: "matches", count: alert.count, url: alert.url })) > 0,
+};
 
 type Deps = { push?: AlertPushChannel | null; runId?: string };
 export type AlertRunResult = { users: number; alerted: number; emailed: number; capped: number };
@@ -224,6 +227,7 @@ export async function runInstantAlerts(now = new Date(), deps: Deps = {}): Promi
 						title: outcome.count === 1 ? "1 new match" : `${outcome.count} new matches`,
 						body: `From ${outcome.names.join(", ")}`.slice(0, 140),
 						url: "/dashboard/discover",
+						count: outcome.count,
 					})
 					.catch(() => false);
 		} catch {

@@ -3,6 +3,8 @@ import { startCareerScheduler } from "./career-scheduler";
 
 const run = vi.hoisted(() => vi.fn<() => Promise<{ processed: number }>>());
 vi.mock("@reactive-resume/api/features/career/jobs", () => ({ runCareerJobs: run }));
+// Listing work has its own tests; here it must finish at once so only the career ticks are timed.
+vi.mock("@reactive-resume/api/features/listings/jobs", () => ({ runListingJobs: async () => undefined }));
 
 beforeEach(() => {
 	vi.useFakeTimers();

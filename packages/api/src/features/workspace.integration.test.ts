@@ -684,10 +684,15 @@ describe.skipIf(!databaseUrl)("product-v3 records", () => {
 		await pool.query(
 			`insert into mail_connection (user_id, address, access_token) values ('alice', 'alice@example.test', 'sealed-token')`,
 		);
+		await pool.query(
+			`insert into push_subscription (id, user_id, kind, target, label) values ('p1', 'alice', 'expo', 'ExponentPushToken[secret-device]', 'Phone')`,
+		);
 
 		const exported = await exportWorkspaceData("alice");
 		for (const [key, rows] of Object.entries(exported)) expect(rows.length, key).toBeGreaterThan(0);
-		expect(JSON.stringify(exported)).not.toMatch(/userId|emailHash|approvedHash|fingerprint|sealed-token|payloadHash/);
+		expect(JSON.stringify(exported)).not.toMatch(
+			/userId|emailHash|approvedHash|fingerprint|sealed-token|payloadHash|secret-device/,
+		);
 		for (const rows of Object.values(await exportWorkspaceData("bob"))) expect(rows).toEqual([]);
 
 		await pool.query(`delete from "user" where id = 'alice'`);
@@ -719,6 +724,7 @@ describe.skipIf(!databaseUrl)("product-v3 records", () => {
 			"listing_alert",
 			"autopilot_send",
 			"mail_connection",
+			"push_subscription",
 		])
 			expect((await pool.query(`select count(*)::int as n from ${table}`)).rows[0], table).toEqual({ n: 0 });
 	});

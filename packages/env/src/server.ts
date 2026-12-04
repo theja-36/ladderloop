@@ -287,6 +287,18 @@ export const env = createEnv({
 		// only when the `adzuna` registry entry is permitted and FLAG_ENABLE_JOB_SOURCE_FETCH is on.
 		ADZUNA_APP_ID: z.string().trim().min(1).optional(),
 		ADZUNA_APP_KEY: z.string().trim().min(1).optional(),
+		// Browser push (Web Push with VAPID). Generate the pair once with `node tooling/ops/vapid-keys.mjs`; keep the
+		// private key secret. The subject is a mailto: or https: contact for the push services.
+		VAPID_PUBLIC_KEY: z.string().trim().min(40).optional(),
+		VAPID_PRIVATE_KEY: z.string().trim().min(20).optional(),
+		VAPID_SUBJECT: z
+			.string()
+			.trim()
+			.regex(/^(mailto:|https:)/)
+			.optional(),
+		// Phone push through Expo's push service. Optional: Expo accepts requests without it unless the project enables
+		// enhanced security, which then requires this access token.
+		EXPO_ACCESS_TOKEN: z.string().trim().min(1).optional(),
 		// Serves the synthetic "Sample listings" used for local review (docs/decisions.md D-033). Off by default: the
 		// rows are invented, always labelled, and never counted as coverage. Not a source and needs no approval.
 		FLAG_ENABLE_SAMPLE_LISTINGS: z.stringbool().default(false),

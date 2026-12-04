@@ -3,6 +3,7 @@ import { runMailJobs } from "../autopilot/mail-jobs";
 import { runAutopilot } from "../autopilot/run";
 import { runInstantAlerts } from "./alerts";
 import { runSavedSearchDigests } from "./digest";
+import { closeExpiredListings } from "./expiry";
 import { pollDueSources } from "./poll";
 
 /**
@@ -16,6 +17,7 @@ export async function runListingJobs() {
 			console.error(`[listing-jobs] ${name} failed`, error);
 		});
 	await step("sources", pollDueSources);
+	await step("expired listings", closeExpiredListings);
 	await step("digests", runSavedSearchDigests);
 	await step("alerts", runInstantAlerts);
 	await step("autopilot", runAutopilot);

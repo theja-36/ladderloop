@@ -9,6 +9,7 @@ import { listingQuerySchema } from "@reactive-resume/schema/listings";
 import { findTrackedPosting } from "../applications/duplicates";
 import { listingService } from "../listings/service";
 import { isSafeToAct } from "../listings/verdict";
+import { sendPush } from "../push/service";
 import { modelDrafter, type AiDrafter } from "./ai-draft";
 import { prepareOne, queueIt } from "./prepare";
 import { inQuietHours, settingsAllow, strengthOf } from "./rules";
@@ -222,6 +223,8 @@ export async function runAutopilotForUser(
 				url: "/dashboard/autopilot",
 			})
 			.onConflictDoNothing();
+	if (total > 0 && !options.manual)
+		await sendPush(userId, { kind: "autopilot", count: total, url: "/dashboard/autopilot" }, { now }).catch(() => 0);
 	return result;
 }
 
