@@ -1,5 +1,14 @@
 # Progress Log
 
+## 2026-12-04: NAV Norway adapter
+
+- `adapters/nav.ts`: NAV's arbeidsplassen feed is a change log, so each read starts 12 hours back (`If-Modified-Since`),
+  keeps each ad's latest entry, never closes by absence and closes the ads NAV marks INACTIVE (`closeListings`). New
+  ads get their text from one call each (20 a read); stored ads keep theirs. Contact details in ads are never read.
+- Boards: `alle`, a title keyword, or either with a municipality (`utvikler.oslo`); æ, ø, å are written ae, o, a.
+- Checked against a real feed page and ad read with NAV's published test token: all 471 active ads on the page parsed.
+  The ad sits under `ad_content`, not `json` as NAV's page says. Needs `NAV_API_TOKEN`; off until approved.
+
 ## 2026-12-04: SmartRecruiters and Personio adapters
 
 - The poller can read XML feeds (`listings/xml.ts`: no package, document type declarations refused) and complete a
