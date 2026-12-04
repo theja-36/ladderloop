@@ -18,11 +18,12 @@ import {
 import {
 	addBoardInputSchema,
 	approveSourceInputSchema,
+	readNowResultSchema,
 	sourceAdminViewSchema,
 } from "@reactive-resume/schema/source-admin";
 import { protectedProcedure } from "../../context";
 import { aiRequestRateLimit, resumeMutationRateLimit } from "../../middleware/rate-limit";
-import { addBoard, approveSource, revokeSource, sourceAdminView } from "./approvals";
+import { addBoard, approveSource, readBoardNow, revokeSource, sourceAdminView } from "./approvals";
 import { getEmailPreference, setEmailPreference } from "./digest-email";
 import { listingService } from "./service";
 import { understandSearch } from "./understand";
@@ -294,6 +295,20 @@ export const listingsRouter = {
 			.input(addBoardInputSchema)
 			.output(z.object({ id: z.string() }))
 			.handler(({ input }) => addBoard(input)),
+		readNow: operatorProcedure
+			.route({
+				method: "POST",
+				path: "/discover/sources/boards/{id}/read",
+				tags: ["Discover"],
+				operationId: "readSourceBoardNow",
+				summary: "Read one board now (operators only)",
+				description:
+					"Reads one board straight away instead of waiting for its schedule. The approval, reader, operator switch, settings and host budget still apply; a pause, a block, a source's back-off and a read already in progress are respected.",
+			})
+			.use(resumeMutationRateLimit)
+			.input(idInput)
+			.output(readNowResultSchema)
+			.handler(({ input }) => readBoardNow(input.id)),
 		setPaused: operatorProcedure
 			.route({
 				method: "PUT",

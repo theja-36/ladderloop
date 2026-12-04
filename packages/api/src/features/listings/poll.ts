@@ -21,7 +21,15 @@ const TIMEOUT_MS = 10_000;
 const MAX_BYTES = 5 * 1024 * 1024;
 export const BOARD_TOKEN = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$/;
 
-type Deps = { now?: Date; fetchImpl?: typeof fetch; random?: () => number; sleep?: Sleep; clockMs?: () => number };
+type Deps = {
+	now?: Date;
+	fetchImpl?: typeof fetch;
+	random?: () => number;
+	sleep?: Sleep;
+	clockMs?: () => number;
+	/** An operator's "read now": this board only, whether or not it is due. Every other gate still applies. */
+	onlySourceId?: string;
+};
 
 export class SourceFetchError extends Error {
 	constructor(
@@ -163,7 +171,7 @@ async function recordRun(sourceId: string, startedAt: Date, durationMs: number, 
 }
 
 /** Claims boards that are due, not paused, not backing off and not blocked. The lease keeps two workers off one board. */
-async function claimDue(now: Date, limit: number) {
+async function claimDue(now: Date, limit: number, onlySourceId?: string) {
 	const due = await db
 		.select()
 		.from(tables.jobSource)
@@ -172,7 +180,10 @@ async function claimDue(now: Date, limit: number) {
 				ne(tables.jobSource.adapter, "sample"),
 				isNull(tables.jobSource.pausedAt),
 				ne(tables.jobSource.lastStatus, "blocked"),
-				or(isNull(tables.jobSource.nextPollAt), lte(tables.jobSource.nextPollAt, now)),
+				// "Read now" skips the schedule, never a vendor's back-off, a block, a pause or another worker's lease.
+				onlySourceId
+					? eq(tables.jobSource.id, onlySourceId)
+					: or(isNull(tables.jobSource.nextPollAt), lte(tables.jobSource.nextPollAt, now)),
 				or(isNull(tables.jobSource.backoffUntil), lte(tables.jobSource.backoffUntil, now)),
 				or(isNull(tables.jobSource.leaseUntil), lte(tables.jobSource.leaseUntil, now)),
 			),
@@ -207,7 +218,7 @@ export async function pollDueSources(deps: Deps = {}): Promise<PollOutcome[]> {
 	const outcomes: PollOutcome[] = [];
 	const clockMs = deps.clockMs ?? Date.now;
 	const hostGate = createHostGate(clockMs, deps.sleep ?? realSleep);
-	const claimed = await claimDue(now, PER_TICK);
+	const claimed = await claimDue(now, deps.onlySourceId ? 1 : PER_TICK, deps.onlySourceId);
 	// Operator approvals recorded in the admin screen (D-087), read once per tick.
 	const approvals = claimed.length ? await activeApprovals() : new Map();
 	for (const source of claimed) {

@@ -518,6 +518,7 @@ describe.skipIf(!databaseUrl)("Discover listings: real rows, owner isolation and
 			await expect(
 				api("alice").sources.addBoard({ adapter: "jobicy", token: "uk", label: "Jobicy UK" }),
 			).rejects.toMatchObject({ code: "FORBIDDEN" });
+			await expect(api("alice").sources.readNow({ id: "any-board" })).rejects.toMatchObject({ code: "FORBIDDEN" });
 			const viaKey = createRouterClient(router, {
 				context: {
 					locale: "en-US",

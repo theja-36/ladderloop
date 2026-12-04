@@ -12,7 +12,7 @@ import {
 	JOB_SOURCES,
 } from "@reactive-resume/schema/job-sources";
 import { NETWORK_ADAPTERS, type NetworkAdapterId } from "./adapters";
-import { BOARD_TOKEN, registerBoard } from "./poll";
+import { BOARD_TOKEN, pollDueSources, registerBoard } from "./poll";
 
 export { activeApprovals } from "./stored-approvals";
 
@@ -71,6 +71,21 @@ export async function sourceAdminView(): Promise<SourceAdminView> {
 		.limit(200);
 	const active = new Map(approvals.filter((row) => !row.revokedAt).map((row) => [row.registryId, row]));
 	const boards = await db.select().from(tables.jobSource).where(eq(tables.jobSource.isSample, false));
+	const runs = await db.select().from(tables.jobSourceRun).orderBy(desc(tables.jobSourceRun.startedAt)).limit(500);
+	const lastRun = (sourceId: string) => {
+		const run = runs.find((entry) => entry.sourceId === sourceId);
+		return run
+			? {
+					at: run.startedAt.toISOString(),
+					outcome: run.outcome,
+					reason: run.reason,
+					inserted: run.inserted,
+					updated: run.updated,
+					closed: run.closed,
+					parsed: run.parsed,
+				}
+			: null;
+	};
 	const openCounts = await db
 		.select({
 			sourceId: tables.jobListing.sourceId,
@@ -140,6 +155,8 @@ export async function sourceAdminView(): Promise<SourceAdminView> {
 						lastStatus: board.lastStatus,
 						lastPolledAt: iso(board.lastPolledAt),
 						openCount: openCounts.find((row) => row.sourceId === board.id)?.open ?? 0,
+						backoffUntil: iso(board.backoffUntil),
+						lastRun: lastRun(board.id),
 					})),
 			};
 		}),
@@ -226,4 +243,31 @@ export async function addBoard(input: { adapter: string; token: string; label: s
 	const row = await registerBoard(input.adapter as NetworkAdapterId, token, input.label.trim() || token);
 	if (!row) throw new ORPCError("CONFLICT", { message: "That board is already added." });
 	return { id: row.id };
+}
+
+/**
+ * Operator action: read one board now instead of waiting for its schedule. Every gate still applies (approval, reader,
+ * operator switch, settings, host budget). A paused or blocked board, a vendor's back-off and another worker's read in
+ * progress are respected and explained, never overridden.
+ */
+export async function readBoardNow(
+	sourceId: string,
+	deps: Omit<Parameters<typeof pollDueSources>[0] & object, "onlySourceId"> = {},
+) {
+	const now = deps.now ?? new Date();
+	const [board] = await db.select().from(tables.jobSource).where(eq(tables.jobSource.id, sourceId)).limit(1);
+	if (!board || board.isSample) throw new ORPCError("NOT_FOUND", { message: "That board isn't there." });
+	if (board.pausedAt) throw new ORPCError("CONFLICT", { message: "This board is paused. Resume it first." });
+	if (board.lastStatus === "blocked")
+		throw new ORPCError("CONFLICT", {
+			message: "This board stopped after repeated failures. Resume it once the cause is fixed.",
+		});
+	if (board.backoffUntil && board.backoffUntil > now)
+		throw new ORPCError("CONFLICT", {
+			message: `The source asked us to wait. Try again after ${board.backoffUntil.toISOString()}.`,
+		});
+	const [outcome] = await pollDueSources({ ...deps, now, onlySourceId: sourceId });
+	if (!outcome)
+		throw new ORPCError("CONFLICT", { message: "Another read of this board is running. Try again shortly." });
+	return outcome;
 }

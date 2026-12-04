@@ -423,6 +423,45 @@ describe.skipIf(!databaseUrl)("Scheduled source polling: gates, pause, resume an
 		});
 	});
 
+	it("reads one board now on an operator's request, whatever its schedule, and respects a pause and a back-off", async () => {
+		const approvals = await import("./approvals");
+		fixture.allowed = true;
+		const created = await source({ nextPollAt: new Date(now.getTime() + 86_400_000) });
+		const other = await source({
+			boardToken: "otherco",
+			label: "Other board",
+			nextPollAt: new Date(now.getTime() - 1000),
+		});
+		const fetchImpl = vi.fn(async () => respond());
+		const outcome = await approvals.readBoardNow(created.id, { now, fetchImpl, sleep: async () => {} });
+		expect(outcome).toMatchObject({ sourceId: created.id, status: "ok" });
+		// Only the board asked for was read, though another one was due.
+		expect(fetchImpl).toHaveBeenCalledTimes(1);
+		expect((await row(other.id)).last_polled_at).toBeNull();
+
+		await getDb()
+			.update(tables.jobSource)
+			.set({ backoffUntil: new Date(now.getTime() + 60_000) })
+			.where(eq(tables.jobSource.id, created.id));
+		await expect(approvals.readBoardNow(created.id, { now, fetchImpl })).rejects.toMatchObject({ code: "CONFLICT" });
+		await getDb()
+			.update(tables.jobSource)
+			.set({ backoffUntil: null, pausedAt: now })
+			.where(eq(tables.jobSource.id, created.id));
+		await expect(approvals.readBoardNow(created.id, { now, fetchImpl })).rejects.toMatchObject({ code: "CONFLICT" });
+		await expect(approvals.readBoardNow("missing", { now, fetchImpl })).rejects.toMatchObject({ code: "NOT_FOUND" });
+		expect(fetchImpl).toHaveBeenCalledTimes(1);
+
+		// Without approval, reading now reads nothing and says why.
+		fixture.allowed = false;
+		await getDb().update(tables.jobSource).set({ pausedAt: null }).where(eq(tables.jobSource.id, created.id));
+		expect(await approvals.readBoardNow(created.id, { now, fetchImpl })).toMatchObject({
+			status: "skipped",
+			reason: "not-approved",
+		});
+		expect(fetchImpl).toHaveBeenCalledTimes(1);
+	});
+
 	it("reads a source an operator approved in the admin screen, and stops once the approval is revoked", async () => {
 		await getDb().insert(tables.user).values({
 			id: "ops-poll",

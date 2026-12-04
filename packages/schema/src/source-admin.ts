@@ -42,6 +42,19 @@ export const sourceAdminViewSchema = z.strictObject({
 					lastStatus: z.string(),
 					lastPolledAt: z.string().nullable(),
 					openCount: z.number().int(),
+					/** A source's Retry-After or failure back-off: no read, scheduled or manual, before this. */
+					backoffUntil: z.string().nullable(),
+					lastRun: z
+						.strictObject({
+							at: z.string(),
+							outcome: z.string(),
+							reason: z.string().nullable(),
+							inserted: z.number().int(),
+							updated: z.number().int(),
+							closed: z.number().int(),
+							parsed: z.number().int().nullable(),
+						})
+						.nullable(),
 				}),
 			),
 		}),
@@ -74,3 +87,28 @@ export const addBoardInputSchema = z.strictObject({
 	token: z.string().trim().min(1).max(80),
 	label: z.string().trim().max(120),
 });
+
+/** What one "read now" did, as the poller reports it. */
+export const readNowResultSchema = z.discriminatedUnion("status", [
+	z.strictObject({ sourceId: z.string(), status: z.literal("skipped"), reason: z.string() }),
+	z.strictObject({ sourceId: z.string(), status: z.literal("unchanged") }),
+	z.strictObject({
+		sourceId: z.string(),
+		status: z.literal("quarantined"),
+		reason: z.string(),
+		failures: z.number().int(),
+		blocked: z.boolean(),
+	}),
+	z.strictObject({
+		sourceId: z.string(),
+		status: z.enum(["ok", "partial"]),
+		inserted: z.number().int(),
+		closed: z.number().int(),
+	}),
+	z.strictObject({
+		sourceId: z.string(),
+		status: z.literal("error"),
+		failures: z.number().int(),
+		blocked: z.boolean(),
+	}),
+]);
