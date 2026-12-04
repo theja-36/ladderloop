@@ -1,6 +1,6 @@
 import type { SourceAdminView } from "@reactive-resume/schema/source-admin";
 import { ORPCError } from "@orpc/client";
-import { and, desc, eq, inArray, isNull, sql } from "drizzle-orm";
+import { and, desc, eq, gte, inArray, isNull, sql } from "drizzle-orm";
 import { db } from "@reactive-resume/db/client";
 import * as tables from "@reactive-resume/db/schema";
 import { env } from "@reactive-resume/env/server";
@@ -270,4 +270,65 @@ export async function readBoardNow(
 	if (!outcome)
 		throw new ORPCError("CONFLICT", { message: "Another read of this board is running. Try again shortly." });
 	return outcome;
+}
+
+/**
+ * Operator view: the recorded reads, newest first, for one board or all. The poller keeps the last 50 per board, so
+ * this is recent history, not an archive. Holds no vendor text.
+ */
+export async function sourceRuns(
+	input: { sourceId?: string | undefined; outcome?: string | undefined; limit?: number | undefined },
+	now = new Date(),
+) {
+	const filters = [
+		eq(tables.jobSource.isSample, false),
+		...(input.sourceId ? [eq(tables.jobSourceRun.sourceId, input.sourceId)] : []),
+	];
+	const rows = await db
+		.select({
+			run: tables.jobSourceRun,
+			board: tables.jobSource.boardToken,
+			boardLabel: tables.jobSource.label,
+			registryId: tables.jobSource.registryId,
+		})
+		.from(tables.jobSourceRun)
+		.innerJoin(tables.jobSource, eq(tables.jobSource.id, tables.jobSourceRun.sourceId))
+		.where(and(...filters, ...(input.outcome ? [eq(tables.jobSourceRun.outcome, input.outcome)] : [])))
+		.orderBy(desc(tables.jobSourceRun.startedAt))
+		.limit(input.limit ?? 50);
+	const day = await db
+		.select({ outcome: tables.jobSourceRun.outcome, total: sql<number>`count(*)::integer` })
+		.from(tables.jobSourceRun)
+		.innerJoin(tables.jobSource, eq(tables.jobSource.id, tables.jobSourceRun.sourceId))
+		.where(and(...filters, gte(tables.jobSourceRun.startedAt, new Date(now.getTime() - 86_400_000))))
+		.groupBy(tables.jobSourceRun.outcome);
+	const count = (outcome: string) => day.find((entry) => entry.outcome === outcome)?.total ?? 0;
+	return {
+		runs: rows.map(({ run, board, boardLabel, registryId }) => ({
+			id: run.id,
+			sourceId: run.sourceId,
+			board: board ?? "",
+			boardLabel,
+			registryId,
+			startedAt: run.startedAt.toISOString(),
+			durationMs: run.durationMs,
+			outcome: run.outcome,
+			reason: run.reason,
+			httpStatus: run.httpStatus,
+			bytes: run.bytes,
+			entries: run.entries,
+			parsed: run.parsed,
+			inserted: run.inserted,
+			updated: run.updated,
+			closed: run.closed,
+		})),
+		lastDay: {
+			total: day.reduce((sum, entry) => sum + entry.total, 0),
+			ok: count("ok"),
+			partial: count("partial"),
+			unchanged: count("unchanged"),
+			quarantined: count("quarantined"),
+			error: count("error"),
+		},
+	};
 }

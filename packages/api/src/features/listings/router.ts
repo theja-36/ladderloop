@@ -19,11 +19,13 @@ import {
 	addBoardInputSchema,
 	approveSourceInputSchema,
 	readNowResultSchema,
+	sourceRunsInputSchema,
+	sourceRunsSchema,
 	sourceAdminViewSchema,
 } from "@reactive-resume/schema/source-admin";
 import { protectedProcedure } from "../../context";
 import { aiRequestRateLimit, resumeMutationRateLimit } from "../../middleware/rate-limit";
-import { addBoard, approveSource, readBoardNow, revokeSource, sourceAdminView } from "./approvals";
+import { addBoard, approveSource, readBoardNow, revokeSource, sourceAdminView, sourceRuns } from "./approvals";
 import { getEmailPreference, setEmailPreference } from "./digest-email";
 import { listingService } from "./service";
 import { understandSearch } from "./understand";
@@ -295,6 +297,19 @@ export const listingsRouter = {
 			.input(addBoardInputSchema)
 			.output(z.object({ id: z.string() }))
 			.handler(({ input }) => addBoard(input)),
+		runs: operatorProcedure
+			.route({
+				method: "GET",
+				path: "/discover/sources/runs",
+				tags: ["Discover"],
+				operationId: "listSourceRuns",
+				summary: "Recent reads of job-source boards (operators only)",
+				description:
+					"The recorded reads, newest first, for one board or all, optionally of one outcome, with counts for the last 24 hours. The last 50 reads per board are kept. Reasons are short codes, never vendor text.",
+			})
+			.input(sourceRunsInputSchema)
+			.output(sourceRunsSchema)
+			.handler(({ input }) => sourceRuns(input)),
 		readNow: operatorProcedure
 			.route({
 				method: "POST",

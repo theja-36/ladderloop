@@ -519,6 +519,7 @@ describe.skipIf(!databaseUrl)("Discover listings: real rows, owner isolation and
 				api("alice").sources.addBoard({ adapter: "jobicy", token: "uk", label: "Jobicy UK" }),
 			).rejects.toMatchObject({ code: "FORBIDDEN" });
 			await expect(api("alice").sources.readNow({ id: "any-board" })).rejects.toMatchObject({ code: "FORBIDDEN" });
+			await expect(api("alice").sources.runs({ limit: 10 })).rejects.toMatchObject({ code: "FORBIDDEN" });
 			const viaKey = createRouterClient(router, {
 				context: {
 					locale: "en-US",
@@ -567,6 +568,46 @@ describe.skipIf(!databaseUrl)("Discover listings: real rows, owner isolation and
 			await expect(api("ops").sources.approve({ registryId: "careerjet", scope })).rejects.toMatchObject({
 				code: "BAD_REQUEST",
 			});
+		});
+
+		it("lists recent reads newest first, filters by board and outcome, and counts the last day", async () => {
+			await addOps();
+			const now = new Date();
+			const [board, other] = await getDb()
+				.insert(tables.jobSource)
+				.values([
+					{ adapter: "jobicy", boardToken: "uk", label: "Jobicy UK", registryId: "jobicy" },
+					{ adapter: "jobtech", boardToken: "latest", label: "Sweden", registryId: "jobtech-sweden" },
+				])
+				.returning();
+			if (!board || !other) throw new Error("boards");
+			const at = (minutes: number) => new Date(now.getTime() - minutes * 60_000);
+			await getDb()
+				.insert(tables.jobSourceRun)
+				.values([
+					{ sourceId: board.id, startedAt: at(30), outcome: "ok", inserted: 5, entries: 5, parsed: 5, httpStatus: 200 },
+					{
+						sourceId: board.id,
+						startedAt: at(10),
+						outcome: "quarantined",
+						reason: "low-yield",
+						entries: 10,
+						parsed: 2,
+					},
+					{ sourceId: other.id, startedAt: at(5), outcome: "error", reason: "timeout" },
+					{ sourceId: board.id, startedAt: at(60 * 30), outcome: "ok" },
+				]);
+			const all = await api("ops").sources.runs({ limit: 50 });
+			expect(all.runs.map((run) => run.outcome)).toEqual(["error", "quarantined", "ok", "ok"]);
+			expect(all.runs[0]).toMatchObject({ board: "latest", registryId: "jobtech-sweden", reason: "timeout" });
+			// The read 30 hours ago is listed but not counted in the last day.
+			expect(all.lastDay).toEqual({ total: 3, ok: 1, partial: 0, unchanged: 0, quarantined: 1, error: 1 });
+			const one = await api("ops").sources.runs({ sourceId: board.id, limit: 50 });
+			expect(one.runs).toHaveLength(3);
+			expect(one.lastDay.total).toBe(2);
+			const failed = await api("ops").sources.runs({ outcome: "quarantined", limit: 50 });
+			expect(failed.runs.map((run) => run.reason)).toEqual(["low-yield"]);
+			expect((await api("ops").sources.runs({ limit: 1 })).runs).toHaveLength(1);
 		});
 
 		it("adds boards the reader accepts, refuses others, and never shows a setting's value", async () => {

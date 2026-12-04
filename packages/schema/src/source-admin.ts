@@ -112,3 +112,46 @@ export const readNowResultSchema = z.discriminatedUnion("status", [
 		blocked: z.boolean(),
 	}),
 ]);
+
+export const RUN_OUTCOMES = ["ok", "partial", "unchanged", "quarantined", "error"] as const;
+
+export const sourceRunsInputSchema = z.strictObject({
+	/** One board, or every board when absent. */
+	sourceId: z.string().min(1).max(64).optional(),
+	outcome: z.enum(RUN_OUTCOMES).optional(),
+	limit: z.number().int().min(1).max(200).default(50),
+});
+
+/** One recorded read. Never vendor text: `reason` is a short code. */
+export const sourceRunSchema = z.strictObject({
+	id: z.string(),
+	sourceId: z.string(),
+	board: z.string(),
+	boardLabel: z.string(),
+	registryId: z.string(),
+	startedAt: z.string(),
+	durationMs: z.number().int(),
+	outcome: z.string(),
+	reason: z.string().nullable(),
+	httpStatus: z.number().int().nullable(),
+	bytes: z.number().int().nullable(),
+	entries: z.number().int().nullable(),
+	parsed: z.number().int().nullable(),
+	inserted: z.number().int(),
+	updated: z.number().int(),
+	closed: z.number().int(),
+});
+
+export const sourceRunsSchema = z.strictObject({
+	runs: z.array(sourceRunSchema),
+	/** Counts by outcome over the last 24 hours, for every board or the one asked for. */
+	lastDay: z.strictObject({
+		total: z.number().int(),
+		ok: z.number().int(),
+		partial: z.number().int(),
+		unchanged: z.number().int(),
+		quarantined: z.number().int(),
+		error: z.number().int(),
+	}),
+});
+export type SourceRuns = z.infer<typeof sourceRunsSchema>;
