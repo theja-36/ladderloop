@@ -1,5 +1,15 @@
 # Progress Log
 
+## 2026-12-04: Edit source terms (operators, D-088)
+
+- Settings, Job sources: Edit terms on each source changes its status (not reviewed, licence required, prohibited),
+  restrictions, evidence (kind, link, date read, note) and credit line, with a reason. Each save is a new version in
+  `job_source_terms` (migration `20261204225029_job_source_terms`); the history shows who changed what and when, and
+  "Use the registry's text" goes back to the code's version.
+- The newest version applies everywhere: the fetch gate, approvals, the admin view and the credit line on listings
+  (now sent by the server). A change after an approval is flagged so the operator re-reads it.
+- Checked in the local preview: an edit to Jobicy saved, the history and the re-read warning showed.
+
 ## 2026-12-04: Manage boards (operators)
 
 - Settings, Job sources, Boards: every board from every source, searchable, with a filter for boards needing attention
