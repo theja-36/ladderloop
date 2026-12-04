@@ -74,6 +74,16 @@ All of them have only been tested with stand-ins so far.
 Each person then connects their own Gmail from Autopilot, signed in. Applications go only to postings that ask for
 them by email; everything else waits for the person's approval.
 
+### Push notifications
+
+| Where    | What you do                                                                                                                   | Settings                                                                                   |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Browsers | Run `node tooling/ops/vapid-keys.mjs` once and keep the private key secret                                                    | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (a `mailto:` or `https:` contact) |
+| Phones   | Create a free Expo project, add your Apple push key and Google (FCM) credentials there, and build the app with its project id | `EXPO_PROJECT_ID` at build time; `EXPO_ACCESS_TOKEN` only with enhanced push security      |
+
+People turn push on per device (Settings → Preferences). A notification says what happened ("An employer replied")
+and links into the app; it never carries a job, an employer or a name.
+
 ### Sign-in (optional)
 
 | Choose                                                                                    | Settings                                                                                                                              |

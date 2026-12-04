@@ -1,5 +1,22 @@
 # Progress Log
 
+## 2026-12-04: push notifications and Himalayas expiry
+
+- Himalayas: listings keep the source's expiry (`job_listing.expires_at`) and the scheduler closes them when it passes
+  (`listings/expiry.ts`), as Himalayas requires. The registry note no longer lists it as missing.
+- Push (`features/push`, table `push_subscription`): phones through Expo's push service, browsers through Web Push
+  implemented with Node's crypto (RFC 8291 encryption, RFC 8292 VAPID), no new package. Messages carry a kind, a count
+  and a link; the words are fixed on the device ("An employer replied"), so no job, employer or name reaches a lock
+  screen. Browser endpoints are limited to the browsers' own push services. A device belongs to whoever signed in on it
+  last; gone devices are deleted; sign-out turns push off on that browser or phone.
+- Sent for: instant matches, scheduled autopilot packets, employer replies, follow-ups sent. Turned on per device in
+  Settings → Preferences (web and phone). `node tooling/ops/vapid-keys.mjs` makes the browser keys locally.
+- Tests: encryption decrypted as a browser would, the VAPID signature verified with the public key, endpoint
+  allowlist, device ownership and moves, gone-device removal, export without tokens.
+- Also fixed after the full run: the scheduler test now stubs listing jobs (it timed real database steps), and the
+  autopilot route list includes `sent`. Five Chromium journeys failed under the full parallel run and passed alone.
+- Not done: no real push was sent (no keys or Expo project); not checked on a device or in Safari.
+
 ## 2026-12-04: autopilot that applies by email, follows up and reports replies (D-083 to D-086)
 
 - Owner's decisions (D-083 to D-086): tailoring adds only skills the person confirmed, others become yes/no questions;
