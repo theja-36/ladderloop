@@ -101395,12 +101395,16 @@
 															},
 															"adapter": {
 																"type": "string"
+															},
+															"registryId": {
+																"type": "string"
 															}
 														},
 														"required": [
 															"id",
 															"label",
-															"adapter"
+															"adapter",
+															"registryId"
 														],
 														"additionalProperties": false
 													},
@@ -102536,12 +102540,16 @@
 												},
 												"adapter": {
 													"type": "string"
+												},
+												"registryId": {
+													"type": "string"
 												}
 											},
 											"required": [
 												"id",
 												"label",
-												"adapter"
+												"adapter",
+												"registryId"
 											],
 											"additionalProperties": false
 										},
@@ -104575,6 +104583,763 @@
 						"lang": "bash",
 						"label": "cURL",
 						"source": "curl --request PUT \"http://localhost:3000/api/openapi/discover/email-preference\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"enabled\": true\n}'"
+					}
+				]
+			}
+		},
+		"/discover/sources/admin": {
+			"get": {
+				"operationId": "getSourceAdmin",
+				"summary": "Every job source with its terms, approval, settings and boards (operators only)",
+				"description": "The registry's terms and restrictions for each source, the recorded approval if any, whether the settings it needs are set (never their values), its boards and the approval history.",
+				"tags": [
+					"Discover"
+				],
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"fetchEnabled": {
+											"type": "boolean"
+										},
+										"sources": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"id": {
+														"type": "string"
+													},
+													"label": {
+														"type": "string"
+													},
+													"kind": {
+														"type": "string"
+													},
+													"status": {
+														"enum": [
+															"not-applicable",
+															"unreviewed",
+															"permitted",
+															"licence-required",
+															"prohibited"
+														],
+														"type": "string"
+													},
+													"restrictions": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													},
+													"evidence": {
+														"type": "array",
+														"items": {
+															"type": "object",
+															"properties": {
+																"kind": {
+																	"type": "string"
+																},
+																"reference": {
+																	"type": "string"
+																},
+																"date": {
+																	"type": "string"
+																},
+																"note": {
+																	"anyOf": [
+																		{
+																			"type": "string"
+																		},
+																		{
+																			"type": "null"
+																		}
+																	]
+																}
+															},
+															"required": [
+																"kind",
+																"reference",
+																"date",
+																"note"
+															],
+															"additionalProperties": false
+														}
+													},
+													"attribution": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"adapter": {
+														"enum": [
+															"none",
+															"planned",
+															"available"
+														],
+														"type": "string"
+													},
+													"approvable": {
+														"type": "boolean"
+													},
+													"needsLicence": {
+														"type": "boolean"
+													},
+													"approval": {
+														"anyOf": [
+															{
+																"type": "object",
+																"properties": {
+																	"id": {
+																		"type": "string"
+																	},
+																	"scope": {
+																		"type": "string"
+																	},
+																	"licenceReference": {
+																		"anyOf": [
+																			{
+																				"type": "string"
+																			},
+																			{
+																				"type": "null"
+																			}
+																		]
+																	},
+																	"note": {
+																		"anyOf": [
+																			{
+																				"type": "string"
+																			},
+																			{
+																				"type": "null"
+																			}
+																		]
+																	},
+																	"approvedByName": {
+																		"type": "string"
+																	},
+																	"approvedAt": {
+																		"type": "string"
+																	}
+																},
+																"required": [
+																	"id",
+																	"scope",
+																	"licenceReference",
+																	"note",
+																	"approvedByName",
+																	"approvedAt"
+																],
+																"additionalProperties": false
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"gate": {
+														"enum": [
+															"allowed",
+															"unknown-source",
+															"not-approved",
+															"no-adapter",
+															"operator-off"
+														],
+														"type": "string"
+													},
+													"credentials": {
+														"type": "array",
+														"items": {
+															"type": "object",
+															"properties": {
+																"name": {
+																	"type": "string"
+																},
+																"set": {
+																	"type": "boolean"
+																}
+															},
+															"required": [
+																"name",
+																"set"
+															],
+															"additionalProperties": false
+														}
+													},
+													"boardAdapters": {
+														"type": "array",
+														"items": {
+															"type": "object",
+															"properties": {
+																"id": {
+																	"type": "string"
+																},
+																"example": {
+																	"anyOf": [
+																		{
+																			"type": "string"
+																		},
+																		{
+																			"type": "null"
+																		}
+																	]
+																}
+															},
+															"required": [
+																"id",
+																"example"
+															],
+															"additionalProperties": false
+														}
+													},
+													"boards": {
+														"type": "array",
+														"items": {
+															"type": "object",
+															"properties": {
+																"id": {
+																	"type": "string"
+																},
+																"adapter": {
+																	"type": "string"
+																},
+																"token": {
+																	"type": "string"
+																},
+																"label": {
+																	"type": "string"
+																},
+																"pausedAt": {
+																	"anyOf": [
+																		{
+																			"type": "string"
+																		},
+																		{
+																			"type": "null"
+																		}
+																	]
+																},
+																"lastStatus": {
+																	"type": "string"
+																},
+																"lastPolledAt": {
+																	"anyOf": [
+																		{
+																			"type": "string"
+																		},
+																		{
+																			"type": "null"
+																		}
+																	]
+																},
+																"openCount": {
+																	"type": "integer",
+																	"minimum": -9007199254740991,
+																	"maximum": 9007199254740991
+																}
+															},
+															"required": [
+																"id",
+																"adapter",
+																"token",
+																"label",
+																"pausedAt",
+																"lastStatus",
+																"lastPolledAt",
+																"openCount"
+															],
+															"additionalProperties": false
+														}
+													}
+												},
+												"required": [
+													"id",
+													"label",
+													"kind",
+													"status",
+													"restrictions",
+													"evidence",
+													"attribution",
+													"adapter",
+													"approvable",
+													"needsLicence",
+													"approval",
+													"gate",
+													"credentials",
+													"boardAdapters",
+													"boards"
+												],
+												"additionalProperties": false
+											}
+										},
+										"history": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"id": {
+														"type": "string"
+													},
+													"registryId": {
+														"type": "string"
+													},
+													"label": {
+														"type": "string"
+													},
+													"scope": {
+														"type": "string"
+													},
+													"licenceReference": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"approvedByName": {
+														"type": "string"
+													},
+													"approvedAt": {
+														"type": "string"
+													},
+													"revokedAt": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"revokedByName": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													}
+												},
+												"required": [
+													"id",
+													"registryId",
+													"label",
+													"scope",
+													"licenceReference",
+													"approvedByName",
+													"approvedAt",
+													"revokedAt",
+													"revokedByName"
+												],
+												"additionalProperties": false
+											}
+										}
+									},
+									"required": [
+										"fetchEnabled",
+										"sources",
+										"history"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl \"http://localhost:3000/api/openapi/discover/sources/admin\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
+		"/discover/sources/approvals": {
+			"post": {
+				"operationId": "approveSource",
+				"summary": "Record an approval for a job source (operators only)",
+				"description": "Records that an operator read the source's terms and approves use within the given scope. A licensed source needs the licence reference. Prohibited sources and the link reader can never be approved. Reading still needs the operator switch.",
+				"tags": [
+					"Discover"
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"registryId": {
+										"type": "string",
+										"minLength": 1,
+										"maxLength": 64
+									},
+									"scope": {
+										"type": "string",
+										"minLength": 10,
+										"maxLength": 600
+									},
+									"licenceReference": {
+										"anyOf": [
+											{
+												"type": "string",
+												"maxLength": 300
+											},
+											{
+												"type": "null"
+											}
+										]
+									},
+									"note": {
+										"anyOf": [
+											{
+												"type": "string",
+												"maxLength": 600
+											},
+											{
+												"type": "null"
+											}
+										]
+									}
+								},
+								"required": [
+									"registryId",
+									"scope"
+								],
+								"additionalProperties": false
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"ok": {
+											"const": true
+										}
+									},
+									"required": [
+										"ok"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"http://localhost:3000/api/openapi/discover/sources/approvals\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"registryId\": \"<string>\",\n  \"scope\": \"<string>\"\n}'"
+					}
+				]
+			}
+		},
+		"/discover/sources/approvals/{registryId}": {
+			"delete": {
+				"operationId": "revokeSourceApproval",
+				"summary": "Revoke a job source's approval (operators only)",
+				"description": "Reads stop at the next poll. Listings already stored stay as they are. The history keeps the row.",
+				"tags": [
+					"Discover"
+				],
+				"parameters": [
+					{
+						"name": "registryId",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 64
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"ok": {
+											"const": true
+										}
+									},
+									"required": [
+										"ok"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request DELETE \"http://localhost:3000/api/openapi/discover/sources/approvals/<registryId>\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
+		"/discover/sources/boards": {
+			"post": {
+				"operationId": "addSourceBoard",
+				"summary": "Add a board (an employer or a search) to a reader (operators only)",
+				"description": "Boards are shared by everyone. The reader's own rules decide which board names it accepts. Adding one fetches nothing until its source is approved and reading is on.",
+				"tags": [
+					"Discover"
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"adapter": {
+										"type": "string",
+										"minLength": 1,
+										"maxLength": 40
+									},
+									"token": {
+										"type": "string",
+										"minLength": 1,
+										"maxLength": 80
+									},
+									"label": {
+										"type": "string",
+										"maxLength": 120
+									}
+								},
+								"required": [
+									"adapter",
+									"token",
+									"label"
+								],
+								"additionalProperties": false
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"id"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"http://localhost:3000/api/openapi/discover/sources/boards\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"adapter\": \"<string>\",\n  \"token\": \"<string>\",\n  \"label\": \"<string>\"\n}'"
 					}
 				]
 			}

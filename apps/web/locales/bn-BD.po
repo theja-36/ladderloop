@@ -1188,6 +1188,12 @@ msgstr "৫টি অংশের মধ্যে {0}টি"
 msgid "{0} open"
 msgstr ""
 
+#. placeholder {0}: board.openCount
+#. placeholder {1}: new Date(board.lastPolledAt).toLocaleString()
+#: src/features/settings/sources.tsx
+msgid "{0} open · last read {1}"
+msgstr ""
+
 #. placeholder {0}: coverage.staleLiveOpen
 #: src/features/discover/coverage-sheet.tsx
 msgid "{0} open listings haven't been checked in 14 days. They're marked as such and may have closed."
@@ -2941,6 +2947,10 @@ msgstr ""
 msgid "A small accent line above a larger company"
 msgstr "বড় কোম্পানি নামের উপরে একটি ছোট হাইলাইট লাইন"
 
+#: src/features/settings/sources.tsx
+msgid "A source is read only when three things are true: it is approved here, a reader exists for it, and reading is switched on for this deployment. Each source's terms and restrictions come from the registry."
+msgstr ""
+
 #: src/features/career/knowledge/stories.tsx
 msgid "A story has five parts: Situation, Task, Action, Result and Reflection. Leave Result and Reflection blank until you can support them."
 msgstr "একটি গল্পের পাঁচটি অংশ: পরিস্থিতি, কাজ, পদক্ষেপ, ফলাফল ও প্রতিফলন। সমর্থন করতে না পারা পর্যন্ত ফলাফল ও প্রতিফলন ফাঁকা রাখুন।"
@@ -3441,6 +3451,10 @@ msgstr "আবেদন যোগ করুন"
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Add as a new stage"
 msgstr "নতুন পর্যায় হিসেবে যোগ করুন"
+
+#: src/features/settings/sources.tsx
+msgid "Add board"
+msgstr ""
 
 #: src/features/teams/review-page.tsx
 msgid "Add comment"
@@ -4655,6 +4669,15 @@ msgstr ""
 msgid "Apprenticeship"
 msgstr ""
 
+#: src/features/settings/sources.tsx
+msgid "Approval history"
+msgstr ""
+
+#. placeholder {0}: source.label
+#: src/features/settings/sources.tsx
+msgid "Approve {0}"
+msgstr ""
+
 #: src/features/career/workspace/application-packet.tsx
 msgid "Approve and create packet"
 msgstr "অনুমোদন করে প্যাকেট তৈরি করুন"
@@ -4680,6 +4703,10 @@ msgstr "ইমেইল পরিবর্তন অনুমোদন করু
 msgid "Approve for the queue"
 msgstr ""
 
+#: src/features/settings/root.tsx
+msgid "Approve sources and add boards (operators)"
+msgstr ""
+
 #: src/features/workspace/outreach-page.tsx
 msgid "Approve this exact text"
 msgstr ""
@@ -4688,6 +4715,11 @@ msgstr ""
 msgid "Approve your email change"
 msgstr "আপনার ইমেইল পরিবর্তনটি অনুমোদন করুন"
 
+#: src/features/settings/sources.tsx
+msgid "Approve…"
+msgstr ""
+
+#: src/features/settings/sources.tsx
 #: src/features/workspace/outreach-page.tsx
 #: src/features/workspace/queue-page.tsx
 msgid "Approved"
@@ -4697,8 +4729,29 @@ msgstr ""
 msgid "Approved a review"
 msgstr ""
 
+#. placeholder {0}: entry.approvedByName
+#. placeholder {1}: new Date(entry.approvedAt).toLocaleDateString()
+#: src/features/settings/sources.tsx
+msgid "approved by {0} on {1}"
+msgstr ""
+
+#. placeholder {0}: source.approval.approvedByName
+#. placeholder {1}: new Date(source.approval.approvedAt).toLocaleDateString()
+#. placeholder {2}: source.approval.scope
+#: src/features/settings/sources.tsx
+msgid "Approved by {0} on {1}: {2}"
+msgstr ""
+
 #: src/features/autopilot/item-detail.tsx
 msgid "Approved by you, not yet taken"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Approved here"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Approved; reading is switched off for this deployment"
 msgstr ""
 
 #: src/features/workspace/queue-page.tsx
@@ -5435,9 +5488,14 @@ msgstr "ব্লকার"
 msgid "Blue"
 msgstr "নীল"
 
+#: src/features/settings/sources.tsx
 #: src/routes/dashboard/applications/index.tsx
 msgid "Board"
 msgstr "বোর্ড"
+
+#: src/features/settings/sources.tsx
+msgid "Boards"
+msgstr ""
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/typography.tsx
 msgid "Body"
@@ -5693,6 +5751,11 @@ msgstr "বিজনেস অ্যানালিস্ট"
 msgid "By {0}"
 msgstr "{0}-এর মধ্যে"
 
+#. placeholder {0}: entry.revokedByName
+#: src/features/settings/sources.tsx
+msgid "by {0} "
+msgstr ""
+
 #. placeholder {0}: day(change.at)
 #: src/features/career/workspace/messages.tsx
 msgid "By {0} · replaces “{current}”"
@@ -5765,6 +5828,10 @@ msgstr "এক্সপোর্ট ও কোচিং কথোপকথনস
 msgid "Can software read your resume?"
 msgstr "সফ্টওয়্যার আপনার জীবনবৃত্তান্ত পড়তে পারে?"
 
+#: src/features/settings/sources.tsx
+msgid "Can't be approved here"
+msgstr ""
+
 #: src/features/settings/ai/connected-apps.tsx
 msgid "Can't create or change anything"
 msgstr "কিছুই তৈরি বা বদলাতে পারে না"
@@ -5830,6 +5897,7 @@ msgstr "স্ক্যান করা যাচ্ছে না? অ্যা�
 #: src/features/settings/ai/providers.tsx
 #: src/features/settings/ai/web-access.tsx
 #: src/features/settings/profile.tsx
+#: src/features/settings/sources.tsx
 #: src/features/teams/team-page.tsx
 #: src/features/workspace/contact-form.tsx
 #: src/hooks/use-confirm.tsx
@@ -6758,6 +6826,7 @@ msgstr "বন্ধ করুন"
 #: src/features/settings/ai/providers.tsx
 #: src/features/settings/ai/web-access.tsx
 #: src/features/settings/profile.tsx
+#: src/features/settings/sources.tsx
 #: src/features/templates/gallery.tsx
 #: src/features/workspace/queue-page.tsx
 #: src/hooks/use-confirm.tsx
@@ -7654,6 +7723,10 @@ msgstr "আবেদনটি যোগ করা যায়নি। আব�
 msgid "Couldn't add the passkey. Try again."
 msgstr "পাসকি যোগ করা যায়নি। আবার চেষ্টা করুন"
 
+#: src/features/settings/sources.tsx
+msgid "Couldn't add this board. Try again."
+msgstr ""
+
 #: src/features/workspace/queue-page.tsx
 msgid "Couldn't add those. Try again."
 msgstr ""
@@ -8247,6 +8320,10 @@ msgstr "প্রদানকারী থেকে আপনার প্রো
 msgid "Couldn't record submission. Try again."
 msgstr "জমা রেকর্ড করা যায়নি. আবার চেষ্টা করুন"
 
+#: src/features/settings/sources.tsx
+msgid "Couldn't record the approval. Try again."
+msgstr ""
+
 #: src/features/resume/editor/save-status.tsx
 msgid "Couldn't reload the resume. Your changes are still open."
 msgstr "জীবনবৃত্তান্ত রিলোড করা যায়নি। আপনার পরিবর্তনগুলো এখনও খোলা আছে।"
@@ -8303,6 +8380,10 @@ msgstr "এগুলো পুনরুদ্ধার করা যায়ন
 
 #: src/features/autopilot/inbox-page.tsx
 msgid "Couldn't resume autopilot. Try again."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Couldn't revoke the approval. Try again."
 msgstr ""
 
 #: src/features/settings/ai/api-keys.tsx
@@ -9651,6 +9732,7 @@ msgstr "ডিজাইনার"
 
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/career/workspace/overview.tsx
+#: src/features/settings/sources.tsx
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
 msgid "Details"
 msgstr "বিস্তারিত"
@@ -9826,6 +9908,7 @@ msgid "Document type"
 msgstr "নথির ধরন"
 
 #: src/features/homepage/footer.tsx
+#: src/features/settings/sources.tsx
 msgid "Documentation"
 msgstr "ডকুমেন্টেশন"
 
@@ -10250,6 +10333,10 @@ msgstr "আপনার জীবনবৃত্তান্ত ডুপ্ল�
 #: src/libs/locale.ts
 msgid "Dutch"
 msgstr "ডাচ"
+
+#: src/features/settings/sources.tsx
+msgid "e.g. agreement number and date"
+msgstr ""
 
 #: src/features/discover/filters.tsx
 #: src/features/onboarding/onboarding-page.tsx
@@ -11099,6 +11186,10 @@ msgstr "একটি আবেদন ফর্ম যা যা চায় স
 #: src/features/ats-checker/checker.tsx
 msgid "Everything passes"
 msgstr "সবকিছু উত্তীর্ণ"
+
+#: src/features/settings/sources.tsx
+msgid "Evidence"
+msgstr ""
 
 #: src/features/career/workspace/answer-library.tsx
 msgid "Evidence changed or was removed. Edit and review before reuse."
@@ -12888,6 +12979,10 @@ msgstr "কত ঘন ঘন"
 msgid "How people can contact you"
 msgstr ""
 
+#: src/features/settings/sources.tsx
+msgid "How reading works"
+msgstr ""
+
 #: src/features/resume/editor/write/section-view.tsx
 msgid "How the keywords under a skill print"
 msgstr "একটি দক্ষতার নিচের কীওয়ার্ডগুলো কীভাবে ছাপা হয়"
@@ -13002,6 +13097,10 @@ msgstr ""
 #: src/features/homepage/remember.tsx
 msgid "I interviewed 14 customers, mapped three drop-off points and prototyped a shorter setup with engineering."
 msgstr "আমি ১৪ জন গ্রাহকের সাক্ষাৎকার নিয়েছি, তিনটি ড্রপ-অফ পয়েন্ট চিহ্নিত করেছি এবং ইঞ্জিনিয়ারিংয়ের সাথে একটি ছোট সেটআপের প্রোটোটাইপ বানিয়েছি।"
+
+#: src/features/settings/sources.tsx
+msgid "I read this source's terms and evidence, and {appName} will meet every restriction listed above."
+msgstr ""
 
 #: src/features/career/workspace/answer-library.tsx
 msgid "I removed employer-specific wording and reviewed reuse across employers."
@@ -13928,6 +14027,10 @@ msgstr "এর সংরক্ষিত কী মুছে ফেলা হয�
 msgid "Its source fact is no longer confirmed. Check it is still true."
 msgstr ""
 
+#: src/features/settings/sources.tsx
+msgid "Its terms forbid this use"
+msgstr ""
+
 #: src/features/trash/trash-page.tsx
 msgid "Its timeline, notes and contacts go with it. Linked documents are kept. Keeping it leaves it in Trash for {kept}."
 msgstr "এর টাইমলাইন, নোট ও যোগাযোগ এর সাথেই যায়। লিঙ্ক করা নথি রাখা হয়। রেখে দিলে এটি {kept} ট্র্যাশে থাকবে।"
@@ -14002,6 +14105,12 @@ msgstr "চাকরি খোঁজার পাইপলাইন"
 #: src/routes/dashboard/career/knowledge/preferences.tsx
 msgid "Job search preferences"
 msgstr "চাকরি খোঁজার পছন্দসমূহ"
+
+#: src/features/settings/root.tsx
+#: src/routes/dashboard/settings/route.tsx
+#: src/routes/dashboard/settings/sources.tsx
+msgid "Job sources"
+msgstr ""
 
 #: src/features/assistant/translation-review.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
@@ -14761,6 +14870,10 @@ msgstr "মিনিটে দৈর্ঘ্য"
 msgid "Length is not a defect, and there is no universal one-page rule. Keep the pages that earn their place."
 msgstr "দৈর্ঘ্য কোনো ত্রুটি নয়, এবং সর্বজনীন এক-পৃষ্ঠার নিয়ম বলে কিছু নেই। যে পৃষ্ঠাগুলো তাদের জায়গা অর্জন করে তা রাখুন।"
 
+#: src/features/settings/sources.tsx
+msgid "Less"
+msgstr ""
+
 #: src/features/teams/team-page.tsx
 msgid "Let an admin choose"
 msgstr ""
@@ -14889,6 +15002,23 @@ msgstr "লাইব্রেরি"
 msgctxt "Application workspace tab: earlier results kept for this job"
 msgid "Library"
 msgstr "লাইব্রেরি"
+
+#: src/features/settings/sources.tsx
+msgid "Licence"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Licence or written permission you rely on"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Licence required"
+msgstr ""
+
+#. placeholder {0}: source.approval.licenceReference
+#: src/features/settings/sources.tsx
+msgid "Licence: {0}"
+msgstr ""
 
 #: src/features/homepage/footer.tsx
 msgid "Licensed under <0>MIT</0>"
@@ -16448,6 +16578,10 @@ msgctxt "DNS record"
 msgid "Name"
 msgstr "নাম"
 
+#: src/features/settings/sources.tsx
+msgid "Name (optional)"
+msgstr ""
+
 #: src/features/settings/ai/provider-fields.tsx
 msgid "Name and base URL"
 msgstr "নাম ও বেস URL"
@@ -16599,6 +16733,10 @@ msgstr "প্রমাণ বা পরিধি পর্যালোচনা
 msgid "Needs review"
 msgstr ""
 
+#: src/features/settings/sources.tsx
+msgid "Needs settings"
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "needs sponsorship"
 msgstr "স্পনসরশিপ প্রয়োজন"
@@ -16652,6 +16790,10 @@ msgstr "কখনো খোলা হয়নি"
 
 #: src/features/discover/coverage-sheet.tsx
 msgid "Never read"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Never read, by policy"
 msgstr ""
 
 #: src/features/settings/ai/api-keys.tsx
@@ -16953,6 +17095,10 @@ msgstr "এখনও কোনো চাকরির আবেদন নেই�
 msgid "No applications yet. Add one in Applications first."
 msgstr "এখনো কোনো চাকরির আবেদন নেই। চাকরির আবেদনে প্রথমে একটি যোগ করুন।"
 
+#: src/features/settings/sources.tsx
+msgid "No approval needed"
+msgstr ""
+
 #: src/features/settings/ai/assistant-access.tsx
 msgid "No assistant has called anything."
 msgstr ""
@@ -16965,6 +17111,10 @@ msgstr ""
 #: src/features/auth/pages/verify-2fa.tsx
 msgid "No backup codes either?"
 msgstr "ব্যাকআপ কোডও নেই?"
+
+#: src/features/settings/sources.tsx
+msgid "No boards yet. A board is one employer or one search; add one to read anything."
+msgstr ""
 
 #: src/features/settings/ai/provider-model.tsx
 msgid "No built-in suggestions for this provider."
@@ -17388,6 +17538,10 @@ msgstr ""
 msgid "No questions to ask before deciding."
 msgstr "সিদ্ধান্তের আগে জিজ্ঞাসা করার মতো কোনো প্রশ্ন নেই।"
 
+#: src/features/settings/sources.tsx
+msgid "No reader built"
+msgstr ""
+
 #: src/features/discover/coverage-sheet.tsx
 msgid "No reader built yet"
 msgstr ""
@@ -17796,6 +17950,10 @@ msgstr ""
 msgid "Not found in your resume or Knowledge: {0}"
 msgstr ""
 
+#: src/features/settings/sources.tsx
+msgid "Not in the registry"
+msgstr ""
+
 #: src/features/career/workspace/fit-local.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "Not in your resume"
@@ -17865,6 +18023,10 @@ msgstr ""
 
 #: src/features/discover/listing-detail.tsx
 msgid "Not re-checked for {STALE_AFTER_DAYS}+ days"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "not read yet"
 msgstr ""
 
 #: src/features/documents/import/import-page.tsx
@@ -17943,6 +18105,10 @@ msgstr "পাঠানো হয়নি"
 msgid "Not sent for you: {0}"
 msgstr ""
 
+#: src/features/settings/sources.tsx
+msgid "not set"
+msgstr ""
+
 #: src/features/onboarding/onboarding-page.tsx
 #: src/features/settings/account/profile.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -18017,6 +18183,7 @@ msgstr "এখনো লেখা হয়নি · অন্তর্ভুক
 msgid "Note"
 msgstr "তথ্য"
 
+#: src/features/settings/sources.tsx
 #: src/features/teams/team-page.tsx
 msgid "Note (optional)"
 msgstr ""
@@ -18672,6 +18839,10 @@ msgstr "শুধু পরীক্ষায় উত্তীর্ণ সং
 #: src/features/auth/pages/consent.tsx
 msgid "Only allow applications you trust. This one will be able to:"
 msgstr "শুধু বিশ্বস্ত অ্যাপ্লিকেশনকে অনুমতি দিন। এটি যা করতে পারবে:"
+
+#: src/features/settings/sources.tsx
+msgid "Only an operator account can manage job sources."
+msgstr ""
 
 #: src/features/workspace/queue-page.tsx
 msgid "Only applications still in Saved can be queued."
@@ -19738,6 +19909,7 @@ msgstr ""
 #: src/features/autopilot/inbox-page.tsx
 #: src/features/discover/discover-page.tsx
 #: src/features/settings/alerts.tsx
+#: src/features/settings/sources.tsx
 msgid "Paused"
 msgstr ""
 
@@ -19882,6 +20054,10 @@ msgstr "প্রতি বছরে"
 
 #: src/features/applications/components/opportunity-fields.tsx
 msgid "Period"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Permitted in the registry"
 msgstr ""
 
 #: src/libs/locale.ts
@@ -20686,6 +20862,14 @@ msgstr "প্রগ্রেস বার"
 msgid "progress bar levels"
 msgstr "প্রগ্রেস বার দিয়ে স্তর"
 
+#: src/features/settings/sources.tsx
+msgid "Prohibited"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Prohibited sources, sources with no reader yet, the link reader (never, by policy) and entries that need no approval."
+msgstr ""
+
 #: src/components/calm/section-nav.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/workspace/evidence-page.tsx
@@ -21040,6 +21224,11 @@ msgstr "Reactive Resume MIT লাইসেন্সের অধীনে ও�
 msgid "read"
 msgstr ""
 
+#. placeholder {0}: item.date
+#: src/features/settings/sources.tsx
+msgid "read {0}"
+msgstr ""
+
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "Read {readAt} from {sourceHost}. The employer may have changed it since."
@@ -21072,6 +21261,10 @@ msgstr ""
 
 #: src/features/discover/describe-search.tsx
 msgid "Read by this server's local model. Check each line before using it."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Read each source's terms and restrictions before approving it."
 msgstr ""
 
 #: src/features/discover/describe-search.tsx
@@ -21216,6 +21409,10 @@ msgstr "পড়ুন, লিখুন এবং মুছুন"
 msgid "Readability"
 msgstr "পঠনযোগ্যতা"
 
+#: src/features/settings/sources.tsx
+msgid "Reader"
+msgstr ""
+
 #: src/components/calm/section-nav.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/workspace/readiness-page.tsx
@@ -21232,6 +21429,7 @@ msgid "Reading a posting needs AI."
 msgstr "চাকরির বিজ্ঞপ্তি পড়তে AI প্রয়োজন।"
 
 #: src/features/discover/coverage-sheet.tsx
+#: src/features/settings/sources.tsx
 msgid "Reading allowed"
 msgstr ""
 
@@ -21245,6 +21443,14 @@ msgstr "পড়া ব্যর্থ হয়েছে"
 
 #: src/features/workspace/evidence-page.tsx
 msgid "Reading from GitHub is switched off on this server, so type the details."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Reading is switched off for this deployment. Set <0>FLAG_ENABLE_JOB_SOURCE_FETCH=true</0> to turn it on."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Reading is switched on for this deployment."
 msgstr ""
 
 #: src/features/settings/alerts.tsx
@@ -21434,6 +21640,10 @@ msgstr "আবার রেকর্ড করুন"
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Record application"
 msgstr "চাকরির আবেদন রেকর্ড করুন"
+
+#: src/features/settings/sources.tsx
+msgid "Record approval"
+msgstr ""
 
 #: src/features/workspace/queue-page.tsx
 msgid "Record it as sent"
@@ -22358,6 +22568,10 @@ msgstr "{0} থেকে সংস্করণটি পুনরুদ্ধা
 msgid "Restricted to its employer or application."
 msgstr "শুধু তার নিয়োগকর্তা বা আবেদনের জন্য সীমাবদ্ধ।"
 
+#: src/features/settings/sources.tsx
+msgid "Restrictions"
+msgstr ""
+
 #: src/features/assistant/tool-approvals.tsx
 #: src/features/ats-checker/checker.tsx
 #: src/features/career/knowledge/stories.tsx
@@ -22794,6 +23008,7 @@ msgid "Reviews"
 msgstr ""
 
 #: src/features/settings/ai/api-keys.tsx
+#: src/features/settings/sources.tsx
 msgid "Revoke"
 msgstr "প্রত্যাহার করুন"
 
@@ -22802,9 +23017,20 @@ msgstr "প্রত্যাহার করুন"
 msgid "Revoke {0}"
 msgstr "{0} প্রত্যাহার করুন"
 
+#. placeholder {0}: source.label
+#: src/features/settings/sources.tsx
+msgid "Revoke the approval for {0}? Reads stop at the next poll."
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Revoked “{name}”. Apps using it stop working now."
 msgstr "\"{name}\" প্রত্যাহার করা হয়েছে৷ এটি ব্যবহার করা অ্যাপগুলি এখন কাজ করা বন্ধ করে দিয়েছে।"
+
+#. placeholder {0}: entry.revokedByName ? t`by ${entry.revokedByName} ` : ""
+#. placeholder {1}: new Date(entry.revokedAt).toLocaleDateString()
+#: src/features/settings/sources.tsx
+msgid "revoked {0}on {1}"
+msgstr ""
 
 #: src/features/linkedin/coach-text.ts
 msgid "Rewrite the first two lines of your About"
@@ -24300,6 +24526,10 @@ msgstr "সার্ভিস"
 msgid "Sessions"
 msgstr "সেশন"
 
+#: src/features/settings/sources.tsx
+msgid "set"
+msgstr ""
+
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "Set a follow-up…"
 msgstr "একটি ফলো-আপ সেট করুন..."
@@ -24433,6 +24663,10 @@ msgstr "আপনার পাসওয়ার্ড সেট করা হ�
 #: src/routes/dashboard/settings/route.tsx
 msgid "Settings"
 msgstr "সেটিংস"
+
+#: src/features/settings/sources.tsx
+msgid "Settings for this deployment"
+msgstr ""
 
 #: src/features/teams/team-page.tsx
 msgid "Settings saved."
@@ -24616,6 +24850,11 @@ msgstr "দেখান"
 msgid "Show “Made with {appName}”"
 msgstr "“{appName} দিয়ে তৈরি” দেখান"
 
+#. placeholder {0}: source.label
+#: src/features/settings/sources.tsx
+msgid "Show {0} listings to signed-in {appName} users, credited to the source, with a link to apply on the source's own page."
+msgstr ""
+
 #. placeholder {0}: i18n.number(Math.min(remaining, COLUMN_PAGE_SIZE))
 #: src/features/applications/components/board.tsx
 msgid "Show {0} more"
@@ -24790,6 +25029,11 @@ msgstr "পৃষ্ঠায় দেখানো হচ্ছে, শুধ�
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "Shown on Today and in the list as the next step. Times are in {zone}."
 msgstr "আজ-এ এবং তালিকায় পরবর্তী ধাপ হিসেবে দেখানো হয়। সময় {zone} অনুযায়ী।"
+
+#. placeholder {0}: source.attribution
+#: src/features/settings/sources.tsx
+msgid "Shown with each listing: “{0}”"
+msgstr ""
 
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Side"
@@ -26361,8 +26605,13 @@ msgstr ""
 
 #: src/features/career/offers.tsx
 #: src/features/onboarding/onboarding-page.tsx
+#: src/features/settings/sources.tsx
 msgid "Terms"
 msgstr "শর্ত"
+
+#: src/features/settings/sources.tsx
+msgid "Terms not yet reviewed"
+msgstr ""
 
 #: src/features/ats-checker/report/jd-coverage.tsx
 msgid "Terms the pasted posting stresses, looked for in your file's text."
@@ -27398,6 +27647,10 @@ msgstr ""
 
 #: src/features/discover/posting-checks.tsx
 msgid "The source no longer lists it as open."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "The source's restrictions"
 msgstr ""
 
 #: src/features/discover/posting-checks.tsx
@@ -29757,6 +30010,7 @@ msgstr ""
 msgid "Waiting for a reviewer"
 msgstr ""
 
+#: src/features/settings/sources.tsx
 #: src/features/teams/labels.ts
 msgid "Waiting for approval"
 msgstr ""
@@ -30221,6 +30475,10 @@ msgstr ""
 msgid "What success looks like, which challenge matters most, and the next step."
 msgstr "সাফল্য দেখতে কেমন, কোন চ্যালেঞ্জ সবচেয়ে গুরুত্বপূর্ণ, এবং পরবর্তী ধাপ।"
 
+#: src/features/settings/sources.tsx
+msgid "What the approval covers"
+msgstr ""
+
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "What the file-level check found in the PDF you'd send. It ran in this tab; nothing was uploaded."
 msgstr "আপনি যে PDF পাঠাবেন তাতে ফাইল-স্তরের চেকটি কী পাওয়া গেছে। এটা এই ট্যাবে রান; কিছুই আপলোড করা হয়নি।"
@@ -30305,6 +30563,10 @@ msgstr "আপনি যা ইমপোর্ট করতে পারেন"
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "What you can target"
 msgstr "আপনি যা লক্ষ্য করতে পারেন"
+
+#: src/features/settings/sources.tsx
+msgid "What you checked, or who agreed"
+msgstr ""
 
 #: src/features/linkedin/coach-guides.tsx
 msgid "What you did and one true result, if you have one"
@@ -30982,6 +31244,10 @@ msgstr "নিজে হাতে লেখা"
 #: src/features/career/workspace/messages.tsx
 msgid "Written offer"
 msgstr "লিখিত অফার"
+
+#: src/features/settings/sources.tsx
+msgid "Written permission"
+msgstr ""
 
 #: src/features/autopilot/item-detail.tsx
 msgid "Written with AI"
@@ -31695,6 +31961,10 @@ msgstr "আপনার নাম ও যোগাযোগের বিবর�
 #: src/features/resume/editor/write/outline.tsx
 msgid "Your name and how to reach you"
 msgstr "আপনার নাম ও আপনার সাথে যোগাযোগের উপায়"
+
+#: src/features/settings/sources.tsx
+msgid "Your name and the time are recorded with this approval. Nothing is read until reading is also switched on for this deployment."
+msgstr ""
 
 #: src/features/resume/share/cv-domain-card.tsx
 msgid "Your name as your address, from OlaCV, the .cv registry. Code <0/> takes 50% off the first year."
