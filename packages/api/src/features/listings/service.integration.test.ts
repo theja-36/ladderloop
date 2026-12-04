@@ -504,6 +504,7 @@ describe.skipIf(!databaseUrl)("Discover listings: real rows, owner isolation and
 		const scope = "Show remote UK jobs to signed-in users, credited to Jobicy";
 		beforeEach(async () => {
 			await getDb().delete(tables.jobSourceApproval);
+			await getDb().delete(tables.jobSourceTerms);
 		});
 
 		it("refuses every admin action to an ordinary account and to non-session access, and changes nothing", async () => {
@@ -525,6 +526,16 @@ describe.skipIf(!databaseUrl)("Discover listings: real rows, owner isolation and
 			});
 			await expect(api("alice").sources.retireBoard({ id: "any" })).rejects.toMatchObject({ code: "FORBIDDEN" });
 			await expect(api("alice").sources.removeBoard({ id: "any" })).rejects.toMatchObject({ code: "FORBIDDEN" });
+			await expect(
+				api("alice").sources.updateTerms({
+					registryId: "jobicy",
+					status: "prohibited",
+					restrictions: [],
+					evidence: [],
+					attribution: null,
+					note: "Trying to change terms",
+				}),
+			).rejects.toMatchObject({ code: "FORBIDDEN" });
 			const viaKey = createRouterClient(router, {
 				context: {
 					locale: "en-US",
@@ -664,6 +675,51 @@ describe.skipIf(!databaseUrl)("Discover listings: real rows, owner isolation and
 				(await pool.query("SELECT count(*)::int AS n FROM job_listing WHERE source_id = $1", [board.id])).rows[0].n,
 			).toBe(0);
 			await expect(api("ops").sources.removeBoard({ id: board.id })).rejects.toMatchObject({ code: "NOT_FOUND" });
+		});
+
+		it("edits terms as a new version: prohibited blocks approval, a change after approval is flagged, credit follows", async () => {
+			await addOps();
+			const edit = (status: "unreviewed" | "licence-required" | "prohibited", extra: Record<string, unknown> = {}) =>
+				api("ops").sources.updateTerms({
+					registryId: "jobicy",
+					status,
+					restrictions: ["Credit Jobicy with a link"],
+					evidence: [{ kind: "terms", reference: "https://jobicy.com/terms", date: "2026-12-04" }],
+					attribution: "Source: Jobicy (edited)",
+					note: "Re-read the terms page",
+					...extra,
+				});
+			await api("ops").sources.approve({ registryId: "jobicy", scope });
+			await edit("unreviewed");
+			let jobicy = (await api("ops").sources.admin({})).sources.find((source) => source.id === "jobicy");
+			expect(jobicy).toMatchObject({
+				restrictions: ["Credit Jobicy with a link"],
+				attribution: "Source: Jobicy (edited)",
+				termsEdit: { editedByName: "Ops Person", changedSinceApproval: true },
+			});
+			expect(jobicy?.registryTerms.attribution).toContain("Jobicy");
+			expect(jobicy?.termsHistory).toHaveLength(1);
+
+			// Prohibited: the approval no longer opens it, and a new approval is refused.
+			await edit("prohibited");
+			jobicy = (await api("ops").sources.admin({})).sources.find((source) => source.id === "jobicy");
+			expect(jobicy).toMatchObject({ status: "prohibited", approvable: false, gate: "not-approved" });
+			await api("ops").sources.revoke({ registryId: "jobicy" });
+			await expect(api("ops").sources.approve({ registryId: "jobicy", scope })).rejects.toMatchObject({
+				code: "BAD_REQUEST",
+			});
+
+			// Licence required: an approval needs the licence reference.
+			await edit("licence-required");
+			await expect(api("ops").sources.approve({ registryId: "jobicy", scope })).rejects.toMatchObject({
+				code: "BAD_REQUEST",
+			});
+			await api("ops").sources.approve({ registryId: "jobicy", scope, licenceReference: "Jobicy agreement 2026" });
+
+			// The link reader and the manual entry can't have their terms edited; permitted is not a choice.
+			await expect(edit("unreviewed", { registryId: "arbitrary-url" })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+			await expect(edit("permitted" as never)).rejects.toMatchObject({ code: "BAD_REQUEST" });
+			await expect(edit("unreviewed", { note: "short" })).rejects.toMatchObject({ code: "BAD_REQUEST" });
 		});
 
 		it("adds boards the reader accepts, refuses others, and never shows a setting's value", async () => {

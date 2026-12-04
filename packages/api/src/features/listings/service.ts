@@ -20,7 +20,7 @@ import { and, asc, count, desc, eq, gte, inArray, isNull, lt, ne, or, sql } from
 import { db } from "@reactive-resume/db/client";
 import * as tables from "@reactive-resume/db/schema";
 import { env } from "@reactive-resume/env/server";
-import { canFetchFrom, getJobSource } from "@reactive-resume/schema/job-sources";
+import { canFetchFrom, getJobSource, type TermsRevision, withTerms } from "@reactive-resume/schema/job-sources";
 import { listingSearchInputSchema } from "@reactive-resume/schema/listings";
 import { generateId } from "@reactive-resume/utils/string";
 import { findTrackedPosting } from "../applications/duplicates";
@@ -34,7 +34,7 @@ import { evaluate, verdict } from "./filter";
 import { pauseSource, resumeSource } from "./poll";
 import { ensureSampleListings } from "./sample";
 import { SAMPLE_REGISTER_NAME } from "./sample-data";
-import { activeApprovals } from "./stored-approvals";
+import { activeApprovals, activeTerms } from "./stored-approvals";
 import { normalizeName } from "./text";
 
 const PAGE_SIZE = 25;
@@ -186,6 +186,12 @@ function candidateQuery(userId: string) {
 	);
 }
 
+/** The credit line to show with a source's listings: the newest terms edit, else the registry's. */
+const attributionOf = (registryId: string, terms: Map<string, TermsRevision>) => {
+	const entry = getJobSource(registryId);
+	return entry ? (withTerms(entry, terms.get(registryId)).attribution ?? null) : null;
+};
+
 function toView(
 	candidate: Candidate,
 	extras: {
@@ -195,6 +201,8 @@ function toView(
 		earlierClosed: number;
 		lastVisit: Date | null;
 		employerPreference: EmployerPreferenceKind | null;
+		/** The newest terms edits, for the source's credit line (D-088). */
+		terms: Map<string, TermsRevision>;
 	},
 ): ListingView {
 	const { row } = candidate;
@@ -221,7 +229,7 @@ function toView(
 		applicantCount: row.applicantCount,
 		status: row.status === "closed" ? "closed" : "open",
 		isSample: row.isSample,
-		source: candidate.source,
+		source: { ...candidate.source, attribution: attributionOf(candidate.source.registryId, extras.terms) },
 		firstSeenAt: row.firstSeenAt.toISOString(),
 		lastSeenAt: row.lastSeenAt.toISOString(),
 		lastCheckedAt: row.lastCheckedAt.toISOString(),
@@ -481,6 +489,7 @@ export const listingService = {
 			),
 		]);
 		const explainQuery: ListingQuery = { ...profileQuery };
+		const terms = await activeTerms();
 		const items = slice.map((entry) => {
 			const row = entry.candidate.row;
 			const contextual = contextFor(row, pageLookup, now);
@@ -492,6 +501,7 @@ export const listingService = {
 				registers,
 				lastVisit,
 				employerPreference: prefOf(row.company),
+				terms,
 			});
 		});
 		return {
@@ -527,7 +537,9 @@ export const listingService = {
 		const registers = candidate.row.country
 			? (lookup.matches.get(lookupKey(candidate.row.country, candidate.row.company)) ?? [])
 			: [];
+		const terms = await activeTerms();
 		return toView(candidate, {
+			terms,
 			explanation: explainMatch(
 				profileToQuery(profile),
 				factsOf(candidate.row),
@@ -813,6 +825,7 @@ export const listingService = {
 			.groupBy(tables.sponsorRegisterEntry.market);
 		const visible = sources.filter((source) => !source.isSample || env.FLAG_ENABLE_SAMPLE_LISTINGS);
 		const approvals = await activeApprovals();
+		const terms = await activeTerms();
 		const health: SourceHealth[] = visible.map((source) => {
 			const own = counts.find((entry) => entry.sourceId === source.id);
 			const registry = getJobSource(source.registryId);
@@ -820,6 +833,7 @@ export const listingService = {
 				source.registryId,
 				env.FLAG_ENABLE_JOB_SOURCE_FETCH,
 				approvals.get(source.registryId) ?? null,
+				terms.get(source.registryId) ?? null,
 			);
 			const gate: SourceHealth["gate"] = source.isSample
 				? "sample"

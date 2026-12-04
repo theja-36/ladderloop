@@ -22,6 +22,7 @@ import {
 	sourceRunsInputSchema,
 	sourceRunsSchema,
 	updateBoardInputSchema,
+	updateTermsInputSchema,
 	sourceAdminViewSchema,
 } from "@reactive-resume/schema/source-admin";
 import { protectedProcedure } from "../../context";
@@ -36,6 +37,7 @@ import {
 	sourceAdminView,
 	sourceRuns,
 	updateBoard,
+	updateTerms,
 } from "./approvals";
 import { getEmailPreference, setEmailPreference } from "./digest-email";
 import { listingService } from "./service";
@@ -280,6 +282,20 @@ export const listingsRouter = {
 			.input(approveSourceInputSchema)
 			.output(z.object({ ok: z.literal(true) }))
 			.handler(({ input, context }) => approveSource(context.user.id, input)),
+		updateTerms: operatorProcedure
+			.route({
+				method: "PUT",
+				path: "/discover/sources/{registryId}/terms",
+				tags: ["Discover"],
+				operationId: "updateSourceTerms",
+				summary: "Edit a job source's terms (operators only)",
+				description:
+					"Records a new version of a source's status (not reviewed, licence required or prohibited; never permitted), restrictions, evidence and credit line, with why. The newest version replaces the registry's text. A prohibited source stops reading at the next poll.",
+			})
+			.use(resumeMutationRateLimit)
+			.input(updateTermsInputSchema)
+			.output(z.object({ ok: z.literal(true) }))
+			.handler(({ input, context }) => updateTerms(context.user.id, input)),
 		revoke: operatorProcedure
 			.route({
 				method: "DELETE",

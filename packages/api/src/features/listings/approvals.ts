@@ -8,11 +8,16 @@ import {
 	approvalProblem,
 	canFetchFrom,
 	getJobSource,
+	EDITABLE_TERMS_STATUSES,
+	EVIDENCE_KINDS,
 	isApprovable,
+	isTermsEditable,
 	JOB_SOURCES,
+	withTerms,
 } from "@reactive-resume/schema/job-sources";
 import { NETWORK_ADAPTERS, type NetworkAdapterId } from "./adapters";
 import { BOARD_TOKEN, pollDueSources, registerBoard } from "./poll";
+import { activeTerms } from "./stored-approvals";
 
 export { activeApprovals } from "./stored-approvals";
 
@@ -107,14 +112,24 @@ export async function sourceAdminView(): Promise<SourceAdminView> {
 			: [],
 	);
 
+	const termsRows = await db
+		.select()
+		.from(tables.jobSourceTerms)
+		.orderBy(desc(tables.jobSourceTerms.editedAt), desc(tables.jobSourceTerms.id))
+		.limit(500);
+	const newestTerms = await activeTerms();
+
 	return {
 		fetchEnabled: env.FLAG_ENABLE_JOB_SOURCE_FETCH,
-		sources: JOB_SOURCES.map((entry) => {
+		sources: JOB_SOURCES.map((registered) => {
+			const revision = newestTerms.get(registered.id) ?? null;
+			// The entry as it stands with the newest terms edit applied (D-088); the registry's own text is kept alongside.
+			const entry = withTerms(registered, revision);
 			const approval = active.get(entry.id) ?? null;
 			const stored = approval
 				? { registryId: entry.id, scope: approval.scope, licenceReference: approval.licenceReference }
 				: null;
-			const decision = canFetchFrom(entry.id, env.FLAG_ENABLE_JOB_SOURCE_FETCH, stored);
+			const decision = canFetchFrom(entry.id, env.FLAG_ENABLE_JOB_SOURCE_FETCH, stored, revision);
 			const adapters = adaptersFor(entry.id);
 			const credentials = (CREDENTIALS[entry.id] ?? []).map((name) => ({ name, set: Boolean(env[name]) }));
 			return {
@@ -131,6 +146,41 @@ export async function sourceAdminView(): Promise<SourceAdminView> {
 				})),
 				attribution: entry.attribution ?? null,
 				adapter: entry.technical.adapter,
+				termsEditable: isTermsEditable(registered),
+				termsEdit: revision
+					? (() => {
+							const row = termsRows.find((entry_) => entry_.registryId === registered.id);
+							return row
+								? {
+										editedByName: row.editedByName,
+										editedAt: row.editedAt.toISOString(),
+										note: row.note,
+										changedSinceApproval: Boolean(approval && row.editedAt > approval.approvedAt),
+									}
+								: null;
+						})()
+					: null,
+				registryTerms: {
+					status: registered.approval.status,
+					restrictions: registered.approval.restrictions,
+					evidence: registered.approval.evidence.map((item) => ({
+						kind: item.kind,
+						reference: item.reference,
+						date: item.date,
+						note: item.note ?? null,
+					})),
+					attribution: registered.attribution ?? null,
+				},
+				termsHistory: termsRows
+					.filter((row) => row.registryId === registered.id)
+					.slice(0, 10)
+					.map((row) => ({
+						id: row.id,
+						status: row.status,
+						note: row.note,
+						editedByName: row.editedByName,
+						editedAt: row.editedAt.toISOString(),
+					})),
 				approvable: isApprovable(entry),
 				needsLicence: entry.approval.status === "licence-required",
 				approval: approval
@@ -199,7 +249,8 @@ export async function approveSource(
 		note?: string | null | undefined;
 	},
 ) {
-	const entry = getJobSource(input.registryId);
+	const registered = getJobSource(input.registryId);
+	const entry = registered ? withTerms(registered, (await activeTerms()).get(registered.id)) : undefined;
 	const problem = approvalProblem(entry, input);
 	if (problem) throw new ORPCError("BAD_REQUEST", { message: PROBLEMS[problem] });
 	const [approver] = await db
@@ -428,4 +479,52 @@ export async function removeBoard(sourceId: string) {
 		});
 	await db.delete(tables.jobSource).where(eq(tables.jobSource.id, sourceId));
 	return { id: sourceId };
+}
+
+/**
+ * Records an operator's edit of a source's terms (D-088): status (never "permitted"), restrictions, evidence and credit
+ * line, with why. The newest edit replaces the registry's text from now on: a prohibited source stops reading at the
+ * next tick, and a source made licence-required needs a licence reference on its approval.
+ */
+export async function updateTerms(
+	editorId: string,
+	input: {
+		registryId: string;
+		status: string;
+		restrictions: string[];
+		evidence: { kind: string; reference: string; date: string; note?: string | null | undefined }[];
+		attribution: string | null;
+		note: string;
+	},
+) {
+	const entry = getJobSource(input.registryId);
+	if (!entry) throw new ORPCError("NOT_FOUND", { message: "That source isn't in the registry." });
+	if (!isTermsEditable(entry))
+		throw new ORPCError("BAD_REQUEST", { message: "This entry's terms can't be edited here." });
+	if (!(EDITABLE_TERMS_STATUSES as readonly string[]).includes(input.status))
+		throw new ORPCError("BAD_REQUEST", { message: "Choose not reviewed, licence required or prohibited." });
+	for (const item of input.evidence)
+		if (!(EVIDENCE_KINDS as readonly string[]).includes(item.kind) || !/^\d{4}-\d{2}-\d{2}$/.test(item.date))
+			throw new ORPCError("BAD_REQUEST", { message: "Each piece of evidence needs a kind and the date it was read." });
+	const [editor] = await db
+		.select({ name: tables.user.name })
+		.from(tables.user)
+		.where(eq(tables.user.id, editorId))
+		.limit(1);
+	await db.insert(tables.jobSourceTerms).values({
+		registryId: entry.id,
+		status: input.status,
+		restrictions: input.restrictions.map((line) => line.trim()).filter(Boolean),
+		evidence: input.evidence.map((item) => ({
+			kind: item.kind,
+			reference: item.reference.trim(),
+			date: item.date,
+			...(item.note?.trim() ? { note: item.note.trim() } : {}),
+		})),
+		attribution: input.attribution?.trim() || null,
+		note: input.note.trim(),
+		editedBy: editorId,
+		editedByName: editor?.name.trim().slice(0, 120) || "Operator",
+	});
+	return { ok: true as const };
 }
