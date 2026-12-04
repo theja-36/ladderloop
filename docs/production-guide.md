@@ -1,0 +1,112 @@
+# LadderLoop: what it takes to run in production
+
+Written 2026-12-04. Nothing in this guide has been bought, signed up for, deployed or switched on. Every setting
+named here is listed in `.env.example`, and `external-dependencies.md` ("Where each setting goes") has the same list in
+short form.
+
+Each item is one of three kinds:
+
+- **Connect:** the code already has the adapter. You create an account, get a key, and put it in a setting.
+- **Build:** an adapter is still missing. It is code work we do, after you choose the provider.
+- **Decide:** only you can do it: a contract, a licence, a legal text, a store account.
+
+## 1. The order to do it in
+
+| Step | What                                                   | Kind             | Why this order                                                 |
+| ---- | ------------------------------------------------------ | ---------------- | -------------------------------------------------------------- |
+| 1    | Domain, hosting, database, Redis, file storage         | Connect          | Nothing else works without a server and an address             |
+| 2    | Email (SMTP)                                           | Connect          | Sign-up, password reset, alerts and digests all need it        |
+| 3    | AI provider key and spend cap                          | Connect          | Tailoring, letters, coach rewrites and autopilot drafts use it |
+| 4    | First job source (USAJOBS) and the UK sponsor register | Connect + Decide | Discover, alerts and autopilot need real listings              |
+| 5    | Legal pages: privacy policy, terms, AI processing      | Decide           | Required before anyone outside tests uses it                   |
+| 6    | Billing (Stripe or another)                            | Build + Decide   | Only when you want to charge                                   |
+| 7    | Push notifications (phone and browser)                 | Build            | Instant alerts reach people faster; email works meanwhile      |
+| 8    | Phone app identity and store accounts                  | Decide + Build   | The app still carries the upstream name and bundle id          |
+| 9    | More job sources, US sponsor data                      | Decide + Build   | Wider coverage, each with its own permission                   |
+
+## 2. Connect: adapters that exist
+
+### Hosting, database, Redis, storage
+
+| Piece        | Choose                                                                                        | Settings                                                                          | Notes                                                                           |
+| ------------ | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| App server   | Any host that runs a Docker image (a VPS, Fly.io, Render, Railway, a cloud container service) | `APP_URL`, `AUTH_SECRET` (32+ characters), `ENCRYPTION_SECRET`, `TRUSTED_PROXIES` | `Dockerfile` and `compose.yml` exist. One web process; the scheduler runs in it |
+| Scheduler    | The built-in one, or an external cron calling the cron route                                  | `CRON_SECRET`                                                                     | Runs job sources, digests, instant alerts and autopilot                         |
+| PostgreSQL   | Any managed Postgres (Neon, Supabase, RDS, Cloud SQL)                                         | `DATABASE_URL`, optional `DATABASE_MIGRATION_URL`                                 | Run `pnpm db:migrate` on deploy. Turn on daily backups                          |
+| Redis        | Any managed Redis (Upstash, Redis Cloud, ElastiCache)                                         | `REDIS_URL`                                                                       | Rate limits and short-lived state                                               |
+| File storage | S3, Cloudflare R2, Vercel Blob, or local disk for one server                                  | `STORAGE_BACKEND` (`s3`, `r2`, `blob`, `local`) and `S3_*` or `BLOB_*`            | Resumes, photos, exports                                                        |
+| Domain       | Any registrar; DNS pointing at the host; TLS from the host                                    | (host settings)                                                                   | Also needed for email sending and phone sign-in links                           |
+
+### Email
+
+| Choose                                                  | Settings                                                                       | Notes                                                                                        |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| Any SMTP sender (Postmark, Resend, Amazon SES, Mailgun) | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, `SMTP_SECURE` | Verify the sending domain (SPF, DKIM, DMARC) with the provider                               |
+| Turn on alert and digest email                          | `DIGEST_EMAIL_MODE=smtp`, `INSTANT_ALERTS_PER_HOUR`                            | Off by default. Each person still opts in, with a verified address and one-click unsubscribe |
+
+### AI
+
+| Choose                                                                                                    | Settings                                                                                                                      | Notes                                                                                       |
+| --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| One provider: OpenAI, Anthropic, Gemini, Mistral and others, or a gateway (Vercel AI Gateway, OpenRouter) | `AI_PROVIDER`, `AI_MODEL`, `AI_API_KEY`, optional `AI_BASE_URL`                                                               | People can also bring their own key in Settings → AI                                        |
+| Spend limits                                                                                              | `AI_MODEL_PRICES` (from the provider's price page), `AI_MONTHLY_COST_CAP_USD`, `AI_REQUESTS_PER_WEEK`, `AI_CREDITS_PER_MONTH` | With no price set, a capped request is refused instead of guessed                           |
+| A local model instead (optional)                                                                          | `AI_LOCAL_BASE_URL`, `AI_LOCAL_MODEL`                                                                                         | Needs a machine running Ollama. Check quality first with `tooling/ops/local-model-eval.mjs` |
+
+Before launch, run the AI paths once with the real key: tailoring, a letter, the LinkedIn coach and an autopilot draft.
+All of them have only been tested with stand-ins so far.
+
+### Job listings
+
+| Source                          | Kind             | What you do                                                                            | Then                                                                                                                       |
+| ------------------------------- | ---------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| USAJOBS (US federal)            | Connect          | Read the terms, request the free key under a role email, approve the source in writing | `USAJOBS_API_KEY`, `USAJOBS_CONTACT_EMAIL`, `FLAG_ENABLE_JOB_SOURCE_FETCH=true`. Steps: `product-v2/usajobs-activation.md` |
+| Greenhouse, Lever, Ashby boards | Connect + Decide | Get written permission from each employer, or from the vendor, to show their listings  | Approve each board in `packages/schema/src/job-sources.ts`                                                                 |
+| Himalayas (remote jobs)         | Build + Decide   | Approve it                                                                             | We first build expiry closing for it                                                                                       |
+| Adzuna                          | Decide           | Licence needed once the product makes money                                            | Adapter not built                                                                                                          |
+| UK sponsor register             | Connect + Decide | Download the Home Office CSV yourself; confirm its licence                             | `pnpm db:import-sponsors <file> --country GB ...` (see `external-dependencies.md`). Repeat when it is republished          |
+
+### Sign-in (optional)
+
+| Choose                                                                                    | Settings                                                                                                                              |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Google, GitHub, Apple, LinkedIn (sign-in only, never profile reading) or any OAuth server | `GOOGLE_CLIENT_ID`/`_SECRET`, `GITHUB_CLIENT_ID`/`_SECRET`, `APPLE_CLIENT_ID`/`_SECRET`, `LINKEDIN_CLIENT_ID`/`_SECRET`, or `OAUTH_*` |
+
+Email and password sign-in works without any of them.
+
+## 3. Build: adapters that are missing
+
+| Adapter                    | Recommended provider               | What we build                                                                                                     | What you supply                                                                  |
+| -------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Billing                    | Stripe (test mode first)           | A `BILLING_PROVIDER=stripe` adapter: checkout, webhooks, plan state. Today only `none` and a test fixture exist   | Stripe account, plans and prices, tax and refund terms, `BILLING_WEBHOOK_SECRET` |
+| Push to phones             | Expo Push Notifications            | An `AlertPushChannel` for instant alerts and autopilot, a device-token table with deletion, an opt-in in Settings | Apple and Google push credentials, through the store accounts in step 8          |
+| Push to browsers           | Web Push (VAPID)                   | Subscriptions, opt-in, sender; the service worker already has handlers                                            | Nothing beyond hosting (keys are generated)                                      |
+| US sponsor data            | US DOL H-1B (LCA) disclosure files | An importer for the xlsx files (the CSV importer cannot read them)                                                | Download the files; confirm the terms                                            |
+| Himalayas                  | Himalayas public feed              | Closing listings when they expire                                                                                 | Written approval of the source                                                   |
+| Phone app identity         | Expo build service or local builds | Rename the app, new bundle id and icons, remove upstream team and domain, sign-in deep links on your domain       | Name, bundle id, Apple Developer and Google Play accounts, signing keys          |
+| Error reporting (optional) | Sentry or similar                  | Server and app error capture, with personal data scrubbed                                                         | An account and a DSN                                                             |
+
+## 4. Decide: only you
+
+- **Legal:** privacy policy and terms covering AI processing, autopilot (scheduled drafting with the person's AI
+  allowance), instant-alert email, the LinkedIn coach's pasted text, and sponsor data. Have a lawyer review the
+  sponsorship wording.
+- **Pricing:** plans, a student price, trial and refunds.
+- **Job sources:** written approval for each one (D-020).
+- **Phone app:** name, identifiers, store listings, and whether to ship it at all, or to start with the installable
+  web app.
+- **Release pipeline:** `docker-publish.yml` still names the upstream image and host. Replace both before running it.
+  Every publishing workflow is manual-only now.
+- **Reviewers:** for team review and expert coaching, who reviews, on what terms.
+
+## 5. Checklist before the first real user
+
+1. Deploy with real secrets, run migrations, and check `/api/health`.
+2. Send yourself a sign-up email, a password reset and an alert email.
+3. Run one tailoring, one letter, one coach rewrite and one autopilot run with the real AI key. Read the output.
+4. Import the UK register. Look up three employers you know are on it and one you know is not.
+5. Turn on one job source. Compare one real response with the test fixture.
+6. Export and then delete a test account; check that nothing is left.
+7. Restore a backup into a scratch database.
+8. Publish the privacy policy and terms.
+
+Nothing on this list is done yet.

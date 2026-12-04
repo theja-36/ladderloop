@@ -1,5 +1,24 @@
 # Progress Log
 
+## 2026-12-04: phone screens for Autopilot and the LinkedIn coach; production guide (same branch)
+
+- Phone app: Career → Apply now has Autopilot and LinkedIn coach (`apps/mobile/app/(app)/career/{autopilot,linkedin}`,
+  `src/features/{autopilot,linkedin}`, `src/data/autopilot.ts`). Autopilot shows on, paused or off, what waits, today's
+  limit, and lists the packets ready to review and the ones that need input, with the same grouping rule as the web
+  and server. An item shows why it was prepared, its drafts (accept or reject one by one), its questions (letter
+  answers typed on the phone; the others on the web) and Not for me with a reason. The app can pause autopilot and ask
+  for a run; turning it on and resuming need a signed-in web session (D-082), because the app signs in with a token,
+  and the screen says so. Approval stays on the queue, one packet at a time. Nothing is sent.
+- The coach takes the person's headline, About and skills, scores them with the shared engine, shows the reasons, and
+  proposes rewrites from their resume and, on request, their AI model. Each suggestion is copied by the person. Its
+  wording is shared with the web (`coach-text.ts`) so translations carry over. Experience entries and the LinkedIn
+  data export stay on the web for now. Storyboard and guest modes show a short explanation instead.
+- `docs/production-guide.md`: what to connect (adapters that exist), what to build (billing, push, US sponsor data,
+  phone identity), what only the owner decides, and a launch checklist.
+- Sign-in page no longer says "Free and open source" (an upstream claim).
+- Checks: mobile typecheck, `test:ci` 42 suites and 153 tests (4 new), motion check, lint, boundaries and catalog sync
+  pass. Not run: a simulator or a device; the screens have not been seen on a phone.
+
 ## 2026-12-04: full audit of the LadderLoop branch, and fixes (same branch, uncommitted)
 
 - Audit: seven areas (autopilot, LinkedIn coach, resume markets, discovery, server security, web quality, platform),
