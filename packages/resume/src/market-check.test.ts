@@ -420,6 +420,25 @@ describe("applyMarketPreset", () => {
 		expect(preset.alreadyMatching.length).toBeGreaterThan(0);
 	});
 
+	it("proposes Europass headings and order for an EU country, and only there", () => {
+		const resume = student();
+		resume.summary.title = "Profile";
+		resume.summary.content = "<p>Student looking for an internship.</p>";
+		resume.summary.hidden = false;
+		const europass = applyMarketPreset(resume, "NL", { now: NOW, europass: true });
+		const titles = europass.proposals.filter((proposal) => proposal.label.startsWith("Rename"));
+		expect(JSON.stringify(titles)).toMatch(/About me/);
+		expect(europass.notes.join(" ")).toMatch(/europass\.europa\.eu/);
+		const plain = applyMarketPreset(resume, "NL", { now: NOW });
+		expect(JSON.stringify(plain.proposals)).not.toMatch(/About me/);
+		// The UK is not a Europass country: the option changes nothing there.
+		const uk = applyMarketPreset(resume, "GB", { now: NOW, europass: true });
+		expect(uk.notes.join(" ")).not.toMatch(/Europass/);
+		const batch = applyMarketProposals(resume, europass.proposals);
+		expect(batch.stale).toEqual([]);
+		expect(batch.resume.summary.content).toBe(resume.summary.content);
+	});
+
 	it("never deletes content: applying everything keeps every entry, field and the photo file", () => {
 		const resume = student();
 		const preset = applyMarketPreset(resume, "US", { now: NOW });

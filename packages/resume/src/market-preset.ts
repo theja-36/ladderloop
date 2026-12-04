@@ -1,6 +1,6 @@
 import type { MarketProposal } from "./market-proposal";
 import type { ResumeData } from "@reactive-resume/schema/resume/data";
-import type { CareerStage, MarketSectionKey } from "@reactive-resume/schema/resume/market-profile";
+import type { CareerStage, MarketResumeProfile, MarketSectionKey } from "@reactive-resume/schema/resume/market-profile";
 import { marketResumeProfileFor } from "@reactive-resume/schema/resume/market-profile";
 import {
 	desiredOrder,
@@ -20,8 +20,84 @@ import {
 } from "./market-utils";
 import { blockText } from "./proposals";
 
+/** EU and EEA countries (and Switzerland) where the Europass CV is recognised. The UK is not one of them. */
+export const EUROPASS_COUNTRIES: ReadonlySet<string> = new Set([
+	"AT",
+	"BE",
+	"BG",
+	"CH",
+	"CY",
+	"CZ",
+	"DE",
+	"DK",
+	"EE",
+	"ES",
+	"FI",
+	"FR",
+	"GR",
+	"HR",
+	"HU",
+	"IE",
+	"IS",
+	"IT",
+	"LI",
+	"LT",
+	"LU",
+	"LV",
+	"MT",
+	"NL",
+	"NO",
+	"PL",
+	"PT",
+	"RO",
+	"SE",
+	"SI",
+	"SK",
+]);
+
+const EUROPASS_ORDER: MarketSectionKey[] = [
+	"summary",
+	"experience",
+	"education",
+	"languages",
+	"skills",
+	"certifications",
+	"projects",
+	"volunteer",
+	"awards",
+	"publications",
+	"interests",
+	"profiles",
+	"references",
+];
+
+/** A country's profile with the Europass CV's headings, order, paper and date style. */
+function europassProfile(profile: MarketResumeProfile): MarketResumeProfile {
+	const titles = { ...profile.sections.titles };
+	// Only the Europass heading counts as matching, so "Profile" is proposed as "About me".
+	const set = (key: MarketSectionKey, preferred: string) => {
+		titles[key] = { preferred, accepted: [preferred] };
+	};
+	set("summary", "About me");
+	set("experience", "Work experience");
+	set("education", "Education and training");
+	set("languages", "Language skills");
+	set("skills", "Skills");
+	return {
+		...profile,
+		paper: "a4",
+		dateFormats: ["numeric", ...profile.dateFormats.filter((format) => format !== "numeric")],
+		sections: { ...profile.sections, titles, order: { student: EUROPASS_ORDER, experienced: EUROPASS_ORDER } },
+	};
+}
+
 export type MarketPresetOptions = {
 	careerStage?: CareerStage;
+	/**
+	 * Use the EU's Europass CV headings and order instead of the country's own (EU and EEA countries only): "About me",
+	 * "Work experience", "Education and training", "Language skills". Paper and dates follow Europass (A4, numeric).
+	 */
+	europass?: boolean;
 	now?: Date;
 	defaultSectionTitle?: (key: MarketSectionKey) => string | undefined;
 };
@@ -50,12 +126,18 @@ export function applyMarketPreset(
 ): MarketPreset {
 	const stage = options.careerStage ?? inferCareerStage(resume, options.now);
 	const code = country.trim().toUpperCase();
-	const profile = marketResumeProfileFor(code);
+	const countryProfile = marketResumeProfileFor(code);
 	const preset: MarketPreset = { country: code, stage, proposals: [], alreadyMatching: [], notes: [] };
-	if (!profile) {
+	if (!countryProfile) {
 		preset.notes.push(`There are no resume conventions for ${code} yet, so nothing was proposed.`);
 		return preset;
 	}
+	const europass = Boolean(options.europass) && EUROPASS_COUNTRIES.has(code);
+	const profile = europass ? europassProfile(countryProfile) : countryProfile;
+	if (europass)
+		preset.notes.push(
+			"Europass headings and order only. The Europass design itself is made on europass.europa.eu; this resume keeps its own template.",
+		);
 	const place = placeName(code);
 	const { page } = resume.metadata;
 
