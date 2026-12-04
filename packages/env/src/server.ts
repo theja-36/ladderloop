@@ -295,6 +295,9 @@ export const env = createEnv({
 		// NAV (Norway) job feed token, sent as a bearer token. A production token comes from NAV by email with written
 		// agreement to its terms; the public test token rotates and is not for production.
 		NAV_API_TOKEN: z.string().trim().min(1).optional(),
+		// Jooble REST API keys, one per country site, as `uk=KEY,de=KEY`; each is sent in the URL path. Free tier: 100
+		// requests a day per key.
+		JOOBLE_API_KEYS: z.string().trim().min(1).optional(),
 		// Browser push (Web Push with VAPID). Generate the pair once with `node tooling/ops/vapid-keys.mjs`; keep the
 		// private key secret. The subject is a mailto: or https: contact for the push services.
 		VAPID_PUBLIC_KEY: z.string().trim().min(40).optional(),
