@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<nhsJobs>
+	<vacancyDetails>
+		<id>9100001</id>
+		<reference>X0001-26-00001</reference>
+		<title>Data Analyst</title>
+		<description>Join our analytics team to turn hospital activity data into insight. Visa sponsorship is available for this role.</description>
+		<employer>Northvale Example NHS Foundation Trust</employer>
+		<type>Permanent</type>
+		<salary>£28392.00 to £31157.00</salary>
+		<closeDate>2026-12-16</closeDate>
+		<postDate>2026-12-02T14:35:07.340801631</postDate>
+		<url>https://beta.jobs.nhs.uk/candidate/jobadvert/X0001-26-00001</url>
+		<locations>
+			<location>Leeds, LS1 0AA</location>
+		</locations>
+	</vacancyDetails>
+	<vacancyDetails>
+		<id>9100002</id>
+		<reference>X0002-26-00007</reference>
+		<title>Digital &amp; Data Project Manager</title>
+		<description>Lead data projects across two sites ...</description>
+		<employer>Southmere Example Community Trust</employer>
+		<type>Fixed term</type>
+		<salary>£31,049 to £37,796 a year</salary>
+		<closeDate>2027-01-04</closeDate>
+		<postDate>2026-12-01T09:00:00</postDate>
+		<url>https://www.jobs.nhs.uk/candidate/jobadvert/X0002-26-00007</url>
+		<locations>
+			<location>Fernbridge, FB2 1ZZ</location>
+			<location>Oakhurst, OK3 4ZZ</location>
+		</locations>
+	</vacancyDetails>
+	<vacancyDetails>
+		<id>9100003</id>
+		<reference>X0003-26-00002</reference>
+		<title>Bank Healthcare Support Worker</title>
+		<description>Flexible bank shifts.</description>
+		<employer>Example Primary Care Network</employer>
+		<type>Bank</type>
+		<salary>£13.21</salary>
+		<closeDate>2027-01-31</closeDate>
+		<postDate>2026-12-03T12:55:44.686682762</postDate>
+		<url>https://beta.jobs.nhs.uk/candidate/jobadvert/X0003-26-00002</url>
+		<locations>
+			<location>Nationally, LS1 0AA</location>
+		</locations>
+	</vacancyDetails>
+	<vacancyDetails>
+		<id>9100004</id>
+		<reference>X0004-26-00003</reference>
+		<title>Clinical Coding Placement</title>
+		<description>A summer placement in clinical coding.</description>
+		<employer>Example Medical Practice</employer>
+		<type>Secondment</type>
+		<salary>Negotiable</salary>
+		<closeDate>not a date</closeDate>
+		<postDate>yesterday</postDate>
+		<url>https://beta.jobs.nhs.uk/candidate/jobadvert/X0004-26-00003</url>
+		<locations>
+			<location>Remote, EX1 1ZZ</location>
+		</locations>
+	</vacancyDetails>
+	<vacancyDetails>
+		<id>9100005</id>
+		<reference>X0005-26-00004</reference>
+		<title>Data Officer</title>
+		<description>Missing employer: must be skipped.</description>
+		<type>Permanent</type>
+		<salary>£25760.00 to £27476.00</salary>
+		<closeDate>2026-12-13</closeDate>
+		<postDate>2026-11-30T10:31:32.787351085</postDate>
+		<url>https://beta.jobs.nhs.uk/candidate/jobadvert/X0005-26-00004</url>
+		<locations>
+			<location>Dorchester, DT1 1ZZ</location>
+		</locations>
+	</vacancyDetails>
+	<vacancyDetails>
+		<id>9100006</id>
+		<reference>X0006-26-00005</reference>
+		<title>Data Lead</title>
+		<description>Advert link on another host: must be skipped.</description>
+		<employer>Example Walton Trust</employer>
+		<type>Permanent</type>
+		<salary>£39959.00 to £48117.00</salary>
+		<closeDate>2026-12-15</closeDate>
+		<postDate>2026-12-01T14:27:35.923859795</postDate>
+		<url>https://jobs.example.com/candidate/jobadvert/X0006-26-00005</url>
+		<locations>
+			<location>Liverpool, L9 1ZZ</location>
+		</locations>
+	</vacancyDetails>
+	<totalPages>2</totalPages>
+	<totalResults>12</totalResults>
+</nhsJobs>

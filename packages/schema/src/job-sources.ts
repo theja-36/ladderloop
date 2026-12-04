@@ -501,7 +501,9 @@ export const JOB_SOURCES: readonly JobSource[] = [
 				},
 			],
 		},
-		technical: { adapter: "none" },
+		// Built from the dataset's metadata; records were rate limited when checked (2026-12-04). No description field.
+		technical: { adapter: "available" },
+		attribution: "Source: Le Forem (CC BY-SA 4.0)",
 	}),
 	source({
 		id: "nhs-jobs",
@@ -519,7 +521,9 @@ export const JOB_SOURCES: readonly JobSource[] = [
 				},
 			],
 		},
-		technical: { adapter: "none" },
+		// Shape checked against the live XML feed (2026-12-04): 10 vacancies a page; adverts close on their closing date.
+		technical: { adapter: "available" },
+		attribution: "Source: NHS Jobs",
 	}),
 	source({
 		id: "france-travail",
@@ -591,11 +595,13 @@ export const JOB_SOURCES: readonly JobSource[] = [
 					kind: "vendor-docs",
 					reference: "https://jooble.org/api/about",
 					date: "2026-12-04",
-					note: "POST {cc}.jooble.org/api/{key}. Commercial use, attribution and caching terms not found (terms page not read).",
+					note: "POST {cc}.jooble.org/api/{key}. The API pages state no terms for commercial use, attribution or storage; the site terms (2019) forbid republishing site content without written permission. Ask Jooble in writing.",
 				},
 			],
 		},
-		technical: { adapter: "none" },
+		// Built from the API documentation only (no key to check a real response). Needs JOOBLE_API_KEYS (uk=KEY,de=KEY).
+		technical: { adapter: "available" },
+		attribution: "Source: Jooble",
 	}),
 	source({
 		id: "arbitrary-url",

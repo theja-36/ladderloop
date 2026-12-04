@@ -7,8 +7,11 @@ import { greenhouse } from "./greenhouse";
 import { himalayas } from "./himalayas";
 import { jobicy } from "./jobicy";
 import { jobtech } from "./jobtech";
+import { jooble } from "./jooble";
+import { leForem } from "./le-forem";
 import { lever } from "./lever";
 import { nav } from "./nav";
+import { nhsJobs } from "./nhs-jobs";
 import { personio } from "./personio";
 import { recruitee } from "./recruitee";
 import { reed } from "./reed";
@@ -32,7 +35,10 @@ export type NetworkAdapterId =
 	| "apprenticeships"
 	| "personio"
 	| "smartrecruiters"
-	| "nav";
+	| "nav"
+	| "le-forem"
+	| "nhs-jobs"
+	| "jooble";
 
 export const NETWORK_ADAPTERS: Record<NetworkAdapterId, SourceAdapter> = {
 	greenhouse,
@@ -51,6 +57,9 @@ export const NETWORK_ADAPTERS: Record<NetworkAdapterId, SourceAdapter> = {
 	personio,
 	smartrecruiters,
 	nav,
+	"le-forem": leForem,
+	"nhs-jobs": nhsJobs,
+	jooble,
 };
 
 export function getNetworkAdapter(id: string): SourceAdapter | null {

@@ -1,0 +1,61 @@
+{
+	"total_count": 24525,
+	"results": [
+		{
+			"numerooffreforem": "9000001",
+			"titreoffre": "Analyste de données",
+			"lieuxtravaillocalite": ["Namur", "Liège"],
+			"lieuxtravailregion": ["Province de Namur", "Province de Liège"],
+			"lieuxtravailcodepostal": ["5000", "4000"],
+			"lieuxtravailregionnuts": ["BE352", "BE332"],
+			"typecontrat": "CDI",
+			"nomemployeur": "Fictive Données SRL",
+			"regimetravail": "Temps plein",
+			"nombrepostes": 1,
+			"langues": ["Français", "Anglais"],
+			"secteurs": ["Activités informatiques"],
+			"source": "Le Forem",
+			"url": "https://www.leforem.be/recherche-offres/offre-detail/9000001",
+			"datedebutdiffusion": "2026-12-03",
+			"datefindiffusion": "2027-01-31"
+		},
+		{
+			"numerooffreforem": "9000002",
+			"titreoffre": "Stagiaire en communication",
+			"lieuxtravaillocalite": "Charleroi",
+			"lieuxtravailregion": "Province de Hainaut",
+			"lieuxtravailregionnuts": "BE322",
+			"typecontrat": "Stage",
+			"nomemployeur": "Agence Imaginaire ASBL",
+			"regimetravail": "Temps partiel",
+			"url": "https://www.leforem.be/recherche-offres/offre-detail/9000002",
+			"datedebutdiffusion": "2026-12-02"
+		},
+		{
+			"numerooffreforem": "9000003",
+			"titreoffre": "Opérateur de production",
+			"lieuxtravaillocalite": ["Mons"],
+			"lieuxtravailregion": ["Province de Hainaut"],
+			"typecontrat": "Intérim",
+			"nomemployeur": "Intérim Inventé SA",
+			"regimetravail": "Temps plein ou temps partiel",
+			"url": "https://www.leforem.be/recherche-offres/offre-detail/9000003",
+			"datedebutdiffusion": "2026-12-01"
+		},
+		{
+			"numerooffreforem": "9000004",
+			"titreoffre": "Offre sans lien Forem",
+			"nomemployeur": "Ailleurs SPRL",
+			"url": "https://jobs.ailleurs.example/9000004",
+			"datedebutdiffusion": "2026-12-01"
+		},
+		{
+			"numerooffreforem": "9000005",
+			"titreoffre": "Offre en http",
+			"nomemployeur": "Ancien Lien SA",
+			"url": "http://www.leforem.be/recherche-offres/offre-detail/9000005"
+		},
+		{ "numerooffreforem": "9000006", "nomemployeur": "Sans Titre SA" },
+		"not an object"
+	]
+}

@@ -1,0 +1,33 @@
+{
+	"totalCount": 7,
+	"jobs": [
+		{
+			"id": 7100000000000001,
+			"title": "Graduate Data Analyst",
+			"location": "Leeds, West Yorkshire",
+			"snippet": "&nbsp;Synthetic posting. Build weekly reports in <b>SQL</b>. Visa sponsorship is available for this role.&nbsp;",
+			"salary": "£26,000 - £30,000 GBP",
+			"source": "fictional-board.example",
+			"type": "Full-time",
+			"link": "https://uk.jooble.org/desc/7100000000000001",
+			"company": "Fictional Harbour Ltd",
+			"updated": "2026-12-01T09:30:00.0000000"
+		},
+		{
+			"id": "7100000000000002",
+			"title": "Marketing Intern",
+			"location": "Remote",
+			"snippet": "Synthetic internship.",
+			"salary": "",
+			"source": "fictional-board.example",
+			"type": "",
+			"link": "https://jooble.org/desc/7100000000000002",
+			"company": "",
+			"updated": "not a date"
+		},
+		{ "id": 7100000000000003, "title": "No link" },
+		{ "id": 7100000000000004, "title": "Elsewhere", "link": "https://elsewhere.example.test/job/4" },
+		{ "id": 7100000000000005, "title": "Plain http", "link": "http://uk.jooble.org/desc/7100000000000005" },
+		"not an object"
+	]
+}
