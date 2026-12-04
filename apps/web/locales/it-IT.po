@@ -11454,6 +11454,10 @@ msgctxt "A number or metric stated in a resume"
 msgid "Figure"
 msgstr "Cifra"
 
+#: src/features/discover/listing-detail.tsx
+msgid "Figures from official pages, with the date we read them. Rules change and the official page wins. This does not say whether you would qualify."
+msgstr ""
+
 #: src/features/documents/import/import-page.tsx
 msgid "File"
 msgstr "File"
@@ -18470,6 +18474,11 @@ msgstr "Giorni in ufficio a settimana, al massimo"
 msgid "Office days not stated"
 msgstr "Giorni in ufficio non indicati"
 
+#. placeholder {0}: fact.checkedOn
+#: src/features/discover/listing-detail.tsx
+msgid "Official page, read {0}"
+msgstr ""
+
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
 msgid "Offline · saved on this device"
@@ -20815,6 +20824,10 @@ msgstr ""
 #. placeholder {2}: query.salaryCurrency ?? ""
 #: src/features/discover/format.ts
 msgid "Published pay {0}–{1} {2}"
+msgstr ""
+
+#: src/features/discover/listing-detail.tsx
+msgid "Published visa figures"
 msgstr ""
 
 #: src/features/resume/editor/write/entries.tsx
@@ -27030,6 +27043,14 @@ msgstr "la lettera di presentazione collegata"
 msgid "the linked resume"
 msgstr "il curriculum collegato"
 
+#: src/features/discover/listing-detail.tsx
+msgid "The listed pay is at or above this figure."
+msgstr ""
+
+#: src/features/discover/listing-detail.tsx
+msgid "The listed pay is below this figure."
+msgstr ""
+
 #: src/features/discover/filters.tsx
 msgid "The listing does not say it refuses sponsorship"
 msgstr ""
@@ -27733,6 +27754,10 @@ msgstr ""
 #: src/features/resume/editor/check/issues.ts
 msgid "This entry"
 msgstr "Questa voce"
+
+#: src/features/discover/listing-detail.tsx
+msgid "This figure falls inside the listed pay range."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "This file contains form fields."
@@ -29326,6 +29351,10 @@ msgstr "Usa esempio"
 #: src/features/career/draft-recovery.tsx
 msgid "Use saved version"
 msgstr "Usa la versione salvata"
+
+#: src/features/resume/editor/market/preset-panel.tsx
+msgid "Use the Europass CV headings for {country}"
+msgstr ""
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Use the standard heading"

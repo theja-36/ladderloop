@@ -11454,6 +11454,10 @@ msgctxt "A number or metric stated in a resume"
 msgid "Figure"
 msgstr "Figure"
 
+#: src/features/discover/listing-detail.tsx
+msgid "Figures from official pages, with the date we read them. Rules change and the official page wins. This does not say whether you would qualify."
+msgstr "Figures from official pages, with the date we read them. Rules change and the official page wins. This does not say whether you would qualify."
+
 #: src/features/documents/import/import-page.tsx
 msgid "File"
 msgstr "File"
@@ -18470,6 +18474,11 @@ msgstr "Office days a week, at most"
 msgid "Office days not stated"
 msgstr "Office days not stated"
 
+#. placeholder {0}: fact.checkedOn
+#: src/features/discover/listing-detail.tsx
+msgid "Official page, read {0}"
+msgstr "Official page, read {0}"
+
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
 msgid "Offline · saved on this device"
@@ -20816,6 +20825,10 @@ msgstr "Published pay"
 #: src/features/discover/format.ts
 msgid "Published pay {0}–{1} {2}"
 msgstr "Published pay {0}–{1} {2}"
+
+#: src/features/discover/listing-detail.tsx
+msgid "Published visa figures"
+msgstr "Published visa figures"
 
 #: src/features/resume/editor/write/entries.tsx
 msgid "Publisher"
@@ -27030,6 +27043,14 @@ msgstr "the linked cover letter"
 msgid "the linked resume"
 msgstr "the linked resume"
 
+#: src/features/discover/listing-detail.tsx
+msgid "The listed pay is at or above this figure."
+msgstr "The listed pay is at or above this figure."
+
+#: src/features/discover/listing-detail.tsx
+msgid "The listed pay is below this figure."
+msgstr "The listed pay is below this figure."
+
 #: src/features/discover/filters.tsx
 msgid "The listing does not say it refuses sponsorship"
 msgstr "The listing does not say it refuses sponsorship"
@@ -27733,6 +27754,10 @@ msgstr "this employer takes applications on its own page, so you apply there."
 #: src/features/resume/editor/check/issues.ts
 msgid "This entry"
 msgstr "This entry"
+
+#: src/features/discover/listing-detail.tsx
+msgid "This figure falls inside the listed pay range."
+msgstr "This figure falls inside the listed pay range."
 
 #: src/features/ats-checker/messages.ts
 msgid "This file contains form fields."
@@ -29326,6 +29351,10 @@ msgstr "Use sample"
 #: src/features/career/draft-recovery.tsx
 msgid "Use saved version"
 msgstr "Use saved version"
+
+#: src/features/resume/editor/market/preset-panel.tsx
+msgid "Use the Europass CV headings for {country}"
+msgstr "Use the Europass CV headings for {country}"
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Use the standard heading"
