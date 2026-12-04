@@ -233,6 +233,55 @@ export const JOB_SOURCES: readonly JobSource[] = [
 		attribution: "Source: Reed.co.uk. Apply on the linked page.",
 	}),
 	source({
+		id: "arbeitnow",
+		label: "Arbeitnow (Germany and Europe)",
+		kind: "licensed-feed",
+		approval: {
+			status: "licence-required",
+			restrictions: [
+				"Commercial use needs a paid agreement with Arbeitnow (monthly fee, proposed by the user of the API)",
+				"Link back to Arbeitnow; keep each job link unchanged",
+				"Do not overload the free API",
+			],
+			evidence: [
+				{
+					kind: "terms",
+					reference: "https://www.arbeitnow.com/api/job-board-api",
+					date: "2026-12-04",
+					note: "meta.terms: free public API; link back appreciated; commercial use by agreement for a monthly fee. The full terms of service page was not read.",
+				},
+			],
+		},
+		// A parser exists from the documented response; fixture-tested only. No key is needed.
+		technical: { adapter: "available" },
+		attribution: "Source: Arbeitnow (arbeitnow.com). Apply on the linked page.",
+	}),
+	source({
+		id: "job-market-finland",
+		label: "Job Market Finland (Työmarkkinatori)",
+		kind: "government-feed",
+		approval: {
+			status: "unreviewed",
+			restrictions: [
+				"Accept the terms of use and get credentials from the KEHA Centre",
+				'Always show the source: "Source: Job Market Finland\'s customer information system"',
+				"Do not pass postings to third parties; remove postings promptly when they are removed there",
+				"Do not present the service as official",
+			],
+			evidence: [
+				{
+					kind: "terms",
+					reference:
+						"https://tyomarkkinatori.fi/en/instructions-and-support/interfaces/interfaces-for-job-postings/terms-of-use-for-job-market-finlands-job-posting-apis",
+					date: "2026-12-04",
+					note: "Terms updated 12.3.2026. The retrieval API is POST with newline-delimited JSON and needs KEHA credentials; no adapter yet.",
+				},
+			],
+		},
+		technical: { adapter: "none" },
+		attribution: "Source: Job Market Finland's customer information system",
+	}),
+	source({
 		id: "adzuna",
 		label: "Adzuna",
 		kind: "licensed-feed",

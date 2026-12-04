@@ -29,6 +29,7 @@
 		"./resume/stylesheet": "./src/resume/stylesheet.ts",
 		"./resume/*": "./src/resume/*.ts",
 		"./templates": "./src/templates.ts",
+		"./visa-facts": "./src/visa-facts.ts",
 		"./application-profile": "./src/application-profile.ts",
 		"./linkedin": "./src/linkedin.ts"
 	},
