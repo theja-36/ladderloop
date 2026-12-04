@@ -1,11 +1,45 @@
 import { describe, expect, it } from "vite-plus/test";
 import { countryCodeSchema } from "@reactive-resume/utils/region";
-import { hasVerifiedJobCoverage, marketFor, MARKETS, marketSchema, VERIFIED_JOB_SOURCES } from "./markets";
+import {
+	FOCUS_MARKETS,
+	focusFirst,
+	hasVerifiedJobCoverage,
+	marketFor,
+	MARKETS,
+	marketSchema,
+	VERIFIED_JOB_SOURCES,
+} from "./markets";
 
 describe("markets", () => {
 	it("prepares the planned countries, each on its own", () => {
 		expect(MARKETS.map((entry) => entry.country).toSorted()).toEqual(
-			["AE", "AU", "CA", "CH", "DE", "ES", "FR", "GB", "IE", "IN", "IT", "JP", "NL", "NZ", "SE", "SG", "US"].toSorted(),
+			[
+				"AE",
+				"AU",
+				"CA",
+				"CH",
+				"DE",
+				"ES",
+				"FR",
+				"GB",
+				"IE",
+				"IN",
+				"IT",
+				"JP",
+				"NL",
+				"NZ",
+				"SE",
+				"SG",
+				"US",
+				"AT",
+				"BE",
+				"DK",
+				"FI",
+				"LU",
+				"NO",
+				"PL",
+				"PT",
+			].toSorted(),
 		);
 		expect(new Set(MARKETS.map((entry) => entry.country)).size).toBe(MARKETS.length);
 		for (const entry of MARKETS) expect(marketSchema.parse(entry)).toEqual(entry);
@@ -35,5 +69,16 @@ describe("markets", () => {
 		expect(marketFor("BR")).toBeUndefined();
 		expect(marketFor(null)).toBeUndefined();
 		expect(hasVerifiedJobCoverage("BR")).toBe(false);
+	});
+
+	it("puts the UK and Europe first, and keeps every other country available", () => {
+		const focus = FOCUS_MARKETS.map((entry) => entry.country);
+		expect(focus).toContain("GB");
+		expect(focus).toEqual(
+			expect.arrayContaining(["IE", "DE", "FR", "NL", "BE", "AT", "DK", "FI", "NO", "PL", "PT", "LU"]),
+		);
+		expect(focus).not.toContain("US");
+		expect(focusFirst(["US", "DE", "IN", "GB"], (code) => code)).toEqual(["DE", "GB", "US", "IN"]);
+		expect(marketFor("PL")).toMatchObject({ salaryCurrency: "PLN", documentTerm: "cv", focus: true });
 	});
 });

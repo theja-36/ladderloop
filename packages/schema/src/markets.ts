@@ -36,11 +36,34 @@ export const marketSchema = z.strictObject({
 	internshipTerms: z.array(z.string().min(1)).min(1),
 	/** Verified job sources for this country (IDs from VERIFIED_JOB_SOURCES). Empty means no verified coverage. */
 	jobSources: z.array(z.string().min(1)),
+	/** LadderLoop's focus (owner, 2026-12-04): the UK and Europe come first in every list; the rest stay available. */
+	focus: z.boolean().default(false),
 });
 
 export type Market = z.infer<typeof marketSchema>;
 
-const market = (entry: Market): Market => marketSchema.parse(entry);
+const FOCUS = new Set([
+	"GB",
+	"IE",
+	"DE",
+	"FR",
+	"NL",
+	"ES",
+	"IT",
+	"SE",
+	"CH",
+	"BE",
+	"AT",
+	"DK",
+	"FI",
+	"NO",
+	"PL",
+	"PT",
+	"LU",
+]);
+
+const market = (entry: Omit<Market, "focus">): Market =>
+	marketSchema.parse({ ...entry, focus: FOCUS.has(entry.country) });
 
 export const MARKETS: readonly Market[] = [
 	market({
@@ -164,6 +187,86 @@ export const MARKETS: readonly Market[] = [
 		jobSources: [],
 	}),
 	market({
+		country: "BE",
+		status: "planned",
+		formattingLocale: "nl-BE",
+		salaryCurrency: "EUR",
+		salaryPeriod: "month",
+		documentTerm: "cv",
+		internshipTerms: ["stage", "internship", "traineeship"],
+		jobSources: [],
+	}),
+	market({
+		country: "AT",
+		status: "planned",
+		formattingLocale: "de-AT",
+		salaryCurrency: "EUR",
+		salaryPeriod: "month",
+		documentTerm: "cv",
+		internshipTerms: ["Praktikum", "Trainee"],
+		jobSources: [],
+	}),
+	market({
+		country: "DK",
+		status: "planned",
+		formattingLocale: "da-DK",
+		salaryCurrency: "DKK",
+		salaryPeriod: "month",
+		documentTerm: "cv",
+		internshipTerms: ["praktik", "studiejob", "trainee"],
+		jobSources: [],
+	}),
+	market({
+		country: "FI",
+		status: "planned",
+		formattingLocale: "fi-FI",
+		salaryCurrency: "EUR",
+		salaryPeriod: "month",
+		documentTerm: "cv",
+		internshipTerms: ["harjoittelu", "kesätyö", "trainee"],
+		jobSources: [],
+	}),
+	market({
+		country: "NO",
+		status: "planned",
+		formattingLocale: "nb-NO",
+		salaryCurrency: "NOK",
+		salaryPeriod: "year",
+		documentTerm: "cv",
+		internshipTerms: ["internship", "sommerjobb", "trainee"],
+		jobSources: [],
+	}),
+	market({
+		country: "PL",
+		status: "planned",
+		formattingLocale: "pl-PL",
+		salaryCurrency: "PLN",
+		salaryPeriod: "month",
+		documentTerm: "cv",
+		internshipTerms: ["staż", "praktyki", "internship"],
+		jobSources: [],
+	}),
+	market({
+		country: "PT",
+		status: "planned",
+		formattingLocale: "pt-PT",
+		salaryCurrency: "EUR",
+		salaryPeriod: "month",
+		documentTerm: "cv",
+		internshipTerms: ["estágio", "internship"],
+		jobSources: [],
+	}),
+	market({
+		country: "LU",
+		status: "planned",
+		formattingLocale: "fr-LU",
+		salaryCurrency: "EUR",
+		salaryPeriod: "month",
+		documentTerm: "cv",
+		internshipTerms: ["stage", "internship"],
+		jobSources: [],
+	}),
+	market({
 		country: "CH",
 		status: "planned",
 		formattingLocale: "de-CH",
@@ -222,3 +325,15 @@ export const marketFor = (country: string | null | undefined): Market | undefine
 /** Whether a country has any verified job source. False for every market today. */
 export const hasVerifiedJobCoverage = (country: string | null | undefined): boolean =>
 	(marketFor(country)?.jobSources.length ?? 0) > 0;
+
+/** The UK and European markets, in their listed order: shown first wherever a person picks countries. */
+export const FOCUS_MARKETS: readonly Market[] = MARKETS.filter((entry) => entry.focus);
+
+/** Countries sorted so the UK and Europe come first, keeping each group's own order. */
+export function focusFirst<T>(items: readonly T[], countryOf: (item: T) => string): T[] {
+	const focus = new Set(FOCUS_MARKETS.map((entry) => entry.country));
+	return [
+		...items.filter((item) => focus.has(countryOf(item))),
+		...items.filter((item) => !focus.has(countryOf(item))),
+	];
+}

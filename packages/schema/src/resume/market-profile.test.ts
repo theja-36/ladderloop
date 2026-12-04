@@ -2,7 +2,33 @@ import { describe, expect, it } from "vite-plus/test";
 import { MARKETS } from "../markets";
 import { MARKET_RESUME_PROFILES, marketResumeProfileFor, marketResumeProfileSchema, RULE_KEYS } from "./market-profile";
 
-const REQUIRED = ["US", "CA", "GB", "IE", "DE", "FR", "NL", "ES", "IT", "SE", "CH", "IN", "AE", "SG", "AU", "NZ", "JP"];
+const REQUIRED = [
+	"US",
+	"CA",
+	"GB",
+	"IE",
+	"DE",
+	"FR",
+	"NL",
+	"ES",
+	"IT",
+	"SE",
+	"CH",
+	"IN",
+	"AE",
+	"SG",
+	"AU",
+	"NZ",
+	"JP",
+	"AT",
+	"BE",
+	"DK",
+	"FI",
+	"LU",
+	"NO",
+	"PL",
+	"PT",
+];
 
 describe("market resume profiles", () => {
 	it("covers every required country once, and every MARKETS entry", () => {
