@@ -18,6 +18,8 @@ vi.mock("@/libs/orpc/client", () => ({
 				approve: { mutationOptions: api.mutation },
 				revoke: { mutationOptions: api.mutation },
 				addBoard: { mutationOptions: api.mutation },
+				readNow: { mutationOptions: api.mutation },
+				setPaused: { mutationOptions: api.mutation },
 			},
 		},
 	},
@@ -91,5 +93,43 @@ describe("job sources settings", () => {
 		expect(screen.getByRole("button", { name: "Revoke" })).toBeTruthy();
 		expect(screen.getByText("Never read, by policy")).toBeTruthy();
 		expect(screen.getByTestId("fetch-switch").textContent).toContain("FLAG_ENABLE_JOB_SOURCE_FETCH=true");
+	});
+
+	it("gives each board Read now and Pause, and says how its last read went", async () => {
+		api.admin.mockResolvedValueOnce({
+			fetchEnabled: true,
+			history: [],
+			sources: [
+				source({
+					boards: [
+						{
+							id: "b1",
+							adapter: "jobicy",
+							token: "uk",
+							label: "uk",
+							pausedAt: null,
+							lastStatus: "ok",
+							lastPolledAt: "2026-12-04T10:00:00.000Z",
+							openCount: 12,
+							backoffUntil: null,
+							lastRun: {
+								at: "2026-12-04T10:00:00.000Z",
+								outcome: "ok",
+								reason: null,
+								inserted: 12,
+								updated: 0,
+								closed: 0,
+								parsed: 12,
+							},
+						},
+					],
+				}),
+			],
+		});
+		view();
+		(await screen.findByRole("button", { name: "Details" })).click();
+		expect(await screen.findByRole("button", { name: "Read now" })).toBeTruthy();
+		expect(screen.getByRole("button", { name: "Pause" })).toBeTruthy();
+		expect(screen.getByTestId("board-uk").textContent).toContain("read fine");
 	});
 });

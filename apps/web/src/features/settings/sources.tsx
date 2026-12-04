@@ -251,6 +251,130 @@ function AddBoard({ source }: { source: Source }) {
 	);
 }
 
+type Board = Source["boards"][number];
+
+const runText = (outcome: string) =>
+	({
+		ok: t`read fine`,
+		partial: t`partly read; nothing was closed because of it`,
+		unchanged: t`unchanged since the last read`,
+		quarantined: t`read but not trusted; nothing was stored`,
+		error: t`failed`,
+	})[outcome] ?? outcome;
+
+const skipText = (reason: string) =>
+	({
+		"not-approved": t`Not read: this source isn't approved.`,
+		"no-adapter": t`Not read: there is no reader for it.`,
+		"operator-off": t`Not read: reading is switched off for this deployment.`,
+		"not-configured": t`Not read: a setting this source needs isn't set.`,
+		"invalid-board": t`Not read: the reader doesn't accept this board name, so the board was paused.`,
+		"host-budget": t`Not read: this source's request budget is used up for now. Try again in a minute.`,
+		"unknown-source": t`Not read: this board's reader isn't known.`,
+	})[reason] ?? t`Not read (${reason}).`;
+
+/** The poller's outcome for one read, loosely: each status carries some of these. */
+type ReadResult = { status: string; reason?: string; inserted?: number; closed?: number; blocked?: boolean };
+
+const resultText = (result: ReadResult) => {
+	if (result.status === "skipped") return skipText(result.reason ?? "");
+	if (result.status === "unchanged") return t`Read: nothing changed since the last read.`;
+	if (result.status === "quarantined") {
+		const why = result.reason ?? "";
+		return result.blocked
+			? t`Read but not trusted (${why}). After repeated failures the board was stopped.`
+			: t`Read but not trusted (${why}); nothing was stored or closed.`;
+	}
+	if (result.status === "error")
+		return result.blocked
+			? t`The read failed again, so the board was stopped. Fix the cause, then resume it.`
+			: t`The read failed. It will be retried later.`;
+	const added = result.inserted ?? 0;
+	const closed = result.closed ?? 0;
+	return result.status === "partial"
+		? t`Partly read: ${added} new, ${closed} closed. Some postings wait for the next read.`
+		: t`Read: ${added} new, ${closed} closed.`;
+};
+
+function BoardRow({ board }: { board: Board }) {
+	const refresh = useRefresh();
+	const [result, setResult] = useState<string | null>(null);
+	const read = useMutation({
+		...orpc.discover.sources.readNow.mutationOptions(),
+		onSuccess: async (outcome) => {
+			setResult(resultText(outcome as ReadResult));
+			await refresh();
+		},
+		onError: (error) => toastError(error, t`Couldn't read this board. Try again.`),
+	});
+	const pause = useMutation({
+		...orpc.discover.sources.setPaused.mutationOptions(),
+		onSuccess: refresh,
+		onError: (error) => toastError(error, t`Couldn't change this board. Try again.`),
+	});
+	const paused = board.pausedAt !== null;
+	// The time the row was drawn; the list refreshes after every action, so this stays current enough.
+	const [drawnAt] = useState(() => Date.now());
+	const waiting = board.backoffUntil !== null && new Date(board.backoffUntil).getTime() > drawnAt;
+	return (
+		<li className="grid gap-1 rounded-xl border border-line p-3" data-testid={`board-${board.token}`}>
+			<div className="flex flex-wrap items-center justify-between gap-2">
+				<span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+					<code className="text-[13px] [overflow-wrap:anywhere]">{board.token}</code>
+					{board.label !== board.token && <span className="text-ink-3">{board.label}</span>}
+					{paused && (
+						<Badge variant="neutral">
+							<Trans>Paused</Trans>
+						</Badge>
+					)}
+					{board.lastStatus === "blocked" && (
+						<Badge variant="danger">
+							<Trans>Stopped after failures</Trans>
+						</Badge>
+					)}
+				</span>
+				<span className="flex flex-wrap items-center gap-2">
+					<Button
+						size="sm"
+						variant="secondary"
+						disabled={read.isPending || paused || waiting || board.lastStatus === "blocked"}
+						onClick={() => {
+							setResult(null);
+							read.mutate({ id: board.id });
+						}}
+					>
+						{read.isPending ? <Trans>Reading…</Trans> : <Trans>Read now</Trans>}
+					</Button>
+					<Button
+						size="sm"
+						variant="ghost"
+						disabled={pause.isPending}
+						onClick={() => pause.mutate({ id: board.id, paused: !paused && board.lastStatus !== "blocked" })}
+					>
+						{paused || board.lastStatus === "blocked" ? <Trans>Resume</Trans> : <Trans>Pause</Trans>}
+					</Button>
+				</span>
+			</div>
+			<span className="text-[13px]/[18px] text-ink-3">
+				{board.lastRun
+					? t`${board.openCount} open · last read ${new Date(board.lastRun.at).toLocaleString()}, ${runText(board.lastRun.outcome)}`
+					: t`Not read yet`}
+				{waiting && board.backoffUntil && (
+					<>
+						{" · "}
+						<Trans>the source asked to wait until {new Date(board.backoffUntil).toLocaleString()}</Trans>
+					</>
+				)}
+			</span>
+			{result && (
+				<p role="status" className="text-[13px]/[18px] text-ink-2">
+					{result}
+				</p>
+			)}
+		</li>
+	);
+}
+
 function SourceCard({ source }: { source: Source }) {
 	const refresh = useRefresh();
 	const [approving, setApproving] = useState(false);
@@ -399,20 +523,7 @@ function SourceCard({ source }: { source: Source }) {
 							) : (
 								<ul className="grid gap-1.5">
 									{source.boards.map((board) => (
-										<li key={board.id} className="flex flex-wrap items-center gap-x-2 gap-y-1">
-											<code className="text-[13px]">{board.token}</code>
-											{board.label !== board.token && <span className="text-ink-3">{board.label}</span>}
-											{board.pausedAt && (
-												<Badge variant="neutral">
-													<Trans>Paused</Trans>
-												</Badge>
-											)}
-											<span className="text-[13px] text-ink-3">
-												{board.lastPolledAt
-													? t`${board.openCount} open · last read ${new Date(board.lastPolledAt).toLocaleString()}`
-													: t`not read yet`}
-											</span>
-										</li>
+										<BoardRow key={board.id} board={board} />
 									))}
 								</ul>
 							)}
