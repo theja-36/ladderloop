@@ -20088,6 +20088,10 @@ msgctxt "Template style tag"
 msgid "Polished"
 msgstr "Vyladený"
 
+#: src/features/career/knowledge/search-regions-field.tsx
+msgid "Popular:"
+msgstr ""
+
 #: src/components/calm/section-nav.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/workspace/portfolio-page.tsx
@@ -25898,6 +25902,10 @@ msgstr ""
 
 #: src/features/linkedin/coach-text.ts
 msgid "Suggested by your AI model."
+msgstr ""
+
+#: src/features/career/knowledge/search-regions-field.tsx
+msgid "Suggested countries"
 msgstr ""
 
 #: src/features/documents/new-document-dialog.tsx
