@@ -111,7 +111,7 @@ test("outreach needs a checked address and an approval of the exact text, and of
 	const catalogue = watchCatalogue(page);
 	await createApplication(page, { company: "Example Labs", role: "Data Analyst", status: "saved" });
 	await open(page, "/dashboard/career/outreach");
-	await expect(page.getByText("lol can't send email", { exact: false })).toBeVisible();
+	await expect(page.getByText("LadderLoop can't send email", { exact: false })).toBeVisible();
 
 	const form = page.getByRole("form", { name: "Add a contact" });
 	await form.getByRole("textbox", { name: "Name" }).fill("Priya Example");
@@ -713,7 +713,7 @@ test("several applications are queued, approved one by one and taken, with no wa
 	});
 	await createApplication(page, { company: "Plain Co", role: "Tester", status: "saved" });
 	await open(page, "/dashboard/applications/queue");
-	await expect(page.getByText("lol submits nothing", { exact: false })).toBeVisible();
+	await expect(page.getByText("LadderLoop submits nothing", { exact: false })).toBeVisible();
 
 	await page.getByRole("checkbox", { name: "Data Analyst · Example Labs" }).click();
 	await page.getByRole("checkbox", { name: "Tester · Plain Co" }).click();

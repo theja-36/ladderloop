@@ -120,7 +120,7 @@ test("saves a link as a reference without opening it, then keeps what was pasted
 		.getByRole("textbox", { name: "Job link or posting text" })
 		.fill("https://jobs.example.test/labs/analyst-1");
 	const notice = page.getByTestId("link-not-read-notice");
-	await expect(notice).toContainText("lol doesn't open links");
+	await expect(notice).toContainText("LadderLoop doesn't open links");
 	await expect(notice).toContainText("nothing was imported or");
 	await expect(page.getByRole("button", { name: "Read it" })).toHaveCount(0);
 	await expect(page.getByRole("button", { name: "Read the page without AI" })).toHaveCount(0);

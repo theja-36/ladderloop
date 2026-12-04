@@ -84,7 +84,7 @@ test("the welcome questions can be answered end to end, and Discover then says w
 	await advance(); // employment type and start are optional
 	await advance(); // resume is optional
 
-	await expect(page.getByText("Here is what lol will use")).toBeVisible();
+	await expect(page.getByText("Here is what LadderLoop will use")).toBeVisible();
 	await expect(page.getByText("Data analyst").first()).toBeVisible();
 	await page.getByRole("button", { name: "Go to Discover" }).click();
 	await expect(page).toHaveURL(/\/dashboard\/discover/);

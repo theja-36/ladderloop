@@ -76,7 +76,7 @@ test("setup resumes at the resume step after a reload, and finishing without a r
 	await expect(page.getByRole("heading", { name: "Add your resume" })).toBeVisible();
 
 	await page.getByRole("button", { name: "Continue without adding one" }).click();
-	await expect(page.getByText("Here is what lol will use")).toBeVisible();
+	await expect(page.getByText("Here is what LadderLoop will use")).toBeVisible();
 	await page.getByRole("button", { name: "Go to Discover" }).click();
 	await expect(page).toHaveURL(/\/dashboard\/discover/);
 });

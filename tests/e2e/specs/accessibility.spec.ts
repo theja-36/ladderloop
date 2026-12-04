@@ -47,7 +47,7 @@ test("the front page is lol's own, makes no upstream claims, and has no accessib
 	expect(response?.status()).toBe(200);
 	await expect(page).toHaveURL((url) => url.pathname === "/");
 	await expect(page.getByRole("heading", { level: 1 })).toContainText("Your job search, in one place you control");
-	await expect(page.getByRole("heading", { name: "What lol doesn't do" })).toBeVisible();
+	await expect(page.getByRole("heading", { name: "What LadderLoop doesn't do" })).toBeVisible();
 	const text = (await page.locator("body").innerText()).toLowerCase();
 	for (const upstream of ["reactive resume", "rxresu.me", "amruth", "open source", "free"])
 		expect(text).not.toContain(upstream);

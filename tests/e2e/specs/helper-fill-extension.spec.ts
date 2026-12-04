@@ -74,7 +74,7 @@ document.addEventListener('input',()=>{window.seen=document.querySelector('#name
 		const quiet = await check(false);
 		expect(quiet).toContain("Will be filled");
 		expect(quiet).toContain("only keeps text it is told about");
-		expect(quiet).toContain("lol never fills this kind of question");
+		expect(quiet).toContain("LadderLoop never fills this kind of question");
 		await expect(form.locator("#name")).toHaveValue("");
 
 		await check(true);

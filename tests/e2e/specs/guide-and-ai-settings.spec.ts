@@ -76,7 +76,7 @@ test("Plan and the job page suggest what to check, and a suggestion can be set a
 	const next = page.getByRole("region", { name: refusal });
 	await expect(next).toContainText("Suggested next step");
 	await expect(next).toContainText("Example Labs");
-	await expect(next).toContainText("lol doesn't decide whether you're eligible.");
+	await expect(next).toContainText("LadderLoop doesn't decide whether you're eligible.");
 	expect(await serious(page)).toEqual([]);
 
 	await next.getByRole("link", { name: "Open application" }).click();

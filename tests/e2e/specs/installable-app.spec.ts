@@ -1,4 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
+import { APP_NAME } from "@reactive-resume/utils/brand";
 import { expect, test } from "../fixtures/test";
 
 // The service worker of the production build: what it stores, and what a person sees without a connection.
@@ -41,5 +42,5 @@ test("serves the manifest and worker, and the worker is re-checked on every rele
 	expect(worker.headers()["cache-control"]).toBe("no-cache");
 	const manifest = await (await request.get("/manifest.webmanifest")).json();
 	expect(manifest.display).toBe("standalone");
-	expect(manifest.name).toBe("lol");
+	expect(manifest.name).toBe(APP_NAME);
 });
