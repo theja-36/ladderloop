@@ -65,6 +65,15 @@ All of them have only been tested with stand-ins so far.
 | Adzuna                          | Decide           | Licence needed once the product makes money                                            | Adapter not built                                                                                                          |
 | UK sponsor register             | Connect + Decide | Download the Home Office CSV yourself; confirm its licence                             | `pnpm db:import-sponsors <file> --country GB ...` (see `external-dependencies.md`). Repeat when it is republished          |
 
+### Gmail: sending, follow-ups and reply alerts (D-084 to D-086)
+
+| What you do                                                                                                                             | Settings                                                                                  | Notes                                                                                                                  |
+| --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| In Google Cloud: enable the Gmail API, add the redirect `<APP_URL>/api/mail/google/callback`, request `gmail.send` and `gmail.readonly` | `FLAG_ENABLE_GMAIL=true`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `ENCRYPTION_SECRET` | Works for test users at once; for the public, Google's verification and a yearly security assessment are needed (O-26) |
+
+Each person then connects their own Gmail from Autopilot, signed in. Applications go only to postings that ask for
+them by email; everything else waits for the person's approval.
+
 ### Sign-in (optional)
 
 | Choose                                                                                    | Settings                                                                                                                              |

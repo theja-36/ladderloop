@@ -1,5 +1,36 @@
 # Progress Log
 
+## 2026-12-04: autopilot that applies by email, follows up and reports replies (D-083 to D-086)
+
+- Owner's decisions (D-083 to D-086): tailoring adds only skills the person confirmed, others become yes/no questions;
+  applications are sent only to postings that ask for them by email, from the person's own Gmail, under a consent given
+  signed in; one follow-up at most; Gmail is connected at the person's choice and only autopilot's threads are read.
+  Job boards are never automated (D-003 unchanged).
+- Tailoring and scores (`packages/resume/src/job-tailor.ts`): adds confirmed skills the posting asks for, asks about
+  the rest, and scores match (rubric lol-jd-terms) and format (the editor's Check), both 0 to 100 and shown on every
+  packet. "Do you have X?" yes saves the skill to Knowledge.
+- Sending (`autopilot/send.ts`): apply-by-email detection (`utils/apply-by-email.ts`: employer's own domain, no
+  free-mail), fake-job screen, both thresholds, a letter from confirmed facts with no blank (the "why this company"
+  line is left out, never invented), daily limit, kill switch. The send row is the claim (never sent twice); the
+  tailored resume is saved as its own copy and attached as PDF; the application moves to Applied with a note; a copy
+  can go to the person. Every other packet waits for approval as before, with the reason shown.
+- Gmail (`features/mail`): Google consent with PKCE and a one-time state bound to the signed-in person, tokens sealed
+  with ENCRYPTION_SECRET and refreshed, disconnect revokes. Callback `/api/mail/google/callback`.
+- Follow-ups and replies (`autopilot/mail-jobs.ts`, scheduler): reads only autopilot's threads; an employer reply
+  notifies at once ("reads like an interview") and stops everything; otherwise one follow-up in the same thread after
+  the chosen days. Weekly LinkedIn list notice (`linkedin-weekly.ts`), opt-in.
+- Design choice: the person picks a resume template for applications (only the look changes).
+- Adzuna adapter (`adapters/adzuna.ts`, boards like `gb.data-analyst`, keys `ADZUNA_APP_ID`/`ADZUNA_APP_KEY`), from
+  the documented example response; still needs Adzuna's licence and approval. Reed was not built: its page does not
+  state the JSON field names.
+- Web: Autopilot has a Sending, follow-ups and design panel, a Sent for you list, scores and send status per packet,
+  yes/no skill questions; Today words reply, follow-up and LinkedIn notices. Phone: scores, sent list, yes/no skill
+  answers, Gmail status (connecting is on the web).
+- Export includes sends and the mailbox address (never tokens); deletion cascades; the outbound guard now pins sending
+  to the two consented paths.
+- Not done: nothing was sent through a real Gmail account (stand-in only); Google verification; Adzuna checked live;
+  push to phones; Himalayas expiry closing; Reed.
+
 ## 2026-12-04: phone screens for Autopilot and the LinkedIn coach; production guide (same branch)
 
 - Phone app: Career → Apply now has Autopilot and LinkedIn coach (`apps/mobile/app/(app)/career/{autopilot,linkedin}`,
