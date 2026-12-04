@@ -13,6 +13,8 @@
 		"./career-starters": "./src/career-starters.ts",
 		"./career-practice": "./src/career-practice.ts",
 		"./career": "./src/career.ts",
+		"./autopilot": "./src/autopilot.ts",
+		"./sponsors": "./src/sponsors.ts",
 		"./guide": "./src/guide.ts",
 		"./workspace": "./src/workspace.ts",
 		"./cover-letter/data": "./src/cover-letter/data.ts",
@@ -27,7 +29,8 @@
 		"./resume/stylesheet": "./src/resume/stylesheet.ts",
 		"./resume/*": "./src/resume/*.ts",
 		"./templates": "./src/templates.ts",
-		"./application-profile": "./src/application-profile.ts"
+		"./application-profile": "./src/application-profile.ts",
+		"./linkedin": "./src/linkedin.ts"
 	},
 	"scripts": {
 		"typecheck": "tsrs --noEmit",

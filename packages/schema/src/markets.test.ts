@@ -5,7 +5,7 @@ import { hasVerifiedJobCoverage, marketFor, MARKETS, marketSchema, VERIFIED_JOB_
 describe("markets", () => {
 	it("prepares the planned countries, each on its own", () => {
 		expect(MARKETS.map((entry) => entry.country).toSorted()).toEqual(
-			["AU", "DE", "ES", "FR", "GB", "IE", "IN", "NL", "US"].toSorted(),
+			["AE", "AU", "CA", "CH", "DE", "ES", "FR", "GB", "IE", "IN", "IT", "JP", "NL", "NZ", "SE", "SG", "US"].toSorted(),
 		);
 		expect(new Set(MARKETS.map((entry) => entry.country)).size).toBe(MARKETS.length);
 		for (const entry of MARKETS) expect(marketSchema.parse(entry)).toEqual(entry);

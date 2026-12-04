@@ -14,7 +14,12 @@ export type PostingSignalCode =
 	| "also-listed"
 	| "thin"
 	| "no-pay"
-	| "no-location";
+	| "no-location"
+	| "free-mail-contact"
+	| "asks-for-id-or-bank"
+	| "buy-equipment"
+	| "guaranteed-income"
+	| "no-interview-hire";
 
 export type PostingSignal = {
 	code: PostingSignalCode;
@@ -51,6 +56,16 @@ const PAYMENT =
 	/\b(?:(?:registration|application|processing|training|placement|joining|security)\s+(?:fee|deposit|charges?)|pay(?:ing)?\s+(?:us\s+)?(?:a|an|the)\s+(?:refundable\s+)?(?:fee|deposit))\b/i;
 const CHAT_APP =
 	/\b(?:contact|message|reach|apply|text|dm|ping|send)\b[^.\n]{0,60}\b(?:whats ?app|telegram)\b|\b(?:whats ?app|telegram)\b[^.\n]{0,30}\b(?:only|to apply|number)\b/i;
+const FREE_MAIL =
+	/\b(?:contact|email|e-mail|send|apply|resume|cv|reach)\b[^.\n]{0,80}[\w.+-]+@(?:gmail|yahoo|outlook|hotmail|aol|proton(?:mail)?|icloud|rediffmail)\.[a-z.]+/i;
+const ID_OR_BANK =
+	/\b(?:send|share|provide|submit|upload)\b[^.\n]{0,60}\b(?:passport|ssn|social security|national insurance|aadhaar|bank (?:account|details|login)|card number|id card|driving licen[cs]e)\b/i;
+const BUY_EQUIPMENT =
+	/\b(?:buy|purchase|order)\b[^.\n]{0,50}\b(?:your own )?(?:equipment|laptop|software|starter kit|gift cards?)\b[^.\n]{0,40}\b(?:reimburs|refund|company will|we will)|\b(?:cheque|check)\b[^.\n]{0,40}\b(?:deposit|cash)\b/i;
+const GUARANTEED =
+	/\b(?:guaranteed (?:job|income|salary|placement)|earn\s+[$£€₹]?\s?\d[\d,]*\s*(?:\/|per|a)\s*(?:day|week)|no experience (?:needed|required)[^.\n]{0,40}[$£€₹]\s?\d)/i;
+const NO_INTERVIEW =
+	/\b(?:hired|hiring|selected|offer)\b[^.\n]{0,40}\b(?:immediately|instantly|on the spot)\b[^.\n]{0,40}\b(?:without|no)\b[^.\n]{0,20}\binterview|\bno interview\b/i;
 const UNNAMED_COMPANY = /^(?:|confidential|undisclosed|private|company|employer|stealth|n\/?a|-)$/i;
 const UNNAMED_IN_TEXT =
 	/\b(?:our client|confidential (?:company|employer|client)|a (?:leading|well[- ]known|reputed) (?:company|client|organi[sz]ation))\b/i;
@@ -81,6 +96,17 @@ export function postingSignals(facts: PostingFacts, now: Date): PostingSignal[] 
 	const chat = quoted(lines, CHAT_APP);
 	if (chat) signals.push({ code: "chat-app-contact", level: "check", quote: chat });
 
+	const freeMail = quoted(lines, FREE_MAIL);
+	if (freeMail) signals.push({ code: "free-mail-contact", level: "check", quote: freeMail });
+	const idBank = quoted(lines, ID_OR_BANK);
+	if (idBank) signals.push({ code: "asks-for-id-or-bank", level: "check", quote: idBank });
+	const equipment = quoted(lines, BUY_EQUIPMENT);
+	if (equipment) signals.push({ code: "buy-equipment", level: "check", quote: equipment });
+	const guaranteed = quoted(lines, GUARANTEED);
+	if (guaranteed) signals.push({ code: "guaranteed-income", level: "check", quote: guaranteed });
+	const noInterview = quoted(lines, NO_INTERVIEW);
+	if (noInterview) signals.push({ code: "no-interview-hire", level: "check", quote: noInterview });
+
 	const unnamed = quoted(lines, UNNAMED_IN_TEXT);
 	if (UNNAMED_COMPANY.test(facts.company.trim())) signals.push({ code: "unclear-employer", level: "check" });
 	else if (unnamed) signals.push({ code: "unclear-employer", level: "check", quote: unnamed });
@@ -101,4 +127,32 @@ export function postingSignals(facts: PostingFacts, now: Date): PostingSignal[] 
 	if (!facts.hasPay) signals.push({ code: "no-pay", level: "note" });
 	if (!facts.hasLocation) signals.push({ code: "no-location", level: "note" });
 	return signals;
+}
+
+/** Signs that a posting may be a scam. Staleness (closed, old, passed deadline) says a job is gone, not that it is fake. */
+const STRONG: ReadonlySet<PostingSignalCode> = new Set<PostingSignalCode>([
+	"asks-payment",
+	"asks-for-id-or-bank",
+	"buy-equipment",
+	"guaranteed-income",
+	"no-interview-hire",
+]);
+const SOFT_SCAM: ReadonlySet<PostingSignalCode> = new Set<PostingSignalCode>([
+	"chat-app-contact",
+	"unclear-employer",
+	"free-mail-contact",
+	"reposted",
+]);
+
+export type PostingVerdict = "looks-genuine" | "check-first" | "strong-scam-signs";
+
+/**
+ * One label for a list row. Never a guarantee either way: "looks genuine" only means none of these signs were found.
+ * Strong scam signs: any money, identity, equipment, guaranteed-income or no-interview request, or two softer signs
+ * together (chat-app contact, unnamed employer, free-mail address, repost).
+ */
+export function postingVerdict(signals: readonly PostingSignal[]): PostingVerdict {
+	if (signals.some((signal) => STRONG.has(signal.code))) return "strong-scam-signs";
+	if (signals.filter((signal) => SOFT_SCAM.has(signal.code)).length >= 2) return "strong-scam-signs";
+	return signals.some((signal) => signal.level === "check") ? "check-first" : "looks-genuine";
 }

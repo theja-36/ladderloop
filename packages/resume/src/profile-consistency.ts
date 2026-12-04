@@ -1,6 +1,7 @@
 import type { ResumeData } from "@reactive-resume/schema/resume/data";
 import type { ResumeDates } from "@reactive-resume/schema/resume/dates";
 import { readLegacyDates } from "@reactive-resume/schema/resume/dates";
+import { APP_NAME } from "@reactive-resume/utils/brand";
 
 /**
  * Compares a resume with a LinkedIn profile the person gave us (an export they downloaded, or text they pasted).
@@ -316,8 +317,7 @@ export function compareResumeWithProfile(
 			subject: "Skills",
 			resume: onlyOnResume.slice(0, 20).join(", "),
 			profile: null,
-			detail:
-				"These skills are on the resume but not on the profile. Whether to list them on LinkedIn is your choice; lol cannot change your profile.",
+			detail: `These skills are on the resume but not on the profile. Whether to list them on LinkedIn is your choice; ${APP_NAME} cannot change your profile.`,
 		});
 	if (source === "pasted-text")
 		notCompared.push(
@@ -331,7 +331,7 @@ export function compareResumeWithProfile(
 		agreed: { experience: agreedExperience, education: agreedEducation },
 		notCompared,
 		limits: [
-			"Compares only what you gave us, as it was on the day you downloaded or copied it. lol does not read LinkedIn and cannot tell whether your live profile has changed.",
+			`Compares only what you gave us, as it was on the day you downloaded or copied it. ${APP_NAME} does not read LinkedIn and cannot tell whether your live profile has changed.`,
 			"A difference is not an error and not a finding about you. We cannot know which side is right.",
 			"Matches employers and schools by name. A renamed or merged employer can look like two entries.",
 			"Titles are compared by the words they share, so a reworded title can show as different.",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { postingSignals } from "./posting-signals";
+import { postingSignals, postingVerdict } from "./posting-signals";
 import { sponsorshipWording } from "./sponsorship";
 
 const now = new Date("2026-11-27T12:00:00Z");
@@ -56,5 +56,49 @@ describe("posting signals", () => {
 		expect(sponsorshipWording("Visa sponsorship is available.")).toBe("offers");
 		expect(sponsorshipWording("We can’t offer visa sponsorship.")).toBe("denies");
 		expect(sponsorshipWording("Sponsorship is available. We are unable to sponsor interns.")).toBe("both");
+	});
+});
+
+describe("scam signs and the verdict", () => {
+	const verdict = (description: string, extra: Partial<Parameters<typeof postingSignals>[0]> = {}) =>
+		postingVerdict(postingSignals({ ...base, description: `${full}\n${description}`, ...extra }, now));
+
+	it("finds the usual scam wording and quotes it", () => {
+		const signals = postingSignals(
+			{
+				...base,
+				description: `${full}\nSend your passport copy and bank details to apply. Earn $500 per day, guaranteed income. You are hired immediately without interview. Email your CV to jobs.hr99@gmail.com. Buy your own laptop and we will reimburse you.`,
+			},
+			now,
+		);
+		expect(signals.map((signal) => signal.code)).toEqual(
+			expect.arrayContaining([
+				"free-mail-contact",
+				"asks-for-id-or-bank",
+				"buy-equipment",
+				"guaranteed-income",
+				"no-interview-hire",
+			]),
+		);
+	});
+
+	it("labels a plain posting as no scam signs and never as safe", () => {
+		expect(verdict("")).toBe("looks-genuine");
+	});
+
+	it("asks for a closer look on one soft sign and flags a strong one", () => {
+		expect(verdict("Email your resume to careers@gmail.com.")).toBe("check-first");
+		expect(verdict("Pay a registration fee to join.")).toBe("strong-scam-signs");
+		expect(verdict("Email your resume to careers@gmail.com. Message us on WhatsApp to apply.")).toBe(
+			"strong-scam-signs",
+		);
+	});
+
+	it("does not call a closed or old posting a scam", () => {
+		expect(verdict("", { closed: true, postedAt: "2026-08-01", deadline: "2026-09-01" })).toBe("check-first");
+	});
+
+	it("leaves a refusal of fees alone", () => {
+		expect(verdict("We never ask for a registration fee. You will not need to buy equipment.")).toBe("looks-genuine");
 	});
 });

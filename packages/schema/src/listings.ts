@@ -183,6 +183,11 @@ export const listingExplanationSchema = z.strictObject({
 	unknowns: z.array(listingCheckSchema),
 	/** Skills a posting names that the user has not confirmed in their facts: questions, not claims. */
 	skillsToConfirm: z.array(z.string()),
+	/**
+	 * What a sponsor register says about this employer, worded for display and always naming the register as the source.
+	 * Null when no register is imported for the listing's country. Never a statement that the job sponsors a visa.
+	 */
+	sponsorRegister: z.string().nullable().default(null),
 });
 export type ListingExplanation = z.infer<typeof listingExplanationSchema>;
 
@@ -194,8 +199,12 @@ export const sponsorRegisterMatchSchema = z.strictObject({
 	rating: z.string().nullable(),
 	registerDate: z.iso.date().nullable(),
 	sourceUrl: z.string(),
-	/** "exact" after name normalisation; "possible" is shown as something to check, never as registered. */
+	/** "exact" and "token-set" count as listed; "possible" (a spaced or joined spelling) is something to check. */
 	match: z.enum(["exact", "possible"]),
+	/** The naming rule that matched (docs/external-dependencies.md, sponsor registers). */
+	rule: z.enum(["exact", "token-set", "compact"]).default("exact"),
+	town: z.string().nullable().default(null),
+	county: z.string().nullable().default(null),
 });
 export type SponsorRegisterMatch = z.infer<typeof sponsorRegisterMatchSchema>;
 
@@ -290,10 +299,14 @@ export const listingSearchResultSchema = z.strictObject({
 });
 export type ListingSearchResult = z.infer<typeof listingSearchResultSchema>;
 
+/** `instant` alerts after each source read; `daily` and `weekly` are digests; `off` only keeps the search. */
+export const savedSearchNotifySchema = z.enum(["off", "instant", "daily", "weekly"]);
+export type SavedSearchNotify = z.infer<typeof savedSearchNotifySchema>;
+
 export const savedSearchInputSchema = z.strictObject({
 	name: z.string().trim().min(1).max(80),
 	query: listingQuerySchema,
-	notify: z.enum(["off", "daily", "weekly"]).default("off"),
+	notify: savedSearchNotifySchema.default("off"),
 });
 export const savedSearchSchema = savedSearchInputSchema.extend({
 	id: z.string(),

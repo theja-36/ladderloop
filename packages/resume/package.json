@@ -27,7 +27,16 @@
 		"./stylesheet/registry": "./src/stylesheet/registry/index.ts",
 		"./stylesheet/types": "./src/stylesheet/semantic-types.ts",
 		"./entries": "./src/entries.ts",
-		"./structural-proposals": "./src/structural-proposals.ts"
+		"./structural-proposals": "./src/structural-proposals.ts",
+		"./market-check": "./src/market-check.ts",
+		"./market-details": "./src/market-details.ts",
+		"./market-preset": "./src/market-preset.ts",
+		"./market-proposal": "./src/market-proposal.ts",
+		"./market-spelling": "./src/market-spelling.ts",
+		"./market-utils": "./src/market-utils.ts",
+		"./linkedin-coach": "./src/linkedin-coach.ts",
+		"./linkedin-coach-plans": "./src/linkedin-coach-plans.ts",
+		"./linkedin-keywords": "./src/linkedin-keywords.ts"
 	},
 	"scripts": {
 		"typecheck": "tsrs --noEmit",

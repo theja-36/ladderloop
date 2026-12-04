@@ -1,3 +1,4 @@
+import { APP_NAME } from "./brand";
 /** Explicit DOM writes for the desktop active-tab helper. */
 export type FormFillPlan = {
 	targetUrl: string;
@@ -114,7 +115,7 @@ globalThis.RRFormFill = async function(plan) {
   if (controls.length !== 1) { result(field.question||field.selector,"manual",field.source,"Missing or ambiguous field; copy answer manually.",index); continue; }
   const control = controls[0]; handled.add(control);
   const name = control.id||field.question||field.selector;
-  if (sensitive.test((field.question||"").replace(/[_\[\]-]+/g," ")) || sensitive.test(described(control))) { result(name,"refused",field.source,"lol never fills this kind of question. Answer it yourself.",index); continue; }
+  if (sensitive.test((field.question||"").replace(/[_\[\]-]+/g," ")) || sensitive.test(described(control))) { result(name,"refused",field.source,"${APP_NAME} never fills this kind of question. Answer it yourself.",index); continue; }
   // An isolated extension world cannot see a page's own properties, so the helper marks those controls first.
   const framework = !plan.notify && (control.hasAttribute("data-lol-controlled") || Object.keys(control).some(key=>key.startsWith("__reactProps")||key.startsWith("__reactFiber")));
   if (!control.matches('input[type="text"],input:not([type]),input[type="email"],input[type="tel"],input[type="url"],textarea') || control.disabled || control.readOnly || control.getAttribute("role")==="combobox" || framework) { result(name,"manual",field.source,framework?"This form only keeps text it is told about. Turn that option on, or type it.":"Unsupported field; type it yourself.",index); continue; }

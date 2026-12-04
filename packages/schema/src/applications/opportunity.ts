@@ -86,6 +86,8 @@ export const intakeSchema = z.strictObject({
 	originalTruncated: z.boolean(),
 	capturedAt: z.iso.datetime({ offset: true }),
 	urlStatus: z.enum(["none", "saved-not-fetched", "fetched"]),
+	/** Set when autopilot prepared the application rather than the person (docs/decisions.md D-082). */
+	origin: z.literal("autopilot").optional(),
 });
 export type Intake = z.infer<typeof intakeSchema>;
 

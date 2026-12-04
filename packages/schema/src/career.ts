@@ -495,6 +495,7 @@ export type GenerateTask = z.infer<typeof generateTaskSchema>;
 export const careerNoticeSchema = z.discriminatedUnion("type", [
 	z.object({ type: z.literal("opportunities"), count: z.number().int().min(1), query: z.string() }),
 	z.object({ type: z.literal("listings"), count: z.number().int().min(1), name: z.string() }),
+	z.object({ type: z.literal("autopilot"), count: z.number().int().min(1) }),
 	z.object({ type: z.literal("briefing"), company: z.string(), role: z.string() }),
 	z.object({ type: z.literal("followup"), company: z.string(), role: z.string(), note: z.string().optional() }),
 	z.object({ type: z.literal("schedule-failed"), reason: z.enum(["stopped", "failed"]) }),
