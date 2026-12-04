@@ -1,5 +1,13 @@
 # Progress Log
 
+## 2026-12-04: Read a board now (operators)
+
+- Settings, Job sources: each board has Read now, Pause/Resume, its last read and the result of a manual read in
+  words. Read now skips the schedule only: the approval, reader, reading switch, settings and host budget still apply,
+  and a pause, a stop after failures, a source's back-off and another read in progress are respected and explained.
+- `POST /discover/sources/boards/{id}/read` (operators only). Checked in the local preview: with reading switched off
+  it reads nothing and says so.
+
 ## 2026-12-04: Job sources admin screen (D-087)
 
 - Settings, Job sources (operators only): every registry entry with its terms, restrictions, evidence, the settings
