@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { readdir, readFile } from "node:fs/promises";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vite-plus/test";
+import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import * as tables from "@reactive-resume/db/schema";
@@ -38,8 +39,8 @@ vi.mock("@reactive-resume/schema/job-sources", async (importOriginal) => {
 	const original = await importOriginal<typeof import("@reactive-resume/schema/job-sources")>();
 	return {
 		...original,
-		canFetchFrom: (id: string, operatorOn: boolean) =>
-			fixture.allowed ? { allowed: true as const } : original.canFetchFrom(id, operatorOn),
+		canFetchFrom: (id: string, operatorOn: boolean, stored?: Parameters<typeof original.canFetchFrom>[2]) =>
+			fixture.allowed ? { allowed: true as const } : original.canFetchFrom(id, operatorOn, stored),
 	};
 });
 
@@ -420,6 +421,44 @@ describe.skipIf(!databaseUrl)("Scheduled source polling: gates, pause, resume an
 			expect(outcomes.filter((outcome) => outcome.status === "ok")).toHaveLength(1);
 			expect(await listingCount()).toBe(2);
 		});
+	});
+
+	it("reads a source an operator approved in the admin screen, and stops once the approval is revoked", async () => {
+		await getDb().insert(tables.user).values({
+			id: "ops-poll",
+			name: "Ops",
+			email: "ops-poll@example.test",
+			username: "ops-poll",
+			displayUsername: "ops-poll",
+			role: "admin",
+		});
+		const [approval] = await getDb()
+			.insert(tables.jobSourceApproval)
+			.values({
+				registryId: "greenhouse",
+				scope: "Fixture employer boards, shown with a link to apply",
+				approvedBy: "ops-poll",
+				approvedByName: "Ops",
+			})
+			.returning();
+		await source();
+		const fetchImpl = vi.fn(async () => respond());
+		const outcomes = await poll.pollDueSources({ now, fetchImpl });
+		expect(outcomes[0]).toMatchObject({ status: "ok" });
+		expect(fetchImpl).toHaveBeenCalledTimes(1);
+
+		await getDb()
+			.update(tables.jobSourceApproval)
+			.set({ revokedAt: now })
+			.where(eq(tables.jobSourceApproval.id, approval?.id ?? ""));
+		await getDb()
+			.update(tables.jobSource)
+			.set({ nextPollAt: new Date(now.getTime() - 1000) });
+		const after = await poll.pollDueSources({ now, fetchImpl });
+		expect(after[0]).toMatchObject({ status: "skipped", reason: "not-approved" });
+		expect(fetchImpl).toHaveBeenCalledTimes(1);
+		await getDb().delete(tables.jobSourceApproval);
+		await getDb().delete(tables.user);
 	});
 
 	it("reads an allowed, due source once, stores its listings and schedules the next read", async () => {

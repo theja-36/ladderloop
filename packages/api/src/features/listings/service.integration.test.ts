@@ -490,4 +490,103 @@ describe.skipIf(!databaseUrl)("Discover listings: real rows, owner isolation and
 			code: "NOT_FOUND",
 		});
 	});
+
+	describe("job-source approvals in the admin screen (D-087)", () => {
+		const addOps = () =>
+			getDb().insert(tables.user).values({
+				id: "ops",
+				name: "Ops Person",
+				email: "ops@example.test",
+				username: "ops",
+				displayUsername: "ops",
+				role: "admin",
+			});
+		const scope = "Show remote UK jobs to signed-in users, credited to Jobicy";
+		beforeEach(async () => {
+			await getDb().delete(tables.jobSourceApproval);
+		});
+
+		it("refuses every admin action to an ordinary account and to non-session access, and changes nothing", async () => {
+			await addOps();
+			await expect(api("alice").sources.admin({})).rejects.toMatchObject({ code: "FORBIDDEN" });
+			await expect(api("alice").sources.approve({ registryId: "jobicy", scope })).rejects.toMatchObject({
+				code: "FORBIDDEN",
+			});
+			await expect(api("alice").sources.revoke({ registryId: "jobicy" })).rejects.toMatchObject({
+				code: "FORBIDDEN",
+			});
+			await expect(
+				api("alice").sources.addBoard({ adapter: "jobicy", token: "uk", label: "Jobicy UK" }),
+			).rejects.toMatchObject({ code: "FORBIDDEN" });
+			const viaKey = createRouterClient(router, {
+				context: {
+					locale: "en-US",
+					reqHeaders: new Headers(),
+					authentication: { user: { id: "ops" }, method: "apiKey", permissions: ["read", "write", "delete"] },
+				} as never,
+			});
+			await expect(viaKey.sources.approve({ registryId: "jobicy", scope })).rejects.toMatchObject({
+				code: "FORBIDDEN",
+			});
+			expect((await pool.query("SELECT count(*)::int AS n FROM job_source_approval")).rows[0].n).toBe(0);
+			expect((await pool.query("SELECT count(*)::int AS n FROM job_source WHERE is_sample = false")).rows[0].n).toBe(0);
+		});
+
+		it("records an approval with the approver and scope, shows it, and keeps it in the history after revoking", async () => {
+			await addOps();
+			await api("ops").sources.approve({ registryId: "jobicy", scope });
+			const view = await api("ops").sources.admin({});
+			const jobicy = view.sources.find((source) => source.id === "jobicy");
+			expect(jobicy?.approval).toMatchObject({ scope, approvedByName: "Ops Person" });
+			// Approved, but reading stays off until the operator switch is on.
+			expect(jobicy?.gate).toBe("operator-off");
+			await expect(api("ops").sources.approve({ registryId: "jobicy", scope })).rejects.toMatchObject({
+				code: "CONFLICT",
+			});
+			await api("ops").sources.revoke({ registryId: "jobicy" });
+			const after = await api("ops").sources.admin({});
+			expect(after.sources.find((source) => source.id === "jobicy")?.approval).toBeNull();
+			expect(after.history[0]).toMatchObject({ registryId: "jobicy", revokedByName: "Ops Person" });
+			await expect(api("ops").sources.revoke({ registryId: "jobicy" })).rejects.toMatchObject({ code: "NOT_FOUND" });
+		});
+
+		it("refuses what can't be approved: the link reader, a missing licence, a vague scope", async () => {
+			await addOps();
+			await expect(
+				api("ops").sources.approve({ registryId: "arbitrary-url", scope: "Read any page a user links to" }),
+			).rejects.toMatchObject({ code: "BAD_REQUEST" });
+			await expect(
+				api("ops").sources.approve({ registryId: "adzuna", scope: "Show Adzuna listings to users" }),
+			).rejects.toMatchObject({ code: "BAD_REQUEST" });
+			await api("ops").sources.approve({
+				registryId: "adzuna",
+				scope: "Show Adzuna listings to users",
+				licenceReference: "Adzuna commercial licence, signed 2026-12-01",
+			});
+			await expect(api("ops").sources.approve({ registryId: "careerjet", scope })).rejects.toMatchObject({
+				code: "BAD_REQUEST",
+			});
+		});
+
+		it("adds boards the reader accepts, refuses others, and never shows a setting's value", async () => {
+			await addOps();
+			await api("ops").sources.addBoard({ adapter: "jobicy", token: "uk", label: "Jobicy UK" });
+			await expect(
+				api("ops").sources.addBoard({ adapter: "jobicy", token: "usa", label: "Jobicy US" }),
+			).rejects.toMatchObject({ code: "BAD_REQUEST" });
+			await expect(
+				api("ops").sources.addBoard({ adapter: "jobicy", token: "uk", label: "Again" }),
+			).rejects.toMatchObject({ code: "CONFLICT" });
+			await api("ops").sources.addBoard({ adapter: "jobtech", token: "latest", label: "Sweden" });
+			const view = await api("ops").sources.admin({});
+			expect(view.sources.find((source) => source.id === "jobicy")?.boards.map((board) => board.token)).toEqual(["uk"]);
+			// JobTech's boards land under its registry entry, so the approval and the credit line match.
+			expect(view.sources.find((source) => source.id === "jobtech-sweden")?.boards).toHaveLength(1);
+			expect(
+				(await pool.query("SELECT registry_id FROM job_source WHERE adapter = 'jobtech'")).rows[0].registry_id,
+			).toBe("jobtech-sweden");
+			const reed = view.sources.find((source) => source.id === "reed");
+			expect(reed?.credentials).toEqual([{ name: "REED_API_KEY", set: false }]);
+		});
+	});
 });

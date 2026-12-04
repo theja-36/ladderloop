@@ -34,6 +34,7 @@ import { evaluate, verdict } from "./filter";
 import { pauseSource, resumeSource } from "./poll";
 import { ensureSampleListings } from "./sample";
 import { SAMPLE_REGISTER_NAME } from "./sample-data";
+import { activeApprovals } from "./stored-approvals";
 import { normalizeName } from "./text";
 
 const PAGE_SIZE = 25;
@@ -43,7 +44,7 @@ type Input = z.output<typeof listingSearchInputSchema>;
 type ListingRow = typeof tables.jobListing.$inferSelect;
 type Candidate = {
 	row: ListingRow;
-	source: { id: string; label: string; adapter: string };
+	source: { id: string; label: string; adapter: string; registryId: string };
 	userState: ListingUserState | null;
 	stateReason: DismissReason | null;
 	applicationId: string | null;
@@ -156,7 +157,12 @@ function candidateQuery(userId: string) {
 		db
 			.select({
 				row: tables.jobListing,
-				source: { id: tables.jobSource.id, label: tables.jobSource.label, adapter: tables.jobSource.adapter },
+				source: {
+					id: tables.jobSource.id,
+					label: tables.jobSource.label,
+					adapter: tables.jobSource.adapter,
+					registryId: tables.jobSource.registryId,
+				},
 				userState: tables.jobListingState.state,
 				stateReason: tables.jobListingState.reason,
 				applicationId: tables.jobListingState.applicationId,
@@ -806,10 +812,15 @@ export const listingService = {
 			.where(registerVisible())
 			.groupBy(tables.sponsorRegisterEntry.market);
 		const visible = sources.filter((source) => !source.isSample || env.FLAG_ENABLE_SAMPLE_LISTINGS);
+		const approvals = await activeApprovals();
 		const health: SourceHealth[] = visible.map((source) => {
 			const own = counts.find((entry) => entry.sourceId === source.id);
 			const registry = getJobSource(source.registryId);
-			const decision = canFetchFrom(source.registryId, env.FLAG_ENABLE_JOB_SOURCE_FETCH);
+			const decision = canFetchFrom(
+				source.registryId,
+				env.FLAG_ENABLE_JOB_SOURCE_FETCH,
+				approvals.get(source.registryId) ?? null,
+			);
 			const gate: SourceHealth["gate"] = source.isSample
 				? "sample"
 				: decision.allowed

@@ -15,8 +15,14 @@ import {
 	savedSearchNotifySchema,
 	savedSearchSchema,
 } from "@reactive-resume/schema/listings";
+import {
+	addBoardInputSchema,
+	approveSourceInputSchema,
+	sourceAdminViewSchema,
+} from "@reactive-resume/schema/source-admin";
 import { protectedProcedure } from "../../context";
 import { aiRequestRateLimit, resumeMutationRateLimit } from "../../middleware/rate-limit";
+import { addBoard, approveSource, revokeSource, sourceAdminView } from "./approvals";
 import { getEmailPreference, setEmailPreference } from "./digest-email";
 import { listingService } from "./service";
 import { understandSearch } from "./understand";
@@ -233,6 +239,61 @@ export const listingsRouter = {
 	},
 
 	sources: {
+		admin: operatorProcedure
+			.route({
+				method: "GET",
+				path: "/discover/sources/admin",
+				tags: ["Discover"],
+				operationId: "getSourceAdmin",
+				summary: "Every job source with its terms, approval, settings and boards (operators only)",
+				description:
+					"The registry's terms and restrictions for each source, the recorded approval if any, whether the settings it needs are set (never their values), its boards and the approval history.",
+			})
+			.input(z.object({}))
+			.output(sourceAdminViewSchema)
+			.handler(() => sourceAdminView()),
+		approve: operatorProcedure
+			.route({
+				method: "POST",
+				path: "/discover/sources/approvals",
+				tags: ["Discover"],
+				operationId: "approveSource",
+				summary: "Record an approval for a job source (operators only)",
+				description:
+					"Records that an operator read the source's terms and approves use within the given scope. A licensed source needs the licence reference. Prohibited sources and the link reader can never be approved. Reading still needs the operator switch.",
+			})
+			.use(resumeMutationRateLimit)
+			.input(approveSourceInputSchema)
+			.output(z.object({ ok: z.literal(true) }))
+			.handler(({ input, context }) => approveSource(context.user.id, input)),
+		revoke: operatorProcedure
+			.route({
+				method: "DELETE",
+				path: "/discover/sources/approvals/{registryId}",
+				tags: ["Discover"],
+				operationId: "revokeSourceApproval",
+				summary: "Revoke a job source's approval (operators only)",
+				description:
+					"Reads stop at the next poll. Listings already stored stay as they are. The history keeps the row.",
+			})
+			.use(resumeMutationRateLimit)
+			.input(z.object({ registryId: z.string().min(1).max(64) }))
+			.output(z.object({ ok: z.literal(true) }))
+			.handler(({ input, context }) => revokeSource(context.user.id, input.registryId)),
+		addBoard: operatorProcedure
+			.route({
+				method: "POST",
+				path: "/discover/sources/boards",
+				tags: ["Discover"],
+				operationId: "addSourceBoard",
+				summary: "Add a board (an employer or a search) to a reader (operators only)",
+				description:
+					"Boards are shared by everyone. The reader's own rules decide which board names it accepts. Adding one fetches nothing until its source is approved and reading is on.",
+			})
+			.use(resumeMutationRateLimit)
+			.input(addBoardInputSchema)
+			.output(z.object({ id: z.string() }))
+			.handler(({ input }) => addBoard(input)),
 		setPaused: operatorProcedure
 			.route({
 				method: "PUT",

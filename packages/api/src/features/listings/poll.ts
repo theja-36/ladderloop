@@ -11,6 +11,7 @@ import { withDetails, type StoredDetail } from "./details";
 import { nextSourceState, parseRetryAfter } from "./lifecycle";
 import { assessRead, type QuarantineReason } from "./quality";
 import { applyBoardRead, closeListings, touchSource } from "./store";
+import { activeApprovals } from "./stored-approvals";
 import { parseXml, XmlError } from "./xml";
 
 /** One poll tick reads at most this many boards. Shared across users, so cost does not grow with user count. */
@@ -206,7 +207,10 @@ export async function pollDueSources(deps: Deps = {}): Promise<PollOutcome[]> {
 	const outcomes: PollOutcome[] = [];
 	const clockMs = deps.clockMs ?? Date.now;
 	const hostGate = createHostGate(clockMs, deps.sleep ?? realSleep);
-	for (const source of await claimDue(now, PER_TICK)) {
+	const claimed = await claimDue(now, PER_TICK);
+	// Operator approvals recorded in the admin screen (D-087), read once per tick.
+	const approvals = claimed.length ? await activeApprovals() : new Map();
+	for (const source of claimed) {
 		const adapter = getNetworkAdapter(source.adapter);
 		const release = (patch: Partial<typeof tables.jobSource.$inferInsert> = {}) =>
 			db
@@ -218,7 +222,11 @@ export async function pollDueSources(deps: Deps = {}): Promise<PollOutcome[]> {
 			outcomes.push({ sourceId: source.id, status: "skipped", reason: "unknown-source" });
 			continue;
 		}
-		const decision = canFetchFrom(adapter.registryId, env.FLAG_ENABLE_JOB_SOURCE_FETCH);
+		const decision = canFetchFrom(
+			adapter.registryId,
+			env.FLAG_ENABLE_JOB_SOURCE_FETCH,
+			approvals.get(adapter.registryId) ?? null,
+		);
 		if (!decision.allowed) {
 			// Nothing was fetched and nothing failed: check again after one interval, so a later approval is picked up.
 			await release({ nextPollAt: new Date(now.getTime() + source.pollIntervalSeconds * 1000) });

@@ -1,0 +1,229 @@
+import type { SourceAdminView } from "@reactive-resume/schema/source-admin";
+import { ORPCError } from "@orpc/client";
+import { and, desc, eq, inArray, isNull, sql } from "drizzle-orm";
+import { db } from "@reactive-resume/db/client";
+import * as tables from "@reactive-resume/db/schema";
+import { env } from "@reactive-resume/env/server";
+import {
+	approvalProblem,
+	canFetchFrom,
+	getJobSource,
+	isApprovable,
+	JOB_SOURCES,
+} from "@reactive-resume/schema/job-sources";
+import { NETWORK_ADAPTERS, type NetworkAdapterId } from "./adapters";
+import { BOARD_TOKEN, registerBoard } from "./poll";
+
+export { activeApprovals } from "./stored-approvals";
+
+/**
+ * Operator approvals of job sources (docs/decisions.md D-087). The registry in code holds each source's terms,
+ * restrictions and evidence; an admin records here that they read them and approve use, with a scope and, for a
+ * licensed source, the licence relied on. Nothing is fetched until the operator switch is also on.
+ */
+
+/** The settings each source needs from the deployment, by name. Only whether each is set is ever shown. */
+const CREDENTIALS: Record<string, (keyof typeof env)[]> = {
+	usajobs: ["USAJOBS_API_KEY", "USAJOBS_CONTACT_EMAIL"],
+	adzuna: ["ADZUNA_APP_ID", "ADZUNA_APP_KEY"],
+	reed: ["REED_API_KEY"],
+	"find-an-apprenticeship": ["APPRENTICESHIPS_API_KEY"],
+	"nav-norway": ["NAV_API_TOKEN"],
+	jooble: ["JOOBLE_API_KEYS"],
+};
+
+/** Example board tokens per adapter, so an operator knows what to type. */
+const BOARD_EXAMPLES: Partial<Record<NetworkAdapterId, string>> = {
+	greenhouse: "the employer's board name, e.g. examplecorp",
+	lever: "the employer's site name, e.g. examplecorp",
+	ashby: "the employer's board name, e.g. examplecorp",
+	usajobs: "a search name the adapter knows, e.g. student",
+	himalayas: "latest",
+	adzuna: "gb.data-analyst or gb.data-analyst.leeds",
+	reed: "data-analyst or data-analyst.leeds",
+	arbeitnow: "latest or visa",
+	jobicy: "uk, europe or a country such as germany",
+	jobtech: "latest or a keyword such as data-analyst",
+	recruitee: "the employer's Recruitee subdomain",
+	workable: "the employer's Workable subdomain",
+	apprenticeships: "latest",
+	personio: "the employer's Personio account",
+	smartrecruiters: "the company identifier, e.g. ExampleGroup",
+	nav: "alle, utvikler or utvikler.oslo",
+	"le-forem": "latest or a keyword such as comptable",
+	"nhs-jobs": "latest, nurse or data-analyst.leeds",
+	jooble: "uk.data-analyst or de.werkstudent.berlin",
+};
+
+const adaptersFor = (registryId: string) =>
+	(Object.entries(NETWORK_ADAPTERS) as [NetworkAdapterId, (typeof NETWORK_ADAPTERS)[NetworkAdapterId]][])
+		.filter(([, adapter]) => adapter.registryId === registryId)
+		.map(([id]) => id);
+
+const iso = (value: Date | null | undefined) => (value ? value.toISOString() : null);
+
+/** Everything the admin screen shows: each registry entry, its approval state, settings, boards and history. */
+export async function sourceAdminView(): Promise<SourceAdminView> {
+	const approvals = await db
+		.select()
+		.from(tables.jobSourceApproval)
+		.orderBy(desc(tables.jobSourceApproval.approvedAt))
+		.limit(200);
+	const active = new Map(approvals.filter((row) => !row.revokedAt).map((row) => [row.registryId, row]));
+	const boards = await db.select().from(tables.jobSource).where(eq(tables.jobSource.isSample, false));
+	const openCounts = await db
+		.select({
+			sourceId: tables.jobListing.sourceId,
+			open: sql<number>`count(*) filter (where ${tables.jobListing.status} = 'open')::integer`,
+		})
+		.from(tables.jobListing)
+		.groupBy(tables.jobListing.sourceId);
+	const revokers = [...new Set(approvals.flatMap((row) => (row.revokedBy ? [row.revokedBy] : [])))];
+	const names = new Map(
+		revokers.length
+			? (
+					await db
+						.select({ id: tables.user.id, name: tables.user.name })
+						.from(tables.user)
+						.where(inArray(tables.user.id, revokers))
+				).map((row) => [row.id, row.name])
+			: [],
+	);
+
+	return {
+		fetchEnabled: env.FLAG_ENABLE_JOB_SOURCE_FETCH,
+		sources: JOB_SOURCES.map((entry) => {
+			const approval = active.get(entry.id) ?? null;
+			const stored = approval
+				? { registryId: entry.id, scope: approval.scope, licenceReference: approval.licenceReference }
+				: null;
+			const decision = canFetchFrom(entry.id, env.FLAG_ENABLE_JOB_SOURCE_FETCH, stored);
+			const adapters = adaptersFor(entry.id);
+			const credentials = (CREDENTIALS[entry.id] ?? []).map((name) => ({ name, set: Boolean(env[name]) }));
+			return {
+				id: entry.id,
+				label: entry.label,
+				kind: entry.kind,
+				status: entry.approval.status,
+				restrictions: entry.approval.restrictions,
+				evidence: entry.approval.evidence.map((item) => ({
+					kind: item.kind,
+					reference: item.reference,
+					date: item.date,
+					note: item.note ?? null,
+				})),
+				attribution: entry.attribution ?? null,
+				adapter: entry.technical.adapter,
+				approvable: isApprovable(entry),
+				needsLicence: entry.approval.status === "licence-required",
+				approval: approval
+					? {
+							id: approval.id,
+							scope: approval.scope,
+							licenceReference: approval.licenceReference,
+							note: approval.note,
+							approvedByName: approval.approvedByName,
+							approvedAt: approval.approvedAt.toISOString(),
+						}
+					: null,
+				gate: decision.allowed ? "allowed" : decision.reason,
+				credentials,
+				boardAdapters: adapters.map((id) => ({ id, example: BOARD_EXAMPLES[id] ?? null })),
+				boards: boards
+					.filter((board) => adapters.includes(board.adapter as NetworkAdapterId))
+					.map((board) => ({
+						id: board.id,
+						adapter: board.adapter,
+						token: board.boardToken ?? "",
+						label: board.label,
+						pausedAt: iso(board.pausedAt),
+						lastStatus: board.lastStatus,
+						lastPolledAt: iso(board.lastPolledAt),
+						openCount: openCounts.find((row) => row.sourceId === board.id)?.open ?? 0,
+					})),
+			};
+		}),
+		history: approvals.slice(0, 50).map((row) => ({
+			id: row.id,
+			registryId: row.registryId,
+			label: getJobSource(row.registryId)?.label ?? row.registryId,
+			scope: row.scope,
+			licenceReference: row.licenceReference,
+			approvedByName: row.approvedByName,
+			approvedAt: row.approvedAt.toISOString(),
+			revokedAt: iso(row.revokedAt),
+			revokedByName: row.revokedBy ? (names.get(row.revokedBy) ?? null) : null,
+		})),
+	};
+}
+
+const PROBLEMS = {
+	"unknown-source": "That source isn't in the registry.",
+	"not-approvable": "This source can't be approved here.",
+	"scope-missing": "Say what the approval covers, in a sentence.",
+	"licence-missing": "This source needs a licence. Enter the licence or written permission you rely on.",
+} as const;
+
+/** Records an operator's approval. Refused when the entry can't be approved, the scope is empty, or a licence is missing. */
+export async function approveSource(
+	approverId: string,
+	input: {
+		registryId: string;
+		scope: string;
+		licenceReference?: string | null | undefined;
+		note?: string | null | undefined;
+	},
+) {
+	const entry = getJobSource(input.registryId);
+	const problem = approvalProblem(entry, input);
+	if (problem) throw new ORPCError("BAD_REQUEST", { message: PROBLEMS[problem] });
+	const [approver] = await db
+		.select({ name: tables.user.name })
+		.from(tables.user)
+		.where(eq(tables.user.id, approverId))
+		.limit(1);
+	try {
+		await db.insert(tables.jobSourceApproval).values({
+			registryId: input.registryId,
+			scope: input.scope.trim(),
+			licenceReference: input.licenceReference?.trim() || null,
+			note: input.note?.trim() || null,
+			approvedBy: approverId,
+			approvedByName: approver?.name.trim().slice(0, 120) || "Operator",
+		});
+	} catch (error) {
+		// The partial unique index allows one active approval per source.
+		if (
+			(error as { code?: string; cause?: { code?: string } })?.code === "23505" ||
+			(error as { cause?: { code?: string } })?.cause?.code === "23505"
+		)
+			throw new ORPCError("CONFLICT", { message: "This source is already approved. Revoke it first to change it." });
+		throw error;
+	}
+	return { ok: true as const };
+}
+
+/** Revokes the active approval. Reads stop at the next tick; stored listings stay as they are. */
+export async function revokeSource(userId: string, registryId: string, now = new Date()) {
+	const revoked = await db
+		.update(tables.jobSourceApproval)
+		.set({ revokedAt: now, revokedBy: userId })
+		.where(and(eq(tables.jobSourceApproval.registryId, registryId), isNull(tables.jobSourceApproval.revokedAt)))
+		.returning({ id: tables.jobSourceApproval.id });
+	if (!revoked.length) throw new ORPCError("NOT_FOUND", { message: "This source has no active approval." });
+	return { ok: true as const };
+}
+
+/** Adds a board (one employer or one search) for an adapter. The adapter's own token rules apply. */
+export async function addBoard(input: { adapter: string; token: string; label: string }) {
+	const adapter = Object.hasOwn(NETWORK_ADAPTERS, input.adapter)
+		? NETWORK_ADAPTERS[input.adapter as NetworkAdapterId]
+		: null;
+	if (!adapter) throw new ORPCError("BAD_REQUEST", { message: "That reader isn't known." });
+	const token = input.token.trim();
+	if (!BOARD_TOKEN.test(token) || (adapter.validBoard && !adapter.validBoard(token)))
+		throw new ORPCError("BAD_REQUEST", { message: "That board name isn't one this reader accepts." });
+	const row = await registerBoard(input.adapter as NetworkAdapterId, token, input.label.trim() || token);
+	if (!row) throw new ORPCError("CONFLICT", { message: "That board is already added." });
+	return { id: row.id };
+}
