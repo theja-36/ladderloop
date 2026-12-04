@@ -9,14 +9,16 @@ export type EmptyStateProps = {
 	/** The one thing to do next; use the secondary slot for a quieter alternative. */
 	action?: ReactNode;
 	secondary?: ReactNode;
-	/** A compact row for the absence inside a list, instead of the full dashed card. */
+	/** A compact row for the absence inside a list, instead of the full card. */
 	variant?: "default" | "compact";
+	/** A small watercolour object above the title (a `Doodle`). Ignored by the compact variant. */
+	art?: ReactNode;
 	className?: string;
 };
 
 /**
- * The same "nothing here yet" moment in every module: a dashed card with a serif headline, one sentence and one
- * action, or one quiet 13px line inside a list or under a section heading.
+ * The same "nothing here yet" moment in every module: a soft paper card with a small watercolour object, a friendly
+ * headline, one sentence and one action, or one quiet 13px line inside a list or under a section heading.
  */
 export function EmptyState({
 	title,
@@ -25,6 +27,7 @@ export function EmptyState({
 	action,
 	secondary,
 	variant = "default",
+	art,
 	className,
 }: EmptyStateProps) {
 	const compact = variant === "compact";
@@ -38,10 +41,15 @@ export function EmptyState({
 			className={cn(
 				compact
 					? "flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-3"
-					: "grid justify-items-center gap-2 rounded-xl border border-dashed border-line-2 px-6 py-8 text-center",
+					: "grid justify-items-center gap-2 rounded-3xl border-[1.5px] border-outline bg-surface px-6 py-10 text-center",
 				className,
 			)}
 		>
+			{art && !compact && (
+				<div aria-hidden="true" className="art-land mb-2 grid place-items-center">
+					{art}
+				</div>
+			)}
 			<div className={cn("grid", compact ? "min-w-0 gap-px" : "justify-items-center gap-2")}>
 				<Title className={cn(compact ? "text-[13px] leading-[18px] text-ink-3" : "t-heading text-ink")}>{title}</Title>
 				{description && (

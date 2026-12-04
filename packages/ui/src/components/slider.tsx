@@ -65,7 +65,7 @@ function Slider({
 			<SliderPrimitive.Control className="relative flex w-full touch-none items-center select-none data-disabled:opacity-45 data-vertical:h-full data-vertical:min-h-40 data-vertical:w-auto data-vertical:flex-col">
 				<SliderPrimitive.Track
 					data-slot="slider-track"
-					className="relative grow overflow-hidden rounded-full bg-sunken shadow-[inset_0_0_0_1px_var(--control-border)] select-none data-horizontal:h-1 data-horizontal:w-full data-vertical:h-full data-vertical:w-1"
+					className="relative grow overflow-hidden rounded-full bg-sunken shadow-[inset_0_0_0_1.5px_var(--control-border)] select-none data-horizontal:h-1.5 data-horizontal:w-full data-vertical:h-full data-vertical:w-1"
 				>
 					<SliderPrimitive.Indicator
 						data-slot="slider-range"
@@ -79,7 +79,7 @@ function Slider({
 						aria-label={_values.length === 1 ? ariaLabel : undefined}
 						aria-describedby={ariaDescribedBy}
 						inputRef={syncThumbInput}
-						className="relative block size-[18px] shrink-0 rounded-full bg-raised shadow-[0_0_0_1px_var(--control-border),var(--shadow-1)] transition-[box-shadow] duration-quick select-none after:absolute after:-inset-2 hover:shadow-[0_0_0_1px_var(--accent),0_0_0_4px_var(--accent-soft)] active:shadow-[0_0_0_1px_var(--accent),0_0_0_4px_var(--accent-soft)] disabled:pointer-events-none has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent"
+						className="relative block size-[18px] shrink-0 rounded-full bg-accent shadow-[0_0_0_1.5px_var(--control-border),2px_2px_0_1.5px_var(--sticker)] transition-[box-shadow] duration-quick select-none after:absolute after:-inset-2 hover:shadow-[0_0_0_1.5px_var(--control-border),3px_3px_0_1.5px_var(--sticker)] active:shadow-[0_0_0_1.5px_var(--control-border)] disabled:pointer-events-none has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink"
 					/>
 				))}
 			</SliderPrimitive.Control>

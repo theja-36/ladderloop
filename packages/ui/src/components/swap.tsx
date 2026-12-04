@@ -17,8 +17,8 @@ type SwapProps = {
 function Swap({ swapped, from, to, className }: SwapProps) {
 	const layer = (shown: boolean) =>
 		cn(
-			"col-start-1 row-start-1 inline-flex items-center justify-center gap-[inherit] transition-[opacity,scale,filter] ease-enter",
-			shown ? "duration-standard" : "scale-[0.8] opacity-0 blur-[2px] duration-[calc(var(--d2)*0.7)]",
+			"col-start-1 row-start-1 inline-flex items-center justify-center gap-[inherit] transition-[opacity,scale] ease-enter",
+			shown ? "duration-standard" : "scale-[0.8] opacity-0 duration-[calc(var(--d2)*0.7)]",
 		);
 
 	return (

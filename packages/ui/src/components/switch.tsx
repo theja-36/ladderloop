@@ -4,10 +4,10 @@ import { useId } from "react";
 import { cn } from "@reactive-resume/utils/style";
 
 const trackClassName =
-	"relative inline-flex h-[22px] w-9 shrink-0 items-center rounded-full bg-sunken shadow-[inset_0_0_0_1px_var(--control-border)] transition-[background-color,box-shadow] duration-quick group-data-checked/switch:bg-accent group-data-checked/switch:shadow-none group-data-disabled/switch:opacity-45";
+	"relative inline-flex h-[22px] w-9 shrink-0 items-center rounded-full border-[1.5px] border-control-border bg-sunken transition-[background-color,box-shadow] duration-quick group-data-checked/switch:bg-accent group-data-disabled/switch:opacity-45";
 
 const thumbClassName =
-	"pointer-events-none ms-[3px] block size-4 origin-left rounded-full bg-control-border transition-[transform,background-color] duration-quick ease-enter group-active/switch:not-data-disabled:scale-x-[1.15] data-checked:origin-right data-checked:translate-x-3.5 data-checked:bg-on-accent data-checked:shadow-e1 rtl:origin-right rtl:data-checked:origin-left rtl:data-checked:-translate-x-3.5";
+	"pointer-events-none ms-[2px] block size-3.5 origin-left rounded-full bg-ink transition-[transform,background-color,translate,scale] duration-standard ease-(--ease-spring) group-active/switch:not-data-disabled:scale-x-[1.15] data-checked:origin-right data-checked:translate-x-[15px] data-checked:bg-on-accent rtl:origin-right rtl:data-checked:origin-left rtl:data-checked:-translate-x-[15px]";
 
 function SwitchTrack() {
 	return (

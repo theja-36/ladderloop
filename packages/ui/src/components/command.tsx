@@ -29,7 +29,7 @@ function CommandInput({ className, hint, ...props }: CommandInputProps) {
 		>
 			<div
 				data-slot="command-search-field"
-				className="flex h-full min-w-0 flex-1 items-center gap-3 max-sm:h-10 max-sm:gap-2 max-sm:rounded-md max-sm:border max-sm:border-control-border max-sm:bg-raised max-sm:px-3 max-sm:focus-within:border-accent max-sm:focus-within:ring-[3px] max-sm:focus-within:ring-accent-soft"
+				className="flex h-full min-w-0 flex-1 items-center gap-3 max-sm:h-10 max-sm:gap-2 max-sm:rounded-md max-sm:border-[1.5px] max-sm:border-control-border max-sm:bg-raised max-sm:px-3 max-sm:focus-within:ring-[3px] max-sm:focus-within:ring-accent"
 			>
 				<Icon name="magnifying-glass" className="text-ink-3" />
 				<CommandPrimitive.Input
@@ -98,7 +98,7 @@ function CommandItem({ className, children, ...props }: React.ComponentProps<typ
 		<CommandPrimitive.Item
 			data-slot="command-item"
 			className={cn(
-				"group/command-item relative flex min-h-12 cursor-default items-center gap-2.5 rounded-sm px-2.5 text-sm leading-5 text-ink outline-hidden select-none [--icon-size:18px] data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-45 sm:min-h-9 data-selected:bg-hover [&_[data-slot=icon]]:text-ink-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+				"group/command-item relative flex min-h-12 cursor-default items-center gap-2.5 rounded-sm px-2.5 text-sm leading-5 text-ink outline-hidden select-none [--icon-size:18px] data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-45 sm:min-h-9 data-selected:bg-accent-soft [&_[data-slot=icon]]:text-ink-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 				className,
 			)}
 			{...props}

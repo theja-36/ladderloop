@@ -24,7 +24,8 @@ const tabsListVariants = cva(
 	{
 		variants: {
 			variant: {
-				default: "gap-0.5 rounded-lg bg-sunken p-0.5 text-ink-2 group-data-horizontal/tabs:h-9",
+				default:
+					"gap-0.5 rounded-lg border-[1.5px] border-outline bg-sunken p-0.5 text-ink-2 group-data-horizontal/tabs:h-9",
 				line: "gap-6 border-b border-line text-ink-2 group-data-horizontal/tabs:h-10",
 			},
 		},
@@ -63,8 +64,8 @@ function TabsIndicator({ className, ...props }: TabsPrimitive.Indicator.Props) {
 			data-slot="tabs-indicator"
 			className={cn(
 				"absolute left-0 w-(--active-tab-width) translate-x-(--active-tab-left) transition-[translate,width,height] duration-standard ease-in-out-strong group-data-instant/tabs-list:transition-none",
-				"group-data-[variant=default]/tabs-list:top-0 group-data-[variant=default]/tabs-list:h-(--active-tab-height) group-data-[variant=default]/tabs-list:translate-y-(--active-tab-top) group-data-[variant=default]/tabs-list:rounded-md group-data-[variant=default]/tabs-list:bg-raised group-data-[variant=default]/tabs-list:shadow-[inset_0_0_0_1px_var(--control-border),var(--shadow-1)]",
-				"group-data-[variant=line]/tabs-list:-bottom-px group-data-[variant=line]/tabs-list:h-0.5 group-data-[variant=line]/tabs-list:bg-accent",
+				"group-data-[variant=default]/tabs-list:top-0 group-data-[variant=default]/tabs-list:h-(--active-tab-height) group-data-[variant=default]/tabs-list:translate-y-(--active-tab-top) group-data-[variant=default]/tabs-list:rounded-md group-data-[variant=default]/tabs-list:bg-accent group-data-[variant=default]/tabs-list:shadow-[inset_0_0_0_1.5px_var(--outline)]",
+				"group-data-[variant=line]/tabs-list:-bottom-px group-data-[variant=line]/tabs-list:h-[3px] group-data-[variant=line]/tabs-list:bg-ink",
 				className,
 			)}
 			{...props}

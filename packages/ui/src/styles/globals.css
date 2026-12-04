@@ -1,12 +1,11 @@
 @import "tailwindcss" source(none);
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-/* Interface type: Geist, with Noto Sans Telugu for Telugu text people type (fetched only when it appears). */
-@import "@fontsource-variable/geist/wght.css";
-@import "@fontsource-variable/geist/wght-italic.css";
+/* Interface type: Figtree, display Bricolage Grotesque, with Noto Sans Telugu for Telugu text people type (fetched only when it appears). */
+@import "@fontsource-variable/figtree/wght.css";
+@import "@fontsource-variable/figtree/wght-italic.css";
+@import "@fontsource-variable/bricolage-grotesque/wght.css";
 @import "@fontsource-variable/noto-sans-telugu/wght.css";
-@import "@fontsource/instrument-serif/400.css";
-@import "@fontsource/instrument-serif/400-italic.css";
 @import "@fontsource-variable/geist-mono/wght.css";
 /* Phosphor's web font draws the icons inside resumes (their names are stored in resume data). */
 @import "@phosphor-icons/web/regular/style.css";
@@ -21,152 +20,175 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Product-v3 tokens: crisp neutrals with a faint green bias, one deep evergreen accent, hairline borders and soft,
- * layered depth. oklch is the source of truth; the hex values are sRGB approximations.
- * The resume page (--paper) is white in both themes and never inverts.
+ * LadderLoop tokens (D-081): paper and ink, comic and minimal. Surfaces are flat paper, every raised thing has an ink
+ * outline and a hard offset "sticker" shadow, and the one accent is ladder yellow used as a FILL (text on it is ink).
+ * Yellow is never text on paper: `--accent-text` is a dark amber for that. The resume page (--paper) is white in both
+ * themes and never inverts.
  */
 :root {
 	color-scheme: light;
 
-	--bg: oklch(0.975 0.004 130); /* #F5F7F4 app desk */
-	--surface: oklch(0.994 0.002 130); /* #FDFEFC panels, cards */
-	--raised: oklch(1 0 0); /* #FFFFFF menus, dialogs, inputs */
-	--sunken: oklch(0.953 0.005 130); /* #EEF0EC wells, tracks, page canvas */
-	--line: oklch(0.915 0.005 140); /* #E1E4E0 dividers */
-	--line-2: oklch(0.84 0.008 140); /* #C7CCC7 decorative rules */
-	--control-border: #828780;
-	--ink: oklch(0.215 0.012 160); /* #141C18 primary text */
-	--ink-2: oklch(0.4 0.012 160); /* #434B46 secondary text */
-	--ink-3: oklch(0.505 0.012 160); /* #5F6862 meta, placeholder (minimum for text) */
-	--accent: oklch(0.455 0.092 160); /* #19663F primary action, selection, focus */
-	--accent-hover: oklch(0.395 0.085 160); /* #0F5333 */
-	--on-accent: oklch(0.99 0.008 160); /* #F7FDF9 */
-	--accent-soft: oklch(0.945 0.03 160); /* #E0F3E8 selected background, proposals */
-	--accent-text: oklch(0.4 0.086 160); /* #105534 */
-	--danger: oklch(0.53 0.17 27); /* #BA3630 */
-	--danger-fill: oklch(0.53 0.17 27); /* the permanent-delete button */
-	--danger-soft: oklch(0.95 0.03 27); /* #FFE7E4 */
-	--danger-text: oklch(0.48 0.17 27); /* #A92321 */
-	--warn: oklch(0.72 0.14 80); /* #D29922 check issues, stale edits */
-	--warn-mark: oklch(0.6 0.14 70); /* warning marks that must hold 3:1 on bg */
-	--warn-soft: oklch(0.95 0.045 85); /* #FCEDCD */
-	--warn-text: oklch(0.48 0.1 70); /* #81520A */
-	--warn-ink: oklch(0.22 0.03 80); /* #22190A text on a warn fill */
-	--info-soft: oklch(0.95 0.03 250); /* #E0F1FF neutral guidance, assistant question */
-	--info-text: oklch(0.46 0.11 250); /* #1D5B92 */
+	--bg: #fbf8f1; /* page: warm paper */
+	--surface: #ffffff; /* cards, panels */
+	--raised: #ffffff; /* menus, dialogs, inputs */
+	--sunken: #f1ece0; /* wells, tracks, page canvas */
+	--line: #e6dfcf; /* hairline dividers inside lists */
+	--line-2: #cfc6b3; /* decorative rules */
+	--outline: #14110d; /* the ink outline of cards, buttons, inputs, menus */
+	--control-border: #14110d;
+	--sticker: #14110d; /* the hard offset shadow */
+	--ink: #14110d; /* primary text */
+	--ink-2: #4a443a; /* secondary text */
+	--ink-3: #6a6356; /* meta, placeholder (minimum for text) */
+	--accent: #ffcf3f; /* ladder yellow: a fill, never text on paper */
+	--accent-hover: #f7c22b;
+	--on-accent: #14110d;
+	--accent-soft: #fff0b8; /* selected background, proposals */
+	--accent-text: #7a4f00; /* dark amber: the accent as text on paper */
+	--danger: #c8302d;
+	--danger-fill: #c8302d; /* the permanent-delete button */
+	--danger-soft: #fde4e1;
+	--danger-text: #a3201f;
+	--warn: #e8890c; /* check issues, stale edits */
+	--warn-mark: #b86a00; /* warning marks that must hold 3:1 on bg */
+	--warn-soft: #ffe9cf;
+	--warn-text: #7d4300;
+	--warn-ink: #2a1600; /* text on a warn fill */
+	--info-soft: #e0ebfd; /* neutral guidance, assistant question */
+	--info-text: #1d4fb5;
 	/* Synthetic review content ("Sample listing"). Violet, so it is never read as status (info) or warning. */
-	--sample-soft: oklch(0.95 0.035 305);
-	--sample-text: oklch(0.45 0.12 305);
-	--hover: oklch(0.22 0.01 95 / 0.05);
-	--press: oklch(0.22 0.01 95 / 0.09);
-	--scrim: oklch(0.2 0.01 95 / 0.32);
-	--scrim-sheet: oklch(0.2 0.01 95 / 0.18);
+	--sample-soft: #eee5f8;
+	--sample-text: #6a3f8f;
+	--hover: rgb(20 17 13 / 0.055);
+	--press: rgb(20 17 13 / 0.1);
+	--scrim: rgb(20 17 13 / 0.45);
+	--scrim-sheet: rgb(20 17 13 / 0.3);
 	--paper: #ffffff;
 
-	/* Resting cards: barely there, so a page of cards stays quiet. */
-	--shadow-card: 0 1px 1px oklch(0.22 0.02 160 / 0.04), 0 1px 3px oklch(0.22 0.02 160 / 0.05);
-	--shadow-1: 0 1px 2px oklch(0.22 0.02 160 / 0.08);
-	--shadow-2:
-		0 1px 2px oklch(0.22 0.02 160 / 0.06), 0 8px 24px -8px oklch(0.22 0.02 160 / 0.16),
-		0 24px 48px -24px oklch(0.22 0.02 160 / 0.12);
-	--shadow-3:
-		0 2px 6px oklch(0.22 0.02 160 / 0.07), 0 20px 40px -12px oklch(0.22 0.02 160 / 0.2),
-		0 40px 80px -32px oklch(0.22 0.02 160 / 0.24);
-	--shadow-page: 0 1px 2px oklch(0.2 0.01 95 / 0.08), 0 12px 36px -12px oklch(0.2 0.01 95 / 0.25);
+	/* Depth is a hard offset, never a blur. Resting cards sit flat; things that can be pressed or float are stickers. */
+	--shadow-card: none;
+	--shadow-1: 2px 2px 0 var(--sticker);
+	--shadow-2: 3px 3px 0 var(--sticker);
+	--shadow-3: 5px 5px 0 var(--sticker);
+	--shadow-page: 0 0 0 1.5px var(--outline), 4px 4px 0 var(--sticker);
 
-	/* Application stages: shared lightness and chroma; only ever shown next to the stage name. */
-	--stage-saved: oklch(0.64 0.02 95); /* #908C7F */
-	--stage-applied: oklch(0.64 0.11 250); /* #5590CC */
-	--stage-screening: oklch(0.64 0.11 200); /* #00A0A6 */
-	--stage-interview: oklch(0.64 0.11 80); /* #AF8433 */
-	--stage-offer: oklch(0.64 0.11 150); /* #579F68 */
-	--stage-closed: oklch(0.64 0.11 27); /* #C67067 */
+	/* Application stages: muted, flat; only ever shown next to the stage name. */
+	--stage-saved: #8d8576;
+	--stage-applied: #3f6fd0;
+	--stage-screening: #1d8a82;
+	--stage-interview: #d68410;
+	--stage-offer: #2f8f52;
+	--stage-closed: #c25a4e;
 
-	/* Motion: quick for hover and toggles, standard for menus and expand, emphasized for sheets and toasts. */
-	--d1: 120ms;
-	--d2: 200ms;
-	--d3: 320ms;
-	--ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+	/*
+	 * Comic palette: spot illustrations (apps/web/src/components/art) draw only with these, and the six pastels carry
+	 * employer stickers. Flat fills with ink outlines.
+	 */
+	--c-yellow: #ffcf3f;
+	--c-blue: #5b8def;
+	--c-coral: #ff6b5a;
+	--c-red: #e5483f;
+	--c-white: #ffffff;
+	--c-ink: #14110d;
+	--c-shadow: #14110d;
+
+	/* Motion: quick and springy for press and hover, standard for menus, emphasized for sheets and entrances. */
+	--d1: 140ms;
+	--d2: 220ms;
+	--d3: 420ms;
+	--ease: cubic-bezier(0.22, 1, 0.36, 1);
+	--ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* press, hover and things that land: a sticker, a check */
 
 	/* Layout constants */
 	--editor-bar: 56px;
 	--editor-panel: 400px;
-	--app-sidebar: 248px;
+	--app-sidebar: 256px;
 	--sheet: 440px; /* side sheets; they float 8px inside the window */
 	--sheet-detail: 480px;
 	--dialog: 480px; /* 560px when fields sit two to a row */
 	--assistant: 400px;
-	--content-max: 1120px; /* reading width of a dashboard page; tables and boards may run wider */
+	--content-max: 1160px; /* reading width of a dashboard page; tables and boards may run wider */
 	--row: 56px; /* minimum height of a list row */
 }
 
 .dark {
 	color-scheme: dark;
 
-	--bg: oklch(0.165 0.007 160); /* #0C100E */
-	--surface: oklch(0.2 0.008 160); /* #131815 */
-	--raised: oklch(0.232 0.009 160); /* #191F1C */
-	--sunken: oklch(0.14 0.007 160); /* #070A09 */
-	--line: oklch(0.285 0.01 160); /* #252C28 */
-	--line-2: oklch(0.39 0.012 160); /* #3D4641 */
-	--control-border: #6f7771;
-	--ink: oklch(0.95 0.006 160); /* #EBF0ED */
-	--ink-2: oklch(0.79 0.01 160); /* #B5BDB8 */
-	--ink-3: oklch(0.68 0.01 160); /* #929A95 */
-	--accent: oklch(0.76 0.11 160); /* #6EC796 */
-	--accent-hover: oklch(0.82 0.105 160); /* #84DAA8 */
-	--on-accent: oklch(0.18 0.035 160); /* #04170D */
-	--accent-soft: oklch(0.295 0.048 160); /* #16352A */
-	--accent-text: oklch(0.835 0.1 160); /* #8FDDB0 */
-	--danger: oklch(0.62 0.17 27); /* #D9544B */
-	--danger-fill: oklch(0.55 0.18 27);
-	--danger-soft: oklch(0.3 0.06 27); /* #47211D */
-	--danger-text: oklch(0.8 0.11 27); /* #FDA297 */
-	--warn: oklch(0.8 0.13 85); /* #E4B750 */
-	--warn-mark: oklch(0.8 0.13 85);
-	--warn-soft: oklch(0.31 0.05 80); /* #3E2D10 */
-	--warn-text: oklch(0.86 0.1 85); /* #EFCC83 */
-	--warn-ink: oklch(0.22 0.03 80); /* #22190A text on a warn fill */
-	--info-soft: oklch(0.3 0.05 250); /* #192F46 */
-	--info-text: oklch(0.82 0.08 250); /* #9DC9F7 */
-	--sample-soft: oklch(0.31 0.05 305);
-	--sample-text: oklch(0.83 0.08 305);
-	--hover: oklch(1 0 0 / 0.06);
-	--press: oklch(1 0 0 / 0.1);
-	--scrim: oklch(0 0 0 / 0.5);
-	--scrim-sheet: oklch(0 0 0 / 0.5);
+	--bg: #14110d;
+	--surface: #1d1913;
+	--raised: #25201a;
+	--sunken: #0f0d0a;
+	--line: #2e2820;
+	--line-2: #4a4236;
+	--outline: rgb(246 240 226 / 0.85);
+	--control-border: rgb(246 240 226 / 0.85);
+	--sticker: rgb(246 240 226 / 0.3); /* cream at 30%: visible on dark, still a hard shadow */
+	--ink: #f6f0e2;
+	--ink-2: #cfc6b4;
+	--ink-3: #a69d8c;
+	--accent: #ffd45a;
+	--accent-hover: #ffe08a;
+	--on-accent: #14110d;
+	--accent-soft: #3a2f0c;
+	--accent-text: #ffd45a;
+	--danger: #f2766f;
+	--danger-fill: #cf3a35;
+	--danger-soft: #431b1a;
+	--danger-text: #f9a9a3;
+	--warn: #f0a232;
+	--warn-mark: #f0a232;
+	--warn-soft: #3d2a0e;
+	--warn-text: #f5c987;
+	--warn-ink: #2a1600;
+	--info-soft: #16294d;
+	--info-text: #a4c3fa;
+	--sample-soft: #33243f;
+	--sample-text: #d3b5ec;
+	--hover: rgb(246 240 226 / 0.07);
+	--press: rgb(246 240 226 / 0.12);
+	--scrim: rgb(0 0 0 / 0.6);
+	--scrim-sheet: rgb(0 0 0 / 0.5);
 
-	--shadow-card: 0 1px 2px oklch(0 0 0 / 0.35);
-	--shadow-1: 0 1px 2px oklch(0 0 0 / 0.4);
-	--shadow-2: 0 1px 2px oklch(0 0 0 / 0.4), 0 12px 32px -8px oklch(0 0 0 / 0.55);
-	--shadow-3: 0 2px 6px oklch(0 0 0 / 0.4), 0 28px 64px -12px oklch(0 0 0 / 0.7);
-	--shadow-page: 0 1px 2px oklch(0 0 0 / 0.4), 0 12px 36px -12px oklch(0 0 0 / 0.6);
+	--stage-saved: #a99f90;
+	--stage-applied: #7aa2f0;
+	--stage-screening: #4bbcb3;
+	--stage-interview: #eeaa4a;
+	--stage-offer: #66bb7f;
+	--stage-closed: #e48d82;
+
+	--c-yellow: #ffd45a;
+	--c-blue: #7aa2f0;
+	--c-coral: #ff8070;
+	--c-red: #f2766f;
+	--c-white: #f6f0e2;
+	--c-ink: #14110d;
+	--c-shadow: rgb(246 240 226 / 0.35);
 }
 
 @theme {
 	/*
-	 * Instrument Serif is for page titles and onboarding questions only (it has one weight: never bold). Everything
-	 * else is Geist; figures in tables use Geist Mono. Telugu falls through to Noto in all three.
+	 * Bricolage Grotesque 700 is for page titles, scene headlines and onboarding questions, set a little tight.
+	 * Everything else is Figtree; figures in tables use Geist Mono. Telugu falls through to Noto in all three.
 	 */
-	--font-display: "Instrument Serif", "Noto Sans Telugu Variable", Georgia, serif;
-	--font-ui: "Geist Variable", "Noto Sans Telugu Variable", "Geist Fallback", system-ui, sans-serif;
+	--font-display:
+		"Bricolage Grotesque Variable", "Noto Sans Telugu Variable", "Figtree Variable", system-ui, sans-serif;
+	--font-ui: "Figtree Variable", "Noto Sans Telugu Variable", "Figtree Fallback", system-ui, sans-serif;
 	--font-sans: var(--font-ui);
 	--font-mono: "Geist Mono Variable", "Noto Sans Telugu Variable", ui-monospace, monospace;
 
 	/*
-	 * Corners are soft: 6 badges, checkboxes, keys · 8 chips, small buttons, menu items · 10 buttons, inputs, sidebar
-	 * items · 12 large buttons, segmented controls, menus, toasts, board cards · 16 cards, composer · 20 dialogs,
-	 * sheets, palette. Paper and thumbnails stay square (`rounded-paper`).
+	 * Corners: 6 badges, checkboxes, keys · 10 small controls, menu items · 12 buttons, inputs · 14 menus, board
+	 * cards · 16 cards · 20 dialogs, sheets, palette · 24 scenes. Paper and thumbnails stay square (`rounded-paper`).
 	 */
-	--radius: 10px;
+	--radius: 12px;
 	--radius-xs: 6px;
-	--radius-sm: 8px;
-	--radius-md: 10px;
-	--radius-lg: 12px;
-	--radius-xl: 14px;
+	--radius-sm: 10px;
+	--radius-md: 12px;
+	--radius-lg: 14px;
+	--radius-xl: 16px;
 	--radius-2xl: 20px;
-	--radius-3xl: 20px;
-	--radius-4xl: 20px;
+	--radius-3xl: 24px;
+	--radius-4xl: 28px;
 	--radius-paper: 2px;
 
 	--aspect-page: 210 / 297;
@@ -179,6 +201,8 @@
 	--color-sunken: var(--sunken);
 	--color-line: var(--line);
 	--color-line-2: var(--line-2);
+	--color-outline: var(--outline);
+	--color-sticker: var(--sticker);
 	--color-control-border: var(--control-border);
 	--color-ink: var(--ink);
 	--color-ink-2: var(--ink-2);
@@ -206,6 +230,10 @@
 	--color-scrim: var(--scrim);
 	--color-scrim-sheet: var(--scrim-sheet);
 	--color-paper: var(--paper);
+	--color-c-yellow: var(--c-yellow);
+	--color-c-blue: var(--c-blue);
+	--color-c-coral: var(--c-coral);
+	--color-c-red: var(--c-red);
 	--color-stage-saved: var(--stage-saved);
 	--color-stage-applied: var(--stage-applied);
 	--color-stage-screening: var(--stage-screening);
@@ -235,13 +263,13 @@
 	--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-/* Arial resized to Geist's metrics, so text doesn't jump when the web font arrives. */
+/* Arial resized to Figtree's metrics, so text doesn't jump when the web font arrives. */
 @font-face {
-	font-family: "Geist Fallback";
+	font-family: "Figtree Fallback";
 	src: local("Arial");
-	size-adjust: 103.2%;
-	ascent-override: 97.9%;
-	descent-override: 28.1%;
+	size-adjust: 101.5%;
+	ascent-override: 93%;
+	descent-override: 24.5%;
 	line-gap-override: 0%;
 }
 
@@ -255,7 +283,7 @@
 	}
 
 	body {
-		@apply bg-bg text-sm text-ink proportional-nums antialiased selection:bg-accent-soft selection:text-ink;
+		@apply bg-bg text-sm text-ink proportional-nums antialiased selection:bg-accent selection:text-on-accent;
 	}
 
 	/* What people type keeps its own direction, from its first letter, so German stays left to right in the Arabic
@@ -277,13 +305,13 @@
 	}
 
 	/*
-	 * A 2px accent ring with a 2px gap on every interactive element while navigating by keyboard. After a tap or click
+	 * A 2px ink ring with a 2px gap on every interactive element while navigating by keyboard. After a tap or click
 	 * the app sets `data-pointer` on <html> (apps/web/src/libs/input-modality.ts), so focus the app moves itself shows
 	 * no ring.
 	 */
 	:focus-visible:not([data-pointer] *) {
-		outline: 2px solid var(--accent);
-		outline-offset: 2px;
+		outline: 2px solid var(--ink);
+		outline-offset: 3px;
 	}
 
 	/* The browser's own ring too: its default style would otherwise take over. */
@@ -405,58 +433,61 @@ input[type="tel"] {
 
 /*
  * Calm type styles: size / line-height, family and weight in one utility. Longhand on purpose: a later `font-medium`
- * or `font-semibold` on the same element must still win, which the `font` shorthand would not allow. Instrument Serif has one weight: never bold.
+ * or `font-semibold` on the same element must still win, which the `font` shorthand would not allow. Display titles are Bricolage Grotesque at 700.
  * `eyebrow` is for group labels inside menus and the command palette only.
  */
 @utility t-display {
 	font-family: var(--font-display);
-	font-size: 46px;
-	line-height: 50px;
-	font-weight: 400;
-	letter-spacing: -0.015em;
+	font-size: 48px;
+	line-height: 52px;
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	font-variation-settings: "opsz" 96;
 }
 @utility t-big-number {
-	font-family: var(--font-ui);
-	font-size: 32px;
+	font-family: var(--font-display);
+	font-size: 34px;
 	line-height: 38px;
-	font-weight: 600;
-	letter-spacing: -0.035em;
+	font-weight: 700;
+	letter-spacing: -0.03em;
 	font-variant-numeric: tabular-nums;
 }
 @utility t-root-title {
 	font-family: var(--font-display);
 	font-size: 36px;
 	line-height: 42px;
-	font-weight: 400;
-	letter-spacing: -0.01em;
+	font-weight: 700;
+	letter-spacing: -0.025em;
+	font-variation-settings: "opsz" 72;
 }
 @utility t-page-title {
 	font-family: var(--font-display);
 	font-size: 30px;
 	line-height: 36px;
-	font-weight: 400;
-	letter-spacing: -0.008em;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	font-variation-settings: "opsz" 60;
 }
 @utility t-section-title {
-	font-family: var(--font-ui);
-	font-size: 16px;
+	font-family: var(--font-display);
+	font-size: 18px;
 	line-height: 24px;
-	font-weight: 600;
+	font-weight: 700;
 	letter-spacing: -0.012em;
 }
 @utility t-heading {
-	font-family: var(--font-ui);
-	font-size: 19px;
+	font-family: var(--font-display);
+	font-size: 20px;
 	line-height: 26px;
-	font-weight: 600;
-	letter-spacing: -0.018em;
+	font-weight: 700;
+	letter-spacing: -0.012em;
 }
 @utility t-section-heading {
-	font-family: var(--font-ui);
-	font-size: 16px;
+	font-family: var(--font-display);
+	font-size: 18px;
 	line-height: 24px;
-	font-weight: 600;
-	letter-spacing: -0.01em;
+	font-weight: 700;
+	letter-spacing: -0.012em;
 }
 @utility t-label {
 	font-family: var(--font-ui);
@@ -507,23 +538,101 @@ input[type="tel"] {
 	font-weight: 500;
 }
 
-/* A resting card. Pages group with these, not with boxes inside boxes. */
+/* A resting card: paper, an ink outline, no shadow. Pages group with these, not with boxes inside boxes. */
 @utility card {
-	border: 1px solid var(--line);
+	border: 1.5px solid var(--outline);
 	border-radius: var(--radius-xl);
 	background: var(--surface);
 	box-shadow: var(--shadow-card);
 }
 
-/* A card that can be opened: lifts a hair on hover, never moves its content. */
-@utility card-link {
+/*
+ * A sticker: something that can be pressed. A hard offset shadow; hover lifts it (up-left, offset 4px), press
+ * collapses it onto the page (down-right 2px, offset 1px). `--sticker-offset` sets the resting size (3px by default).
+ */
+@utility sticker {
+	--so: var(--sticker-offset, 3px);
+	box-shadow: var(--so) var(--so) 0 var(--sticker);
 	transition:
-		border-color var(--d1) var(--ease),
-		box-shadow var(--d2) var(--ease);
-	&:hover {
-		border-color: var(--line-2);
-		box-shadow: var(--shadow-2);
+		translate var(--d1) var(--ease-spring),
+		box-shadow var(--d1) var(--ease-spring),
+		background-color var(--d1) var(--ease),
+		color var(--d1) var(--ease);
+	&:where(:hover:not(:disabled, [aria-disabled="true"], [data-disabled])) {
+		translate: -1px -1px;
+		box-shadow: calc(var(--so) + 1px) calc(var(--so) + 1px) 0 var(--sticker);
 	}
+	&:where(:active:not(:disabled, [aria-disabled="true"], [data-disabled], [aria-busy="true"])) {
+		translate: 2px 2px;
+		box-shadow: 1px 1px 0 var(--sticker);
+	}
+}
+
+/* A card that can be opened: a sticker on a card. Never moves its content. */
+@utility card-link {
+	--so: 3px;
+	box-shadow: var(--so) var(--so) 0 var(--sticker);
+	transition:
+		translate var(--d2) var(--ease-spring),
+		box-shadow var(--d2) var(--ease-spring);
+	&:hover {
+		translate: -1px -1px;
+		box-shadow: 4px 4px 0 var(--sticker);
+	}
+	&:active {
+		translate: 2px 2px;
+		box-shadow: 1px 1px 0 var(--sticker);
+	}
+}
+
+/*
+ * A speech bubble for coach and guide messages: a rounded rectangle in ink outline with a small tail at the lower
+ * start. Set `data-tail="end"` to move the tail to the other side, or `data-tail="none"` to drop it.
+ */
+@utility bubble {
+	position: relative;
+	border: 1.5px solid var(--outline);
+	border-radius: var(--radius-xl);
+	background: var(--raised);
+	&:not([data-tail="none"])::before {
+		content: "";
+		position: absolute;
+		bottom: -8px;
+		inset-inline-start: 22px;
+		width: 14px;
+		height: 14px;
+		background: var(--raised);
+		border-inline-end: 1.5px solid var(--outline);
+		border-bottom: 1.5px solid var(--outline);
+		border-end-end-radius: 4px;
+		rotate: 45deg;
+	}
+	&[data-tail="end"]::before {
+		inset-inline-start: auto;
+		inset-inline-end: 22px;
+	}
+}
+
+/* Halftone dots: only in the hero and inside large empty-state pictures. Decorative. */
+@utility halftone {
+	background-image: radial-gradient(circle at center, currentColor 1.5px, transparent 1.6px);
+	background-size: 10px 10px;
+	-webkit-mask-image: linear-gradient(135deg, #000 0%, transparent 70%);
+	mask-image: linear-gradient(135deg, #000 0%, transparent 70%);
+}
+
+/* A sticker tag: a small label stuck on a little crooked. */
+@utility tag-tilt {
+	rotate: -2deg;
+}
+
+/* A hand-drawn feeling underline under the one key word of a title. */
+@utility scribble {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C 20 2, 38 11, 60 6 S 100 3, 118 7' fill='none' stroke='%23ffcf3f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: 0 100%;
+	background-size: 100% 0.32em;
+	padding-bottom: 0.12em;
 }
 
 /*
@@ -532,8 +641,49 @@ input[type="tel"] {
  */
 @keyframes page-enter {
 	from {
-		opacity: 0.4;
-		translate: 0 6px;
+		opacity: 0.35;
+		translate: 0 10px;
+	}
+}
+
+/* Lists and grids marked `data-stagger` bring their first eight children in one after another, 45ms apart. */
+@keyframes stagger-in {
+	from {
+		opacity: 0;
+		translate: 0 8px;
+	}
+}
+
+/* A stamp, check or badge that lands: drops in a little large and settles. */
+@keyframes land {
+	from {
+		opacity: 0;
+		scale: 1.25;
+		rotate: -8deg;
+	}
+}
+
+/* Art idles: a spot illustration bobs or drifts a few cycles after the page appears and then is still (a page should
+   settle), and off under reduced motion. */
+@keyframes drift {
+	50% {
+		translate: 14px 0;
+	}
+}
+@keyframes bob {
+	50% {
+		translate: 0 -3px;
+	}
+}
+@keyframes glow {
+	50% {
+		opacity: 0.65;
+		scale: 1.06;
+	}
+}
+@keyframes draw {
+	from {
+		stroke-dashoffset: var(--draw-length, 600);
 	}
 }
 
@@ -541,5 +691,52 @@ input[type="tel"] {
 	[data-design="mw"],
 	[data-enter] {
 		animation: page-enter var(--d3) var(--ease) backwards;
+	}
+
+	[data-stagger] > * {
+		animation: stagger-in var(--d3) var(--ease) backwards;
+	}
+	[data-stagger] > :nth-child(2) {
+		animation-delay: 45ms;
+	}
+	[data-stagger] > :nth-child(3) {
+		animation-delay: 90ms;
+	}
+	[data-stagger] > :nth-child(4) {
+		animation-delay: 135ms;
+	}
+	[data-stagger] > :nth-child(5) {
+		animation-delay: 180ms;
+	}
+	[data-stagger] > :nth-child(6) {
+		animation-delay: 225ms;
+	}
+	[data-stagger] > :nth-child(7) {
+		animation-delay: 270ms;
+	}
+	[data-stagger] > :nth-child(n + 8) {
+		animation-delay: 315ms;
+	}
+
+	.art-drift {
+		animation: drift 9s ease-in-out 1;
+	}
+	.art-drift-slow {
+		animation: drift 12s ease-in-out 1 reverse;
+	}
+	.art-bob {
+		animation: bob 3.2s ease-in-out 3;
+	}
+	.art-glow {
+		animation: glow 6s ease-in-out 2;
+		transform-box: fill-box;
+		transform-origin: center;
+	}
+	.art-draw {
+		stroke-dasharray: var(--draw-length, 600);
+		animation: draw 1.6s var(--ease) 0.2s backwards;
+	}
+	.art-land {
+		animation: land 520ms var(--ease-spring) backwards;
 	}
 }

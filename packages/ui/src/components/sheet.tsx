@@ -66,7 +66,7 @@ function SheetContent({
 			data-design={side === "right" || side === "left" ? "sheet-r" : undefined}
 			data-side={side}
 			className={cn(
-				"pointer-events-auto fixed z-50 flex flex-col overflow-hidden bg-raised text-sm text-ink shadow-e3 transition-[translate] duration-emphasized ease-enter outline-none data-ending-style:duration-[calc(var(--d3)*0.7)]",
+				"pointer-events-auto fixed z-50 flex flex-col overflow-hidden border-[1.5px] border-outline bg-raised text-sm text-ink shadow-e3 transition-[translate] duration-emphasized ease-enter outline-none data-ending-style:duration-[calc(var(--d3)*0.7)]",
 				"data-[side=left]:inset-y-2 data-[side=left]:start-2 data-[side=left]:w-[calc(100%-1rem)] data-[side=left]:rounded-2xl data-[side=left]:data-ending-style:-translate-x-[calc(100%+0.5rem)] data-[side=left]:data-starting-style:-translate-x-[calc(100%+0.5rem)] data-[side=left]:sm:max-w-(--sheet)",
 				"data-[side=right]:inset-y-2 data-[side=right]:end-2 data-[side=right]:w-[calc(100%-1rem)] data-[side=right]:rounded-2xl data-[side=right]:data-ending-style:translate-x-[calc(100%+0.5rem)] data-[side=right]:data-starting-style:translate-x-[calc(100%+0.5rem)] data-[side=right]:sm:max-w-(--sheet)",
 				"rtl:data-[side=left]:data-ending-style:translate-x-[calc(100%+0.5rem)] rtl:data-[side=left]:data-starting-style:translate-x-[calc(100%+0.5rem)] rtl:data-[side=right]:data-ending-style:-translate-x-[calc(100%+0.5rem)] rtl:data-[side=right]:data-starting-style:-translate-x-[calc(100%+0.5rem)]",
