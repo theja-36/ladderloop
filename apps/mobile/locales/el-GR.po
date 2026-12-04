@@ -2187,6 +2187,10 @@ msgstr ""
 msgid "Couldn't attach the posting PDF. Try again."
 msgstr "Δεν ήταν δυνατή η επισύναψη του PDF της αγγελίας εργασίας. Δοκιμάστε ξανά."
 
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Couldn't change notifications. Try again."
+msgstr ""
+
 #: src/features/letters/design-screen.tsx
 msgid "Couldn't change the design. Try again."
 msgstr "Δεν ήταν δυνατή η αλλαγή του σχεδίου. Προσπαθήστε ξανά."
@@ -4911,6 +4915,10 @@ msgstr "Νέα γλώσσα"
 msgid "New link"
 msgstr "Νέος σύνδεσμος"
 
+#: src/features/settings/PreferencesScreen.tsx
+msgid "New matches, replies and applications ready"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "New profile"
 msgstr "Νέο προφίλ"
@@ -5318,6 +5326,10 @@ msgstr ""
 msgid "Not set up"
 msgstr "Δεν έχει ρυθμιστεί"
 
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Not set up for this build of the app yet."
+msgstr ""
+
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "Not shown"
 msgstr "Δεν εμφανίζεται"
@@ -5424,6 +5436,10 @@ msgstr ""
 #: src/features/settings/ProfileScreen.tsx
 msgid "Notice period"
 msgstr "Περίοδος προειδοποίησης"
+
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Notifications are off for this app in your phone's settings."
+msgstr ""
 
 #: src/features/system/notifications.tsx
 msgid "Notifications couldn't sync. Today still shows everything."
@@ -6117,6 +6133,10 @@ msgstr "Εκδότης"
 #: src/features/career/facts.tsx
 msgid "Pull facts from my resume"
 msgstr "Ανάκτηση στοιχείων από το βιογραφικό μου"
+
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Push notifications"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Put a plain email address near the top of the first page. It is what most systems file you under."
@@ -7039,6 +7059,10 @@ msgstr ""
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Sent on {0}"
 msgstr "Στάλθηκε στις {0}"
+
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Sent to this phone without job or employer names."
+msgstr ""
 
 #: src/api/ai-consent.ts
 msgid "Server"

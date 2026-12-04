@@ -8604,6 +8604,14 @@ msgstr ""
 msgid "Couldn't transcribe. Your recording is still here."
 msgstr "文字起こしできませんでした。録音はまだ残っています。"
 
+#: src/features/install/push-setting.tsx
+msgid "Couldn't turn notifications off. Try again."
+msgstr ""
+
+#: src/features/install/push-setting.tsx
+msgid "Couldn't turn notifications on. Try again."
+msgstr ""
+
 #: src/features/resume/share/feedback-links.tsx
 msgid "Couldn't turn off the link. Try again."
 msgstr "リンクをオフにできませんでした。もう一度お試しください。"
@@ -16712,6 +16720,10 @@ msgstr "はじめての方"
 msgid "New key"
 msgstr "新しいキー"
 
+#: src/features/install/push-setting.tsx
+msgid "New matches, applications ready for you and employer replies, without job or employer names."
+msgstr ""
+
 #: src/features/career/offer-entry.tsx
 msgid "New offer version saved"
 msgstr "オファーの新しいバージョンを保存しました"
@@ -18280,9 +18292,22 @@ msgstr ""
 msgid "Notice period"
 msgstr "退職の予告期間"
 
+#: src/features/install/push-setting.tsx
 #: src/routes/__root.tsx
 msgid "Notifications"
 msgstr "通知"
+
+#: src/features/install/push-setting.tsx
+msgid "Notifications are blocked for this site in your browser settings."
+msgstr ""
+
+#: src/features/install/push-setting.tsx
+msgid "Notifications aren't set up on this server yet."
+msgstr ""
+
+#: src/features/install/push-setting.tsx
+msgid "Notifications on this device"
+msgstr ""
 
 #: src/features/career/coach-thread.tsx
 #: src/features/career/coach.tsx
@@ -18461,6 +18486,10 @@ msgstr "オン · サインイン時に認証アプリのコードを使用"
 #: src/features/keyboard-shortcuts/index.tsx
 msgid "On a row"
 msgstr "行の上で"
+
+#: src/features/install/push-setting.tsx
+msgid "On for this browser: new matches, applications ready for you, employer replies. No job or employer names."
+msgstr ""
 
 #: src/features/linkedin/coach-text.ts
 msgid "On LinkedIn: Edit public profile and URL. Aim for your name."
@@ -27597,6 +27626,10 @@ msgstr "この応募には提出した書類が保管されています。レタ
 msgid "This browser can't record here. Choose an audio file, or type your answer."
 msgstr "このブラウザーではここで録音できません。音声ファイルを選ぶか、回答を入力してください。"
 
+#: src/features/install/push-setting.tsx
+msgid "This browser can't show notifications from websites."
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "This browser can't take dictation, and none of your AI connections can transcribe speech (OpenAI, Google Gemini, Mistral, xAI, Groq or Vercel AI Gateway can). <0/>, or type your answer."
 msgstr "このブラウザーは音声入力に対応しておらず、お使いの AI 接続にも音声を文字起こしできるものがありません(OpenAI、Google Gemini、Mistral、xAI、Groq、Vercel AI Gateway は対応しています)。<0/>か、回答を入力してください。"
@@ -28586,6 +28619,7 @@ msgstr "トルコ語"
 
 #. Destructive action button to turn off two-factor authentication
 #: src/dialogs/auth/disable-two-factor.tsx
+#: src/features/install/push-setting.tsx
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/providers.tsx
@@ -28616,6 +28650,7 @@ msgstr "二段階認証をオフにする"
 msgid "Turn off two-step verification?"
 msgstr "二段階認証をオフにしますか？"
 
+#: src/features/install/push-setting.tsx
 #: src/features/settings/ai/providers.tsx
 msgid "Turn on"
 msgstr "オンにする"

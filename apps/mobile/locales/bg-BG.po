@@ -2187,6 +2187,10 @@ msgstr ""
 msgid "Couldn't attach the posting PDF. Try again."
 msgstr "PDF на обявата за работа не може да бъде прикачен. Опитайте отново."
 
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Couldn't change notifications. Try again."
+msgstr ""
+
 #: src/features/letters/design-screen.tsx
 msgid "Couldn't change the design. Try again."
 msgstr "Не можах да променя дизайна. Опитайте отново."
@@ -4911,6 +4915,10 @@ msgstr "Нов език"
 msgid "New link"
 msgstr "Нова връзка"
 
+#: src/features/settings/PreferencesScreen.tsx
+msgid "New matches, replies and applications ready"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "New profile"
 msgstr "Нов профил"
@@ -5318,6 +5326,10 @@ msgstr ""
 msgid "Not set up"
 msgstr "Не е настроен"
 
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Not set up for this build of the app yet."
+msgstr ""
+
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "Not shown"
 msgstr "Не се показва"
@@ -5424,6 +5436,10 @@ msgstr ""
 #: src/features/settings/ProfileScreen.tsx
 msgid "Notice period"
 msgstr "Срок на предизвестие"
+
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Notifications are off for this app in your phone's settings."
+msgstr ""
 
 #: src/features/system/notifications.tsx
 msgid "Notifications couldn't sync. Today still shows everything."
@@ -6117,6 +6133,10 @@ msgstr "Издател"
 #: src/features/career/facts.tsx
 msgid "Pull facts from my resume"
 msgstr "Извличане на факти от автобиографията ми"
+
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Push notifications"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Put a plain email address near the top of the first page. It is what most systems file you under."
@@ -7039,6 +7059,10 @@ msgstr ""
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Sent on {0}"
 msgstr "Изпратено на {0}"
+
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Sent to this phone without job or employer names."
+msgstr ""
 
 #: src/api/ai-consent.ts
 msgid "Server"

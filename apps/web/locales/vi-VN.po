@@ -8604,6 +8604,14 @@ msgstr ""
 msgid "Couldn't transcribe. Your recording is still here."
 msgstr "Không thể chép lời. Bản ghi âm của bạn vẫn còn đây."
 
+#: src/features/install/push-setting.tsx
+msgid "Couldn't turn notifications off. Try again."
+msgstr ""
+
+#: src/features/install/push-setting.tsx
+msgid "Couldn't turn notifications on. Try again."
+msgstr ""
+
 #: src/features/resume/share/feedback-links.tsx
 msgid "Couldn't turn off the link. Try again."
 msgstr "Không thể tắt liên kết. Hãy thử lại."
@@ -16712,6 +16720,10 @@ msgstr "Bạn mới đến?"
 msgid "New key"
 msgstr "Chìa khóa mới"
 
+#: src/features/install/push-setting.tsx
+msgid "New matches, applications ready for you and employer replies, without job or employer names."
+msgstr ""
+
 #: src/features/career/offer-entry.tsx
 msgid "New offer version saved"
 msgstr "Đã lưu phiên bản mới của đề nghị"
@@ -18280,9 +18292,22 @@ msgstr ""
 msgid "Notice period"
 msgstr "Thời gian báo trước nghỉ việc"
 
+#: src/features/install/push-setting.tsx
 #: src/routes/__root.tsx
 msgid "Notifications"
 msgstr "Thông báo"
+
+#: src/features/install/push-setting.tsx
+msgid "Notifications are blocked for this site in your browser settings."
+msgstr ""
+
+#: src/features/install/push-setting.tsx
+msgid "Notifications aren't set up on this server yet."
+msgstr ""
+
+#: src/features/install/push-setting.tsx
+msgid "Notifications on this device"
+msgstr ""
 
 #: src/features/career/coach-thread.tsx
 #: src/features/career/coach.tsx
@@ -18461,6 +18486,10 @@ msgstr "Bật · mã từ ứng dụng xác thực khi đăng nhập"
 #: src/features/keyboard-shortcuts/index.tsx
 msgid "On a row"
 msgstr "Trên một hàng"
+
+#: src/features/install/push-setting.tsx
+msgid "On for this browser: new matches, applications ready for you, employer replies. No job or employer names."
+msgstr ""
 
 #: src/features/linkedin/coach-text.ts
 msgid "On LinkedIn: Edit public profile and URL. Aim for your name."
@@ -27597,6 +27626,10 @@ msgstr "Hồ sơ ứng tuyển này giữ các tài liệu bạn đã nộp. Hã
 msgid "This browser can't record here. Choose an audio file, or type your answer."
 msgstr "Trình duyệt này không thể ghi âm ở đây. Hãy chọn tệp âm thanh hoặc nhập câu trả lời."
 
+#: src/features/install/push-setting.tsx
+msgid "This browser can't show notifications from websites."
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "This browser can't take dictation, and none of your AI connections can transcribe speech (OpenAI, Google Gemini, Mistral, xAI, Groq or Vercel AI Gateway can). <0/>, or type your answer."
 msgstr "Trình duyệt này không hỗ trợ đọc chính tả, và không kết nối AI nào của bạn có thể chuyển giọng nói thành văn bản (OpenAI, Google Gemini, Mistral, xAI, Groq hoặc Vercel AI Gateway có thể). <0/>, hoặc nhập câu trả lời của bạn."
@@ -28586,6 +28619,7 @@ msgstr "Thổ Nhĩ Kỳ"
 
 #. Destructive action button to turn off two-factor authentication
 #: src/dialogs/auth/disable-two-factor.tsx
+#: src/features/install/push-setting.tsx
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/providers.tsx
@@ -28616,6 +28650,7 @@ msgstr "Tắt xác minh hai bước"
 msgid "Turn off two-step verification?"
 msgstr "Tắt xác minh hai bước?"
 
+#: src/features/install/push-setting.tsx
 #: src/features/settings/ai/providers.tsx
 msgid "Turn on"
 msgstr "Bật"

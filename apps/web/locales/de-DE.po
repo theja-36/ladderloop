@@ -8604,6 +8604,14 @@ msgstr ""
 msgid "Couldn't transcribe. Your recording is still here."
 msgstr "Transkription fehlgeschlagen. Ihre Aufnahme ist noch da."
 
+#: src/features/install/push-setting.tsx
+msgid "Couldn't turn notifications off. Try again."
+msgstr ""
+
+#: src/features/install/push-setting.tsx
+msgid "Couldn't turn notifications on. Try again."
+msgstr ""
+
 #: src/features/resume/share/feedback-links.tsx
 msgid "Couldn't turn off the link. Try again."
 msgstr "Der Link konnte nicht deaktiviert werden. Versuchen Sie es erneut."
@@ -16712,6 +16720,10 @@ msgstr "Neu hier?"
 msgid "New key"
 msgstr "Neuer Schlüssel"
 
+#: src/features/install/push-setting.tsx
+msgid "New matches, applications ready for you and employer replies, without job or employer names."
+msgstr ""
+
 #: src/features/career/offer-entry.tsx
 msgid "New offer version saved"
 msgstr "Neue Angebotsversion gespeichert"
@@ -18280,9 +18292,22 @@ msgstr ""
 msgid "Notice period"
 msgstr "Kündigungsfrist"
 
+#: src/features/install/push-setting.tsx
 #: src/routes/__root.tsx
 msgid "Notifications"
 msgstr "Benachrichtigungen"
+
+#: src/features/install/push-setting.tsx
+msgid "Notifications are blocked for this site in your browser settings."
+msgstr ""
+
+#: src/features/install/push-setting.tsx
+msgid "Notifications aren't set up on this server yet."
+msgstr ""
+
+#: src/features/install/push-setting.tsx
+msgid "Notifications on this device"
+msgstr ""
 
 #: src/features/career/coach-thread.tsx
 #: src/features/career/coach.tsx
@@ -18461,6 +18486,10 @@ msgstr "An · ein Code aus Ihrer Authenticator-App bei der Anmeldung"
 #: src/features/keyboard-shortcuts/index.tsx
 msgid "On a row"
 msgstr "In einer Zeile"
+
+#: src/features/install/push-setting.tsx
+msgid "On for this browser: new matches, applications ready for you, employer replies. No job or employer names."
+msgstr ""
 
 #: src/features/linkedin/coach-text.ts
 msgid "On LinkedIn: Edit public profile and URL. Aim for your name."
@@ -27597,6 +27626,10 @@ msgstr "Diese Bewerbung behält die Dokumente, die Sie eingereicht haben. Wähle
 msgid "This browser can't record here. Choose an audio file, or type your answer."
 msgstr "Dieser Browser kann hier nicht aufnehmen. Wählen Sie eine Audiodatei oder tippen Sie Ihre Antwort."
 
+#: src/features/install/push-setting.tsx
+msgid "This browser can't show notifications from websites."
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "This browser can't take dictation, and none of your AI connections can transcribe speech (OpenAI, Google Gemini, Mistral, xAI, Groq or Vercel AI Gateway can). <0/>, or type your answer."
 msgstr "Dieser Browser kann Diktate nicht aufnehmen, und keine Ihrer KI-Verbindungen kann Sprache transkribieren (OpenAI, Google Gemini, Mistral, xAI, Groq oder Vercel AI Gateway können es). <0/>, oder tippen Sie Ihre Antwort."
@@ -28586,6 +28619,7 @@ msgstr "Türkisch"
 
 #. Destructive action button to turn off two-factor authentication
 #: src/dialogs/auth/disable-two-factor.tsx
+#: src/features/install/push-setting.tsx
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/providers.tsx
@@ -28616,6 +28650,7 @@ msgstr "Zweistufige Verifizierung deaktivieren"
 msgid "Turn off two-step verification?"
 msgstr "Zweistufige Verifizierung deaktivieren?"
 
+#: src/features/install/push-setting.tsx
 #: src/features/settings/ai/providers.tsx
 msgid "Turn on"
 msgstr "Einschalten"

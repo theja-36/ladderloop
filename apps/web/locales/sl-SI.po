@@ -8604,6 +8604,14 @@ msgstr ""
 msgid "Couldn't transcribe. Your recording is still here."
 msgstr "Prepis ni uspel. Vaš posnetek je še vedno tukaj."
 
+#: src/features/install/push-setting.tsx
+msgid "Couldn't turn notifications off. Try again."
+msgstr ""
+
+#: src/features/install/push-setting.tsx
+msgid "Couldn't turn notifications on. Try again."
+msgstr ""
+
 #: src/features/resume/share/feedback-links.tsx
 msgid "Couldn't turn off the link. Try again."
 msgstr "Povezave ni bilo mogoče izklopiti. Poskusite znova."
@@ -16712,6 +16720,10 @@ msgstr "Ste novi?"
 msgid "New key"
 msgstr "Nov ključ"
 
+#: src/features/install/push-setting.tsx
+msgid "New matches, applications ready for you and employer replies, without job or employer names."
+msgstr ""
+
 #: src/features/career/offer-entry.tsx
 msgid "New offer version saved"
 msgstr "Nova različica ponudbe je shranjena"
@@ -18280,9 +18292,22 @@ msgstr ""
 msgid "Notice period"
 msgstr "Odpovedni rok"
 
+#: src/features/install/push-setting.tsx
 #: src/routes/__root.tsx
 msgid "Notifications"
 msgstr "Obvestila"
+
+#: src/features/install/push-setting.tsx
+msgid "Notifications are blocked for this site in your browser settings."
+msgstr ""
+
+#: src/features/install/push-setting.tsx
+msgid "Notifications aren't set up on this server yet."
+msgstr ""
+
+#: src/features/install/push-setting.tsx
+msgid "Notifications on this device"
+msgstr ""
 
 #: src/features/career/coach-thread.tsx
 #: src/features/career/coach.tsx
@@ -18461,6 +18486,10 @@ msgstr "Vklopljeno · koda iz aplikacije za preverjanje pristnosti ob prijavi"
 #: src/features/keyboard-shortcuts/index.tsx
 msgid "On a row"
 msgstr "Zapored"
+
+#: src/features/install/push-setting.tsx
+msgid "On for this browser: new matches, applications ready for you, employer replies. No job or employer names."
+msgstr ""
 
 #: src/features/linkedin/coach-text.ts
 msgid "On LinkedIn: Edit public profile and URL. Aim for your name."
@@ -27597,6 +27626,10 @@ msgstr "Ta prijava ohrani dokumente, ki ste jih oddali. Izberite prijavo brez od
 msgid "This browser can't record here. Choose an audio file, or type your answer."
 msgstr "Ta brskalnik tukaj ne more snemati. Izberite zvočno datoteko ali vtipkajte odgovor."
 
+#: src/features/install/push-setting.tsx
+msgid "This browser can't show notifications from websites."
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "This browser can't take dictation, and none of your AI connections can transcribe speech (OpenAI, Google Gemini, Mistral, xAI, Groq or Vercel AI Gateway can). <0/>, or type your answer."
 msgstr "Ta brskalnik ne podpira nareka in nobena vaša povezava AI ne more prepisati govora (OpenAI, Google Gemini, Mistral, xAI, Groq ali Vercel AI Gateway to zmorejo). <0/> ali vtipkajte odgovor."
@@ -28586,6 +28619,7 @@ msgstr "turščina"
 
 #. Destructive action button to turn off two-factor authentication
 #: src/dialogs/auth/disable-two-factor.tsx
+#: src/features/install/push-setting.tsx
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/providers.tsx
@@ -28616,6 +28650,7 @@ msgstr "Izklopi preverjanje v dveh korakih"
 msgid "Turn off two-step verification?"
 msgstr "Izklopim preverjanje v dveh korakih?"
 
+#: src/features/install/push-setting.tsx
 #: src/features/settings/ai/providers.tsx
 msgid "Turn on"
 msgstr "Vklopi"

@@ -2187,6 +2187,10 @@ msgstr "Couldn't ask your AI model. Your other suggestions are unchanged."
 msgid "Couldn't attach the posting PDF. Try again."
 msgstr "Couldn't attach the posting PDF. Try again."
 
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Couldn't change notifications. Try again."
+msgstr "Couldn't change notifications. Try again."
+
 #: src/features/letters/design-screen.tsx
 msgid "Couldn't change the design. Try again."
 msgstr "Couldn't change the design. Try again."
@@ -4911,6 +4915,10 @@ msgstr "New language"
 msgid "New link"
 msgstr "New link"
 
+#: src/features/settings/PreferencesScreen.tsx
+msgid "New matches, replies and applications ready"
+msgstr "New matches, replies and applications ready"
+
 #: src/features/builder/shared/model.ts
 msgid "New profile"
 msgstr "New profile"
@@ -5318,6 +5326,10 @@ msgstr "Not sent for you: {0}"
 msgid "Not set up"
 msgstr "Not set up"
 
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Not set up for this build of the app yet."
+msgstr "Not set up for this build of the app yet."
+
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "Not shown"
 msgstr "Not shown"
@@ -5424,6 +5436,10 @@ msgstr "Nothing was prepared this time."
 #: src/features/settings/ProfileScreen.tsx
 msgid "Notice period"
 msgstr "Notice period"
+
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Notifications are off for this app in your phone's settings."
+msgstr "Notifications are off for this app in your phone's settings."
 
 #: src/features/system/notifications.tsx
 msgid "Notifications couldn't sync. Today still shows everything."
@@ -6117,6 +6133,10 @@ msgstr "Publisher"
 #: src/features/career/facts.tsx
 msgid "Pull facts from my resume"
 msgstr "Pull facts from my resume"
+
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Push notifications"
+msgstr "Push notifications"
 
 #: src/features/public/ats-messages.ts
 msgid "Put a plain email address near the top of the first page. It is what most systems file you under."
@@ -7039,6 +7059,10 @@ msgstr "Sent for you to {0}."
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Sent on {0}"
 msgstr "Sent on {0}"
+
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Sent to this phone without job or employer names."
+msgstr "Sent to this phone without job or employer names."
 
 #: src/api/ai-consent.ts
 msgid "Server"

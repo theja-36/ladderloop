@@ -8604,6 +8604,14 @@ msgstr ""
 msgid "Couldn't transcribe. Your recording is still here."
 msgstr "Nevarēja atšifrēt. Jūsu ieraksts joprojām ir šeit."
 
+#: src/features/install/push-setting.tsx
+msgid "Couldn't turn notifications off. Try again."
+msgstr ""
+
+#: src/features/install/push-setting.tsx
+msgid "Couldn't turn notifications on. Try again."
+msgstr ""
+
 #: src/features/resume/share/feedback-links.tsx
 msgid "Couldn't turn off the link. Try again."
 msgstr "Nevarēja izslēgt saiti. Mēģiniet vēlreiz."
@@ -16712,6 +16720,10 @@ msgstr "Pirmo reizi šeit?"
 msgid "New key"
 msgstr "Jauna atslēga"
 
+#: src/features/install/push-setting.tsx
+msgid "New matches, applications ready for you and employer replies, without job or employer names."
+msgstr ""
+
 #: src/features/career/offer-entry.tsx
 msgid "New offer version saved"
 msgstr "Saglabāta jauna piedāvājuma versija"
@@ -18280,9 +18292,22 @@ msgstr ""
 msgid "Notice period"
 msgstr "Uzteikuma termiņš"
 
+#: src/features/install/push-setting.tsx
 #: src/routes/__root.tsx
 msgid "Notifications"
 msgstr "Paziņojumi"
+
+#: src/features/install/push-setting.tsx
+msgid "Notifications are blocked for this site in your browser settings."
+msgstr ""
+
+#: src/features/install/push-setting.tsx
+msgid "Notifications aren't set up on this server yet."
+msgstr ""
+
+#: src/features/install/push-setting.tsx
+msgid "Notifications on this device"
+msgstr ""
 
 #: src/features/career/coach-thread.tsx
 #: src/features/career/coach.tsx
@@ -18461,6 +18486,10 @@ msgstr "Ieslēgts · pieslēdzoties kods no autentifikatora lietotnes"
 #: src/features/keyboard-shortcuts/index.tsx
 msgid "On a row"
 msgstr "Rindā"
+
+#: src/features/install/push-setting.tsx
+msgid "On for this browser: new matches, applications ready for you, employer replies. No job or employer names."
+msgstr ""
 
 #: src/features/linkedin/coach-text.ts
 msgid "On LinkedIn: Edit public profile and URL. Aim for your name."
@@ -27597,6 +27626,10 @@ msgstr "Šis pieteikums jau satur iesniegtos dokumentus. Izvēlieties pieteikumu
 msgid "This browser can't record here. Choose an audio file, or type your answer."
 msgstr "Šī pārlūkprogramma šeit nevar ierakstīt. Izvēlieties audio failu vai ievadiet atbildi."
 
+#: src/features/install/push-setting.tsx
+msgid "This browser can't show notifications from websites."
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "This browser can't take dictation, and none of your AI connections can transcribe speech (OpenAI, Google Gemini, Mistral, xAI, Groq or Vercel AI Gateway can). <0/>, or type your answer."
 msgstr "Šis pārlūks nespēj pieņemt runas ievadi, un neviens no jūsu AI savienojumiem nevar transkribēt runu (var OpenAI, Google Gemini, Mistral, xAI, Groq un Vercel AI Gateway). <0/> vai ierakstiet savu atbildi."
@@ -28586,6 +28619,7 @@ msgstr "Turku"
 
 #. Destructive action button to turn off two-factor authentication
 #: src/dialogs/auth/disable-two-factor.tsx
+#: src/features/install/push-setting.tsx
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/providers.tsx
@@ -28616,6 +28650,7 @@ msgstr "Izslēgt divpakāpju verifikāciju"
 msgid "Turn off two-step verification?"
 msgstr "Vai izslēgt divpakāpju verifikāciju?"
 
+#: src/features/install/push-setting.tsx
 #: src/features/settings/ai/providers.tsx
 msgid "Turn on"
 msgstr "Ieslēgt"

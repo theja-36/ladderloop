@@ -66467,6 +66467,43 @@
 														]
 													}
 												},
+												"pushDevices": {
+													"type": "array",
+													"items": {
+														"type": "object",
+														"properties": {
+															"kind": {
+																"type": "string"
+															},
+															"label": {
+																"type": "string"
+															},
+															"createdAt": {
+																"type": "string",
+																"format": "date-time",
+																"x-native-type": "date"
+															},
+															"lastSentAt": {
+																"anyOf": [
+																	{
+																		"type": "string",
+																		"format": "date-time",
+																		"x-native-type": "date"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															}
+														},
+														"required": [
+															"kind",
+															"label",
+															"createdAt",
+															"lastSentAt"
+														]
+													}
+												},
 												"mailConnections": {
 													"type": "array",
 													"items": {
@@ -121007,6 +121044,500 @@
 						"lang": "bash",
 						"label": "cURL",
 						"source": "curl --request POST \"http://localhost:3000/api/openapi/mail/disconnect\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{}'"
+					}
+				]
+			}
+		},
+		"/push/config": {
+			"get": {
+				"operationId": "getPushConfig",
+				"summary": "Push set-up",
+				"tags": [
+					"Push"
+				],
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"webPublicKey": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										}
+									},
+									"required": [
+										"webPublicKey"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl \"http://localhost:3000/api/openapi/push/config\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
+		"/push/devices": {
+			"get": {
+				"operationId": "listPushDevices",
+				"summary": "Devices that receive your notifications",
+				"tags": [
+					"Push"
+				],
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"id": {
+												"type": "string"
+											},
+											"kind": {
+												"enum": [
+													"expo",
+													"web"
+												],
+												"type": "string"
+											},
+											"label": {
+												"type": "string"
+											},
+											"createdAt": {
+												"type": "string"
+											},
+											"lastSentAt": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											}
+										},
+										"required": [
+											"id",
+											"kind",
+											"label",
+											"createdAt",
+											"lastSentAt"
+										]
+									}
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl \"http://localhost:3000/api/openapi/push/devices\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			},
+			"post": {
+				"operationId": "registerPushDevice",
+				"summary": "Turn on notifications for this device",
+				"description": "Notifications say only what happened (new matches, an employer replied) and link into the app; no employer, job or name is sent to the device.",
+				"tags": [
+					"Push"
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"anyOf": [
+									{
+										"type": "object",
+										"properties": {
+											"kind": {
+												"const": "expo"
+											},
+											"token": {
+												"type": "string",
+												"pattern": "^Expo(nent)?PushToken\\[[A-Za-z0-9_-]{10,200}\\]$"
+											},
+											"label": {
+												"type": "string",
+												"maxLength": 60,
+												"default": ""
+											}
+										},
+										"required": [
+											"kind",
+											"token"
+										]
+									},
+									{
+										"type": "object",
+										"properties": {
+											"kind": {
+												"const": "web"
+											},
+											"endpoint": {
+												"type": "string",
+												"maxLength": 1000
+											},
+											"p256dh": {
+												"type": "string",
+												"minLength": 80,
+												"maxLength": 100,
+												"pattern": "^[A-Za-z0-9_-]+$"
+											},
+											"auth": {
+												"type": "string",
+												"minLength": 16,
+												"maxLength": 32,
+												"pattern": "^[A-Za-z0-9_-]+$"
+											},
+											"label": {
+												"type": "string",
+												"maxLength": 60,
+												"default": ""
+											}
+										},
+										"required": [
+											"kind",
+											"endpoint",
+											"p256dh",
+											"auth"
+										]
+									}
+								]
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string"
+										},
+										"kind": {
+											"enum": [
+												"expo",
+												"web"
+											],
+											"type": "string"
+										},
+										"label": {
+											"type": "string"
+										},
+										"createdAt": {
+											"type": "string"
+										},
+										"lastSentAt": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										}
+									},
+									"required": [
+										"id",
+										"kind",
+										"label",
+										"createdAt",
+										"lastSentAt"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"http://localhost:3000/api/openapi/push/devices\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"kind\": \"expo\",\n  \"token\": \"<string>\"\n}'"
+					}
+				]
+			}
+		},
+		"/push/devices/remove": {
+			"post": {
+				"operationId": "removePushDevice",
+				"summary": "Turn off notifications for a device",
+				"tags": [
+					"Push"
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"id": {
+										"type": "string",
+										"maxLength": 64
+									},
+									"target": {
+										"type": "string",
+										"maxLength": 1000
+									}
+								}
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"id": {
+												"type": "string"
+											},
+											"kind": {
+												"enum": [
+													"expo",
+													"web"
+												],
+												"type": "string"
+											},
+											"label": {
+												"type": "string"
+											},
+											"createdAt": {
+												"type": "string"
+											},
+											"lastSentAt": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											}
+										},
+										"required": [
+											"id",
+											"kind",
+											"label",
+											"createdAt",
+											"lastSentAt"
+										]
+									}
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"http://localhost:3000/api/openapi/push/devices/remove\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{}'"
 					}
 				]
 			}

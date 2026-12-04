@@ -8604,6 +8604,14 @@ msgstr ""
 msgid "Couldn't transcribe. Your recording is still here."
 msgstr "ट्रान्सक्राइब गर्न सकिएन। तपाईंको रेकर्डिङ अझै यहीँ छ।"
 
+#: src/features/install/push-setting.tsx
+msgid "Couldn't turn notifications off. Try again."
+msgstr ""
+
+#: src/features/install/push-setting.tsx
+msgid "Couldn't turn notifications on. Try again."
+msgstr ""
+
 #: src/features/resume/share/feedback-links.tsx
 msgid "Couldn't turn off the link. Try again."
 msgstr "लिङ्क बन्ध गर्न सकिएन। फेरि प्रयास गर्नुहोस्।"
@@ -16712,6 +16720,10 @@ msgstr "यहाँ नयाँ हुनुहुन्छ?"
 msgid "New key"
 msgstr "नयाँ कुञ्जी"
 
+#: src/features/install/push-setting.tsx
+msgid "New matches, applications ready for you and employer replies, without job or employer names."
+msgstr ""
+
 #: src/features/career/offer-entry.tsx
 msgid "New offer version saved"
 msgstr "प्रस्तावको नयाँ संस्करण सुरक्षित गरियो"
@@ -18280,9 +18292,22 @@ msgstr ""
 msgid "Notice period"
 msgstr "सूचना अवधि"
 
+#: src/features/install/push-setting.tsx
 #: src/routes/__root.tsx
 msgid "Notifications"
 msgstr "सूचनाहरू"
+
+#: src/features/install/push-setting.tsx
+msgid "Notifications are blocked for this site in your browser settings."
+msgstr ""
+
+#: src/features/install/push-setting.tsx
+msgid "Notifications aren't set up on this server yet."
+msgstr ""
+
+#: src/features/install/push-setting.tsx
+msgid "Notifications on this device"
+msgstr ""
 
 #: src/features/career/coach-thread.tsx
 #: src/features/career/coach.tsx
@@ -18461,6 +18486,10 @@ msgstr "सक्रिय · साइन इन गर्दा तपाई�
 #: src/features/keyboard-shortcuts/index.tsx
 msgid "On a row"
 msgstr "एउटै पङ्क्तिमा"
+
+#: src/features/install/push-setting.tsx
+msgid "On for this browser: new matches, applications ready for you, employer replies. No job or employer names."
+msgstr ""
 
 #: src/features/linkedin/coach-text.ts
 msgid "On LinkedIn: Edit public profile and URL. Aim for your name."
@@ -27597,6 +27626,10 @@ msgstr "यो आवेदनले तपाईंले बुझाएका
 msgid "This browser can't record here. Choose an audio file, or type your answer."
 msgstr "यो ब्राउजरले यहाँ रेकर्ड गर्न सक्दैन। अडियो फाइल छान्नुहोस्, वा आफ्नो जवाफ टाइप गर्नुहोस्।"
 
+#: src/features/install/push-setting.tsx
+msgid "This browser can't show notifications from websites."
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "This browser can't take dictation, and none of your AI connections can transcribe speech (OpenAI, Google Gemini, Mistral, xAI, Groq or Vercel AI Gateway can). <0/>, or type your answer."
 msgstr "यो ब्राउजरले डिक्टेसन लिन सक्दैन, र तपाईंका कुनै पनि AI कनेक्सनले बोली ट्रान्स्क्राइब गर्न सक्दैनन् (OpenAI, Google Gemini, Mistral, xAI, Groq वा Vercel AI Gateway ले सक्छन्)। <0/>, वा आफ्नो उत्तर टाइप गर्नुहोस्।"
@@ -28586,6 +28619,7 @@ msgstr "टर्किस"
 
 #. Destructive action button to turn off two-factor authentication
 #: src/dialogs/auth/disable-two-factor.tsx
+#: src/features/install/push-setting.tsx
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/providers.tsx
@@ -28616,6 +28650,7 @@ msgstr "दुई-चरण प्रमाणिकरण बन्द गर�
 msgid "Turn off two-step verification?"
 msgstr "दुई-चरण प्रमाणिकरण बन्द गर्ने?"
 
+#: src/features/install/push-setting.tsx
 #: src/features/settings/ai/providers.tsx
 msgid "Turn on"
 msgstr "सक्रिय गर्नुहोस्"

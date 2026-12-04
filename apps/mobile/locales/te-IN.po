@@ -2187,6 +2187,10 @@ msgstr ""
 msgid "Couldn't attach the posting PDF. Try again."
 msgstr "ఉద్యోగ ప్రకటన PDFను జోడించడం కుదరలేదు. మళ్లీ ప్రయత్నించండి."
 
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Couldn't change notifications. Try again."
+msgstr ""
+
 #: src/features/letters/design-screen.tsx
 msgid "Couldn't change the design. Try again."
 msgstr "డిజైన్‌ని మార్చడం సాధ్యపడలేదు. మళ్లీ ప్రయత్నించండి."
@@ -4911,6 +4915,10 @@ msgstr "కొత్త భాష"
 msgid "New link"
 msgstr "కొత్త లింక్"
 
+#: src/features/settings/PreferencesScreen.tsx
+msgid "New matches, replies and applications ready"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "New profile"
 msgstr "కొత్త ప్రొఫైల్"
@@ -5318,6 +5326,10 @@ msgstr ""
 msgid "Not set up"
 msgstr "ఏర్పాటు చేయలేదు"
 
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Not set up for this build of the app yet."
+msgstr ""
+
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "Not shown"
 msgstr "చూపబడలేదు"
@@ -5424,6 +5436,10 @@ msgstr ""
 #: src/features/settings/ProfileScreen.tsx
 msgid "Notice period"
 msgstr "నోటీసు వ్యవధి"
+
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Notifications are off for this app in your phone's settings."
+msgstr ""
 
 #: src/features/system/notifications.tsx
 msgid "Notifications couldn't sync. Today still shows everything."
@@ -6117,6 +6133,10 @@ msgstr "పబ్లిషర్"
 #: src/features/career/facts.tsx
 msgid "Pull facts from my resume"
 msgstr "నా రెజ్యూమె నుండి వాస్తవాలను పొందు"
+
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Push notifications"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Put a plain email address near the top of the first page. It is what most systems file you under."
@@ -7039,6 +7059,10 @@ msgstr ""
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Sent on {0}"
 msgstr "{0} న పంపింది"
+
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Sent to this phone without job or employer names."
+msgstr ""
 
 #: src/api/ai-consent.ts
 msgid "Server"

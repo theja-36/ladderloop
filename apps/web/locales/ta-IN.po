@@ -8604,6 +8604,14 @@ msgstr ""
 msgid "Couldn't transcribe. Your recording is still here."
 msgstr "எழுத்தாக்க முடியவில்லை. உங்கள் பதிவு இன்னும் இங்கே உள்ளது."
 
+#: src/features/install/push-setting.tsx
+msgid "Couldn't turn notifications off. Try again."
+msgstr ""
+
+#: src/features/install/push-setting.tsx
+msgid "Couldn't turn notifications on. Try again."
+msgstr ""
+
 #: src/features/resume/share/feedback-links.tsx
 msgid "Couldn't turn off the link. Try again."
 msgstr "இணைப்பை முடக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
@@ -16712,6 +16720,10 @@ msgstr "புதியவரா?"
 msgid "New key"
 msgstr "புதிய விசை"
 
+#: src/features/install/push-setting.tsx
+msgid "New matches, applications ready for you and employer replies, without job or employer names."
+msgstr ""
+
 #: src/features/career/offer-entry.tsx
 msgid "New offer version saved"
 msgstr "சலுகையின் புதிய பதிப்பு சேமிக்கப்பட்டது"
@@ -18280,9 +18292,22 @@ msgstr ""
 msgid "Notice period"
 msgstr "அறிவிப்புக் காலம்"
 
+#: src/features/install/push-setting.tsx
 #: src/routes/__root.tsx
 msgid "Notifications"
 msgstr "அறிவிப்புகள்"
+
+#: src/features/install/push-setting.tsx
+msgid "Notifications are blocked for this site in your browser settings."
+msgstr ""
+
+#: src/features/install/push-setting.tsx
+msgid "Notifications aren't set up on this server yet."
+msgstr ""
+
+#: src/features/install/push-setting.tsx
+msgid "Notifications on this device"
+msgstr ""
 
 #: src/features/career/coach-thread.tsx
 #: src/features/career/coach.tsx
@@ -18461,6 +18486,10 @@ msgstr "இயக்கத்தில் · உள்நுழையும்�
 #: src/features/keyboard-shortcuts/index.tsx
 msgid "On a row"
 msgstr "ஒரு வரிசையில்"
+
+#: src/features/install/push-setting.tsx
+msgid "On for this browser: new matches, applications ready for you, employer replies. No job or employer names."
+msgstr ""
 
 #: src/features/linkedin/coach-text.ts
 msgid "On LinkedIn: Edit public profile and URL. Aim for your name."
@@ -27597,6 +27626,10 @@ msgstr "இந்த விண்ணப்பம் நீங்கள் சம
 msgid "This browser can't record here. Choose an audio file, or type your answer."
 msgstr "இந்த உலாவியால் இங்கே பதிவு செய்ய முடியாது. ஒலிக் கோப்பைத் தேர்ந்தெடுக்கவும், அல்லது உங்கள் பதிலைத் தட்டச்சு செய்யவும்."
 
+#: src/features/install/push-setting.tsx
+msgid "This browser can't show notifications from websites."
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "This browser can't take dictation, and none of your AI connections can transcribe speech (OpenAI, Google Gemini, Mistral, xAI, Groq or Vercel AI Gateway can). <0/>, or type your answer."
 msgstr "இந்த உலாவியால் குரல் உள்ளீட்டை ஏற்க முடியாது; உங்கள் AI இணைப்புகளாலும் பேச்சை எழுத்தில் மாற்ற முடியாது (OpenAI, Google Gemini, Mistral, xAI, Groq அல்லது Vercel AI Gateway முடியும்). <0/>, அல்லது உங்கள் பதிலைத் தட்டச்சு செய்யவும்."
@@ -28586,6 +28619,7 @@ msgstr "துருக்கி"
 
 #. Destructive action button to turn off two-factor authentication
 #: src/dialogs/auth/disable-two-factor.tsx
+#: src/features/install/push-setting.tsx
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/providers.tsx
@@ -28616,6 +28650,7 @@ msgstr "இரண்டு-படி சரிபார்ப்பை முட
 msgid "Turn off two-step verification?"
 msgstr "இரண்டு-படி சரிபார்ப்பை முடக்கவா?"
 
+#: src/features/install/push-setting.tsx
 #: src/features/settings/ai/providers.tsx
 msgid "Turn on"
 msgstr "இயக்கு"
