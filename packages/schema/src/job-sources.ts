@@ -305,6 +305,293 @@ export const JOB_SOURCES: readonly JobSource[] = [
 		technical: { adapter: "available" },
 		attribution: "Adzuna",
 	}),
+	// --- UK and Europe sources researched 2026-12-04 (docs/product-v6/uk-europe-sources.md) ---------------------------
+	source({
+		id: "find-an-apprenticeship",
+		label: "Find an apprenticeship (England, Department for Education)",
+		kind: "government-feed",
+		approval: {
+			status: "unreviewed",
+			restrictions: [
+				"A free subscription key from the DfE developer portal, never shared",
+				"Do not mislead people with the content; do not keep exceeding 150 requests per 5 minutes",
+				"Open Government Licence v3.0 attribution",
+			],
+			evidence: [
+				{
+					kind: "vendor-docs",
+					reference:
+						"https://developer.apprenticeships.education.gov.uk/Documentation/display-advert-api-v2/description",
+					date: "2026-12-04",
+					note: "Display Advert API v2: GET /vacancies/vacancy with Ocp-Apim-Subscription-Key and X-Version: 2.",
+				},
+				{
+					kind: "terms",
+					reference:
+						"https://api-management.manage-apprenticeships.service.gov.uk/third-party-accounts/terms-conditions",
+					date: "2026-12-04",
+					note: "Content under OGL v3.0 unless stated otherwise. Commercial use, caching and link-back are not addressed.",
+				},
+			],
+		},
+		// A parser exists from the documented field names; the list's container name is unverified. Needs APPRENTICESHIPS_API_KEY.
+		technical: { adapter: "available" },
+		attribution:
+			"Contains public sector information from Find an apprenticeship, licensed under the Open Government Licence v3.0.",
+	}),
+	source({
+		id: "jobicy",
+		label: "Jobicy (remote jobs open to the UK and Europe)",
+		kind: "licensed-feed",
+		approval: {
+			status: "unreviewed",
+			restrictions: [
+				"Credit Jobicy with a direct link to the source",
+				"Apply buttons go to the job URL Jobicy gives",
+				"Mark closed jobs as unavailable; check status at most hourly",
+			],
+			evidence: [
+				{
+					kind: "terms",
+					reference: "https://jobicy.com/jobs-rss-feed",
+					date: "2026-12-04",
+					note: "Public API with no key; commercial use including job boards allowed with credit; 30 requests a second per IP. The API's friendlyNotice repeats the credit and apply-link rule.",
+				},
+			],
+		},
+		// Fixture-tested from a live response's field names (2026-12-04). No key is needed.
+		technical: { adapter: "available" },
+		attribution: "Source: Jobicy (jobicy.com). Apply on the linked page.",
+	}),
+	source({
+		id: "jobtech-sweden",
+		label: "Arbetsförmedlingen (Sweden) via JobTech JobSearch",
+		kind: "government-feed",
+		approval: {
+			status: "unreviewed",
+			restrictions: ["Remove ads the feed marks as removed", "Apply through the link in the ad"],
+			evidence: [
+				{
+					kind: "vendor-docs",
+					reference: "https://jobsearch.api.jobtechdev.se/swagger.json",
+					date: "2026-12-04",
+					note: 'States "Ads are licensed under CC0". No key was needed for a test call. Rate limits not stated; jobtechdev.se would not load.',
+				},
+			],
+		},
+		technical: { adapter: "available" },
+		attribution: "Source: Arbetsförmedlingen (Platsbanken), via JobTech Dev.",
+	}),
+	source({
+		id: "recruitee",
+		label: "Recruitee career sites",
+		kind: "ats-board",
+		approval: {
+			status: "unreviewed",
+			restrictions: ["Per-employer subdomains only", "Link candidates to the employer's own application page"],
+			evidence: [
+				{
+					kind: "vendor-docs",
+					reference: "https://docs.recruitee.com/reference/offers",
+					date: "2026-12-04",
+					note: "GET {company}.recruitee.com/api/offers/ declares no security scheme. No reuse terms or rate limits stated.",
+				},
+			],
+		},
+		technical: { adapter: "available" },
+	}),
+	source({
+		id: "workable",
+		label: "Workable job pages",
+		kind: "ats-board",
+		approval: {
+			status: "unreviewed",
+			restrictions: ["Per-employer subdomains only", "Link candidates to the employer's own application page"],
+			evidence: [
+				{
+					kind: "vendor-docs",
+					reference: "https://workable.readme.io/reference/jobs-1",
+					date: "2026-12-04",
+					note: "GET www.workable.com/api/accounts/{subdomain} with no auth; details=true adds descriptions. No reuse terms or rate limits stated.",
+				},
+			],
+		},
+		technical: { adapter: "available" },
+	}),
+	source({
+		id: "smartrecruiters",
+		label: "SmartRecruiters job postings",
+		kind: "ats-board",
+		approval: {
+			status: "unreviewed",
+			restrictions: ["Per-employer company identifiers only", "Link candidates to the employer's own application page"],
+			evidence: [
+				{
+					kind: "vendor-docs",
+					reference: "https://developers.smartrecruiters.com/reference/v1listpostings",
+					date: "2026-12-04",
+					note: "Public postings need no auth; the list has no description, so each posting needs a second call. No reuse terms stated.",
+				},
+			],
+		},
+		technical: { adapter: "planned" },
+	}),
+	source({
+		id: "personio",
+		label: "Personio job feeds",
+		kind: "ats-board",
+		approval: {
+			status: "unreviewed",
+			restrictions: ["Per-employer accounts only", "Link candidates to the employer's own job page"],
+			evidence: [
+				{
+					kind: "vendor-docs",
+					reference: "https://developer.personio.de/docs/retrieving-open-job-positions",
+					date: "2026-12-04",
+					note: "{account}.jobs.personio.de/xml with no auth. XML only (the poller reads JSON), and no apply URL field.",
+				},
+			],
+		},
+		technical: { adapter: "planned" },
+	}),
+	source({
+		id: "nav-norway",
+		label: "NAV arbeidsplassen (Norway) job feed",
+		kind: "government-feed",
+		approval: {
+			status: "unreviewed",
+			restrictions: [
+				"A production token from NAV by email, with written agreement to the terms",
+				"Remove inactive or deleted ads and apply changes immediately",
+				"Apply links go to the source's application function",
+				"LadderLoop becomes a separate data controller for personal data in the ads",
+			],
+			evidence: [
+				{
+					kind: "terms",
+					reference: "https://arbeidsplassen.nav.no/vilkar-api",
+					date: "2026-12-04",
+					note: "Free; republishing allowed. Feed: pam-stilling-feed.nav.no/api/v1/feed (navikt.github.io/pam-stilling-feed). Commercial use not addressed.",
+				},
+			],
+		},
+		technical: { adapter: "none" },
+	}),
+	source({
+		id: "le-forem",
+		label: "Le Forem (Wallonia, Belgium) open job data",
+		kind: "government-feed",
+		approval: {
+			status: "unreviewed",
+			restrictions: [
+				"CC BY-SA 4.0: credit Le Forem and share alike",
+				"Anonymous use is capped per day on the open-data portal",
+			],
+			evidence: [
+				{
+					kind: "licence",
+					reference: "https://www.leforem.be/open-data.html",
+					date: "2026-12-04",
+					note: "Dataset offres-d-emploi-forem on odwb.be, CC BY-SA 4.0, no description field. A test call hit the portal's anonymous limit of 10,000 calls a day.",
+				},
+			],
+		},
+		technical: { adapter: "none" },
+	}),
+	source({
+		id: "nhs-jobs",
+		label: "NHS Jobs (England and Wales)",
+		kind: "government-feed",
+		approval: {
+			status: "unreviewed",
+			restrictions: ["Terms for the self-serve feed were not found; ask NHSBSA before use"],
+			evidence: [
+				{
+					kind: "vendor-docs",
+					reference: "https://www.nhsbsa.nhs.uk/join-nhs-jobs/nhs-jobs-integration-and-benefits",
+					date: "2026-12-04",
+					note: "Self-Serve Job Adverts API gives XML and RSS search feeds; the guidance is subject to change. XML only.",
+				},
+			],
+		},
+		technical: { adapter: "none" },
+	}),
+	source({
+		id: "france-travail",
+		label: "France Travail job offers API",
+		kind: "government-feed",
+		approval: {
+			status: "unreviewed",
+			restrictions: ["Restricted access through francetravail.io; partners sign a reuse licence"],
+			evidence: [
+				{
+					kind: "vendor-docs",
+					reference: "https://www.data.gouv.fr/dataservices/api-offres-demploi",
+					date: "2026-12-04",
+					note: "Listed as restricted access and currently not exposed while reuse terms are reviewed.",
+				},
+			],
+		},
+		technical: { adapter: "none" },
+	}),
+	source({
+		id: "eures",
+		label: "EURES (EU job mobility portal)",
+		kind: "government-feed",
+		approval: {
+			status: "licence-required",
+			restrictions: ["Vacancy data is exchanged only with EURES members and partners"],
+			evidence: [
+				{
+					kind: "vendor-docs",
+					reference: "https://eures.europa.eu/eures-services/how-become-eures-partner-member_en",
+					date: "2026-12-04",
+					note: "No public vacancy API; membership requires contributing vacancies (Implementing Decision 2017/1257).",
+				},
+			],
+		},
+		technical: { adapter: "none" },
+	}),
+	source({
+		id: "careerjet",
+		label: "Careerjet (UK and European country sites)",
+		kind: "licensed-feed",
+		approval: {
+			status: "licence-required",
+			restrictions: [
+				"A publisher key per website, with fixed server IPs declared",
+				"Send each end user's IP and browser to Careerjet with every search",
+				"No competing service, analytics product, resale or bulk extraction",
+			],
+			evidence: [
+				{
+					kind: "terms",
+					reference: "https://www.careerjet.com/partners/api/terms-and-conditions",
+					date: "2026-12-04",
+					note: "Live per-user search with 120-character excerpts and tracking links; not suited to a stored feed.",
+				},
+			],
+		},
+		technical: { adapter: "none" },
+	}),
+	source({
+		id: "jooble",
+		label: "Jooble (UK and European country sites)",
+		kind: "licensed-feed",
+		approval: {
+			status: "unreviewed",
+			restrictions: ["A key per country site", "100 requests a day per key on the free tier"],
+			evidence: [
+				{
+					kind: "vendor-docs",
+					reference: "https://jooble.org/api/about",
+					date: "2026-12-04",
+					note: "POST {cc}.jooble.org/api/{key}. Commercial use, attribution and caching terms not found (terms page not read).",
+				},
+			],
+		},
+		technical: { adapter: "none" },
+	}),
 	source({
 		id: "arbitrary-url",
 		label: "Any web page you give a link to",
