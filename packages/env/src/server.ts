@@ -298,6 +298,9 @@ export const env = createEnv({
 		// SMTP settings above and needs the owner's approval to enable (O-4). A person must also opt in.
 		DIGEST_EMAIL_MODE: z.enum(["off", "outbox", "smtp"]).default("off"),
 		DIGEST_EMAIL_OUTBOX_DIR: z.string().min(1).optional(),
+		// Instant new-match alerts (docs/product-v6/alerts-and-autopilot.md): the most alert emails one person can get in
+		// an hour, whatever the number of matches. In-app notices are not capped. 0 turns alert email off.
+		INSTANT_ALERTS_PER_HOUR: z.coerce.number().int().min(0).max(100).default(6),
 	},
 	runtimeEnv: deploymentEnvironment(process.env),
 	emptyStringAsUndefined: true,

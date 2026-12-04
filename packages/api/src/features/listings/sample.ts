@@ -2,6 +2,7 @@ import { and, eq } from "drizzle-orm";
 import { db } from "@reactive-resume/db/client";
 import * as tables from "@reactive-resume/db/schema";
 import { env } from "@reactive-resume/env/server";
+import { sponsorNameKeys } from "@reactive-resume/utils/sponsor-name";
 import {
 	buildSampleListings,
 	SAMPLE_REGISTER,
@@ -10,7 +11,6 @@ import {
 	SAMPLE_SOURCE_LABELS,
 } from "./sample-data";
 import { applyBoardRead } from "./store";
-import { normalizeName } from "./text";
 
 const REFRESH_AFTER_MS = 6 * 3600_000;
 
@@ -70,16 +70,21 @@ export async function ensureSampleListings(now = new Date()): Promise<boolean> {
 			.delete(tables.sponsorRegisterEntry)
 			.where(eq(tables.sponsorRegisterEntry.registerName, SAMPLE_REGISTER_NAME));
 		await tx.insert(tables.sponsorRegisterEntry).values(
-			SAMPLE_REGISTER.map((entry) => ({
-				market: entry.market,
-				registerName: SAMPLE_REGISTER_NAME,
-				organisation: entry.organisation,
-				organisationNorm: normalizeName(entry.organisation),
-				route: entry.route,
-				rating: entry.rating,
-				sourceUrl: "https://sample.lol.invalid/register",
-				registerDate: now.toISOString().slice(0, 10),
-			})),
+			SAMPLE_REGISTER.map((entry) => {
+				const keys = sponsorNameKeys(entry.organisation);
+				return {
+					market: entry.market,
+					registerName: SAMPLE_REGISTER_NAME,
+					organisation: entry.organisation,
+					organisationNorm: keys.norm,
+					organisationTokenKey: keys.tokenKey,
+					organisationCompactKey: keys.compactKey,
+					route: entry.route,
+					rating: entry.rating,
+					sourceUrl: "https://sample.lol.invalid/register",
+					registerDate: now.toISOString().slice(0, 10),
+				};
+			}),
 		);
 	});
 	return true;

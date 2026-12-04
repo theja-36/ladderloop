@@ -1,10 +1,11 @@
 import type { DigestMatch } from "./digest-email";
-import { and, asc, eq, isNull, ne, or, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, isNull, or, sql } from "drizzle-orm";
 import { db } from "@reactive-resume/db/client";
 import * as tables from "@reactive-resume/db/schema";
 import { listingQuerySchema } from "@reactive-resume/schema/listings";
 import { ITEMS_PER_SEARCH, deliverPendingDigests, queueDigestEmail, toDigestItem } from "./digest-email";
 import { listingService } from "./service";
+import { isSafeToAct } from "./verdict";
 
 const DAY_MS = 86_400_000;
 const PER_TICK = 50;
@@ -23,7 +24,7 @@ export async function runSavedSearchDigests(now = new Date()): Promise<{ checked
 		.from(tables.savedSearch)
 		.where(
 			and(
-				ne(tables.savedSearch.notify, "off"),
+				inArray(tables.savedSearch.notify, ["daily", "weekly"]),
 				isNull(tables.savedSearch.pausedAt),
 				or(
 					isNull(tables.savedSearch.lastRunAt),
@@ -49,22 +50,26 @@ export async function runSavedSearchDigests(now = new Date()): Promise<{ checked
 					sort: "newest",
 					query: { ...parsed.data, newSince: since.toISOString() },
 				});
-				if (result.total > 0 && result.items.some((item) => !item.isSample)) {
+				// Listings with strong scam signs are never sent, as for instant alerts and autopilot (D-079).
+				const live = result.items.filter((item) => !item.isSample && isSafeToAct(item, now));
+				// The total beyond this page cannot be screened here, so only the screened page is counted when any of it
+				// was held back.
+				const total = result.hasSample || live.length < result.items.length ? live.length : result.total;
+				if (live.length > 0) {
 					await db
 						.insert(tables.careerNotification)
 						.values({
 							userId: search.userId,
 							key: `digest:${search.id}:${now.toISOString().slice(0, 10)}`,
-							notice: { type: "listings", count: result.total, name: search.name },
+							notice: { type: "listings", count: total, name: search.name },
 							url: "/dashboard/discover",
 						})
 						.onConflictDoNothing();
 					notified++;
-					const live = result.items.filter((item) => !item.isSample);
 					const matches = emailMatches.get(search.userId) ?? [];
 					matches.push({
 						searchName: search.name,
-						total: result.hasSample ? live.length : result.total,
+						total,
 						items: live.slice(0, ITEMS_PER_SEARCH).map((item) => toDigestItem(item)),
 					});
 					emailMatches.set(search.userId, matches);

@@ -26,13 +26,13 @@ describe("digest email rendering", () => {
 		expect(text.split("\n").filter((line) => line.startsWith("- ")).length).toBe(1);
 		expect(text).toContain("…and 6 more in Discover");
 		expect(text).toContain("Pay not published");
-		expect(subject).toBe("lol: 7 new listings match your saved searches");
+		expect(subject).toBe("LadderLoop: 7 new listings match your saved searches");
 		expect(text.toLowerCase()).not.toMatch(/guarantee|you will get|interview is/);
 	});
 
 	it("uses singular wording for one listing and shows published pay as given", () => {
 		expect(renderDigest([{ searchName: "S", total: 1, items: [] }], "u").subject).toBe(
-			"lol: 1 new listing matches your saved searches",
+			"LadderLoop: 1 new listing matches your saved searches",
 		);
 		expect(payText({ min: 38000, max: 46000, currency: "GBP", period: "year" } as never)).toBe(
 			"38000–46000 GBP per year",

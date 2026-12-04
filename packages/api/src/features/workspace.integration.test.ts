@@ -669,6 +669,16 @@ describe.skipIf(!databaseUrl)("product-v3 records", () => {
 		);
 		await pool.query(`insert into team_event (id, team_id, user_id, action) values ('e1', 't1', 'alice', 'created')`);
 
+		await pool.query(`insert into autopilot_settings (user_id, enabled) values ('alice', true)`);
+		await pool.query(
+			`insert into autopilot_item (id, user_id, listing_id, application_id, state, why) values ('ap1', 'alice', 'l1', 'alice-app', 'ready', '{}')`,
+		);
+		await pool.query(
+			`insert into saved_search (id, user_id, name, query, notify) values ('s1', 'alice', 'Analyst', '{}', 'instant')`,
+		);
+		await pool.query(`insert into job_listing_state (user_id, listing_id, state) values ('alice', 'l2', 'hidden')`);
+		await pool.query(`insert into listing_alert (user_id, listing_id, batch_key) values ('alice', 'l1', 'run1')`);
+
 		const exported = await exportWorkspaceData("alice");
 		for (const [key, rows] of Object.entries(exported)) expect(rows.length, key).toBeGreaterThan(0);
 		expect(JSON.stringify(exported)).not.toMatch(/userId|emailHash|approvedHash|fingerprint/);
@@ -696,6 +706,11 @@ describe.skipIf(!databaseUrl)("product-v3 records", () => {
 			"team_review",
 			"team_review_comment",
 			"team_event",
+			"autopilot_settings",
+			"autopilot_item",
+			"saved_search",
+			"job_listing_state",
+			"listing_alert",
 		])
 			expect((await pool.query(`select count(*)::int as n from ${table}`)).rows[0], table).toEqual({ n: 0 });
 	});

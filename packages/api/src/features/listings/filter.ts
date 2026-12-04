@@ -5,6 +5,7 @@ import type {
 	SponsorshipEvidence,
 	InternshipDetails,
 } from "@reactive-resume/schema/listings";
+import { APP_NAME } from "@reactive-resume/utils/brand";
 import { cityCoordinates, distanceKm } from "./cities";
 import { normalizeName } from "./text";
 
@@ -40,6 +41,8 @@ export type EvaluationContext = {
 	now: Date;
 	/** What an imported register says about this listing's employer in this listing's market. */
 	register: "registered" | "not-listed" | "no-register";
+	/** The sentence to show about it: where the fact comes from and what it does not mean (features/sponsors). */
+	registerNote?: string | undefined;
 };
 
 const DAY = 86_400_000;
@@ -141,7 +144,7 @@ function salaryCheck(query: ListingQuery, listing: ListingFacts): ListingCheck {
 		return check(
 			"salary",
 			"unknown",
-			`${published}. You asked in ${query.salaryCurrency} per ${query.salaryPeriod}; lol does not convert`,
+			`${published}. You asked in ${query.salaryCurrency} per ${query.salaryPeriod}; ${APP_NAME} does not convert`,
 		);
 	const low = pay.min ?? 0;
 	const high = pay.max ?? Number.POSITIVE_INFINITY;
@@ -313,10 +316,15 @@ export function evaluate(listing: ListingFacts, query: ListingQuery, context: Ev
 					? check(
 							"sponsorship",
 							"match",
-							"The employer is on an official sponsor register (this says nothing about this role)",
+							context.registerNote ??
+								"The employer is on an official sponsor register (this says nothing about this role)",
 						)
 					: context.register === "not-listed"
-						? check("sponsorship", "mismatch", "The employer was not found on the imported register")
+						? check(
+								"sponsorship",
+								"mismatch",
+								context.registerNote ?? "The employer was not found on the imported register",
+							)
 						: check("sponsorship", "unknown", "No register has been imported for this market"),
 			);
 		}

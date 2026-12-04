@@ -1,8 +1,20 @@
+import { runAutopilot } from "../autopilot/run";
+import { runInstantAlerts } from "./alerts";
 import { runSavedSearchDigests } from "./digest";
 import { pollDueSources } from "./poll";
 
-/** One scheduler tick of listing work: read approved sources that are due, then write digests for saved searches. */
+/**
+ * One scheduler tick of listing work: read approved sources that are due, write digests for saved searches, alert
+ * people who chose instant alerts, then let autopilot prepare applications for people who turned it on. Each step
+ * is bounded, and a failing step never stops the next one.
+ */
 export async function runListingJobs() {
-	await pollDueSources();
-	await runSavedSearchDigests();
+	const step = (name: string, run: () => Promise<unknown>) =>
+		run().catch((error: unknown) => {
+			console.error(`[listing-jobs] ${name} failed`, error);
+		});
+	await step("sources", pollDueSources);
+	await step("digests", runSavedSearchDigests);
+	await step("alerts", runInstantAlerts);
+	await step("autopilot", runAutopilot);
 }

@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { normalizeOrganisationName } from "@reactive-resume/utils/sponsor-name";
 
 const ENTITIES: Record<string, string> = {
 	amp: "&",
@@ -52,21 +53,8 @@ export function htmlToPlainText(html: string, max = 60_000): string {
 		.slice(0, max);
 }
 
-const LEGAL_SUFFIX =
-	/\b(inc|incorporated|ltd|limited|llc|plc|gmbh|ag|bv|b\.v|sa|s\.a|pty|co|corp|corporation|company)\b\.?/gi;
-
 /** Lower case, accents and punctuation removed, legal suffixes dropped. Equality of this form is the only exact match. */
-export function normalizeName(input: string): string {
-	return input
-		.normalize("NFKD")
-		.replaceAll(/\p{M}/gu, "")
-		.toLowerCase()
-		.replaceAll("&", " and ")
-		.replaceAll(LEGAL_SUFFIX, " ")
-		.replaceAll(/[^a-z0-9]+/g, " ")
-		.trim()
-		.replaceAll(/\s+/g, " ");
-}
+export const normalizeName = normalizeOrganisationName;
 
 export function dedupeKey(listing: { company: string; title: string; country: string | null; city: string | null }) {
 	return [

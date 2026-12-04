@@ -19,6 +19,14 @@ export function noticeText(notice: CareerNotice): { title: string; body: string 
 						: `${notice.count} new listings match a saved search`,
 				body: `From your saved search “${notice.name}”. Open Discover to see why each matched.`,
 			};
+		case "autopilot":
+			return {
+				title:
+					notice.count === 1
+						? "1 application is ready for your review"
+						: `${notice.count} applications are ready for your review`,
+				body: "Autopilot prepared them from your saved searches. Nothing has been sent: open each one, check the drafts and approve it yourself.",
+			};
 		case "briefing":
 			return { title: `Your ${notice.company} briefing is ready`, body: `${notice.company} · ${notice.role}` };
 		case "followup":

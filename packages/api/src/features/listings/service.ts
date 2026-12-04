@@ -1,4 +1,5 @@
 import type { EvaluationContext, ListingFacts } from "./filter";
+import type { DbOrTx } from "@reactive-resume/db/client";
 import type {
 	Coverage,
 	ListingQuery,
@@ -11,10 +12,11 @@ import type {
 	SourceHealth,
 	RegisterCheck,
 	SponsorRegisterMatch,
+	SavedSearchNotify,
 } from "@reactive-resume/schema/listings";
 import type z from "zod";
 import { ORPCError } from "@orpc/client";
-import { and, asc, count, desc, eq, gte, inArray, isNull, like, lt, ne, or, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, gte, inArray, isNull, lt, ne, or, sql } from "drizzle-orm";
 import { db } from "@reactive-resume/db/client";
 import * as tables from "@reactive-resume/db/schema";
 import { env } from "@reactive-resume/env/server";
@@ -26,6 +28,7 @@ import { applicationTransitionValues } from "../applications/lanes";
 import { isCareerSchedulingEnabled } from "../career/runner";
 import { careerService } from "../career/service";
 import { lockUser } from "../documents/ownership";
+import { findSponsorMatches, isListed, lookupKey, sponsorStatement } from "../sponsors/lookup";
 import { explainMatch, profileToQuery } from "./explain";
 import { evaluate, verdict } from "./filter";
 import { pauseSource, resumeSource } from "./poll";
@@ -111,77 +114,24 @@ const sampleVisible = () => (env.FLAG_ENABLE_SAMPLE_LISTINGS ? undefined : eq(ta
 const registerVisible = () =>
 	env.FLAG_ENABLE_SAMPLE_LISTINGS ? undefined : ne(tables.sponsorRegisterEntry.registerName, SAMPLE_REGISTER_NAME);
 
-/** What the imported registers say about these employers, per market. */
-async function registerLookup(companies: { country: string | null; company: string }[], includePossible: boolean) {
-	const marketRows = await db
-		.select({ market: tables.sponsorRegisterEntry.market })
-		.from(tables.sponsorRegisterEntry)
-		.where(registerVisible())
-		.groupBy(tables.sponsorRegisterEntry.market);
-	const markets = new Set(marketRows.map((row) => row.market));
-	const exact = new Map<string, SponsorRegisterMatch>();
-	const possible = new Map<string, SponsorRegisterMatch[]>();
-	const wanted = new Map<string, Set<string>>();
-	for (const { country, company } of companies) {
-		if (!country || !markets.has(country)) continue;
-		const norm = normalizeName(company);
-		if (norm) wanted.set(country, (wanted.get(country) ?? new Set()).add(norm));
-	}
-	const toMatch = (
-		row: typeof tables.sponsorRegisterEntry.$inferSelect,
-		match: "exact" | "possible",
-	): SponsorRegisterMatch => ({
-		market: row.market,
-		registerName: row.registerName,
-		organisation: row.organisation,
-		route: row.route,
-		rating: row.rating,
-		registerDate: row.registerDate,
-		sourceUrl: row.sourceUrl,
-		match,
-	});
-	for (const [market, norms] of wanted) {
-		const rows = await db
-			.select()
-			.from(tables.sponsorRegisterEntry)
-			.where(
-				and(
-					eq(tables.sponsorRegisterEntry.market, market),
-					inArray(tables.sponsorRegisterEntry.organisationNorm, [...norms]),
-					registerVisible(),
-				),
-			);
-		for (const row of rows) exact.set(`${market}|${row.organisationNorm}`, toMatch(row, "exact"));
-		if (!includePossible) continue;
-		for (const norm of norms) {
-			if (norm.length < 5 || exact.has(`${market}|${norm}`)) continue;
-			const rows = await db
-				.select()
-				.from(tables.sponsorRegisterEntry)
-				.where(
-					and(
-						eq(tables.sponsorRegisterEntry.market, market),
-						like(tables.sponsorRegisterEntry.organisationNorm, `${norm.replaceAll(/[%_]/g, "")} %`),
-						registerVisible(),
-					),
-				)
-				.limit(3);
-			if (rows.length)
-				possible.set(
-					`${market}|${norm}`,
-					rows.map((row) => toMatch(row, "possible")),
-				);
-		}
-	}
-	return { markets, exact, possible };
-}
+/** What the imported registers say about these employers, per market (rules: features/sponsors/lookup.ts). */
+const registerLookup = (companies: { country: string | null; company: string }[], includePossible: boolean) =>
+	findSponsorMatches(companies, { includeClose: includePossible });
 
 type Lookup = Awaited<ReturnType<typeof registerLookup>>;
 function contextFor(row: ListingRow, lookup: Lookup, now: Date): EvaluationContext {
-	if (!row.country || !lookup.markets.has(row.country)) return { now, register: "no-register" };
+	const register = row.country ? lookup.markets.get(row.country) : undefined;
+	if (!row.country || !register) return { now, register: "no-register" };
+	const found = lookup.matches.get(lookupKey(row.country, row.company));
 	return {
 		now,
-		register: lookup.exact.has(`${row.country}|${normalizeName(row.company)}`) ? "registered" : "not-listed",
+		register: isListed(found) ? "registered" : "not-listed",
+		registerNote: sponsorStatement({
+			market: row.country,
+			registerName: register.registerName,
+			registerDate: register.registerDate,
+			found,
+		}),
 	};
 }
 
@@ -343,6 +293,71 @@ async function earlierClosed(rows: ListingRow[]): Promise<Map<string, number>> {
 
 const matchCount = (checks: ReturnType<typeof evaluate>) => checks.filter((entry) => entry.result === "match").length;
 
+async function createApplicationFromListing(tx: DbOrTx, userId: string, listingId: string, origin?: "autopilot") {
+	const [found] = await tx
+		.select({ row: tables.jobListing, registryId: tables.jobSource.registryId, label: tables.jobSource.label })
+		.from(tables.jobListing)
+		.innerJoin(tables.jobSource, eq(tables.jobSource.id, tables.jobListing.sourceId))
+		.where(and(eq(tables.jobListing.id, listingId), sampleVisible()));
+	if (!found) throw new ORPCError("NOT_FOUND");
+	const { row } = found;
+	const [state] = await tx
+		.select()
+		.from(tables.jobListingState)
+		.where(and(eq(tables.jobListingState.userId, userId), eq(tables.jobListingState.listingId, listingId)));
+	if (state?.applicationId) {
+		const [existing] = await tx
+			.select({ id: tables.application.id })
+			.from(tables.application)
+			.where(and(eq(tables.application.id, state.applicationId), eq(tables.application.userId, userId)));
+		if (existing) return { applicationId: existing.id, created: false };
+	}
+	const duplicate = await findTrackedPosting(tx, userId, row.listingUrl);
+	let applicationId = duplicate?.id;
+	if (!applicationId) {
+		applicationId = generateId();
+		const { values } = await applicationTransitionValues(tx, userId, { status: "saved" });
+		const salary = row.salary;
+		await tx.insert(tables.application).values({
+			id: applicationId,
+			userId,
+			company: row.company,
+			role: row.title,
+			location: row.locations[0] ?? ([row.city, row.country].filter(Boolean).join(", ") || null),
+			sourceUrl: row.listingUrl,
+			source: `${origin === "autopilot" ? "Autopilot" : "Discover"} · ${found.label}`,
+			jobDescription: row.description,
+			opportunityKind: row.kind === "internship" ? "internship" : "job",
+			targetCountry: row.country,
+			workArrangement: row.arrangement as typeof tables.application.$inferInsert.workArrangement,
+			employmentType: row.employmentType as typeof tables.application.$inferInsert.employmentType,
+			deadline: row.deadline,
+			salaryDetail: salary
+				? { min: salary.min, max: salary.max, currency: salary.currency, period: salary.period }
+				: null,
+			intake: {
+				version: 1,
+				method: "imported",
+				sourceId: found.registryId,
+				originalText: row.description.slice(0, 20_000) || null,
+				originalTruncated: row.description.length > 20_000,
+				capturedAt: new Date().toISOString(),
+				urlStatus: "saved-not-fetched",
+				...(origin ? { origin } : {}),
+			},
+			...values,
+		});
+	}
+	await tx
+		.insert(tables.jobListingState)
+		.values({ userId, listingId, state: state?.state ?? "saved", applicationId })
+		.onConflictDoUpdate({
+			target: [tables.jobListingState.userId, tables.jobListingState.listingId],
+			set: { applicationId, state: state?.state === "applied" ? "applied" : "saved", changedAt: new Date() },
+		});
+	return { applicationId, created: !duplicate };
+}
+
 export const listingService = {
 	async search(userId: string, rawInput: unknown): Promise<ListingSearchResult> {
 		const input: Input = listingSearchInputSchema.parse(rawInput);
@@ -463,10 +478,7 @@ export const listingService = {
 		const items = slice.map((entry) => {
 			const row = entry.candidate.row;
 			const contextual = contextFor(row, pageLookup, now);
-			const key = `${row.country}|${normalizeName(row.company)}`;
-			const registers = [pageLookup.exact.get(key), ...(pageLookup.possible.get(key) ?? [])].filter(
-				(value): value is SponsorRegisterMatch => Boolean(value),
-			);
+			const registers = row.country ? (pageLookup.matches.get(lookupKey(row.country, row.company)) ?? []) : [];
 			return toView(entry.candidate, {
 				explanation: explainMatch(explainQuery, factsOf(row), contextual, skills),
 				alsoListedBy: alsoMap.get(row.id) ?? [],
@@ -506,7 +518,9 @@ export const listingService = {
 			employerPrefs(userId),
 			earlierClosed([candidate.row]),
 		]);
-		const key = `${candidate.row.country}|${normalizeName(candidate.row.company)}`;
+		const registers = candidate.row.country
+			? (lookup.matches.get(lookupKey(candidate.row.country, candidate.row.company)) ?? [])
+			: [];
 		return toView(candidate, {
 			explanation: explainMatch(
 				profileToQuery(profile),
@@ -516,9 +530,7 @@ export const listingService = {
 			),
 			alsoListedBy: alsoMap.get(id) ?? [],
 			earlierClosed: closedMap.get(id) ?? 0,
-			registers: [lookup.exact.get(key), ...(lookup.possible.get(key) ?? [])].filter(
-				(value): value is SponsorRegisterMatch => Boolean(value),
-			),
+			registers,
 			lastVisit: visit?.lastVisitAt ?? null,
 			employerPreference: prefs.get(normalizeName(candidate.row.company)) ?? null,
 		});
@@ -550,14 +562,7 @@ export const listingService = {
 				.groupBy(tables.sponsorRegisterEntry.registerName),
 			registerLookup([{ country, company }], true),
 		]);
-		const key = `${country}|${normalizeName(company)}`;
-		return {
-			country,
-			registers,
-			matches: [lookup.exact.get(key), ...(lookup.possible.get(key) ?? [])].filter(
-				(value): value is SponsorRegisterMatch => Boolean(value),
-			),
-		};
+		return { country, registers, matches: lookup.matches.get(lookupKey(country, company)) ?? [] };
 	},
 
 	async setState(
@@ -640,68 +645,34 @@ export const listingService = {
 	prepareApplication(userId: string, listingId: string) {
 		return db.transaction(async (tx) => {
 			await lockUser(tx, userId);
-			const [found] = await tx
-				.select({ row: tables.jobListing, registryId: tables.jobSource.registryId, label: tables.jobSource.label })
-				.from(tables.jobListing)
-				.innerJoin(tables.jobSource, eq(tables.jobSource.id, tables.jobListing.sourceId))
-				.where(and(eq(tables.jobListing.id, listingId), sampleVisible()));
-			if (!found) throw new ORPCError("NOT_FOUND");
-			const { row } = found;
-			const [state] = await tx
-				.select()
-				.from(tables.jobListingState)
-				.where(and(eq(tables.jobListingState.userId, userId), eq(tables.jobListingState.listingId, listingId)));
-			if (state?.applicationId) {
-				const [existing] = await tx
-					.select({ id: tables.application.id })
-					.from(tables.application)
-					.where(and(eq(tables.application.id, state.applicationId), eq(tables.application.userId, userId)));
-				if (existing) return { applicationId: existing.id, created: false };
-			}
-			const duplicate = await findTrackedPosting(tx, userId, row.listingUrl);
-			let applicationId = duplicate?.id;
-			if (!applicationId) {
-				applicationId = generateId();
-				const { values } = await applicationTransitionValues(tx, userId, { status: "saved" });
-				const salary = row.salary;
-				await tx.insert(tables.application).values({
-					id: applicationId,
-					userId,
-					company: row.company,
-					role: row.title,
-					location: row.locations[0] ?? ([row.city, row.country].filter(Boolean).join(", ") || null),
-					sourceUrl: row.listingUrl,
-					source: `Discover · ${found.label}`,
-					jobDescription: row.description,
-					opportunityKind: row.kind === "internship" ? "internship" : "job",
-					targetCountry: row.country,
-					workArrangement: row.arrangement as typeof tables.application.$inferInsert.workArrangement,
-					employmentType: row.employmentType as typeof tables.application.$inferInsert.employmentType,
-					deadline: row.deadline,
-					salaryDetail: salary
-						? { min: salary.min, max: salary.max, currency: salary.currency, period: salary.period }
-						: null,
-					intake: {
-						version: 1,
-						method: "imported",
-						sourceId: found.registryId,
-						originalText: row.description.slice(0, 20_000) || null,
-						originalTruncated: row.description.length > 20_000,
-						capturedAt: new Date().toISOString(),
-						urlStatus: "saved-not-fetched",
-					},
-					...values,
-				});
-			}
-			await tx
-				.insert(tables.jobListingState)
-				.values({ userId, listingId, state: state?.state ?? "saved", applicationId })
-				.onConflictDoUpdate({
-					target: [tables.jobListingState.userId, tables.jobListingState.listingId],
-					set: { applicationId, state: state?.state === "applied" ? "applied" : "saved", changedAt: new Date() },
-				});
-			return { applicationId, created: !duplicate };
+			return createApplicationFromListing(tx, userId, listingId);
 		});
+	},
+
+	/**
+	 * The same, inside a transaction the caller holds (and has locked the user in). `origin: "autopilot"` records that
+	 * autopilot prepared the application: the source reads "Autopilot · ..." and the intake says so. Nothing is sent.
+	 */
+	prepareApplicationIn(tx: DbOrTx, userId: string, listingId: string, origin?: "autopilot") {
+		return createApplicationFromListing(tx, userId, listingId, origin);
+	},
+
+	/**
+	 * How one listing meets a query merged over the person's own setup, with what the listing says for each criterion.
+	 * Used by autopilot to decide strength and to say why a listing was chosen. Null when the listing is not visible.
+	 */
+	async explainAgainst(userId: string, listingId: string, query: ListingQuery, now = new Date()) {
+		const [candidate] = (await candidateQuery(userId)
+			.where(and(eq(tables.jobListing.id, listingId), sampleVisible()))
+			.limit(1)) as unknown as Candidate[];
+		if (!candidate) return null;
+		const [profile, skills, lookup] = await Promise.all([
+			careerService.profile(userId),
+			userSkills(userId),
+			registerLookup([{ country: candidate.row.country, company: candidate.row.company }], false),
+		]);
+		const merged: ListingQuery = { ...profileToQuery(profile), ...query };
+		return explainMatch(merged, factsOf(candidate.row), contextFor(candidate.row, lookup, now), skills);
 	},
 
 	async markVisit(userId: string) {
@@ -724,13 +695,13 @@ export const listingService = {
 			id: row.id,
 			name: row.name,
 			query: row.query,
-			notify: row.notify as "off" | "daily" | "weekly",
+			notify: row.notify as SavedSearchNotify,
 			pausedAt: iso(row.pausedAt),
 			lastRunAt: iso(row.lastRunAt),
 			createdAt: row.createdAt.toISOString(),
 		}));
 	},
-	createSavedSearch(userId: string, input: { name: string; query: ListingQuery; notify: "off" | "daily" | "weekly" }) {
+	createSavedSearch(userId: string, input: { name: string; query: ListingQuery; notify: SavedSearchNotify }) {
 		return db.transaction(async (tx) => {
 			await lockUser(tx, userId);
 			const [{ total }] = (await tx
@@ -741,7 +712,13 @@ export const listingService = {
 				throw new ORPCError("CONFLICT", { message: "You can keep up to 20 saved searches. Delete one first." });
 			const [row] = await tx
 				.insert(tables.savedSearch)
-				.values({ userId, name: input.name, query: input.query, notify: input.notify })
+				.values({
+					userId,
+					name: input.name,
+					query: input.query,
+					notify: input.notify,
+					...(input.notify === "instant" ? { instantSince: new Date() } : {}),
+				})
 				.returning();
 			return { id: row?.id ?? "" };
 		});
@@ -749,13 +726,19 @@ export const listingService = {
 	async updateSavedSearch(
 		userId: string,
 		id: string,
-		patch: { name?: string | undefined; notify?: "off" | "daily" | "weekly" | undefined; paused?: boolean | undefined },
+		patch: { name?: string | undefined; notify?: SavedSearchNotify | undefined; paused?: boolean | undefined },
 	) {
 		const [row] = await db
 			.update(tables.savedSearch)
 			.set({
 				...(patch.name !== undefined ? { name: patch.name } : {}),
 				...(patch.notify !== undefined ? { notify: patch.notify } : {}),
+				// Choosing "instant" starts from now (or keeps the earlier start if it already was): old listings never alert.
+				...(patch.notify === "instant"
+					? {
+							instantSince: sql`case when ${tables.savedSearch.notify} = 'instant' and ${tables.savedSearch.instantSince} is not null then ${tables.savedSearch.instantSince} else now() end`,
+						}
+					: {}),
 				...(patch.paused !== undefined ? { pausedAt: patch.paused ? new Date() : null } : {}),
 			})
 			.where(and(eq(tables.savedSearch.id, id), eq(tables.savedSearch.userId, userId)))

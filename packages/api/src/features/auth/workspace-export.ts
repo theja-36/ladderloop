@@ -1,5 +1,5 @@
 /**
- * The account export's share of the product-v3 records. Secrets don't exist among them; hashes are left out because
+ * The account export's share of the product-v3 and later records (including autopilot, saved searches and alerts). Secrets don't exist among them; hashes are left out because
  * they mean nothing outside this server.
  */
 import { eq } from "drizzle-orm";
@@ -38,6 +38,30 @@ export const workspaceExportShape = {
 	applyQueueEvents: z.array(createSelectSchema(schema.applyQueueEvent).omit({ userId: true })).optional(),
 	assistantPolicies: z.array(z.object({ policy: assistantPolicySchema, updatedAt: z.date() })).optional(),
 	assistantActivity: z.array(assistantActivitySchema).optional(),
+	autopilotSettings: z
+		.array(
+			createSelectSchema(schema.autopilotSettings, {
+				kinds: z.array(z.string()),
+				countries: z.array(z.string()),
+				quietHours: z.unknown(),
+				excludedEmployers: z.array(z.unknown()),
+			}).omit({ userId: true }),
+		)
+		.optional(),
+	autopilotItems: z
+		.array(
+			createSelectSchema(schema.autopilotItem, {
+				why: z.unknown(),
+				proposals: z.array(z.unknown()),
+				questions: z.array(z.unknown()),
+			}).omit({ userId: true }),
+		)
+		.optional(),
+	savedSearches: z
+		.array(createSelectSchema(schema.savedSearch, { query: z.unknown() }).omit({ userId: true }))
+		.optional(),
+	listingStates: z.array(createSelectSchema(schema.jobListingState).omit({ userId: true })).optional(),
+	listingAlerts: z.array(createSelectSchema(schema.listingAlert).omit({ userId: true })).optional(),
 	...teamExportShape,
 };
 
@@ -55,6 +79,11 @@ export async function exportWorkspaceData(userId: string) {
 		log,
 		policies,
 		calls,
+		autopilotSettings,
+		autopilotItems,
+		savedSearches,
+		listingStates,
+		listingAlerts,
 	] = await Promise.all([
 		db.select().from(schema.employerNote).where(eq(schema.employerNote.userId, userId)),
 		db.select().from(schema.statusSignal).where(eq(schema.statusSignal.userId, userId)),
@@ -68,6 +97,11 @@ export async function exportWorkspaceData(userId: string) {
 		db.select().from(schema.applyQueueEvent).where(eq(schema.applyQueueEvent.userId, userId)),
 		db.select().from(schema.assistantPolicy).where(eq(schema.assistantPolicy.userId, userId)),
 		db.select().from(schema.assistantActivity).where(eq(schema.assistantActivity.userId, userId)),
+		db.select().from(schema.autopilotSettings).where(eq(schema.autopilotSettings.userId, userId)),
+		db.select().from(schema.autopilotItem).where(eq(schema.autopilotItem.userId, userId)),
+		db.select().from(schema.savedSearch).where(eq(schema.savedSearch.userId, userId)),
+		db.select().from(schema.jobListingState).where(eq(schema.jobListingState.userId, userId)),
+		db.select().from(schema.listingAlert).where(eq(schema.listingAlert.userId, userId)),
 	]);
 	// The output schema drops owner ids and hashes; they are removed here too, so no caller can pass them on.
 	return {
@@ -83,6 +117,11 @@ export async function exportWorkspaceData(userId: string) {
 		applyQueueEvents: log.map(({ userId: _owner, ...row }) => row),
 		assistantPolicies: policies.map(({ userId: _owner, ...row }) => row),
 		assistantActivity: calls.map(({ userId: _owner, ...row }) => row),
+		autopilotSettings: autopilotSettings.map(({ userId: _owner, ...row }) => row),
+		autopilotItems: autopilotItems.map(({ userId: _owner, ...row }) => row),
+		savedSearches: savedSearches.map(({ userId: _owner, ...row }) => row),
+		listingStates: listingStates.map(({ userId: _owner, ...row }) => row),
+		listingAlerts: listingAlerts.map(({ userId: _owner, ...row }) => row),
 		...(await exportTeamData(userId)),
 	};
 }

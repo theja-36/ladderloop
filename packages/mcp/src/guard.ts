@@ -8,6 +8,7 @@ import type { ToolAnnotations } from "@modelcontextprotocol/sdk/types.js";
 import type { AssistantPolicy } from "@reactive-resume/schema/assistant-access";
 import { ErrorCode, McpError } from "@modelcontextprotocol/sdk/types.js";
 import { CONTACT_FILE_TOOLS, HIDDEN_EMAIL, HIDDEN_PHONE } from "@reactive-resume/schema/assistant-access";
+import { APP_NAME } from "@reactive-resume/utils/brand";
 
 type Category = "read" | "write" | "destructive" | "external";
 type Outcome = "ok" | "error" | "refused";
@@ -78,7 +79,7 @@ const categoryOf = (annotations: ToolAnnotations | undefined): Category => {
 	return need.external ? "external" : need.destructive ? "destructive" : need.write ? "write" : "read";
 };
 
-const SETTINGS = "The account owner can change this in lol under Settings → Developer → Assistant access.";
+const SETTINGS = `The account owner can change this in ${APP_NAME} under Settings → Developer → Assistant access.`;
 
 /** Why a call may not run, or null. Pure, so the rules can be read and tested in one place. */
 export function refusal(

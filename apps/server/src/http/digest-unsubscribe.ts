@@ -1,4 +1,5 @@
 import { unsubscribeFromLink, verifyUnsubscribeToken } from "@reactive-resume/api/features/listings/digest-email";
+import { APP_NAME } from "@reactive-resume/utils/brand";
 
 const headers = {
 	"Cache-Control": "no-store",
@@ -29,7 +30,7 @@ export async function handleDigestUnsubscribe(request: Request): Promise<Respons
 		await unsubscribeFromLink(userId, token);
 		return page(
 			"You're unsubscribed",
-			"<p>lol won't email you saved-search digests any more. Your searches and in-app notices are unchanged. You can turn email back on in Discover.</p>",
+			`<p>${APP_NAME} won't email you saved-search digests or instant alerts any more. Your searches and in-app notices are unchanged. You can turn email back on in Discover.</p>`,
 		);
 	}
 	return page(

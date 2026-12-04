@@ -12,6 +12,7 @@ import {
 	listingQuerySchema,
 	registerCheckSchema,
 	savedSearchInputSchema,
+	savedSearchNotifySchema,
 	savedSearchSchema,
 } from "@reactive-resume/schema/listings";
 import { protectedProcedure } from "../../context";
@@ -279,12 +280,14 @@ export const listingsRouter = {
 				tags: ["Discover"],
 				operationId: "updateSavedSearch",
 				summary: "Rename, pause or change notifications for a saved search",
+				description:
+					"notify is off, instant (an alert after each source read, at most once per listing, never for closed listings or ones with strong scam signs), daily or weekly (a digest).",
 			})
 			.use(resumeMutationRateLimit)
 			.input(
 				idInput.extend({
 					name: z.string().trim().min(1).max(80).optional(),
-					notify: z.enum(["off", "daily", "weekly"]).optional(),
+					notify: savedSearchNotifySchema.optional(),
 					paused: z.boolean().optional(),
 				}),
 			)

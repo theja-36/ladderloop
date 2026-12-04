@@ -8,6 +8,7 @@ import { db } from "@reactive-resume/db/client";
 import * as tables from "@reactive-resume/db/schema";
 import { sendDigestMail } from "@reactive-resume/email/transport";
 import { env } from "@reactive-resume/env/server";
+import { APP_NAME } from "@reactive-resume/utils/brand";
 
 /**
  * Saved-search digest email (docs/product-v2/digest-email.md). Everything here is opt-in, owner-only and bounded:
@@ -117,7 +118,7 @@ export function toDigestItem(listing: ListingView): DigestItem {
 
 export function renderDigest(matches: DigestMatch[], unsubscribe: string) {
 	const total = matches.reduce((sum, match) => sum + match.total, 0);
-	const subject = `lol: ${total} new ${total === 1 ? "listing matches" : "listings match"} your saved searches`;
+	const subject = `${APP_NAME}: ${total} new ${total === 1 ? "listing matches" : "listings match"} your saved searches`;
 	const base = env.APP_URL;
 	const lines: string[] = ["New listings since your last digest.", ""];
 	const blocks: string[] = [];
@@ -244,6 +245,11 @@ async function recipient(userId: string): Promise<string | null> {
 	if (!row || !row.enabled || !row.verified) return null;
 	if (row.banned && (!row.banExpires || row.banExpires > new Date())) return null;
 	return row.email;
+}
+
+/** Whether this person opted in, has a verified address and is not banned: the test every message passes. */
+export async function canEmailUser(userId: string): Promise<boolean> {
+	return (await recipient(userId)) !== null;
 }
 
 /**

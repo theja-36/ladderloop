@@ -5,6 +5,7 @@ import { applicationProfileRouter } from "../features/application-profile/router
 import { applicationsRouter } from "../features/applications/router";
 import { assistantAccessRouter } from "../features/assistant-access/router";
 import { authRouter } from "../features/auth/router";
+import { autopilotRouter } from "../features/autopilot/router";
 import { billingRouter } from "../features/billing/router";
 import { careerRouter } from "../features/career/router";
 import { coverLettersRouter } from "../features/cover-letters/router";
@@ -15,11 +16,13 @@ import { evidenceRouter } from "../features/evidence/router";
 import { feedbackRouter } from "../features/feedback/router";
 import { flagsRouter } from "../features/flags/router";
 import { guideRouter } from "../features/guide/router";
+import { linkedinRouter } from "../features/linkedin/router";
 import { listingsRouter } from "../features/listings/router";
 import { outreachRouter } from "../features/outreach/router";
 import { portfolioRouter } from "../features/portfolio/router";
 import { readinessRouter } from "../features/readiness/router";
 import { resumeRouter } from "../features/resume/router";
+import { sponsorsRouter } from "../features/sponsors/router";
 import { statisticsRouter } from "../features/statistics/router";
 import { statusSignalRouter } from "../features/status-signals/router";
 import { storageRouter } from "../features/storage/router";
@@ -33,6 +36,7 @@ export default {
 	agent: agentRouter,
 	applications: applicationsRouter,
 	assistantAccess: assistantAccessRouter,
+	autopilot: autopilotRouter,
 	auth: authRouter,
 	billing: billingRouter,
 	career: careerRouter,
@@ -45,10 +49,12 @@ export default {
 	feedback: feedbackRouter,
 	flags: flagsRouter,
 	guide: guideRouter,
+	linkedin: linkedinRouter,
 	outreach: outreachRouter,
 	portfolio: portfolioRouter,
 	readiness: readinessRouter,
 	resume: resumeRouter,
+	sponsors: sponsorsRouter,
 	statistics: statisticsRouter,
 	applicationUpdates: statusSignalRouter,
 	storage: storageRouter,

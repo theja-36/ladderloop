@@ -90,4 +90,21 @@ describe("outbound actions stay limited to what is approved", () => {
 		expect(digest.match(/tables\.user\.email\b/g)?.length).toBe(1);
 		expect(digest).not.toMatch(/listing\.(email|contact)|applyUrl/);
 	});
+	it("keeps autopilot to preparing: no network, no mail, no approve or take, and no approve-all route (D-077, D-082)", () => {
+		const autopilot = sources.filter((file) => file.includes("packages/api/src/features/autopilot/"));
+		expect(autopilot.length).toBeGreaterThan(5);
+		for (const file of autopilot) {
+			const code = read(file).replace(/\/\*[\s\S]*?\*\/|(^|[^:])\/\/.*$/gm, "$1");
+			expect(code, relative(root, file)).not.toMatch(
+				/\bfetch\(|\bsendMail\(|\bsendDigestMail\(|\bnodemailer\b|applyQueue\.(approve|take|release)\b|approvedAt:\s*(now|new )/,
+			);
+		}
+		const router = read(join(root, "packages/api/src/features/autopilot/router.ts"));
+		const paths = [...router.matchAll(/path:\s*"([^"]+)"/g)].map((match) => match[1]);
+		expect(paths.length).toBeGreaterThan(8);
+		for (const path of paths) expect(path).not.toMatch(/approve|submit|take|bulk|all/i);
+		// No mail path of its own: instant alerts reuse the digest delivery rows and sender.
+		const alerts = read(join(root, "packages/api/src/features/listings/alerts.ts"));
+		expect(alerts).not.toMatch(/\bfetch\(|\bsendMail\(|\bsendDigestMail\(|nodemailer/);
+	});
 });

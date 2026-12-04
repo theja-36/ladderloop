@@ -54,5 +54,6 @@ export function explainMatch(
 		gaps: checks.filter((entry) => entry.result === "mismatch"),
 		unknowns: checks.filter((entry) => entry.result === "unknown"),
 		skillsToConfirm: skillsToConfirm.slice(0, 12),
+		sponsorRegister: context.register === "no-register" ? null : (context.registerNote ?? null),
 	};
 }

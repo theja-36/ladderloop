@@ -1,6 +1,8 @@
 import type { DbOrTx } from "@reactive-resume/db/client";
 import { and, eq } from "drizzle-orm";
 import * as tables from "@reactive-resume/db/schema";
+import { sponsorNameKeys } from "@reactive-resume/utils/sponsor-name";
+import { generateId } from "@reactive-resume/utils/string";
 import { SAMPLE_REGISTER_NAME } from "./sample-data";
 import { normalizeName } from "./text";
 
@@ -80,12 +82,16 @@ export function parseRegisterCsv(text: string): RegisterRow[] {
 	return rows;
 }
 
-/** Replaces one register's rows in a single transaction, so a failed import leaves the previous copy intact. */
+/**
+ * Replaces one register's rows in a single transaction, so a failed import leaves the previous copy intact. Small
+ * in-memory imports (tests, seed data); the operator's file import is `@reactive-resume/db/sponsor-register-import`.
+ */
 export async function importRegister(db: Pick<DbOrTx, "transaction">, meta: RegisterMeta, rows: RegisterRow[]) {
 	if (!/^[A-Z]{2}$/.test(meta.market)) throw new Error("The market must be a two-letter country code.");
 	if (meta.registerName === SAMPLE_REGISTER_NAME) throw new Error("That name is reserved for sample data.");
 	if (!meta.sourceUrl.startsWith("https://")) throw new Error("The source link must be an https address.");
 	if (rows.length === 0) throw new Error("Nothing to import: refusing to replace a register with an empty one.");
+	const importBatchId = generateId();
 	await db.transaction(async (tx) => {
 		await tx
 			.delete(tables.sponsorRegisterEntry)
@@ -97,16 +103,22 @@ export async function importRegister(db: Pick<DbOrTx, "transaction">, meta: Regi
 			);
 		for (let start = 0; start < rows.length; start += 1000) {
 			await tx.insert(tables.sponsorRegisterEntry).values(
-				rows.slice(start, start + 1000).map((row) => ({
-					market: meta.market,
-					registerName: meta.registerName,
-					organisation: row.organisation,
-					organisationNorm: normalizeName(row.organisation),
-					route: row.route,
-					rating: row.rating,
-					sourceUrl: meta.sourceUrl,
-					registerDate: meta.registerDate,
-				})),
+				rows.slice(start, start + 1000).map((row) => {
+					const keys = sponsorNameKeys(row.organisation);
+					return {
+						market: meta.market,
+						registerName: meta.registerName,
+						organisation: row.organisation,
+						organisationNorm: keys.norm,
+						organisationTokenKey: keys.tokenKey,
+						organisationCompactKey: keys.compactKey,
+						route: row.route,
+						rating: row.rating,
+						sourceUrl: meta.sourceUrl,
+						registerDate: meta.registerDate,
+						importBatchId,
+					};
+				}),
 			);
 		}
 	});

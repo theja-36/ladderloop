@@ -18,6 +18,7 @@ import { generateJson, generatePlainText } from "../ai/application-generation";
 import { dataBlock } from "../ai/data-block";
 import { approvedAiProviderId, isNoAiDestination } from "../ai/destination";
 export { generateJson, generatePlainText } from "../ai/application-generation";
+import { APP_NAME } from "@reactive-resume/utils/brand";
 import { getModel } from "../ai/service";
 import { createAiUsage, readAiUsage } from "../ai/usage";
 import { careerService } from "../career/service";
@@ -136,7 +137,7 @@ const parsePostingOutput = z.object({
 	linkStatus: z
 		.enum(["none", "saved-not-read"])
 		.describe(
-			"`saved-not-read`: a link was given and kept as a reference, but lol did not open it, so nothing was imported or verified from it.",
+			`\`saved-not-read\`: a link was given and kept as a reference, but ${APP_NAME} did not open it, so nothing was imported or verified from it.`,
 		),
 	filledBy: z
 		.enum(["ai", "page", "none"])
