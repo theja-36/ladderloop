@@ -1,0 +1,2 @@
+CREATE INDEX "job_source_approval_approved_by_index" ON "job_source_approval" ("approved_by");--> statement-breakpoint
+CREATE INDEX "job_source_approval_revoked_by_index" ON "job_source_approval" ("revoked_by");

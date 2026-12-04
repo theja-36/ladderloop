@@ -73,6 +73,8 @@ export const jobSourceApproval = pg.pgTable(
 	},
 	(t) => [
 		pg.index().on(t.registryId, t.approvedAt),
+		pg.index().on(t.approvedBy),
+		pg.index().on(t.revokedBy),
 		pg
 			.uniqueIndex("job_source_approval_active_unique")
 			.on(t.registryId)
