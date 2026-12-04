@@ -288,7 +288,7 @@ export function ListingDetail({ listing, onClose }: { listing: ListingView; onCl
 	const closing = deadlineText(listing.deadline, now);
 	const stale = isStale(listing.lastCheckedAt, now);
 	// Wording a source requires beside its records, from the registry.
-	const attribution = getJobSource(listing.source.adapter)?.attribution;
+	const attribution = getJobSource(listing.source.registryId)?.attribution;
 
 	return (
 		<article className="grid gap-4" aria-labelledby={`listing-${listing.id}`}>

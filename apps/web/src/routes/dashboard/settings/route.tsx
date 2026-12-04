@@ -27,9 +27,12 @@ type Section = {
 		| "/dashboard/settings/alerts"
 		| "/dashboard/settings/ai"
 		| "/dashboard/settings/plan"
-		| "/dashboard/settings/developer";
+		| "/dashboard/settings/developer"
+		| "/dashboard/settings/sources";
 	icon: IconName;
 	label: () => string;
+	/** Shown only to operator accounts; the server refuses everyone else anyway. */
+	operator?: true;
 };
 
 const SECTIONS: Section[] = [
@@ -40,6 +43,7 @@ const SECTIONS: Section[] = [
 	{ to: "/dashboard/settings/ai", icon: "sparkle", label: () => t`AI` },
 	{ to: "/dashboard/settings/plan", icon: "identification-card", label: () => t`Plan` },
 	{ to: "/dashboard/settings/developer", icon: "code", label: () => t`Developer` },
+	{ to: "/dashboard/settings/sources", icon: "shield-check", label: () => t`Job sources`, operator: true },
 ];
 
 export const Route = createFileRoute("/dashboard/settings")({
@@ -60,6 +64,7 @@ function RouteComponent() {
 	const matchesAccount =
 		!forAccount || (!error && forAccount === session.user.id && forAccount === browserSession?.user.id);
 	const isRoot = pathname.replace(/\/$/, "") === "/dashboard/settings";
+	const isOperator = (session.user as { role?: string | null }).role === "admin";
 
 	return (
 		<Page>
@@ -75,7 +80,7 @@ function RouteComponent() {
 						{/* A friendly rail: the current section sits on a raised paper chip that slides between rows, its icon
 						    filled and coral, as in the app's sidebar. */}
 						<SectionRail aria-label={t`Settings sections`} className="gap-0.5 rounded-2xl">
-							{SECTIONS.map((section) => {
+							{SECTIONS.filter((section) => !section.operator || isOperator).map((section) => {
 								const current = pathname.startsWith(section.to);
 								return (
 									<SectionRailItem

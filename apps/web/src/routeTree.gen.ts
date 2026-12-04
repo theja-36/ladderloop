@@ -70,6 +70,7 @@ import { Route as DashboardSettingsJobSearchRouteImport } from "./routes/dashboa
 import { Route as DashboardSettingsPlanRouteImport } from "./routes/dashboard/settings/plan";
 import { Route as DashboardSettingsPreferencesRouteImport } from "./routes/dashboard/settings/preferences";
 import { Route as DashboardSettingsProfileRouteImport } from "./routes/dashboard/settings/profile";
+import { Route as DashboardSettingsSourcesRouteImport } from "./routes/dashboard/settings/sources";
 import { Route as DashboardApplicationsApplicationIdChar123TabChar125RouteImport } from "./routes/dashboard/applications/$applicationId.{-$tab}";
 import { Route as DashboardCareerCoachChar123ConversationIdChar125RouteImport } from "./routes/dashboard/career/coach.{-$conversationId}";
 import { Route as DashboardCareerKnowledgeFactsRouteImport } from "./routes/dashboard/career/knowledge/facts";
@@ -404,6 +405,12 @@ const DashboardSettingsProfileRoute =
     path: "/profile",
     getParentRoute: () => DashboardSettingsRouteRoute,
   } as any);
+const DashboardSettingsSourcesRoute =
+  DashboardSettingsSourcesRouteImport.update({
+    id: "/sources",
+    path: "/sources",
+    getParentRoute: () => DashboardSettingsRouteRoute,
+  } as any);
 const DashboardApplicationsApplicationIdChar123TabChar125Route =
   DashboardApplicationsApplicationIdChar123TabChar125RouteImport.update({
     id: "/applications/$applicationId/{-$tab}",
@@ -527,6 +534,7 @@ export interface FileRoutesByFullPath {
   "/dashboard/settings/plan": typeof DashboardSettingsPlanRoute;
   "/dashboard/settings/preferences": typeof DashboardSettingsPreferencesRoute;
   "/dashboard/settings/profile": typeof DashboardSettingsProfileRoute;
+  "/dashboard/settings/sources": typeof DashboardSettingsSourcesRoute;
   "/builder/$resumeId/": typeof BuilderResumeIdIndexRoute;
   "/dashboard/applications/": typeof DashboardApplicationsIndexRoute;
   "/dashboard/career/": typeof DashboardCareerIndexRoute;
@@ -594,6 +602,7 @@ export interface FileRoutesByTo {
   "/dashboard/settings/plan": typeof DashboardSettingsPlanRoute;
   "/dashboard/settings/preferences": typeof DashboardSettingsPreferencesRoute;
   "/dashboard/settings/profile": typeof DashboardSettingsProfileRoute;
+  "/dashboard/settings/sources": typeof DashboardSettingsSourcesRoute;
   "/builder/$resumeId": typeof BuilderResumeIdIndexRoute;
   "/dashboard/applications": typeof DashboardApplicationsIndexRoute;
   "/dashboard/career": typeof DashboardCareerIndexRoute;
@@ -669,6 +678,7 @@ export interface FileRoutesById {
   "/dashboard/settings/plan": typeof DashboardSettingsPlanRoute;
   "/dashboard/settings/preferences": typeof DashboardSettingsPreferencesRoute;
   "/dashboard/settings/profile": typeof DashboardSettingsProfileRoute;
+  "/dashboard/settings/sources": typeof DashboardSettingsSourcesRoute;
   "/builder/$resumeId/": typeof BuilderResumeIdIndexRoute;
   "/dashboard/applications/": typeof DashboardApplicationsIndexRoute;
   "/dashboard/career/": typeof DashboardCareerIndexRoute;
@@ -744,6 +754,7 @@ export interface FileRouteTypes {
     | "/dashboard/settings/plan"
     | "/dashboard/settings/preferences"
     | "/dashboard/settings/profile"
+    | "/dashboard/settings/sources"
     | "/builder/$resumeId/"
     | "/dashboard/applications/"
     | "/dashboard/career/"
@@ -811,6 +822,7 @@ export interface FileRouteTypes {
     | "/dashboard/settings/plan"
     | "/dashboard/settings/preferences"
     | "/dashboard/settings/profile"
+    | "/dashboard/settings/sources"
     | "/builder/$resumeId"
     | "/dashboard/applications"
     | "/dashboard/career"
@@ -885,6 +897,7 @@ export interface FileRouteTypes {
     | "/dashboard/settings/plan"
     | "/dashboard/settings/preferences"
     | "/dashboard/settings/profile"
+    | "/dashboard/settings/sources"
     | "/builder/$resumeId/"
     | "/dashboard/applications/"
     | "/dashboard/career/"
@@ -1343,6 +1356,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof DashboardSettingsProfileRouteImport;
       parentRoute: typeof DashboardSettingsRouteRoute;
     };
+    "/dashboard/settings/sources": {
+      id: "/dashboard/settings/sources";
+      path: "/sources";
+      fullPath: "/dashboard/settings/sources";
+      preLoaderRoute: typeof DashboardSettingsSourcesRouteImport;
+      parentRoute: typeof DashboardSettingsRouteRoute;
+    };
     "/dashboard/applications/$applicationId/{-$tab}": {
       id: "/dashboard/applications/$applicationId/{-$tab}";
       path: "/applications/$applicationId/{-$tab}";
@@ -1554,6 +1574,7 @@ interface DashboardSettingsRouteRouteChildren {
   DashboardSettingsPlanRoute: typeof DashboardSettingsPlanRoute;
   DashboardSettingsPreferencesRoute: typeof DashboardSettingsPreferencesRoute;
   DashboardSettingsProfileRoute: typeof DashboardSettingsProfileRoute;
+  DashboardSettingsSourcesRoute: typeof DashboardSettingsSourcesRoute;
   DashboardSettingsIndexRoute: typeof DashboardSettingsIndexRoute;
   DashboardSettingsAuthenticationIndexRoute: typeof DashboardSettingsAuthenticationIndexRoute;
 }
@@ -1571,6 +1592,7 @@ const DashboardSettingsRouteRouteChildren: DashboardSettingsRouteRouteChildren =
     DashboardSettingsPlanRoute: DashboardSettingsPlanRoute,
     DashboardSettingsPreferencesRoute: DashboardSettingsPreferencesRoute,
     DashboardSettingsProfileRoute: DashboardSettingsProfileRoute,
+    DashboardSettingsSourcesRoute: DashboardSettingsSourcesRoute,
     DashboardSettingsIndexRoute: DashboardSettingsIndexRoute,
     DashboardSettingsAuthenticationIndexRoute:
       DashboardSettingsAuthenticationIndexRoute,

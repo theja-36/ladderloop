@@ -1,0 +1,539 @@
+import type { SourceAdminView } from "@reactive-resume/schema/source-admin";
+import { t } from "@lingui/core/macro";
+import { Trans } from "@lingui/react/macro";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { Badge } from "@reactive-resume/ui/components/badge";
+import { Button } from "@reactive-resume/ui/components/button";
+import { Checkbox } from "@reactive-resume/ui/components/checkbox";
+import {
+	Dialog,
+	DialogContent,
+	DialogDescription,
+	DialogFooter,
+	DialogHeader,
+	DialogTitle,
+} from "@reactive-resume/ui/components/dialog";
+import { Input } from "@reactive-resume/ui/components/input";
+import { Label } from "@reactive-resume/ui/components/label";
+import { NativeSelect } from "@reactive-resume/ui/components/native-select";
+import { Textarea } from "@reactive-resume/ui/components/textarea";
+import { APP_NAME as appName } from "@reactive-resume/utils/brand";
+import { cn } from "@reactive-resume/utils/style";
+import { SettingsSection } from "./section";
+import { CareerLoadError, CareerLoading } from "@/features/career/load-state";
+import { toastError } from "@/libs/error-message";
+import { orpc } from "@/libs/orpc/client";
+
+type Source = SourceAdminView["sources"][number];
+
+const statusText = (status: Source["status"]) =>
+	({
+		"not-applicable": t`No approval needed`,
+		unreviewed: t`Terms not yet reviewed`,
+		permitted: t`Permitted in the registry`,
+		"licence-required": t`Licence required`,
+		prohibited: t`Prohibited`,
+	})[status];
+
+const gateText = (gate: Source["gate"]) =>
+	({
+		allowed: t`Reading allowed`,
+		"unknown-source": t`Not in the registry`,
+		"not-approved": t`Waiting for approval`,
+		"no-adapter": t`No reader built`,
+		"operator-off": t`Approved; reading is switched off for this deployment`,
+	})[gate];
+
+/** Why an entry can't be approved here, in words; null when it simply needs no approval. */
+const blockedText = (source: Source) => {
+	if (source.kind === "user-provided" || source.kind === "synthetic") return null;
+	if (source.kind === "arbitrary-url") return t`Never read, by policy`;
+	if (source.status === "prohibited") return t`Its terms forbid this use`;
+	if (source.adapter !== "available") return t`No reader built`;
+	return null;
+};
+
+const evidenceText = (kind: string) =>
+	({
+		"vendor-docs": t`Documentation`,
+		terms: t`Terms`,
+		licence: t`Licence`,
+		"written-permission": t`Written permission`,
+	})[kind] ?? kind;
+
+/** Opens a link only when it is a web address; registry references can also be files in docs/. */
+function Reference({ reference }: { reference: string }) {
+	if (reference.startsWith("https://"))
+		return (
+			<a href={reference} target="_blank" rel="noreferrer" className="link [overflow-wrap:anywhere]">
+				{reference.replace(/^https:\/\//, "")}
+			</a>
+		);
+	return <code className="text-[13px] [overflow-wrap:anywhere]">{reference}</code>;
+}
+
+function useRefresh() {
+	const queryClient = useQueryClient();
+	return () => queryClient.invalidateQueries({ queryKey: orpc.discover.sources.admin.key() });
+}
+
+function ApproveDialog({ source, onClose }: { source: Source; onClose: () => void }) {
+	const refresh = useRefresh();
+	const [scope, setScope] = useState(
+		t`Show ${source.label} listings to signed-in ${appName} users, credited to the source, with a link to apply on the source's own page.`,
+	);
+	const [licence, setLicence] = useState("");
+	const [note, setNote] = useState("");
+	const [confirmed, setConfirmed] = useState(false);
+	const approve = useMutation({
+		...orpc.discover.sources.approve.mutationOptions(),
+		onSuccess: async () => {
+			await refresh();
+			onClose();
+		},
+		onError: (error) => toastError(error, t`Couldn't record the approval. Try again.`),
+	});
+	const ready = confirmed && scope.trim().length >= 10 && (!source.needsLicence || licence.trim().length > 0);
+	return (
+		<Dialog open onOpenChange={(open) => !open && !approve.isPending && onClose()}>
+			<DialogContent closeLabel={t`Close`} className="max-h-[85svh] overflow-y-auto sm:max-w-[600px]">
+				<DialogHeader>
+					<DialogTitle>
+						<Trans>Approve {source.label}</Trans>
+					</DialogTitle>
+					<DialogDescription>
+						<Trans>
+							Your name and the time are recorded with this approval. Nothing is read until reading is also switched on
+							for this deployment.
+						</Trans>
+					</DialogDescription>
+				</DialogHeader>
+				<form
+					className="grid gap-4"
+					onSubmit={(event) => {
+						event.preventDefault();
+						if (!ready) return;
+						approve.mutate({
+							registryId: source.id,
+							scope: scope.trim(),
+							licenceReference: source.needsLicence ? licence.trim() : null,
+							note: note.trim() || null,
+						});
+					}}
+				>
+					{source.restrictions.length > 0 && (
+						<div className="grid gap-1.5">
+							<p className="text-sm font-medium text-ink">
+								<Trans>The source's restrictions</Trans>
+							</p>
+							<ul className="grid list-disc gap-1 ps-5 text-sm/5 text-ink-2">
+								{source.restrictions.map((restriction) => (
+									<li key={restriction}>{restriction}</li>
+								))}
+							</ul>
+						</div>
+					)}
+					<div className="grid gap-1.5">
+						<Label htmlFor="approve-scope">
+							<Trans>What the approval covers</Trans>
+						</Label>
+						<Textarea id="approve-scope" rows={3} value={scope} onChange={(event) => setScope(event.target.value)} />
+					</div>
+					{source.needsLicence && (
+						<div className="grid gap-1.5">
+							<Label htmlFor="approve-licence">
+								<Trans>Licence or written permission you rely on</Trans>
+							</Label>
+							<Input
+								id="approve-licence"
+								value={licence}
+								placeholder={t`e.g. agreement number and date`}
+								onChange={(event) => setLicence(event.target.value)}
+							/>
+						</div>
+					)}
+					<div className="grid gap-1.5">
+						<Label htmlFor="approve-note">
+							<Trans>Note (optional)</Trans>
+						</Label>
+						<Input
+							id="approve-note"
+							value={note}
+							placeholder={t`What you checked, or who agreed`}
+							onChange={(event) => setNote(event.target.value)}
+						/>
+					</div>
+					<label htmlFor="approve-confirm" className="flex items-start gap-2.5 text-sm/5 text-ink-2">
+						<Checkbox
+							id="approve-confirm"
+							checked={confirmed}
+							onCheckedChange={(checked) => setConfirmed(checked === true)}
+						/>
+						<span>
+							<Trans>
+								I read this source's terms and evidence, and {appName} will meet every restriction listed above.
+							</Trans>
+						</span>
+					</label>
+					<DialogFooter>
+						<Button type="button" variant="ghost" onClick={onClose} disabled={approve.isPending}>
+							<Trans>Cancel</Trans>
+						</Button>
+						<Button type="submit" disabled={!ready || approve.isPending}>
+							<Trans>Record approval</Trans>
+						</Button>
+					</DialogFooter>
+				</form>
+			</DialogContent>
+		</Dialog>
+	);
+}
+
+function AddBoard({ source }: { source: Source }) {
+	const refresh = useRefresh();
+	const [adapter, setAdapter] = useState(source.boardAdapters[0]?.id ?? "");
+	const [token, setToken] = useState("");
+	const [label, setLabel] = useState("");
+	const add = useMutation({
+		...orpc.discover.sources.addBoard.mutationOptions(),
+		onSuccess: async () => {
+			setToken("");
+			setLabel("");
+			await refresh();
+		},
+		onError: (error) => toastError(error, t`Couldn't add this board. Try again.`),
+	});
+	const example = source.boardAdapters.find((entry) => entry.id === adapter)?.example;
+	return (
+		<form
+			className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] sm:items-end"
+			onSubmit={(event) => {
+				event.preventDefault();
+				if (token.trim()) add.mutate({ adapter, token: token.trim(), label: label.trim() });
+			}}
+		>
+			{source.boardAdapters.length > 1 && (
+				<NativeSelect
+					aria-label={t`Reader`}
+					value={adapter}
+					onChange={(event) => setAdapter(event.target.value)}
+					className="sm:col-span-3"
+				>
+					{source.boardAdapters.map((entry) => (
+						<option key={entry.id} value={entry.id}>
+							{entry.id}
+						</option>
+					))}
+				</NativeSelect>
+			)}
+			<div className="grid gap-1">
+				<Label htmlFor={`board-${source.id}`} className="text-[13px] text-ink-3">
+					<Trans>Board</Trans>
+				</Label>
+				<Input
+					id={`board-${source.id}`}
+					value={token}
+					placeholder={example ?? ""}
+					onChange={(event) => setToken(event.target.value)}
+				/>
+			</div>
+			<div className="grid gap-1">
+				<Label htmlFor={`board-label-${source.id}`} className="text-[13px] text-ink-3">
+					<Trans>Name (optional)</Trans>
+				</Label>
+				<Input id={`board-label-${source.id}`} value={label} onChange={(event) => setLabel(event.target.value)} />
+			</div>
+			<Button type="submit" variant="secondary" size="sm" disabled={!token.trim() || add.isPending}>
+				<Trans>Add board</Trans>
+			</Button>
+		</form>
+	);
+}
+
+function SourceCard({ source }: { source: Source }) {
+	const refresh = useRefresh();
+	const [approving, setApproving] = useState(false);
+	const [open, setOpen] = useState(false);
+	const revoke = useMutation({
+		...orpc.discover.sources.revoke.mutationOptions(),
+		onSuccess: refresh,
+		onError: (error) => toastError(error, t`Couldn't revoke the approval. Try again.`),
+	});
+	const missing = source.credentials.filter((entry) => !entry.set);
+	return (
+		<li className="grid gap-3 card p-4" data-testid={`source-${source.id}`}>
+			<div className="flex flex-wrap items-start justify-between gap-3">
+				<div className="grid min-w-0 gap-1">
+					<span className="text-sm font-medium [overflow-wrap:anywhere] text-ink">{source.label}</span>
+					<span className="flex flex-wrap items-center gap-1.5">
+						{source.approval ? (
+							<Badge variant="accent">
+								<Trans>Approved here</Trans>
+							</Badge>
+						) : (
+							<Badge variant={source.status === "licence-required" ? "warn" : "neutral"}>
+								{statusText(source.status)}
+							</Badge>
+						)}
+						{source.approvable || source.status === "permitted" ? (
+							<Badge variant={source.gate === "allowed" ? "accent" : source.approval ? "info" : "neutral"}>
+								{gateText(source.gate)}
+							</Badge>
+						) : (
+							blockedText(source) && <Badge variant="neutral">{blockedText(source)}</Badge>
+						)}
+						{missing.length > 0 && (
+							<Badge variant="warn">
+								<Trans>Needs settings</Trans>
+							</Badge>
+						)}
+					</span>
+				</div>
+				<div className="flex flex-wrap items-center gap-2">
+					{source.approval ? (
+						<Button
+							variant="secondary"
+							size="sm"
+							disabled={revoke.isPending}
+							onClick={() => {
+								if (window.confirm(t`Revoke the approval for ${source.label}? Reads stop at the next poll.`))
+									revoke.mutate({ registryId: source.id });
+							}}
+						>
+							<Trans>Revoke</Trans>
+						</Button>
+					) : (
+						source.approvable && (
+							<Button size="sm" onClick={() => setApproving(true)}>
+								<Trans>Approve…</Trans>
+							</Button>
+						)
+					)}
+					<Button variant="ghost" size="sm" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+						{open ? <Trans>Less</Trans> : <Trans>Details</Trans>}
+					</Button>
+				</div>
+			</div>
+
+			{source.approval && (
+				<p className="text-[13px]/[18px] text-ink-3">
+					<Trans>
+						Approved by {source.approval.approvedByName} on {new Date(source.approval.approvedAt).toLocaleDateString()}:{" "}
+						{source.approval.scope}
+					</Trans>
+					{source.approval.licenceReference && (
+						<>
+							{" "}
+							<Trans>Licence: {source.approval.licenceReference}</Trans>
+						</>
+					)}
+				</p>
+			)}
+
+			{open && (
+				<div className="grid gap-3 border-t border-line pt-3 text-sm/5 text-ink-2">
+					{source.restrictions.length > 0 && (
+						<div className="grid gap-1">
+							<p className="font-medium text-ink">
+								<Trans>Restrictions</Trans>
+							</p>
+							<ul className="grid list-disc gap-1 ps-5">
+								{source.restrictions.map((restriction) => (
+									<li key={restriction}>{restriction}</li>
+								))}
+							</ul>
+						</div>
+					)}
+					{source.evidence.length > 0 && (
+						<div className="grid gap-1">
+							<p className="font-medium text-ink">
+								<Trans>Evidence</Trans>
+							</p>
+							<ul className="grid gap-1.5">
+								{source.evidence.map((item) => (
+									<li key={item.reference + item.date} className="grid gap-0.5">
+										<span>
+											{evidenceText(item.kind)}, <Trans>read {item.date}</Trans>:{" "}
+											<Reference reference={item.reference} />
+										</span>
+										{item.note && <span className="text-[13px]/[18px] text-ink-3">{item.note}</span>}
+									</li>
+								))}
+							</ul>
+						</div>
+					)}
+					{source.attribution && (
+						<p>
+							<Trans>Shown with each listing: “{source.attribution}”</Trans>
+						</p>
+					)}
+					{source.credentials.length > 0 && (
+						<div className="grid gap-1">
+							<p className="font-medium text-ink">
+								<Trans>Settings for this deployment</Trans>
+							</p>
+							<ul className="grid gap-1">
+								{source.credentials.map((entry) => (
+									<li key={entry.name} className="flex items-center gap-2">
+										<span
+											aria-hidden="true"
+											className={cn("size-2 rounded-full", entry.set ? "bg-accent" : "bg-ink-3")}
+										/>
+										<code className="text-[13px]">{entry.name}</code>
+										<span className="text-ink-3">{entry.set ? t`set` : t`not set`}</span>
+									</li>
+								))}
+							</ul>
+						</div>
+					)}
+					{source.boardAdapters.length > 0 && (
+						<div className="grid gap-2">
+							<p className="font-medium text-ink">
+								<Trans>Boards</Trans>
+							</p>
+							{source.boards.length === 0 ? (
+								<p className="text-ink-3">
+									<Trans>No boards yet. A board is one employer or one search; add one to read anything.</Trans>
+								</p>
+							) : (
+								<ul className="grid gap-1.5">
+									{source.boards.map((board) => (
+										<li key={board.id} className="flex flex-wrap items-center gap-x-2 gap-y-1">
+											<code className="text-[13px]">{board.token}</code>
+											{board.label !== board.token && <span className="text-ink-3">{board.label}</span>}
+											{board.pausedAt && (
+												<Badge variant="neutral">
+													<Trans>Paused</Trans>
+												</Badge>
+											)}
+											<span className="text-[13px] text-ink-3">
+												{board.lastPolledAt
+													? t`${board.openCount} open · last read ${new Date(board.lastPolledAt).toLocaleString()}`
+													: t`not read yet`}
+											</span>
+										</li>
+									))}
+								</ul>
+							)}
+							<AddBoard source={source} />
+						</div>
+					)}
+				</div>
+			)}
+			{approving && <ApproveDialog source={source} onClose={() => setApproving(false)} />}
+		</li>
+	);
+}
+
+/** Operators only: the server refuses everyone else, and the page says so. */
+export function SourcesSettings() {
+	const view = useQuery({ ...orpc.discover.sources.admin.queryOptions({ input: {} }), retry: false });
+	if (view.isPending) return <CareerLoading />;
+	if (view.isError) {
+		const forbidden = (view.error as { code?: string })?.code === "FORBIDDEN";
+		if (forbidden)
+			return (
+				<p className="card p-5 text-sm/6 text-ink-2">
+					<Trans>Only an operator account can manage job sources.</Trans>
+				</p>
+			);
+		return <CareerLoadError onRetry={() => void view.refetch()} />;
+	}
+	const { sources, history, fetchEnabled } = view.data;
+	const approved = sources.filter((source) => source.approval || source.status === "permitted");
+	const waiting = sources.filter((source) => source.approvable && !source.approval && source.status !== "permitted");
+	const other = sources.filter((source) => !approved.includes(source) && !waiting.includes(source));
+	return (
+		<div className="grid gap-8">
+			<SettingsSection
+				title={<Trans>How reading works</Trans>}
+				description={
+					<Trans>
+						A source is read only when three things are true: it is approved here, a reader exists for it, and reading
+						is switched on for this deployment. Each source's terms and restrictions come from the registry.
+					</Trans>
+				}
+			>
+				<p className="flex items-start gap-2.5 card p-4 text-sm/5 text-ink-2" data-testid="fetch-switch">
+					<span
+						aria-hidden="true"
+						className={cn("mt-1.5 size-2 shrink-0 rounded-full", fetchEnabled ? "bg-accent" : "bg-ink-3")}
+					/>
+					<span className="min-w-0">
+						{fetchEnabled ? (
+							<Trans>Reading is switched on for this deployment.</Trans>
+						) : (
+							<Trans>
+								Reading is switched off for this deployment. Set{" "}
+								<code className="text-[13px] [overflow-wrap:anywhere]">FLAG_ENABLE_JOB_SOURCE_FETCH=true</code> to turn
+								it on.
+							</Trans>
+						)}
+					</span>
+				</p>
+			</SettingsSection>
+
+			<SettingsSection
+				title={<Trans>Waiting for approval</Trans>}
+				description={<Trans>Read each source's terms and restrictions before approving it.</Trans>}
+			>
+				<ul className="grid gap-2.5">
+					{waiting.map((source) => (
+						<SourceCard key={source.id} source={source} />
+					))}
+				</ul>
+			</SettingsSection>
+
+			{approved.length > 0 && (
+				<SettingsSection title={<Trans>Approved</Trans>}>
+					<ul className="grid gap-2.5">
+						{approved.map((source) => (
+							<SourceCard key={source.id} source={source} />
+						))}
+					</ul>
+				</SettingsSection>
+			)}
+
+			<SettingsSection
+				title={<Trans>Can't be approved here</Trans>}
+				description={
+					<Trans>
+						Prohibited sources, sources with no reader yet, the link reader (never, by policy) and entries that need no
+						approval.
+					</Trans>
+				}
+			>
+				<ul className="grid gap-2.5">
+					{other.map((source) => (
+						<SourceCard key={source.id} source={source} />
+					))}
+				</ul>
+			</SettingsSection>
+
+			{history.length > 0 && (
+				<SettingsSection title={<Trans>Approval history</Trans>}>
+					<ul className="grid gap-2 card p-4 text-[13px]/[18px] text-ink-2">
+						{history.map((entry) => (
+							<li key={entry.id}>
+								<span className="font-medium text-ink">{entry.label}</span>:{" "}
+								<Trans>
+									approved by {entry.approvedByName} on {new Date(entry.approvedAt).toLocaleDateString()}
+								</Trans>
+								{entry.revokedAt && (
+									<>
+										{", "}
+										<Trans>
+											revoked {entry.revokedByName ? t`by ${entry.revokedByName} ` : ""}on{" "}
+											{new Date(entry.revokedAt).toLocaleDateString()}
+										</Trans>
+									</>
+								)}
+							</li>
+						))}
+					</ul>
+				</SettingsSection>
+			)}
+		</div>
+	);
+}

@@ -108,6 +108,15 @@ export function SettingsRoot() {
 						subtitle={<Trans>API keys and MCP</Trans>}
 						caret
 					/>
+					{(session.user as { role?: string | null }).role === "admin" && (
+						<ListRow
+							render={<Link to="/dashboard/settings/sources" viewTransition={pushTransition} />}
+							leading={<SettingsIconTile icon="shield-check" />}
+							title={<Trans>Job sources</Trans>}
+							subtitle={<Trans>Approve sources and add boards (operators)</Trans>}
+							caret
+						/>
+					)}
 				</List>
 			</nav>
 			<List boxed>
