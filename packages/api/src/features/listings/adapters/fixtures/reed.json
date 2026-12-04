@@ -1,0 +1,30 @@
+{
+	"results": [
+		{
+			"jobId": 51000001,
+			"employerId": 900,
+			"employerName": "Fictional Harbour Ltd",
+			"jobTitle": "Graduate Data Analyst",
+			"locationName": "Leeds",
+			"minimumSalary": 26000,
+			"maximumSalary": 30000,
+			"expirationDate": "31/12/2026",
+			"date": "01/12/2026",
+			"jobDescription": "Synthetic posting. Build weekly reports in SQL.",
+			"applications": 4,
+			"jobUrl": "https://www.reed.co.uk/jobs/graduate-data-analyst/51000001"
+		},
+		{
+			"jobId": "51000002",
+			"employerName": "Fictional Studio",
+			"jobTitle": "Marketing Intern",
+			"locationName": "London",
+			"jobDescription": "<p>Synthetic internship.</p>",
+			"jobUrl": "https://www.reed.co.uk/jobs/marketing-intern/51000002"
+		},
+		{ "jobId": 51000003, "jobTitle": "No link" },
+		{ "jobId": 51000004, "jobTitle": "Elsewhere", "jobUrl": "https://elsewhere.example.test/job/4" },
+		"not an object"
+	],
+	"totalResults": 9
+}

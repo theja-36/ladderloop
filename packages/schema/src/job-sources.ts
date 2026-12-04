@@ -209,6 +209,30 @@ export const JOB_SOURCES: readonly JobSource[] = [
 		attribution: "Source: Himalayas (himalayas.app). Apply on the linked page.",
 	}),
 	source({
+		id: "reed",
+		label: "Reed (UK)",
+		kind: "licensed-feed",
+		approval: {
+			status: "unreviewed",
+			restrictions: [
+				"Terms for showing Reed's jobs in another product are not stated: ask Reed in writing first",
+				"Compare one real response with the fixture before activation; the field names are not documented",
+				"Keep each Reed link unchanged and name Reed as the source",
+			],
+			evidence: [
+				{
+					kind: "vendor-docs",
+					reference: "https://www.reed.co.uk/developers/jobseeker",
+					date: "2026-12-04",
+					note: "Endpoints, parameters and basic-auth key are stated; JSON field names, rate limits and reuse terms are not.",
+				},
+			],
+		},
+		// A parser exists with field names inferred from the documented labels; unverified. Needs REED_API_KEY.
+		technical: { adapter: "available" },
+		attribution: "Source: Reed.co.uk. Apply on the linked page.",
+	}),
+	source({
 		id: "adzuna",
 		label: "Adzuna",
 		kind: "licensed-feed",

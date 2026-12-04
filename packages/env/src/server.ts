@@ -287,6 +287,9 @@ export const env = createEnv({
 		// only when the `adzuna` registry entry is permitted and FLAG_ENABLE_JOB_SOURCE_FETCH is on.
 		ADZUNA_APP_ID: z.string().trim().min(1).optional(),
 		ADZUNA_APP_KEY: z.string().trim().min(1).optional(),
+		// Reed (UK) Jobseeker API key, sent as the basic-auth user name. Used only when the `reed` registry entry is
+		// permitted; its terms for showing jobs in another product are not stated, so ask Reed first.
+		REED_API_KEY: z.string().trim().min(1).optional(),
 		// Browser push (Web Push with VAPID). Generate the pair once with `node tooling/ops/vapid-keys.mjs`; keep the
 		// private key secret. The subject is a mailto: or https: contact for the push services.
 		VAPID_PUBLIC_KEY: z.string().trim().min(40).optional(),

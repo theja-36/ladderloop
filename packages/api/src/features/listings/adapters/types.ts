@@ -2,7 +2,7 @@ import type { NormalizedListing } from "@reactive-resume/schema/listings";
 
 export type Board = { token: string };
 
-export type AdapterId = "greenhouse" | "lever" | "ashby" | "usajobs" | "himalayas" | "adzuna" | "sample";
+export type AdapterId = "greenhouse" | "lever" | "ashby" | "usajobs" | "himalayas" | "adzuna" | "reed" | "sample";
 
 export type SourceAdapter = {
 	id: AdapterId;
@@ -30,6 +30,7 @@ export type SourceCredentials = {
 	usajobsContactEmail?: string | undefined;
 	adzunaAppId?: string | undefined;
 	adzunaAppKey?: string | undefined;
+	reedApiKey?: string | undefined;
 };
 
 export const asRecord = (value: unknown): Record<string, unknown> | null =>

@@ -4,9 +4,10 @@ import { ashby } from "./ashby";
 import { greenhouse } from "./greenhouse";
 import { himalayas } from "./himalayas";
 import { lever } from "./lever";
+import { reed } from "./reed";
 import { usajobs } from "./usajobs";
 
-export type NetworkAdapterId = "greenhouse" | "lever" | "ashby" | "usajobs" | "himalayas" | "adzuna";
+export type NetworkAdapterId = "greenhouse" | "lever" | "ashby" | "usajobs" | "himalayas" | "adzuna" | "reed";
 
 export const NETWORK_ADAPTERS: Record<NetworkAdapterId, SourceAdapter> = {
 	greenhouse,
@@ -15,6 +16,7 @@ export const NETWORK_ADAPTERS: Record<NetworkAdapterId, SourceAdapter> = {
 	usajobs,
 	himalayas,
 	adzuna,
+	reed,
 };
 
 export function getNetworkAdapter(id: string): SourceAdapter | null {

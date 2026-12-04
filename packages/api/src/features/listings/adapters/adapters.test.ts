@@ -7,10 +7,12 @@ import ashbyFixture from "./fixtures/ashby.json";
 import greenhouseFixture from "./fixtures/greenhouse.json";
 import himalayasFixture from "./fixtures/himalayas.json";
 import leverFixture from "./fixtures/lever.json";
+import reedFixture from "./fixtures/reed.json";
 import usajobsFixture from "./fixtures/usajobs.json";
 import { greenhouse } from "./greenhouse";
 import { himalayas } from "./himalayas";
 import { lever } from "./lever";
+import { reed, reedBoard } from "./reed";
 import { usajobs } from "./usajobs";
 
 const valid = (rows: unknown[]) => rows.map((row) => normalizedListingSchema.parse(row));
@@ -207,5 +209,42 @@ describe("adzuna adapter (shape from the documented example response, not the li
 			app_id: "id",
 			app_key: "key",
 		});
+	});
+});
+
+describe("reed adapter (field names inferred from the documented labels, not the live API)", () => {
+	const rows = valid(reed.normalize(reedFixture, { token: "data-analyst.leeds" }));
+	it("keeps entries with a Reed link, skips the rest and never throws", () => {
+		expect(rows.map((row) => row.externalId)).toEqual(["51000001", "51000002"]);
+		expect(reed.countEntries(reedFixture)).toBe(5);
+		expect(reed.isComplete?.(reedFixture)).toBe(false);
+	});
+	it("reads dates, place and type, and leaves pay out because the period and currency are not stated", () => {
+		expect(rows[0]).toMatchObject({
+			company: "Fictional Harbour Ltd",
+			country: "GB",
+			postedAt: "2026-12-01T00:00:00.000Z",
+			deadline: "2026-12-31",
+			expiresAt: "2026-12-31T00:00:00.000Z",
+			salary: null,
+		});
+		expect(rows[1]).toMatchObject({ kind: "internship", description: "Synthetic internship." });
+	});
+	it("yields nothing from a response with other field names, so the poller quarantines it", () => {
+		const other = { jobs: [{ id: 1, title: "x", url: "https://www.reed.co.uk/jobs/x/1" }] };
+		expect(reed.normalize(other, { token: "x" })).toEqual([]);
+		expect(reed.countEntries(other)).toBeNull();
+		const renamed = { results: [{ JobId: 1, JobTitle: "x", JobUrl: "https://www.reed.co.uk/jobs/x/1" }] };
+		expect(reed.countEntries(renamed)).toBe(1);
+		expect(reed.normalize(renamed, { token: "x" })).toEqual([]);
+	});
+	it("reads a board as keywords and an optional place, and needs the operator's key", () => {
+		expect(reedBoard("data-analyst.leeds")).toEqual({ keywords: "data analyst", location: "leeds" });
+		expect(reedBoard("data-analyst")).toEqual({ keywords: "data analyst", location: null });
+		expect(reed.boardUrl({ token: "data-analyst.leeds" })).toBe(
+			"https://www.reed.co.uk/api/1.0/search?keywords=data+analyst&resultsToTake=100&locationName=leeds",
+		);
+		expect(reed.requestHeaders?.({})).toBeNull();
+		expect(reed.requestHeaders?.({ reedApiKey: "key" })).toEqual({ authorization: `Basic ${btoa("key:")}` });
 	});
 });
