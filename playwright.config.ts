@@ -24,12 +24,14 @@ export default defineConfig({
 		baseURL,
 		trace: "retain-on-failure",
 		screenshot: "only-on-failure",
-		video: "retain-on-failure",
+		// Video needs Playwright's own ffmpeg, which a run on the installed Chrome (E2E_CHANNEL) may not have.
+		video: process.env.E2E_CHANNEL ? "off" : "retain-on-failure",
 	},
 	projects: [
 		{
 			name: "chromium",
-			use: { ...devices["Desktop Chrome"] },
+			// E2E_CHANNEL=chrome runs on the installed Google Chrome when Playwright's own Chromium is not downloaded.
+			use: { ...devices["Desktop Chrome"], ...(process.env.E2E_CHANNEL ? { channel: process.env.E2E_CHANNEL } : {}) },
 		},
 		// The app journeys on WebKit are opt-in (E2E_WEBKIT=1, then `--project=webkit`): they roughly double the run. The
 		// specs that launch "host WebKit" themselves (form-fill) run inside the chromium project either way.
