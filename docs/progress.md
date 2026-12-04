@@ -1,5 +1,17 @@
 # Progress Log
 
+## 2026-12-04: UK and Europe first (steps 1 to 3 of `product-v6/uk-europe-focus.md`)
+
+- Country pickers put the UK and Europe first with one-tap picks; markets gain a `focus` flag (`FOCUS_MARKETS`,
+  `focusFirst`).
+- Markets and CV conventions for BE, AT, DK, FI, NO, PL, PT, LU (unreviewed; written from neighbouring guidance).
+- Sponsor importers for the Netherlands (IND public register, work) and Ireland (employment permits issued to
+  companies); `packages/db/src/table-files.ts` reads .xlsx (Node's zlib, no package) and saved web-page tables, so the
+  command takes the files as published. Checked locally against the real Irish 2026 file (9,098 rows), which is not
+  stored in the repository.
+- Denmark: the SIRI certified-companies pages returned "not found"; not built.
+- Checks: schema 258, db table readers 3, sponsor database tests 14 passing.
+
 ## 2026-12-04: US sponsor data and a Reed adapter
 
 - US sponsor importer (`usLcaImporter`, `pnpm db:import-sponsors <file.csv> --country US`): the Department of Labor's
