@@ -83,6 +83,32 @@ export const jobSourceApproval = pg.pgTable(
 );
 
 /**
+ * An operator's edit of one registry entry's terms (docs/decisions.md D-088): its status, restrictions, evidence and
+ * credit line, with why. The newest row per entry wins over the registry in code; rows are never edited, so the
+ * history stays. A null field keeps the registry's value. "Permitted" is never set here: approval is its own record.
+ */
+export const jobSourceTerms = pg.pgTable(
+	"job_source_terms",
+	{
+		id: id(),
+		registryId: pg.text("registry_id").notNull(),
+		/** unreviewed, licence-required or prohibited; null keeps the registry's status. */
+		status: pg.text("status"),
+		restrictions: pg.jsonb("restrictions").$type<string[]>(),
+		evidence: pg
+			.jsonb("evidence")
+			.$type<{ kind: string; reference: string; date: string; note?: string | undefined }[]>(),
+		attribution: pg.text("attribution"),
+		/** Why the terms changed: what was read, or who said so. */
+		note: pg.text("note").notNull(),
+		editedBy: pg.text("edited_by").references(() => user.id, { onDelete: "set null" }),
+		editedByName: pg.text("edited_by_name").notNull(),
+		editedAt: pg.timestamp("edited_at", { withTimezone: true }).notNull().defaultNow(),
+	},
+	(t) => [pg.index().on(t.registryId, t.editedAt), pg.index().on(t.editedBy)],
+);
+
+/**
  * One attempt to read a source, kept for the last few runs per source so cost and throughput are measurable and a
  * quarantined or failing source can be explained. Never holds response bodies or error text from the vendor.
  */
