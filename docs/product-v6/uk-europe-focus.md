@@ -1,7 +1,7 @@
 # UK and Europe first
 
 Owner's direction, 2026-12-04: LadderLoop focuses mainly on the UK and European countries. Other markets stay
-configured but are not the priority. This is a plan; nothing below is done unless it says so. Steps 1 to 3 were built on 2026-12-04 (see the end).
+configured but are not the priority. This is a plan; nothing below is done unless it says so. Steps 1 to 6 were built on 2026-12-04, with the gaps noted (see the end).
 
 ## Where things stand
 
@@ -54,3 +54,15 @@ configured but are not the priority. This is a plan; nothing below is done unles
 3. **European sponsor lists:** importers for the Dutch IND public register (work) and Ireland's employment permits
    issued to companies. The import command now reads the .xlsx and saved .html files as published. Denmark's
    certified-companies list could not be found (its pages returned "not found"), so it is not built.
+4. **Visa figures:** `packages/schema/src/visa-facts.ts`, shown on each listing in the UK, the Netherlands and Ireland:
+   UK Skilled Worker (£41,700; £33,400 for new entrants) and Graduate visa length (2 years to 31 December 2026, 18
+   months from 1 January 2027, 3 after a PhD); Dutch highly skilled migrant and EU Blue Card amounts for 2026; Irish
+   Critical Skills and General permit salaries. Each cites its official page and the date read; pay is compared only
+   in the same currency and period. Germany's page blocked automated reading, so no German figures are shown rather
+   than figures from memory. Ireland's pages do not say from when their figures apply.
+5. **Europass:** an option on the Market tab for EU and EEA countries that proposes Europass headings and order
+   ("About me", "Work experience", "Education and training", "Language skills"), A4 and numeric dates, one change
+   at a time. The Europass design itself stays on europass.europa.eu.
+6. **European job sources:** Adzuna pay in each European site's currency; an Arbeitnow adapter (Germany and Europe,
+   no key, commercial licence needed); Job Market Finland recorded in the registry with its terms, but not built
+   because it needs KEHA credentials and a POST stream interface.

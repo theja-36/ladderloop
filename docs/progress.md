@@ -1,5 +1,15 @@
 # Progress Log
 
+## 2026-12-04: UK and Europe, steps 4 to 6 (visa figures, Europass, European sources)
+
+- Visa figures (`visa-facts.ts`, listing detail "Published visa figures"): UK, Netherlands and Ireland, each from its
+  official page with the date read; no German figures (page blocked automated reading). Facts to check, never a
+  decision.
+- Europass option in the Market tab (EU and EEA countries; not the UK).
+- Adzuna currencies for the UK and European sites; Arbeitnow adapter (licence required for commercial use); Job
+  Market Finland in the registry only (needs KEHA credentials).
+- Checks: schema 260, resume market 48, adapters 41, Market tab web tests 23 passing.
+
 ## 2026-12-04: UK and Europe first (steps 1 to 3 of `product-v6/uk-europe-focus.md`)
 
 - Country pickers put the UK and Europe first with one-tap picks; markets gain a `focus` flag (`FOCUS_MARKETS`,
