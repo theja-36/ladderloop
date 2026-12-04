@@ -10,6 +10,7 @@ import {
 	useCareerSchedules,
 	useDataBackend,
 } from "@/data";
+import { useAutopilotCounts } from "@/data/autopilot";
 import { AvatarButton, Button, HeroCard, ListRow, SectionHeading, TabScreen } from "@/ui";
 
 export function CareerScreen() {
@@ -20,6 +21,7 @@ export function CareerScreen() {
 	const offers = useCareerOffers();
 	const profile = useCareerPreferences();
 	const schedules = useCareerSchedules();
+	const autopilot = useAutopilotCounts();
 	const { backend } = useDataBackend();
 	const fake = backend.kind === "fake";
 	const copy = screenTexts("C1-Career");
@@ -83,6 +85,24 @@ export function CareerScreen() {
 				trailing="caret"
 				last
 				onPress={() => go("/career/knowledge/preferences")}
+			/>
+			<SectionHeading title={t`Apply`} />
+			<ListRow
+				title={t`Autopilot`}
+				secondary={
+					autopilot.data
+						? t`${autopilot.data.ready + autopilot.data.needsInput} waiting for you`
+						: t`Applications prepared for you to review`
+				}
+				trailing="caret"
+				onPress={() => go("/career/autopilot")}
+			/>
+			<ListRow
+				title={t`LinkedIn coach`}
+				secondary={t`Scores your profile text and suggests rewrites`}
+				trailing="caret"
+				last
+				onPress={() => go("/career/linkedin")}
 			/>
 			<SectionHeading title={t`Decide`} />
 			<ListRow

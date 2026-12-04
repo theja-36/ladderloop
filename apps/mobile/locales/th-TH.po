@@ -158,6 +158,11 @@ msgstr "{0} (สำเนา)"
 msgid "{0} (mine)"
 msgstr "{0} (ของฉัน)"
 
+#. placeholder {0}: scores.overall
+#: src/features/linkedin/coach.tsx
+msgid "{0} / 100"
+msgstr ""
+
 #. placeholder {0}: term.label
 #: src/features/builder/check/CheckScreen.tsx
 msgid "{0} added to Skills"
@@ -304,6 +309,11 @@ msgstr "เวลา {0}"
 #: src/features/builder/share/activity-screen.tsx
 msgid "{0} views"
 msgstr "ดู {0} ครั้ง"
+
+#. placeholder {0}: autopilot.data.ready + autopilot.data.needsInput
+#: src/features/career/home.tsx
+msgid "{0} waiting for you"
+msgstr ""
 
 #. placeholder {0}: preferences.data.noticeWeeks
 #: src/data/career-tools.ts
@@ -497,6 +507,12 @@ msgstr "อ่านข้อกำหนดจากประกาศแล้
 msgid "{total, plural, one {# change hasn't synced} other {# changes haven't synced}}"
 msgstr "{total, plural, other {ยังไม่ได้ซิงค์ # การเปลี่ยนแปลง}}"
 
+#. placeholder {0}: counts.remainingToday
+#. placeholder {1}: counts.maxPerDay
+#: src/features/autopilot/model.ts
+msgid "{waiting} waiting for you · {0} of {1} left today"
+msgstr ""
+
 #. placeholder {0}: requirements.length
 #: src/features/workspace/FitScreen.tsx
 msgid "{withEvidence} of {0}"
@@ -584,6 +600,10 @@ msgstr "7 วัน"
 msgid "90 days"
 msgstr "90 วัน"
 
+#: src/features/linkedin/coach-text.ts
+msgid "A banner is optional. A plain one with your field or a line about what you do works."
+msgstr ""
+
 #: src/features/builder/check/issues.ts
 msgid "A city and country let roles be matched to where you are."
 msgstr "เมืองและประเทศให้บทบาทต่างๆ ตรงกับที่ที่คุณอยู่"
@@ -620,6 +640,10 @@ msgstr "ช่องว่างเต็มความสูงแบ่งห
 msgid "A gap is not a problem. Add a one-line explanation if you want to; many strong resumes simply do not."
 msgstr "ช่องว่างไม่ใช่ปัญหา คุณสามารถเพิ่มคำอธิบายสั้น ๆ หนึ่งบรรทัดได้หากต้องการ แต่เรซูเม่ที่ดีจำนวนมากก็ไม่มีเช่นกัน"
 
+#: src/features/linkedin/coach.tsx
+msgid "A guide to what LinkedIn readers notice, not a ranking or a prediction."
+msgstr ""
+
 #: src/features/settings/AccountScreen.tsx
 msgid "A JSON file of everything"
 msgstr "ไฟล์ JSON ที่รวมทุกอย่าง"
@@ -644,6 +668,10 @@ msgstr "หน้านี้ถูกหมุน"
 msgid "A role has no description"
 msgstr "บทบาทไม่มีคำอธิบาย"
 
+#: src/features/linkedin/coach-text.ts
+msgid "A school has no degree or course named."
+msgstr ""
+
 #: src/features/today/screen.tsx
 msgid "A short follow-up is usually fine now"
 msgstr "การติดตามผลสั้นๆ มักจะเป็นเรื่องปกติในตอนนี้"
@@ -651,6 +679,10 @@ msgstr "การติดตามผลสั้นๆ มักจะเป�
 #: src/features/applications/DetailScreen.tsx
 msgid "A short note keeps you in mind while they decide."
 msgstr "ข้อความสั้น ๆ ช่วยให้พวกเขาจดจำคุณระหว่างตัดสินใจ"
+
+#: src/features/linkedin/coach-text.ts
+msgid "A skill is listed more than once."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "A web address is written without https://."
@@ -664,10 +696,13 @@ msgstr "A4"
 msgid "A4 · normal margins"
 msgstr "A4 · ระยะขอบปกติ"
 
+#: src/features/linkedin/coach-text.ts
+#: src/features/linkedin/coach.tsx
 #: src/features/settings/SettingsScreen.tsx
 msgid "About"
 msgstr "เกี่ยวกับแอพนี้"
 
+#: src/features/autopilot/screens.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Accept"
 msgstr "ยอมรับ"
@@ -680,6 +715,7 @@ msgstr "ยอมรับทั้งหมด"
 msgid "Accept the others"
 msgstr "ยอมรับรายการที่เหลือ"
 
+#: src/features/autopilot/screens.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Accepted"
 msgstr "ได้รับการยอมรับ"
@@ -729,6 +765,10 @@ msgstr "เพิ่มผู้ติดต่อ"
 #: src/features/workspace/FitScreen.tsx
 msgid "Add a fact"
 msgstr "เพิ่มข้อเท็จจริง"
+
+#: src/features/linkedin/coach-text.ts
+msgid "Add a line about coursework, a project or activities, as long as it is true."
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 msgid "Add a location"
@@ -1052,6 +1092,10 @@ msgstr "มีบัญชีอยู่แล้วหรือไม่"
 msgid "Already tracked: {0} at {1}. Open it or update only its posting details."
 msgstr "ติดตามไว้แล้ว: {0} ที่ {1} เปิดรายการนั้น หรืออัปเดตเฉพาะรายละเอียดของประกาศงาน"
 
+#: src/features/linkedin/coach-text.ts
+msgid "An education entry says something about what you did there."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "An embedded font could not be read."
 msgstr "ไม่สามารถอ่านฟอนต์ที่ฝังไว้ได้"
@@ -1134,6 +1178,14 @@ msgstr "โปรไฟล์สำหรับสมัครงาน"
 msgid "Applications"
 msgstr "ใบสมัคร"
 
+#: src/features/career/home.tsx
+msgid "Applications prepared for you to review"
+msgstr ""
+
+#: src/features/autopilot/screens.tsx
+msgid "Applications prepared for you, waiting for your say."
+msgstr ""
+
 #: src/features/applications/InsightsScreen.tsx
 msgid "applied"
 msgstr "สมัครแล้ว"
@@ -1160,6 +1212,7 @@ msgid "Applies to the web page after its own styles, at every screen size. The P
 msgstr "ใช้กับหน้าเว็บต่อจากสไตล์ของหน้าเว็บเอง ในทุกขนาดหน้าจอ PDF ยังคงเหมือนเดิม"
 
 #: src/features/applications/DetailScreen.tsx
+#: src/features/career/home.tsx
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Apply"
 msgstr "สมัคร"
@@ -1195,6 +1248,14 @@ msgstr "ถามก่อน"
 #: src/features/builder/description/DescriptionScreen.tsx
 msgid "Ask for something else…"
 msgstr "ขออย่างอื่น…"
+
+#: src/features/linkedin/coach.tsx
+msgid "Ask my AI model: About"
+msgstr ""
+
+#: src/features/linkedin/coach.tsx
+msgid "Ask my AI model: headline"
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Ask the assistant to work it in"
@@ -1257,6 +1318,27 @@ msgstr "แนบ PDF ประกาศรับสมัครงาน"
 #: src/data/workspace.ts
 msgid "Audio sharing was not approved."
 msgstr "ไม่ได้อนุมัติการแบ่งปันเสียง"
+
+#: src/features/autopilot/screens.tsx
+#: src/features/career/home.tsx
+msgid "Autopilot"
+msgstr ""
+
+#: src/features/autopilot/screens.tsx
+msgid "Autopilot is off. Turn it on in the web app, signed in, under Applications → Autopilot."
+msgstr ""
+
+#: src/features/autopilot/model.ts
+msgid "Autopilot is paused."
+msgstr ""
+
+#: src/features/autopilot/screens.tsx
+msgid "Autopilot only prepares. You approve each packet on the queue, then apply on the employer's site yourself."
+msgstr ""
+
+#: src/features/autopilot/screens.tsx
+msgid "Autopilot works with a signed-in account. Sign in to see what it prepared for you."
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Avoid"
@@ -1434,6 +1516,22 @@ msgstr "นำเข้าเรซูเม่ของคุณ"
 msgid "Bring your resume"
 msgstr "นำเรซูเม่ของคุณมา"
 
+#: src/features/linkedin/coach-text.ts
+msgid "Built from a role you saved as a target."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Built from the position and skills on your resume."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Built from your education and skills on your resume, and a role you saved as a target."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Built from your resume summary, your strongest lines and your skills. Edit it into your own voice."
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "built-in reader"
 msgstr "ตัวอ่านในตัว"
@@ -1459,6 +1557,7 @@ msgstr "ปฏิทิน"
 msgid "Can't reach {host}"
 msgstr "ติดต่อ {host} ไม่ได้"
 
+#: src/features/autopilot/screens.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 #: src/features/builder/check/CheckScreen.tsx
 #: src/features/builder/description/DescriptionScreen.tsx
@@ -1527,6 +1626,10 @@ msgstr "เปลี่ยนไปนับจากนั้น"
 msgid "Changes show on the page right away."
 msgstr "การเปลี่ยนแปลงแสดงบนหน้าทันที"
 
+#: src/features/linkedin/coach.tsx
+msgid "Changing field"
+msgstr ""
+
 #: src/features/settings/first-send.ts
 msgid "chats"
 msgstr "แชต"
@@ -1540,9 +1643,15 @@ msgstr "ตรวจสอบ"
 msgid "Check a resume PDF without an account"
 msgstr "ตรวจ PDF เรซูเม่โดยไม่ต้องมีบัญชี"
 
+#: src/features/linkedin/coach.tsx
 #: src/features/workspace/FitScreen.tsx
 msgid "Check again"
 msgstr "ตรวจสอบอีกครั้ง"
+
+#. placeholder {0}: proposal.unsupported.map((claim) => claim.text).join(", ")
+#: src/features/linkedin/coach.tsx
+msgid "Check before you copy: {0} is not in what you gave."
+msgstr ""
 
 #: src/features/settings/ProfileScreen.tsx
 msgid "Check email addresses, links, names, countries and salary. A salary amount needs currency and pay period."
@@ -1556,6 +1665,14 @@ msgstr "ตรวจสอบความเหมาะสม"
 #: src/features/builder/description/DescriptionScreen.tsx
 msgid "Check it's accurate."
 msgstr "ตรวจสอบว่าแม่น."
+
+#: src/features/linkedin/coach.tsx
+msgid "Check my profile"
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Check that the photo is clear, recent and just you."
+msgstr ""
 
 #: src/features/public/feedback.tsx
 msgid "Check that you copied the whole link, or ask the person who sent it for a new one."
@@ -1659,6 +1776,10 @@ msgstr "เลือก PDF, Word, JSON หรือ LinkedIn ZIP ไฟล์�
 #: src/data/builder.ts
 msgid "Choose a photo up to 10 MB."
 msgstr "เลือกภาพขนาดไม่เกิน 10 MB"
+
+#: src/features/linkedin/coach.tsx
+msgid "Choose a resume to get suggestions built from it."
+msgstr ""
 
 #: src/api/ai-consent.ts
 msgid "Choose a tested AI provider before sharing data."
@@ -1958,11 +2079,20 @@ msgstr "บทสนทนา"
 msgid "Copied"
 msgstr "คัดลอกแล้ว"
 
+#: src/features/linkedin/coach.tsx
+msgid "Copied. Paste it into LinkedIn yourself."
+msgstr ""
+
 #: src/features/career/coach.tsx
+#: src/features/linkedin/coach.tsx
 #: src/features/workspace/ApplyScreen.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Copy"
 msgstr "คัดลอก"
+
+#: src/features/linkedin/coach.tsx
+msgid "Copy again"
+msgstr ""
 
 #: src/features/career/coach.tsx
 msgid "Copy conversation"
@@ -2016,6 +2146,10 @@ msgstr "ขอทราบความคืบหน้าของตำแห
 msgid "Couldn't add it to your calendar. Try again from the interview."
 msgstr "เพิ่มลงในปฏิทินไม่ได้ ลองอีกครั้งจากหน้าสัมภาษณ์"
 
+#: src/features/linkedin/coach.tsx
+msgid "Couldn't ask your AI model. Your other suggestions are unchanged."
+msgstr ""
+
 #: src/features/applications/detail-sheets.tsx
 msgid "Couldn't attach the posting PDF. Try again."
 msgstr "แนบ PDF ประกาศรับสมัครงานไม่ได้ ลองอีกครั้ง"
@@ -2068,6 +2202,10 @@ msgstr "ลบได้ไม่ครบทุกรายการ รีเ�
 #: src/features/settings/ProviderScreen.tsx
 msgid "Couldn't delete this provider. Try again."
 msgstr "ลบผู้ให้บริการไม่ได้ ลองอีกครั้ง"
+
+#: src/features/autopilot/screens.tsx
+msgid "Couldn't dismiss it. Try again."
+msgstr ""
 
 #: src/features/documents/library.tsx
 msgid "Couldn't download every document. Completed files are kept. Try again."
@@ -2162,6 +2300,10 @@ msgstr "บันทึกการติดตามไม่ได้ โป�
 msgid "Couldn't log the follow-up. Try again."
 msgstr "บันทึกการติดตามผลไม่ได้ ลองอีกครั้ง"
 
+#: src/features/autopilot/screens.tsx
+msgid "Couldn't look for matches. Try again."
+msgstr ""
+
 #: src/features/workspace/PrepScreen.tsx
 msgid "Couldn't make the briefing. Try again."
 msgstr "เตรียมข้อมูลไม่ได้ ลองอีกครั้ง"
@@ -2189,6 +2331,10 @@ msgstr "เปิด PDF ประกาศรับสมัครงานไ�
 #: src/features/system/notifications.tsx
 msgid "Couldn't open this notification. Open Today to continue."
 msgstr "เปิดการแจ้งเตือนนี้ไม่ได้ เปิดหน้าวันนี้เพื่อดำเนินการต่อ"
+
+#: src/features/autopilot/screens.tsx
+msgid "Couldn't pause autopilot. Try again."
+msgstr ""
 
 #: src/features/auth/ServerSheet.tsx
 msgid "Couldn't reach that server. Check the address and try again."
@@ -2289,11 +2435,19 @@ msgstr "บันทึกผู้ให้บริการไม่ได้
 msgid "Couldn't save this schedule. Try again."
 msgstr "บันทึกกำหนดการนี้ไม่ได้ ลองอีกครั้ง"
 
+#: src/features/autopilot/screens.tsx
+msgid "Couldn't save your answer. Try again."
+msgstr ""
+
 #: src/features/documents/actions.tsx
 #: src/features/documents/library.tsx
 #: src/features/today/screen.tsx
 msgid "Couldn't save your changes. Try again."
 msgstr "บันทึกการเปลี่ยนแปลงไม่ได้ ลองอีกครั้ง"
+
+#: src/features/autopilot/screens.tsx
+msgid "Couldn't save your decision. Try again."
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Couldn't save your preferences. Try again."
@@ -2436,6 +2590,10 @@ msgstr "สีกำหนดเอง"
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Custom CSS"
 msgstr "CSS กำหนดเอง"
+
+#: src/features/linkedin/coach-text.ts
+msgid "Custom web address"
+msgstr ""
 
 #: src/features/career/schedules.tsx
 msgid "Daily"
@@ -2683,6 +2841,10 @@ msgstr "การค้นพบงานใช้การเชื่อมต
 msgid "Dismiss"
 msgstr "อนุญาตให้ออกไป"
 
+#: src/features/autopilot/screens.tsx
+msgid "Do this on the web app, signed in."
+msgstr ""
+
 #: src/features/builder/menu/menu-screen.tsx
 msgid "Document"
 msgstr "เอกสาร"
@@ -2782,6 +2944,10 @@ msgstr "ร่างจากประกาศรับสมัครงาน
 msgid "Drafting"
 msgstr "กำลังร่าง"
 
+#: src/features/autopilot/screens.tsx
+msgid "Drafts"
+msgstr ""
+
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Drag an application here"
 msgstr "ลากใบสมัครมาที่นี่"
@@ -2820,9 +2986,17 @@ msgstr "แต่ละครั้งจะส่งการสัมภาษ
 msgid "Each run sends your target roles, places and pay to {0} with your key."
 msgstr "แต่ละครั้งจะส่งตำแหน่งเป้าหมาย สถานที่ และค่าตอบแทนไปที่ {0} ด้วยคีย์ของคุณ"
 
+#: src/features/linkedin/coach-text.ts
+msgid "Each school has a degree or course."
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "ข้อความและไฟล์แนบก่อนหน้าในบทสนทนานี้จะถูกส่งไปยังปลายทางนี้เมื่อคุณส่งอีกครั้ง"
+
+#: src/features/linkedin/coach.tsx
+msgid "Early career"
+msgstr ""
 
 #: src/features/builder/assistant/proposals-screen.tsx
 #: src/features/builder/check/issues.ts
@@ -2903,6 +3077,7 @@ msgid "Editing session"
 msgstr "เซสชันการแก้ไข"
 
 #: src/features/builder/shared/model.ts
+#: src/features/linkedin/coach-text.ts
 msgid "Education"
 msgstr "การศึกษา"
 
@@ -3047,12 +3222,17 @@ msgstr "เก็บทุกเซสชันการแก้ไขไว้
 
 #: src/features/builder/shared/model.ts
 #: src/features/documents/import.tsx
+#: src/features/linkedin/coach-text.ts
 msgid "Experience"
 msgstr "ประสบการณ์"
 
 #: src/features/public/ats.tsx
 msgid "Experience, education, skills"
 msgstr "ประสบการณ์ การศึกษา ทักษะ"
+
+#: src/features/linkedin/coach.tsx
+msgid "Experienced"
+msgstr ""
 
 #: src/features/builder/share/activity-screen.tsx
 msgid "Expired"
@@ -3115,6 +3295,23 @@ msgstr "ข้อเท็จจริง"
 msgid "Failed"
 msgstr "ล้มเหลว"
 
+#: src/features/linkedin/coach-text.ts
+msgid "Featured and links"
+msgstr ""
+
+#. placeholder {0}: num(p.count)
+#: src/features/linkedin/coach-text.ts
+msgid "Featured has {0} items."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Featured has several items."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Featured is empty. A link to your best work, a project or a post gives a reader something to open."
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 #: src/features/system/content.ts
 msgid "Feedback comments"
@@ -3131,6 +3328,10 @@ msgstr "ลิงก์ความคิดเห็น"
 #: src/features/public/feedback.tsx
 msgid "Feedback pages open in your browser."
 msgstr "หน้าความคิดเห็นจะเปิดในเบราว์เซอร์ของคุณ"
+
+#: src/features/linkedin/coach-text.ts
+msgid "Few of the skills in your saved postings are in your list. Add one only if you can back it up."
+msgstr ""
 
 #: src/data/import.ts
 msgid "File is too large. Choose a file up to 10 MB."
@@ -3151,6 +3352,21 @@ msgstr "ไฟล์"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Fill in the role and company before saving."
 msgstr "กรอกตำแหน่งและบริษัทก่อนบันทึก"
+
+#. placeholder {0}: str(p.terms)
+#: src/features/linkedin/coach-text.ts
+msgid "Filler words ({0}) say little."
+msgstr ""
+
+#. placeholder {0}: str(p.terms)
+#: src/features/linkedin/coach-text.ts
+msgid "Filler words in the About ({0}) say little. A concrete example does more."
+msgstr ""
+
+#. placeholder {0}: str(p.terms)
+#: src/features/linkedin/coach-text.ts
+msgid "Filler words in the headline ({0}) say little. Say what you do instead."
+msgstr ""
 
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "Filter templates"
@@ -3363,6 +3579,7 @@ msgstr "จากจดหมายสมัครงานของคุณ"
 
 #: src/data/career-tools.ts
 #: src/features/career/model.ts
+#: src/features/linkedin/coach.tsx
 msgid "From your resume"
 msgstr "จากเรซูเม่ของคุณ"
 
@@ -3437,6 +3654,8 @@ msgid "Heading changed"
 msgstr "ส่วนหัวมีการเปลี่ยนแปลง"
 
 #: src/features/builder/basics/BasicsScreen.tsx
+#: src/features/linkedin/coach-text.ts
+#: src/features/linkedin/coach.tsx
 msgid "Headline"
 msgstr "พาดหัว"
 
@@ -3507,6 +3726,10 @@ msgstr "จบลงอย่างไร"
 #: src/features/applications/InsightsScreen.tsx
 msgid "How far they got"
 msgstr "ไปได้ไกลแค่ไหน"
+
+#: src/features/linkedin/coach.tsx
+msgid "How it reads"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "How it works"
@@ -3717,6 +3940,15 @@ msgstr "ความถี่กำหนดการไม่ถูกต้อ
 msgid "Invalid transcript response."
 msgstr "ผลถอดเสียงไม่ถูกต้อง"
 
+#. placeholder {0}: question.params.entry ?? ""
+#: src/features/linkedin/coach-text.ts
+msgid "Is there a true number for {0}? A count, a share, a time saved. Leave it out if you do not know one."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Is there one true number you could put in your About? Leave it out if not."
+msgstr ""
+
 #. placeholder {0}: issue.number
 #. placeholder {1}: issue.title
 #: src/features/builder/check/CheckScreen.tsx
@@ -3743,9 +3975,21 @@ msgstr "กู้คืนไม่ได้"
 msgid "It has entries but isn't placed on a page."
 msgstr "มีรายการแต่ไม่ได้วางไว้บนหน้า"
 
+#: src/features/autopilot/model.ts
+msgid "It is inside your quiet hours."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "It is written in the first person, which suits an About."
+msgstr ""
+
 #: src/features/settings/AccessScreens.tsx
 msgid "It loses access now. To use it again, connect it from the app. This cannot be undone."
 msgstr "จะสูญสิทธิ์การเข้าถึงทันที หากต้องการใช้อีก ให้เชื่อมต่อจากในแอป การดำเนินการนี้ย้อนกลับไม่ได้"
+
+#: src/features/autopilot/screens.tsx
+msgid "It still has a [blank]. Answer the question about it first."
+msgstr ""
 
 #: src/features/auth/ConsentScreen.tsx
 msgid "It will be able to"
@@ -4087,6 +4331,16 @@ msgstr "เชื่อมโยง “{0}” แล้ว"
 msgid "LinkedIn"
 msgstr "LinkedIn"
 
+#. placeholder {0}: num(p.max)
+#: src/features/linkedin/coach-text.ts
+msgid "LinkedIn allows {0} skills. Keep the ones you would want asked about."
+msgstr ""
+
+#: src/features/career/home.tsx
+#: src/features/linkedin/coach.tsx
+msgid "LinkedIn coach"
+msgstr ""
+
 #: src/features/builder/basics/BasicsScreen.tsx
 msgid "Links"
 msgstr "ลิงค์"
@@ -4114,6 +4368,10 @@ msgstr "กำลังโหลดคลังความรู้ก่อน
 msgid "Location"
 msgstr "สถานที่"
 
+#: src/features/linkedin/coach-text.ts
+msgid "Location and Open to work"
+msgstr ""
+
 #: src/features/builder/menu/menu-screen.tsx
 #: src/features/documents/actions.tsx
 msgid "Lock editing"
@@ -4137,6 +4395,19 @@ msgstr "บันทึกการติดตาม"
 #: src/features/public/ats-messages.ts
 msgid "Long stretches are set in capitals."
 msgstr "มีข้อความช่วงยาวที่พิมพ์ด้วยตัวพิมพ์ใหญ่ทั้งหมด"
+
+#: src/features/linkedin/coach-text.ts
+msgid "Look at your Open to work setting and decide who may see it. Only you can see and change it on LinkedIn."
+msgstr ""
+
+#: src/features/autopilot/screens.tsx
+msgid "Look for matches now"
+msgstr ""
+
+#. placeholder {0}: result.considered
+#: src/features/autopilot/model.ts
+msgid "Looked at {0} listings. Nothing new matched your settings."
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 msgid "Looks like part of the entry above"
@@ -4344,6 +4615,10 @@ msgstr "หัวข้อย่อยส่วนใหญ่ขึ้นต้
 msgid "Most entries have no dates."
 msgstr "รายการส่วนใหญ่ไม่มีวันที่"
 
+#: src/features/linkedin/coach-text.ts
+msgid "Most of the headline is in capitals, which is harder to read."
+msgstr ""
+
 #: src/features/builder/check/issues.ts
 msgid "Most systems file candidates by email address."
 msgstr "ระบบส่วนใหญ่จะยื่นผู้สมัครตามที่อยู่อีเมล"
@@ -4456,6 +4731,10 @@ msgstr "ย้ายไปที่ {0} แล้ว"
 msgid "Moved to Trash"
 msgstr "ย้ายไปถังขยะแล้ว"
 
+#: src/features/autopilot/screens.tsx
+msgid "Moved to Trash. It won't be prepared again."
+msgstr ""
+
 #: src/features/workspace/FitScreen.tsx
 msgid "Must have"
 msgstr "จำเป็นต้องมี"
@@ -4511,6 +4790,10 @@ msgstr "ต้องปรับปรุง · เชื่อมเรซู�
 msgid "Needs you"
 msgstr "รอคุณดำเนินการ"
 
+#: src/features/autopilot/screens.tsx
+msgid "Needs your input"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Network"
 msgstr "ชื่อเว็บไซต์"
@@ -4519,6 +4802,11 @@ msgstr "ชื่อเว็บไซต์"
 #: src/features/settings/AccessScreens.tsx
 msgid "Never"
 msgstr "ไม่เคย"
+
+#. placeholder {0}: item.never.join(", ")
+#: src/features/autopilot/screens.tsx
+msgid "Never done for you: {0}."
+msgstr ""
 
 #: src/features/documents/library.tsx
 #: src/features/documents/new.tsx
@@ -4662,6 +4950,10 @@ msgstr "ไม่"
 msgid "No AI connection"
 msgstr "ไม่มีการเชื่อมต่อ AI"
 
+#: src/features/linkedin/coach.tsx
+msgid "No AI model is set up. Add one in Settings → AI."
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "No AI provider is used for this operation."
 msgstr "ไม่มีการใช้ผู้ให้บริการ AI สำหรับการดำเนินการนี้"
@@ -4698,6 +4990,10 @@ msgstr "ไม่พบหัวข้อส่วนแบบทั่วไป
 msgid "No dates were found."
 msgstr "ไม่พบวันที่"
 
+#: src/features/linkedin/coach-text.ts
+msgid "No education entry. For a student or early career profile, this is often what people look at first."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "No education section was found."
 msgstr "ไม่พบส่วนการศึกษา"
@@ -4713,6 +5009,10 @@ msgstr "ไม่พบที่อยู่อีเมล"
 #: src/features/workspace/FitScreen.tsx
 msgid "No evidence yet"
 msgstr "ยังไม่มีหลักฐาน"
+
+#: src/features/linkedin/coach-text.ts
+msgid "No experience entries were found. If you have none yet, projects, volunteering and coursework can go in their own sections."
+msgstr ""
 
 #: src/features/settings/DeleteAccountDialog.tsx
 msgid "No export yet · Export first"
@@ -4730,6 +5030,22 @@ msgstr "ไม่มีข้อเท็จจริงที่ตรงกั
 msgid "No facts yet"
 msgstr "ยังไม่มีข้อเท็จจริง"
 
+#: src/features/linkedin/coach-text.ts
+msgid "No figure here. If you know a true number for this work, add it; {appName} will not make one up."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "No filler words in the About."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "No filler words in the entry."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "No filler words in the headline."
+msgstr ""
+
 #: src/features/settings/AccessScreens.tsx
 msgid "No keys yet."
 msgstr "ยังไม่มีกุญแจ.."
@@ -4745,6 +5061,10 @@ msgstr "ไม่มีบรรทัดใดที่ดูเหมือน
 #: src/features/builder/check/issues.ts
 msgid "No location"
 msgstr "ไม่มีที่ตั้ง"
+
+#: src/features/linkedin/coach-text.ts
+msgid "No location. Employers often search and filter by place."
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "No matches for “{debounced}”. Try different words."
@@ -4773,6 +5093,10 @@ msgstr "ไม่มีหมายเลขโทรศัพท์"
 #: src/features/public/ats-messages.ts
 msgid "No phone number was found."
 msgstr "ไม่พบหมายเลขโทรศัพท์"
+
+#: src/features/linkedin/coach-text.ts
+msgid "No profile photo. Many people prefer to open a profile that shows a person. It is your choice, and conventions differ by country."
+msgstr ""
 
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "No proposed edits yet."
@@ -4809,6 +5133,14 @@ msgstr "ยังไม่มีกำหนดการ"
 #: src/features/documents/import.tsx
 msgid "No sections were found in this file."
 msgstr "ไม่พบส่วนใด ๆ ในไฟล์นี้"
+
+#: src/features/linkedin/coach-text.ts
+msgid "No sentence is copied between jobs."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "No skill is listed twice."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "No skills section was found."
@@ -4874,6 +5206,7 @@ msgstr "ยังไม่ได้ตรวจ"
 msgid "Not enough applications to compare yet: this needs 3 of each."
 msgstr "ยังมีใบสมัครไม่พอให้เปรียบเทียบ: ต้องมีอย่างละ 3 รายการ"
 
+#: src/features/autopilot/screens.tsx
 #: src/features/today/screen.tsx
 msgid "Not for me"
 msgstr "ไม่ใช่สำหรับฉัน"
@@ -4881,6 +5214,10 @@ msgstr "ไม่ใช่สำหรับฉัน"
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Not in your resume yet"
 msgstr "ยังไม่มีในเรซูเม่"
+
+#: src/features/autopilot/model.ts
+msgid "Not my field"
+msgstr ""
 
 #: src/features/career/coach.tsx
 #: src/features/workspace/DebriefScreen.tsx
@@ -4926,6 +5263,10 @@ msgstr "ไม่ได้ตั้งค่า"
 msgid "Not shown"
 msgstr "ไม่แสดง"
 
+#: src/features/autopilot/model.ts
+msgid "Not this employer"
+msgstr ""
+
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Not true for me"
 msgstr "ไม่ตรงกับฉัน"
@@ -4960,6 +5301,22 @@ msgstr "ยังไม่มีอะไรที่นี่"
 msgid "Nothing in your resume or Knowledge says this yet."
 msgstr "ยังไม่มีอะไรในเรซูเม่หรือคลังความรู้ที่ยืนยันเรื่องนี้"
 
+#: src/features/autopilot/model.ts
+msgid "Nothing is being prepared."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Nothing is repeated in the About."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Nothing is repeated in the entry."
+msgstr ""
+
+#: src/features/autopilot/screens.tsx
+msgid "Nothing is waiting for a decision."
+msgstr ""
+
 #: src/features/documents/import.tsx
 msgid "Nothing leaves your phone"
 msgstr "ไม่มีอะไรออกจากโทรศัพท์"
@@ -4968,6 +5325,10 @@ msgstr "ไม่มีอะไรออกจากโทรศัพท์"
 msgid "Nothing marks a role as ongoing."
 msgstr "ไม่มีสิ่งใดระบุว่าตำแหน่งนี้ยังดำเนินอยู่"
 
+#: src/features/autopilot/screens.tsx
+msgid "Nothing needs your input."
+msgstr ""
+
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Nothing scheduled yet"
 msgstr "ยังไม่มีกำหนดการใดๆ"
@@ -4975,6 +5336,10 @@ msgstr "ยังไม่มีกำหนดการใดๆ"
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Nothing scheduled yet. Add screening calls and technical interviews to see them here and on the calendar."
 msgstr "ยังไม่มีนัด เพิ่มการคัดกรองทางโทรศัพท์และสัมภาษณ์เทคนิคเพื่อดูที่นี่และในปฏิทิน"
+
+#: src/features/linkedin/coach.tsx
+msgid "Nothing to change here."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Nothing to fix. The remaining pages were simply not covered by this report."
@@ -4988,6 +5353,10 @@ msgstr "ไม่มีอะไรจะรีวิว"
 #: src/features/workspace/PracticeScreen.tsx
 msgid "Nothing was heard. Try again, or type your answer."
 msgstr "ไม่ได้ยินเสียง ลองอีกครั้ง หรือพิมพ์คำตอบของคุณ"
+
+#: src/features/autopilot/model.ts
+msgid "Nothing was prepared this time."
+msgstr ""
 
 #: src/features/settings/ProfileScreen.tsx
 msgid "Notice period"
@@ -5017,6 +5386,7 @@ msgstr "ตอนนี้"
 msgid "Ochre"
 msgstr "ดินเหลืองใช้ทำสี"
 
+#: src/features/autopilot/screens.tsx
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Off"
 msgstr "ปิด"
@@ -5064,6 +5434,7 @@ msgstr "ออฟไลน์ การแก้ไขจะถูกบัน�
 msgid "Offline. Showing the last saved page."
 msgstr "ออฟไลน์ แสดงหน้าที่บันทึกล่าสุด"
 
+#: src/features/autopilot/screens.tsx
 #: src/features/builder/share/web-page-screen.tsx
 #: src/features/settings/TimezoneScreen.tsx
 msgid "On"
@@ -5091,6 +5462,10 @@ msgstr "พบหัวข้อส่วนที่จำแนกได้เ
 #: src/features/builder/versions/versions-screen.tsx
 msgid "Only one version so far. Every editing session adds one automatically."
 msgstr "มีเพียงรุ่นเดียวเท่านั้นจนถึงตอนนี้ ทุกเซสชันการแก้ไขจะเพิ่มหนึ่งรายการโดยอัตโนมัติ"
+
+#: src/features/linkedin/coach-text.ts
+msgid "Only the first lines show before \"see more\". Open with what you do and what you are aiming for, not \"I am a passionate...\"."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Only the first pages were checked."
@@ -5335,6 +5710,14 @@ msgstr "วางลิงก์จากคลิปบอร์ด"
 msgid "Paste the posting to read its requirements"
 msgstr "วางประกาศเพื่ออ่านข้อกำหนด"
 
+#: src/features/linkedin/coach.tsx
+msgid "Paste your own profile text. Nothing is read from LinkedIn or posted there."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Paste your profile address (linkedin.com/in/...) so we can check it."
+msgstr ""
+
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Pasted for this visit"
 msgstr "วางไว้สำหรับครั้งนี้"
@@ -5347,6 +5730,11 @@ msgstr "ประกาศงานที่วาง"
 msgid "Pause"
 msgstr "พัก"
 
+#: src/features/autopilot/screens.tsx
+msgid "Pause autopilot"
+msgstr ""
+
+#: src/features/autopilot/screens.tsx
 #: src/features/career/schedules.tsx
 msgid "Paused"
 msgstr "หยุดชั่วคราว"
@@ -5364,6 +5752,10 @@ msgstr "พัก: การเชื่อมต่อ AI เปลี่ยน
 #: src/features/workspace/PrepScreen.tsx
 msgid "Paused: your AI connection changed. Turn it on again to approve {0}."
 msgstr "หยุดชั่วคราว: การเชื่อมต่อ AI ของคุณเปลี่ยนไป เปิดอีกครั้งเพื่ออนุมัติ {0}"
+
+#: src/features/autopilot/screens.tsx
+msgid "Paused. Resume it on the web app, signed in: the app can pause autopilot but never switch it back on."
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Pay"
@@ -5403,6 +5795,10 @@ msgstr "เบอร์โทรศัพท์"
 #: src/features/builder/design/DesignScreen.tsx
 msgid "Photo"
 msgstr "รูปภาพ"
+
+#: src/features/linkedin/coach-text.ts
+msgid "Photo and banner"
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 msgid "Photo hidden"
@@ -5536,6 +5932,16 @@ msgstr "เตรียมตัว"
 msgid "Prepare for your next interview."
 msgstr "เตรียมตัวสำหรับสัมภาษณ์ครั้งต่อไป"
 
+#. placeholder {0}: result.prepared
+#. placeholder {1}: result.needsInput
+#: src/features/autopilot/model.ts
+msgid "Prepared {0}, {1} need your input. Nothing has been sent."
+msgstr ""
+
+#: src/features/autopilot/screens.tsx
+msgid "Prepared application"
+msgstr ""
+
 #: src/features/builder/download/download-screen.tsx
 #: src/features/builder/share/share-screen.tsx
 #: src/features/documents/actions.tsx
@@ -5656,6 +6062,10 @@ msgstr "ใส่ที่อยู่อีเมลแบบข้อควา
 #: src/features/career/preferences.tsx
 msgid "Put what matters most first."
 msgstr "วางสิ่งสำคัญที่สุดไว้ก่อน"
+
+#: src/features/autopilot/screens.tsx
+msgid "Questions for you"
+msgstr ""
 
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Questions they asked, people you met, anything to remember for the next round."
@@ -5809,6 +6219,10 @@ msgstr "อ่านได้อย่างหมดจด"
 msgid "Ready"
 msgstr "พร้อม"
 
+#: src/features/autopilot/screens.tsx
+msgid "Ready to review"
+msgstr ""
+
 #: src/features/documents/search.tsx
 msgid "Recent searches"
 msgstr "การค้นหาล่าสุด"
@@ -5875,6 +6289,7 @@ msgstr "รีเฟรชถังขยะก่อนดำเนินกา
 msgid "Refreshing"
 msgstr "กำลังรีเฟรช"
 
+#: src/features/autopilot/screens.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Reject"
 msgstr "ปฏิเสธ"
@@ -5883,6 +6298,7 @@ msgstr "ปฏิเสธ"
 msgid "Reject all"
 msgstr "ปฏิเสธทั้งหมด"
 
+#: src/features/autopilot/screens.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Rejected"
 msgstr "ถูกปฏิเสธ"
@@ -6126,6 +6542,10 @@ msgstr "ภาษาของเรซูเม่"
 msgid "Resume sent {0}"
 msgstr "ส่งเรซูเม่ {0}"
 
+#: src/features/linkedin/coach.tsx
+msgid "Resume to build from"
+msgstr ""
+
 #: src/features/documents/library.tsx
 #: src/features/documents/search.tsx
 msgid "Resumes"
@@ -6304,6 +6724,10 @@ msgstr "บันทึกสำเนาที่ไม่มีการป้
 msgid "Save and prepare resume"
 msgstr "บันทึกและเตรียมเรซูเม่"
 
+#: src/features/autopilot/screens.tsx
+msgid "Save answer"
+msgstr ""
+
 #: src/features/applications/InterviewSheet.tsx
 msgid "Save interview"
 msgstr "บันทึกการสัมภาษณ์"
@@ -6394,6 +6818,10 @@ msgstr "งานที่กำหนดเวลาไว้ไม่พร้
 #: src/features/builder/shared/model.ts
 msgid "School"
 msgstr "โรงเรียน"
+
+#: src/features/career/home.tsx
+msgid "Scores your profile text and suggests rewrites"
+msgstr ""
 
 #: src/features/applications/model.ts
 msgid "screening"
@@ -6576,6 +7004,10 @@ msgstr "กำหนดชื่อส่วน คำในวันที่ �
 #: src/features/settings/SettingsScreen.tsx
 msgid "Settings"
 msgstr "การตั้งค่า"
+
+#: src/features/autopilot/screens.tsx
+msgid "Settle this on the web app; it needs a screen the phone doesn't have yet."
+msgstr ""
 
 #: src/features/builder/download/download-screen.tsx
 #: src/features/builder/share/share-screen.tsx
@@ -6771,8 +7203,25 @@ msgstr "สถานการณ์"
 
 #: src/features/builder/shared/model.ts
 #: src/features/career/facts.tsx
+#: src/features/linkedin/coach-text.ts
 msgid "Skills"
 msgstr "ทักษะ"
+
+#: src/features/linkedin/coach-text.ts
+msgid "Skills on your resume that your LinkedIn list is missing, including some your saved postings ask for."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Skills on your resume that your LinkedIn list is missing."
+msgstr ""
+
+#: src/features/linkedin/coach.tsx
+msgid "Skills, separated by commas"
+msgstr ""
+
+#: src/features/linkedin/coach.tsx
+msgid "Skip"
+msgstr "ข้าม"
 
 #: src/ui/DevMenu.tsx
 msgid "Slow animations ×5"
@@ -6817,6 +7266,19 @@ msgstr "ข้อความบางส่วนอยู่นอกขอบ
 #: src/features/public/ats-messages.ts
 msgid "Some text is rotated."
 msgstr "ข้อความบางส่วนถูกหมุน"
+
+#: src/features/autopilot/model.ts
+msgid "Something else"
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Something is said more than once in this entry."
+msgstr ""
+
+#. placeholder {0}: str(p.phrase).slice(0, 60)
+#: src/features/linkedin/coach-text.ts
+msgid "Something is said more than once: \"{0}\". Say it once."
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "Sort"
@@ -6941,6 +7403,10 @@ msgstr "คำกริยาที่หนักแน่นขึ้น"
 msgid "Stronger verb"
 msgstr "กริยาที่แข็งแกร่งยิ่งขึ้น"
 
+#: src/features/linkedin/coach.tsx
+msgid "Student"
+msgstr ""
+
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Subject"
 msgstr "หัวเรื่อง"
@@ -6958,10 +7424,22 @@ msgstr "แนะนำตำแหน่งงานจากประวัต
 msgid "Suggest the {0} edit again"
 msgstr "แนะนำการแก้ไข {0} อีกครั้ง"
 
+#: src/features/linkedin/coach-text.ts
+msgid "Suggested by your AI model: {reasonText}"
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Suggested by your AI model."
+msgstr ""
+
 #. placeholder {0}: longWeekday(followUp, ws.zone)
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Suggested for {0}"
 msgstr "แนะนำสำหรับ {0}"
+
+#: src/features/linkedin/coach.tsx
+msgid "Suggested rewrites"
+msgstr ""
 
 #. placeholder {0}: actionName(ask.proposal.action)
 #: src/features/builder/description/DescriptionScreen.tsx
@@ -7246,6 +7724,50 @@ msgstr "ไฟล์นั้นใหญ่เกินกว่าจะตร
 msgid "That recording was empty or over 2 MB. Try a shorter answer."
 msgstr "ไฟล์บันทึกเสียงว่างเปล่าหรือใหญ่เกิน 2 MB ลองตอบให้สั้นลง"
 
+#: src/features/linkedin/coach-text.ts
+msgid "The About has at least one figure."
+msgstr ""
+
+#. placeholder {0}: num(p.length)
+#. placeholder {1}: num(p.max)
+#: src/features/linkedin/coach-text.ts
+msgid "The About is {0} characters, over the {1} LinkedIn allows."
+msgstr ""
+
+#. placeholder {0}: num(p.words)
+#: src/features/linkedin/coach-text.ts
+msgid "The About is {0} words, enough to say something."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The About is easy to scan."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The About is not in the first person. Most people write it as \"I\", which reads as a person, not a brochure."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The About is one long block. A blank line between two or three short paragraphs is easier to read."
+msgstr ""
+
+#. placeholder {0}: num(p.words)
+#: src/features/linkedin/coach-text.ts
+msgid "The About is only {0} words. Around 60 or more lets a reader learn what you do and what you want next."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The About section is empty. It is the one place to say in your own words who you are."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The About uses few of the words your saved postings share. Work one in only where it is true of you."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The About uses words your saved postings use."
+msgstr ""
+
 #: src/data/actions.ts
 #: src/data/scope.ts
 msgid "The account changed."
@@ -7256,13 +7778,41 @@ msgstr "บัญชีเปลี่ยนแล้ว"
 msgid "The account changed. Try again."
 msgstr "บัญชีมีการเปลี่ยนแปลง ลองอีกครั้ง"
 
+#: src/features/linkedin/coach.tsx
+msgid "The coach works with a signed-in account and one of your resumes. Sign in to use it."
+msgstr ""
+
 #: src/features/settings/providers.ts
 msgid "The connection test failed. Check the key, model and address, then try again."
 msgstr "การทดสอบการเชื่อมต่อล้มเหลว ตรวจสอบคีย์ โมเดล และที่อยู่ แล้วลองอีกครั้ง"
 
+#: src/features/linkedin/coach-text.ts
+msgid "The description is short. Two or three lines on what you did and what came of it is enough."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The description on your resume for this employer. Your LinkedIn entry is shorter or has no figures."
+msgstr ""
+
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "The end date is before the start date."
 msgstr "วันสิ้นสุดอยู่ก่อนวันเริ่ม"
+
+#: src/features/linkedin/coach-text.ts
+msgid "The entry has a description."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The entry has a figure."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The entry uses none of the words your saved postings share. Add one only where it is true."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The entry uses words your saved postings use."
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "The exported PDF couldn't be checked. Try again."
@@ -7276,6 +7826,47 @@ msgstr "ไม่สามารถอ่านไฟล์เป็นเรซ
 #: src/features/settings/first-send.ts
 msgid "The file you chose"
 msgstr "ไฟล์ที่คุณเลือก"
+
+#: src/features/linkedin/coach-text.ts
+msgid "The first lines, which show before \"see more\", say who you are."
+msgstr ""
+
+#. placeholder {0}: str(p.role)
+#: src/features/linkedin/coach-text.ts
+msgid "The headline does not name a role like \"{0}\", which is on your saved targets. Say it only if it is true of you."
+msgstr ""
+
+#. placeholder {0}: num(p.length)
+#: src/features/linkedin/coach-text.ts
+msgid "The headline is {0} characters, a good length."
+msgstr ""
+
+#. placeholder {0}: num(p.length)
+#. placeholder {1}: num(p.max)
+#: src/features/linkedin/coach-text.ts
+msgid "The headline is {0} characters, over the {1} that LinkedIn allows."
+msgstr ""
+
+#. placeholder {0}: num(p.length)
+#: src/features/linkedin/coach-text.ts
+msgid "The headline is {0} characters. A little more room lets you say what you do and for whom."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The headline is in normal capitals."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The headline names the kind of role you are aiming for."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The headline uses few of the words your saved postings share. Add one only if it describes you."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The headline uses words your saved postings use."
+msgstr ""
 
 #: src/features/settings/first-send.ts
 msgid "The job posting"
@@ -7313,6 +7904,10 @@ msgstr "หน้าเหล่านี้เป็นรูปภาพ ไ�
 msgid "The passwords don't match."
 msgstr "รหัสผ่านไม่ตรงกัน"
 
+#: src/features/autopilot/model.ts
+msgid "The pay"
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "The posting text or retrieved page. Links also go to the reader and the site being read."
 msgstr "ข้อความประกาศงานหรือหน้าเว็บที่ดึงมา ลิงก์ก็จะถูกส่งไปยังผู้อ่านและเว็บไซต์ที่ถูกอ่านด้วย"
@@ -7337,9 +7932,17 @@ msgstr "ประวัติย่อตามที่เป็นอยู่
 msgid "The same line repeats on every page."
 msgstr "บรรทัดเดียวกันซ้ำในทุกหน้า"
 
+#: src/features/linkedin/coach-text.ts
+msgid "The same sentence appears under more than one job. Each role is better with its own words."
+msgstr ""
+
 #: src/features/settings/ProviderScreen.tsx
 msgid "The saved key isn't sent to a new base URL. Enter it again."
 msgstr "คีย์ที่บันทึกไว้จะไม่ถูกส่งไปยัง URL ฐานใหม่ ป้อนรหัสอีกครั้ง"
+
+#: src/features/linkedin/coach-text.ts
+msgid "The school on your resume. Your LinkedIn has none."
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "The score counts how reliably software reads your resume. It doesn't predict whether you'll be shortlisted."
@@ -7352,6 +7955,10 @@ msgstr "เซิร์ฟเวอร์ไม่ตอบสนอง"
 #: src/features/settings/providers.ts
 msgid "The service couldn't be reached. Check the address and connection, then try again."
 msgstr "ติดต่อบริการไม่ได้ ตรวจสอบที่อยู่และการเชื่อมต่อ แล้วลองอีกครั้ง"
+
+#: src/features/linkedin/coach-text.ts
+msgid "The skills list fits LinkedIn's limit."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "The text comes out unreadable."
@@ -7372,6 +7979,18 @@ msgstr "ธีม"
 #: src/features/public/ats-messages.ts
 msgid "There is a gap between two dated roles."
 msgstr "มีช่วงว่างระหว่างสองตำแหน่งที่มีวันที่"
+
+#: src/features/linkedin/coach-text.ts
+msgid "There is no description."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "There is no figure in the About. If you have a true number (a count, a share, a size), one is worth adding. If not, leave it out."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "There is no headline. Without one, LinkedIn shows only your latest job title."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "There is no link to a profile, portfolio or repository."
@@ -7590,6 +8209,10 @@ msgstr "เวลานี้ไม่มีอยู่ในเขตเวล
 msgid "Three edits lean this resume toward Lumen's focus on design systems and accessibility. One needs a fact from you first."
 msgstr "สามการแก้ไขปรับเรซูเม่ให้เน้นระบบออกแบบและการเข้าถึงตามที่ Lumen ต้องการ หนึ่งรายการต้องการข้อเท็จจริงจากคุณก่อน"
 
+#: src/features/linkedin/coach-text.ts
+msgid "Three items in Featured give a fuller picture than one."
+msgstr ""
+
 #. placeholder {0}: app.company
 #: src/features/applications/StageSheet.tsx
 msgid "Tick what you sent to {0}. Those versions are kept with this application."
@@ -7636,6 +8259,10 @@ msgstr "ถึง"
 #: src/features/applications/InsightsScreen.tsx
 msgid "to first reply"
 msgstr "ถึงคำตอบแรก"
+
+#: src/features/autopilot/screens.tsx
+msgid "To review"
+msgstr ""
 
 #: src/features/workspace/PrepScreen.tsx
 msgid "today"
@@ -8107,6 +8734,10 @@ msgstr "ผู้เข้าชมต้องป้อนก่อนดูห
 msgid "Volunteer"
 msgstr "อาสาสมัคร"
 
+#: src/features/linkedin/coach-text.ts
+msgid "We have your profile address."
+msgstr ""
+
 #: src/features/settings/AIScreen.tsx
 msgid "Web access"
 msgstr "การเข้าถึงเว็บ"
@@ -8146,6 +8777,10 @@ msgstr "ยินดีต้อนรับ {0}"
 msgid "What a parser reads"
 msgstr "สิ่งที่ตัวแยกวิเคราะห์อ่านได้"
 
+#: src/features/linkedin/coach-text.ts
+msgid "What changed because of this work?"
+msgstr ""
+
 #: src/features/builder/description/DescriptionScreen.tsx
 msgid "What changed because of this?"
 msgstr "สิ่งนี้ทำให้อะไรเปลี่ยนไป"
@@ -8165,6 +8800,10 @@ msgstr "สิ่งที่เกิดขึ้น"
 #: src/features/workspace/DebriefScreen.tsx
 msgid "What happened?"
 msgstr "เกิดอะไรขึ้น"
+
+#: src/features/autopilot/screens.tsx
+msgid "What happens next"
+msgstr ""
 
 #: src/features/career/stories.tsx
 msgid "What I did"
@@ -8207,6 +8846,10 @@ msgstr "สิ่งที่คุณพูด"
 msgid "What you sent"
 msgstr "สิ่งที่คุณส่ง"
 
+#: src/features/autopilot/screens.tsx
+msgid "When the drafts and questions are settled, approve this packet on the queue. Nothing is sent: you apply on the employer's site yourself."
+msgstr ""
+
 #: src/features/applications/InterviewSheet.tsx
 #: src/features/settings/FirstSendSheet.tsx
 #: src/features/workspace/ApplyScreen.tsx
@@ -8220,6 +8863,10 @@ msgstr "คำตอบมาจากที่ไหน"
 #: src/features/career/preferences.tsx
 msgid "Where to look"
 msgstr "จะค้นหาที่ไหน"
+
+#: src/features/linkedin/coach.tsx
+msgid "Where you are"
+msgstr ""
 
 #. placeholder {0}: localParts(asLocal(choices[0]?.instant ?? now(), zone)).time
 #: src/features/applications/InterviewSheet.tsx
@@ -8245,6 +8892,14 @@ msgstr "ผู้ที่คุณจะพบ"
 #: src/features/workspace/PracticeScreen.tsx
 msgid "Why do you want this role at {company}?"
 msgstr "ทำไมคุณถึงอยากได้ตำแหน่งนี้ที่ {company}?"
+
+#: src/features/autopilot/screens.tsx
+msgid "Why isn't it for you?"
+msgstr ""
+
+#: src/features/autopilot/screens.tsx
+msgid "Why it was prepared"
+msgstr ""
 
 #: src/features/builder/design/presets.ts
 msgid "Wide"
@@ -8360,6 +9015,14 @@ msgstr "งานเขียน"
 msgid "Writing suggestions come from the assistant and aren't part of the score."
 msgstr "คำแนะนำการเขียนมาจากผู้ช่วยและไม่รวมในคะแนน"
 
+#: src/features/autopilot/model.ts
+msgid "Wrong level"
+msgstr ""
+
+#: src/features/autopilot/model.ts
+msgid "Wrong place"
+msgstr ""
+
 #: src/features/builder/entry/MonthPickerSheet.tsx
 msgid "Year"
 msgstr "ปี"
@@ -8387,6 +9050,52 @@ msgstr "ตัดการเชื่อมต่อได้ทุกเมื
 #: src/auth/messages.ts
 msgid "You canceled the sign-in before it finished."
 msgstr "คุณยกเลิกการลงชื่อเข้าใช้ก่อนที่จะเสร็จสิ้น"
+
+#: src/features/linkedin/coach-text.ts
+msgid "You checked your Open to work setting."
+msgstr ""
+
+#: src/features/linkedin/coach.tsx
+msgid "You don't have a resume yet, so the coach can score your text but not suggest rewrites from it."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "You have a banner."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "You have a headline."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "You have a profile photo."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "You have an About section."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "You have an education entry."
+msgstr ""
+
+#: src/features/autopilot/model.ts
+msgid "You have reached today's limit."
+msgstr ""
+
+#: src/features/linkedin/coach.tsx
+msgid "You haven't saved a target role, so the headline and About are not checked against one."
+msgstr ""
+
+#. placeholder {0}: num(p.count)
+#: src/features/linkedin/coach-text.ts
+msgid "You list {0} skills."
+msgstr ""
+
+#. placeholder {0}: num(p.count)
+#: src/features/linkedin/coach-text.ts
+msgid "You list {0} skills. Five or more that you can back up helps people find and read you."
+msgstr ""
 
 #: src/data/career-tools.ts
 msgid "You said"
@@ -8420,6 +9129,32 @@ msgstr "ข้อมูลเป็นปัจจุบัน งานให�
 msgid "You're using a guest account"
 msgstr "คุณกำลังใช้บัญชีผู้เยี่ยมชม"
 
+#. placeholder {0}: str(p.handle)
+#: src/features/linkedin/coach-text.ts
+msgid "Your address ends in a run of characters LinkedIn made up (\"{0}\"). You can choose a plain one from Edit public profile and URL."
+msgstr ""
+
+#. placeholder {0}: num(p.length)
+#: src/features/linkedin/coach-text.ts
+msgid "Your address is {0} characters. A shorter one is easier to put on a resume."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Your address is short."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Your address reads as a name."
+msgstr ""
+
+#: src/features/linkedin/coach.tsx
+msgid "Your AI model"
+msgstr ""
+
+#: src/features/linkedin/coach.tsx
+msgid "Your AI model didn't answer. Your other suggestions are unchanged."
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "Your AI settings changed while you were deciding. Nothing was sent; try again."
 msgstr "การตั้งค่า AI ของคุณเปลี่ยนไปในขณะที่คุณกำลังตัดสินใจ ไม่มีอะไรถูกส่งไป ลองอีกครั้ง"
@@ -8427,6 +9162,10 @@ msgstr "การตั้งค่า AI ของคุณเปลี่ย�
 #: src/features/workspace/PracticeScreen.tsx
 msgid "Your answer"
 msgstr "คำตอบของคุณ"
+
+#: src/features/autopilot/screens.tsx
+msgid "Your answer, in your own words"
+msgstr ""
 
 #: src/features/workspace/PracticeScreen.tsx
 msgid "Your answers and their feedback appear here, newest first."
@@ -8480,6 +9219,19 @@ msgstr "หัวข้อของคุณดูเหมือนกับข
 msgid "Your lines are packed very tightly."
 msgstr "เส้นของคุณแน่นมาก"
 
+#. placeholder {0}: str(p.wanted)
+#: src/features/linkedin/coach-text.ts
+msgid "Your location does not match a place you want to work, like \"{0}\". That can be right; check that it is what you mean."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Your location is set."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Your location matches a place you want to work."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Your margins are very narrow."
 msgstr "ขอบกระดาษของคุณแคบมาก"
@@ -8505,6 +9257,14 @@ msgstr "หมายเลขโทรศัพท์ของคุณเขี
 #: src/features/builder/basics/BasicsScreen.tsx
 msgid "Your photo"
 msgstr "ภาพของคุณ"
+
+#: src/features/linkedin/coach-text.ts
+msgid "Your photo is clear and recent."
+msgstr ""
+
+#: src/features/linkedin/coach.tsx
+msgid "Your profile"
+msgstr ""
 
 #: src/features/settings/ProfileScreen.tsx
 msgid "Your profile changed on another device"
@@ -8541,6 +9301,14 @@ msgstr "เรซูเม่และข้อเท็จจริงที่
 #: src/features/builder/check/issues.ts
 msgid "Your resume has a photo"
 msgstr "ประวัติย่อของคุณมีรูปถ่าย"
+
+#: src/features/linkedin/coach-text.ts
+msgid "Your resume has no summary. In a sentence, who are you and what are you aiming for? Write it in your own words."
+msgstr ""
+
+#: src/features/linkedin/coach.tsx
+msgid "Your resume has nothing more to offer for these sections."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Your resume uses \"I\" and \"my\"."
@@ -8581,6 +9349,10 @@ msgstr "ลิงก์สั้นของคุณ"
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Your short link rx.cv/{username} opens this one."
 msgstr "ลิงก์สั้น rx.cv/{username} เปิดเรซูเม่นี้"
+
+#: src/features/linkedin/coach-text.ts
+msgid "Your skills include terms your saved postings share."
+msgstr ""
 
 #: src/features/applications/actions.ts
 msgid "Your stages changed somewhere else. They've been refreshed; try again."

@@ -158,6 +158,11 @@ msgstr "{0} (ನಕಲು)"
 msgid "{0} (mine)"
 msgstr "{0} (ಗಣಿ)"
 
+#. placeholder {0}: scores.overall
+#: src/features/linkedin/coach.tsx
+msgid "{0} / 100"
+msgstr ""
+
 #. placeholder {0}: term.label
 #: src/features/builder/check/CheckScreen.tsx
 msgid "{0} added to Skills"
@@ -304,6 +309,11 @@ msgstr "{0} ಸಮಯ"
 #: src/features/builder/share/activity-screen.tsx
 msgid "{0} views"
 msgstr "{0} ವೀಕ್ಷಣೆಗಳು"
+
+#. placeholder {0}: autopilot.data.ready + autopilot.data.needsInput
+#: src/features/career/home.tsx
+msgid "{0} waiting for you"
+msgstr ""
 
 #. placeholder {0}: preferences.data.noticeWeeks
 #: src/data/career-tools.ts
@@ -497,6 +507,12 @@ msgstr "ಜಾಹೀರಾತಿನಿಂದ {requirementCount} ಅವಶ್ಯ�
 msgid "{total, plural, one {# change hasn't synced} other {# changes haven't synced}}"
 msgstr "{total, plural, one {# ಬದಲಾವಣೆ ಸಿಂಕ್ ಆಗಿಲ್ಲ} other {# ಬದಲಾವಣೆಗಳು ಸಿಂಕ್ ಆಗಿಲ್ಲ}}"
 
+#. placeholder {0}: counts.remainingToday
+#. placeholder {1}: counts.maxPerDay
+#: src/features/autopilot/model.ts
+msgid "{waiting} waiting for you · {0} of {1} left today"
+msgstr ""
+
 #. placeholder {0}: requirements.length
 #: src/features/workspace/FitScreen.tsx
 msgid "{withEvidence} of {0}"
@@ -584,6 +600,10 @@ msgstr "೭ ದಿನಗಳು"
 msgid "90 days"
 msgstr "90 ದಿನಗಳು"
 
+#: src/features/linkedin/coach-text.ts
+msgid "A banner is optional. A plain one with your field or a line about what you do works."
+msgstr ""
+
 #: src/features/builder/check/issues.ts
 msgid "A city and country let roles be matched to where you are."
 msgstr "ನಗರ ಮತ್ತು ದೇಶವು ನೀವು ಇರುವ ಸ್ಥಳಕ್ಕೆ ಪಾತ್ರಗಳನ್ನು ಹೊಂದಿಸಲು ಅವಕಾಶ ಮಾಡಿಕೊಡಿ."
@@ -620,6 +640,10 @@ msgstr "ಪೂರ್ಣ-ಎತ್ತರದ ಅಂತರವು ಈ ಪುಟವ�
 msgid "A gap is not a problem. Add a one-line explanation if you want to; many strong resumes simply do not."
 msgstr "ಅಂತರವು ಸಮಸ್ಯೆಯಲ್ಲ. ಬಯಸಿದರೆ ಒಂದು ಸಾಲಿನ ವಿವರಣೆ ಸೇರಿಸಿ; ಅನೇಕ ಬಲಿಷ್ಠ ರೆಸ್ಯೂಮೆಗಳು ಹಾಗೆ ಮಾಡುವುದೇ ಇಲ್ಲ."
 
+#: src/features/linkedin/coach.tsx
+msgid "A guide to what LinkedIn readers notice, not a ranking or a prediction."
+msgstr ""
+
 #: src/features/settings/AccountScreen.tsx
 msgid "A JSON file of everything"
 msgstr "ಎಲ್ಲ ಮಾಹಿತಿಯ JSON ಫೈಲ್"
@@ -644,6 +668,10 @@ msgstr "ಒಂದು ಪುಟ ತಿರುಗಿಸಲ್ಪಟ್ಟಿದೆ.
 msgid "A role has no description"
 msgstr "ಪಾತ್ರಕ್ಕೆ ವಿವರಣೆ ಇಲ್ಲ"
 
+#: src/features/linkedin/coach-text.ts
+msgid "A school has no degree or course named."
+msgstr ""
+
 #: src/features/today/screen.tsx
 msgid "A short follow-up is usually fine now"
 msgstr "ಸಣ್ಣ ಫಾಲೋ-ಅಪ್ ಈಗ ಸಾಮಾನ್ಯವಾಗಿ ಉತ್ತಮವಾಗಿದೆ"
@@ -651,6 +679,10 @@ msgstr "ಸಣ್ಣ ಫಾಲೋ-ಅಪ್ ಈಗ ಸಾಮಾನ್ಯವಾ�
 #: src/features/applications/DetailScreen.tsx
 msgid "A short note keeps you in mind while they decide."
 msgstr "ಅವರು ನಿರ್ಧರಿಸುವಾಗ ಚಿಕ್ಕ ಸಂದೇಶ ನಿಮ್ಮನ್ನು ನೆನಪಿಸುತ್ತದೆ."
+
+#: src/features/linkedin/coach-text.ts
+msgid "A skill is listed more than once."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "A web address is written without https://."
@@ -664,10 +696,13 @@ msgstr "A4"
 msgid "A4 · normal margins"
 msgstr "A4 · ಸಾಮಾನ್ಯ ಅಂಚುಗಳು"
 
+#: src/features/linkedin/coach-text.ts
+#: src/features/linkedin/coach.tsx
 #: src/features/settings/SettingsScreen.tsx
 msgid "About"
 msgstr "ಈ ಅಪ್ಲಿಕೇಶನ್ ಬಗ್ಗೆ"
 
+#: src/features/autopilot/screens.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Accept"
 msgstr "ಸ್ವೀಕರಿಸಿ"
@@ -680,6 +715,7 @@ msgstr "ಎಲ್ಲವನ್ನೂ ಸ್ವೀಕರಿಸಿ"
 msgid "Accept the others"
 msgstr "ಇನ್ನುಳಿದವನ್ನು ಸ್ವೀಕರಿಸಿ"
 
+#: src/features/autopilot/screens.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Accepted"
 msgstr "ಸ್ವೀಕರಿಸಲಾಗಿದೆ"
@@ -729,6 +765,10 @@ msgstr "ಸಂಪರ್ಕ ಸೇರಿಸಿ"
 #: src/features/workspace/FitScreen.tsx
 msgid "Add a fact"
 msgstr "ಸಂಗತಿ ಸೇರಿಸಿ"
+
+#: src/features/linkedin/coach-text.ts
+msgid "Add a line about coursework, a project or activities, as long as it is true."
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 msgid "Add a location"
@@ -1052,6 +1092,10 @@ msgstr "ಈಗಾಗಲೇ ಖಾತೆಯಿದೆಯೇ?"
 msgid "Already tracked: {0} at {1}. Open it or update only its posting details."
 msgstr "ಈಗಾಗಲೇ ಟ್ರ್ಯಾಕ್ ಆಗಿದೆ: {1} ನಲ್ಲಿ {0}. ಅದನ್ನು ತೆರೆಯಿರಿ ಅಥವಾ ಅದರ ಪೋಸ್ಟಿಂಗ್ ವಿವರಗಳನ್ನು ಮಾತ್ರ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ."
 
+#: src/features/linkedin/coach-text.ts
+msgid "An education entry says something about what you did there."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "An embedded font could not be read."
 msgstr "ಎಂಬೆಡ್ ಮಾಡಿದ ಫಾಂಟ್ ಅನ್ನು ಓದಲಾಗಲಿಲ್ಲ."
@@ -1134,6 +1178,14 @@ msgstr "ಅರ್ಜಿ ಪ್ರೊಫೈಲ್"
 msgid "Applications"
 msgstr "ಅರ್ಜಿಗಳು"
 
+#: src/features/career/home.tsx
+msgid "Applications prepared for you to review"
+msgstr ""
+
+#: src/features/autopilot/screens.tsx
+msgid "Applications prepared for you, waiting for your say."
+msgstr ""
+
 #: src/features/applications/InsightsScreen.tsx
 msgid "applied"
 msgstr "ಅರ್ಜಿ ಸಲ್ಲಿಸಲಾಗಿದೆ"
@@ -1160,6 +1212,7 @@ msgid "Applies to the web page after its own styles, at every screen size. The P
 msgstr "ವೆಬ್ ಪುಟದ ಸ್ವಂತ ಶೈಲಿಗಳ ನಂತರ, ಪ್ರತಿ ಪರದೆ ಗಾತ್ರದಲ್ಲಿ ಅನ್ವಯಿಸುತ್ತದೆ. PDF ಇದ್ದಂತೆಯೇ ಇರುತ್ತದೆ."
 
 #: src/features/applications/DetailScreen.tsx
+#: src/features/career/home.tsx
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Apply"
 msgstr "ಅರ್ಜಿ ಸಲ್ಲಿಸಿ"
@@ -1195,6 +1248,14 @@ msgstr "ಮೊದಲು ಕೇಳಿ"
 #: src/features/builder/description/DescriptionScreen.tsx
 msgid "Ask for something else…"
 msgstr "ಇನ್ನೇನಾದರೂ ಕೇಳಿ..."
+
+#: src/features/linkedin/coach.tsx
+msgid "Ask my AI model: About"
+msgstr ""
+
+#: src/features/linkedin/coach.tsx
+msgid "Ask my AI model: headline"
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Ask the assistant to work it in"
@@ -1257,6 +1318,27 @@ msgstr "ಉದ್ಯೋಗ ಜಾಹೀರಾತಿನ PDF ಲಗತ್ತಿಸ
 #: src/data/workspace.ts
 msgid "Audio sharing was not approved."
 msgstr "ಆಡಿಯೊ ಹಂಚಿಕೆಗೆ ಅನುಮತಿ ಸಿಕ್ಕಿಲ್ಲ."
+
+#: src/features/autopilot/screens.tsx
+#: src/features/career/home.tsx
+msgid "Autopilot"
+msgstr ""
+
+#: src/features/autopilot/screens.tsx
+msgid "Autopilot is off. Turn it on in the web app, signed in, under Applications → Autopilot."
+msgstr ""
+
+#: src/features/autopilot/model.ts
+msgid "Autopilot is paused."
+msgstr ""
+
+#: src/features/autopilot/screens.tsx
+msgid "Autopilot only prepares. You approve each packet on the queue, then apply on the employer's site yourself."
+msgstr ""
+
+#: src/features/autopilot/screens.tsx
+msgid "Autopilot works with a signed-in account. Sign in to see what it prepared for you."
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Avoid"
@@ -1434,6 +1516,22 @@ msgstr "ನಿಮ್ಮ ರೆಸ್ಯೂಮೆ ಆಮದು ಮಾಡಿ"
 msgid "Bring your resume"
 msgstr "ನಿಮ್ಮ ರೆಸ್ಯೂಮೆ ತನ್ನಿ"
 
+#: src/features/linkedin/coach-text.ts
+msgid "Built from a role you saved as a target."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Built from the position and skills on your resume."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Built from your education and skills on your resume, and a role you saved as a target."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Built from your resume summary, your strongest lines and your skills. Edit it into your own voice."
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "built-in reader"
 msgstr "ಒಳನಿರ್ಮಿತ ರೀಡರ್"
@@ -1459,6 +1557,7 @@ msgstr "ಕ್ಯಾಲೆಂಡರ್"
 msgid "Can't reach {host}"
 msgstr "{host} ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿಲ್ಲ"
 
+#: src/features/autopilot/screens.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 #: src/features/builder/check/CheckScreen.tsx
 #: src/features/builder/description/DescriptionScreen.tsx
@@ -1527,6 +1626,10 @@ msgstr "ಇದರಿಂದ ಬದಲಾಗಿದೆ"
 msgid "Changes show on the page right away."
 msgstr "ಬದಲಾವಣೆಗಳು ಪುಟದಲ್ಲಿ ತಕ್ಷಣ ಕಾಣುತ್ತವೆ."
 
+#: src/features/linkedin/coach.tsx
+msgid "Changing field"
+msgstr ""
+
 #: src/features/settings/first-send.ts
 msgid "chats"
 msgstr "ಚಾಟ್‌ಗಳು"
@@ -1540,9 +1643,15 @@ msgstr "ಪರಿಶೀಲನೆ"
 msgid "Check a resume PDF without an account"
 msgstr "ಖಾತೆಯಿಲ್ಲದೆ ರೆಸ್ಯೂಮೆ PDF ಪರಿಶೀಲಿಸಿ"
 
+#: src/features/linkedin/coach.tsx
 #: src/features/workspace/FitScreen.tsx
 msgid "Check again"
 msgstr "ಮತ್ತೆ ಪರಿಶೀಲಿಸಿ"
+
+#. placeholder {0}: proposal.unsupported.map((claim) => claim.text).join(", ")
+#: src/features/linkedin/coach.tsx
+msgid "Check before you copy: {0} is not in what you gave."
+msgstr ""
 
 #: src/features/settings/ProfileScreen.tsx
 msgid "Check email addresses, links, names, countries and salary. A salary amount needs currency and pay period."
@@ -1556,6 +1665,14 @@ msgstr "ಫಿಟ್ ಪರಿಶೀಲಿಸಿ"
 #: src/features/builder/description/DescriptionScreen.tsx
 msgid "Check it's accurate."
 msgstr "ಇದು ನಿಖರವಾಗಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ."
+
+#: src/features/linkedin/coach.tsx
+msgid "Check my profile"
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Check that the photo is clear, recent and just you."
+msgstr ""
 
 #: src/features/public/feedback.tsx
 msgid "Check that you copied the whole link, or ask the person who sent it for a new one."
@@ -1659,6 +1776,10 @@ msgstr "PDF, Word, JSON ಅಥವಾ LinkedIn ZIP ಫೈಲ್ ಆರಿಸಿ. 
 #: src/data/builder.ts
 msgid "Choose a photo up to 10 MB."
 msgstr "10 MB ವರೆಗಿನ ಫೋಟೋ ಆರಿಸಿ."
+
+#: src/features/linkedin/coach.tsx
+msgid "Choose a resume to get suggestions built from it."
+msgstr ""
 
 #: src/api/ai-consent.ts
 msgid "Choose a tested AI provider before sharing data."
@@ -1958,11 +2079,20 @@ msgstr "ಸಂಭಾಷಣೆಗಳು"
 msgid "Copied"
 msgstr "ನಕಲು ಮಾಡಲಾಗಿದೆ"
 
+#: src/features/linkedin/coach.tsx
+msgid "Copied. Paste it into LinkedIn yourself."
+msgstr ""
+
 #: src/features/career/coach.tsx
+#: src/features/linkedin/coach.tsx
 #: src/features/workspace/ApplyScreen.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Copy"
 msgstr "ನಕಲು ಮಾಡಿ"
+
+#: src/features/linkedin/coach.tsx
+msgid "Copy again"
+msgstr ""
 
 #: src/features/career/coach.tsx
 msgid "Copy conversation"
@@ -2016,6 +2146,10 @@ msgstr "{0} ಹುದ್ದೆಯ ಆಯ್ಕೆ ಪ್ರಕ್ರಿಯೆ �
 msgid "Couldn't add it to your calendar. Try again from the interview."
 msgstr "ನಿಮ್ಮ ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಲಾಗಲಿಲ್ಲ. ಸಂದರ್ಶನದಿಂದ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
+#: src/features/linkedin/coach.tsx
+msgid "Couldn't ask your AI model. Your other suggestions are unchanged."
+msgstr ""
+
 #: src/features/applications/detail-sheets.tsx
 msgid "Couldn't attach the posting PDF. Try again."
 msgstr "ಉದ್ಯೋಗ ಜಾಹೀರಾತಿನ PDF ಲಗತ್ತಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
@@ -2068,6 +2202,10 @@ msgstr "ಎಲ್ಲ ಐಟಂಗಳನ್ನು ಅಳಿಸಲಾಗಲಿಲ�
 #: src/features/settings/ProviderScreen.tsx
 msgid "Couldn't delete this provider. Try again."
 msgstr "ಈ ಪೂರೈಕೆದಾರರನ್ನು ಅಳಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+
+#: src/features/autopilot/screens.tsx
+msgid "Couldn't dismiss it. Try again."
+msgstr ""
 
 #: src/features/documents/library.tsx
 msgid "Couldn't download every document. Completed files are kept. Try again."
@@ -2162,6 +2300,10 @@ msgstr "ಮತ್ತೊಮ್ಮೆ ಸಂಪರ್ಕಿಸಿದ ವಿವರ�
 msgid "Couldn't log the follow-up. Try again."
 msgstr "ಮರುಸಂಪರ್ಕ ದಾಖಲಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
+#: src/features/autopilot/screens.tsx
+msgid "Couldn't look for matches. Try again."
+msgstr ""
+
 #: src/features/workspace/PrepScreen.tsx
 msgid "Couldn't make the briefing. Try again."
 msgstr "ಸಿದ್ಧತಾ ಮಾಹಿತಿ ರಚಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
@@ -2189,6 +2331,10 @@ msgstr "ಉದ್ಯೋಗ ಜಾಹೀರಾತಿನ PDF ತೆರೆಯಲು
 #: src/features/system/notifications.tsx
 msgid "Couldn't open this notification. Open Today to continue."
 msgstr "ಈ ಅಧಿಸೂಚನೆ ತೆರೆಯಲಾಗಲಿಲ್ಲ. ಮುಂದುವರಿಯಲು ಇಂದಿನ ಪುಟ ತೆರೆಯಿರಿ."
+
+#: src/features/autopilot/screens.tsx
+msgid "Couldn't pause autopilot. Try again."
+msgstr ""
 
 #: src/features/auth/ServerSheet.tsx
 msgid "Couldn't reach that server. Check the address and try again."
@@ -2289,11 +2435,19 @@ msgstr "ಈ ಪೂರೈಕೆದಾರರನ್ನು ಉಳಿಸಲಾಗಲ�
 msgid "Couldn't save this schedule. Try again."
 msgstr "ಈ ವೇಳಾಪಟ್ಟಿಯನ್ನು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
+#: src/features/autopilot/screens.tsx
+msgid "Couldn't save your answer. Try again."
+msgstr ""
+
 #: src/features/documents/actions.tsx
 #: src/features/documents/library.tsx
 #: src/features/today/screen.tsx
 msgid "Couldn't save your changes. Try again."
 msgstr "ನಿಮ್ಮ ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+
+#: src/features/autopilot/screens.tsx
+msgid "Couldn't save your decision. Try again."
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Couldn't save your preferences. Try again."
@@ -2436,6 +2590,10 @@ msgstr "ಕಸ್ಟಮ್ ಬಣ್ಣ"
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Custom CSS"
 msgstr "ಕಸ್ಟಮ್ CSS"
+
+#: src/features/linkedin/coach-text.ts
+msgid "Custom web address"
+msgstr ""
 
 #: src/features/career/schedules.tsx
 msgid "Daily"
@@ -2683,6 +2841,10 @@ msgstr "ಅನ್ವೇಷಣೆಯು ಸರ್ವರ್ ನಿರ್ವಾಹ�
 msgid "Dismiss"
 msgstr "ವಜಾಗೊಳಿಸಿ"
 
+#: src/features/autopilot/screens.tsx
+msgid "Do this on the web app, signed in."
+msgstr ""
+
 #: src/features/builder/menu/menu-screen.tsx
 msgid "Document"
 msgstr "ದಾಖಲೆ"
@@ -2782,6 +2944,10 @@ msgstr "ಕೆಲಸದ ಪೋಸ್ಟ್‌ನಿಂದ ಡ್ರಾಫ್ಟ�
 msgid "Drafting"
 msgstr "ಡ್ರಾಫ್ಟ್ ಮಾಡಲಾಗುತ್ತಿದೆ"
 
+#: src/features/autopilot/screens.tsx
+msgid "Drafts"
+msgstr ""
+
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Drag an application here"
 msgstr "ಅರ್ಜಿಯನ್ನು ಇಲ್ಲಿಗೆ ಎಳೆಯಿರಿ"
@@ -2820,9 +2986,17 @@ msgstr "ಪ್ರತಿ ಬಾರಿ ನಿಮ್ಮ ಕೀ ಬಳಸಿ ಸಂ�
 msgid "Each run sends your target roles, places and pay to {0} with your key."
 msgstr "ಪ್ರತಿ ಬಾರಿ ನಿಮ್ಮ ಕೀ ಬಳಸಿ ಗುರಿ ಹುದ್ದೆಗಳು, ಸ್ಥಳಗಳು ಮತ್ತು ವೇತನವನ್ನು {0} ಗೆ ಕಳುಹಿಸುತ್ತದೆ."
 
+#: src/features/linkedin/coach-text.ts
+msgid "Each school has a degree or course."
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "ನೀವು ಮತ್ತೆ ಕಳುಹಿಸಿದಾಗ, ಈ ಸಂಭಾಷಣೆಯ ಹಿಂದಿನ ಸಂದೇಶಗಳು ಮತ್ತು ಲಗತ್‌ಗಳು ಈ ಗುರಿಗೆ ಕಳುಹಿಸಲಾಗುತ್ತವೆ."
+
+#: src/features/linkedin/coach.tsx
+msgid "Early career"
+msgstr ""
 
 #: src/features/builder/assistant/proposals-screen.tsx
 #: src/features/builder/check/issues.ts
@@ -2903,6 +3077,7 @@ msgid "Editing session"
 msgstr "ಎಡಿಟಿಂಗ್ ಸೆಷನ್"
 
 #: src/features/builder/shared/model.ts
+#: src/features/linkedin/coach-text.ts
 msgid "Education"
 msgstr "ಶಿಕ್ಷಣ"
 
@@ -3047,12 +3222,17 @@ msgstr "ಪ್ರತಿ ಸಂಪಾದನಾ ಅವಧಿ ಉಳಿಯುತ್
 
 #: src/features/builder/shared/model.ts
 #: src/features/documents/import.tsx
+#: src/features/linkedin/coach-text.ts
 msgid "Experience"
 msgstr "ಅನುಭವ"
 
 #: src/features/public/ats.tsx
 msgid "Experience, education, skills"
 msgstr "ಅನುಭವ, ಶಿಕ್ಷಣ, ಕೌಶಲ್ಯಗಳು"
+
+#: src/features/linkedin/coach.tsx
+msgid "Experienced"
+msgstr ""
 
 #: src/features/builder/share/activity-screen.tsx
 msgid "Expired"
@@ -3115,6 +3295,23 @@ msgstr "ಸಂಗತಿಗಳು"
 msgid "Failed"
 msgstr "ವಿಫಲವಾಗಿದೆ"
 
+#: src/features/linkedin/coach-text.ts
+msgid "Featured and links"
+msgstr ""
+
+#. placeholder {0}: num(p.count)
+#: src/features/linkedin/coach-text.ts
+msgid "Featured has {0} items."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Featured has several items."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Featured is empty. A link to your best work, a project or a post gives a reader something to open."
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 #: src/features/system/content.ts
 msgid "Feedback comments"
@@ -3131,6 +3328,10 @@ msgstr "ಫೀಡ್‌ಬ್ಯಾಕ್ ಲಿಂಕ್‌ಗಳು"
 #: src/features/public/feedback.tsx
 msgid "Feedback pages open in your browser."
 msgstr "ಪ್ರತಿಕ್ರಿಯೆ ಪುಟಗಳು ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತವೆ."
+
+#: src/features/linkedin/coach-text.ts
+msgid "Few of the skills in your saved postings are in your list. Add one only if you can back it up."
+msgstr ""
 
 #: src/data/import.ts
 msgid "File is too large. Choose a file up to 10 MB."
@@ -3151,6 +3352,21 @@ msgstr "ಫೈಲ್‌ಗಳು"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Fill in the role and company before saving."
 msgstr "ಉಳಿಸುವ ಮೊದಲು ಹುದ್ದೆ ಮತ್ತು ಕಂಪನಿ ನಮೂದಿಸಿ."
+
+#. placeholder {0}: str(p.terms)
+#: src/features/linkedin/coach-text.ts
+msgid "Filler words ({0}) say little."
+msgstr ""
+
+#. placeholder {0}: str(p.terms)
+#: src/features/linkedin/coach-text.ts
+msgid "Filler words in the About ({0}) say little. A concrete example does more."
+msgstr ""
+
+#. placeholder {0}: str(p.terms)
+#: src/features/linkedin/coach-text.ts
+msgid "Filler words in the headline ({0}) say little. Say what you do instead."
+msgstr ""
 
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "Filter templates"
@@ -3363,6 +3579,7 @@ msgstr "ನಿಮ್ಮ ಕವರ್ ಲೆಟರ್‌ನಿಂದ"
 
 #: src/data/career-tools.ts
 #: src/features/career/model.ts
+#: src/features/linkedin/coach.tsx
 msgid "From your resume"
 msgstr "ನಿಮ್ಮ ರೆಸ್ಯೂಮೆಯಿಂದ"
 
@@ -3437,6 +3654,8 @@ msgid "Heading changed"
 msgstr "ಶೀರ್ಷಿಕೆ ಬದಲಾಗಿದೆ"
 
 #: src/features/builder/basics/BasicsScreen.tsx
+#: src/features/linkedin/coach-text.ts
+#: src/features/linkedin/coach.tsx
 msgid "Headline"
 msgstr "ಶೀರ್ಷಿಕೆ"
 
@@ -3507,6 +3726,10 @@ msgstr "ಹೇಗೆ ಕೊನೆಗೊಂಡಿತು?"
 #: src/features/applications/InsightsScreen.tsx
 msgid "How far they got"
 msgstr "ಎಷ್ಟು ಹಂತ ತಲುಪಿದವು"
+
+#: src/features/linkedin/coach.tsx
+msgid "How it reads"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "How it works"
@@ -3717,6 +3940,15 @@ msgstr "ಅಮಾನ್ಯ ವೇಳಾಪಟ್ಟಿ ಆವರ್ತನ."
 msgid "Invalid transcript response."
 msgstr "ಅಮಾನ್ಯ ಪ್ರತಿಲಿಪಿ ಪ್ರತಿಕ್ರಿಯೆ."
 
+#. placeholder {0}: question.params.entry ?? ""
+#: src/features/linkedin/coach-text.ts
+msgid "Is there a true number for {0}? A count, a share, a time saved. Leave it out if you do not know one."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Is there one true number you could put in your About? Leave it out if not."
+msgstr ""
+
 #. placeholder {0}: issue.number
 #. placeholder {1}: issue.title
 #: src/features/builder/check/CheckScreen.tsx
@@ -3743,9 +3975,21 @@ msgstr "ಅದನ್ನು ಮರುಸ್ಥಾಪಿಸಲಾಗುವುದ�
 msgid "It has entries but isn't placed on a page."
 msgstr "ಇದು ನಮೂದುಗಳನ್ನು ಹೊಂದಿದೆ ಆದರೆ ಪುಟದಲ್ಲಿ ಇರಿಸಲಾಗಿಲ್ಲ."
 
+#: src/features/autopilot/model.ts
+msgid "It is inside your quiet hours."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "It is written in the first person, which suits an About."
+msgstr ""
+
 #: src/features/settings/AccessScreens.tsx
 msgid "It loses access now. To use it again, connect it from the app. This cannot be undone."
 msgstr "ಇದು ಈಗ ಪ್ರವೇಶ ಕಳೆದುಕೊಳ್ಳುತ್ತದೆ. ಇದನ್ನು ಮತ್ತೆ ಬಳಸಲು, ಆಪ್‌ನಿಂದ ಕನೆಕ್ಟ್ ಮಾಡಿ. ಇದನ್ನು ರದ್ದು ಮಾಡಲಾಗುವುದಿಲ್ಲ."
+
+#: src/features/autopilot/screens.tsx
+msgid "It still has a [blank]. Answer the question about it first."
+msgstr ""
 
 #: src/features/auth/ConsentScreen.tsx
 msgid "It will be able to"
@@ -4087,6 +4331,16 @@ msgstr "“{0}” ಲಿಂಕ್ ಮಾಡಲಾಗಿದೆ"
 msgid "LinkedIn"
 msgstr "LinkedIn"
 
+#. placeholder {0}: num(p.max)
+#: src/features/linkedin/coach-text.ts
+msgid "LinkedIn allows {0} skills. Keep the ones you would want asked about."
+msgstr ""
+
+#: src/features/career/home.tsx
+#: src/features/linkedin/coach.tsx
+msgid "LinkedIn coach"
+msgstr ""
+
 #: src/features/builder/basics/BasicsScreen.tsx
 msgid "Links"
 msgstr "ಲಿಂಕ್‌ಗಳು"
@@ -4114,6 +4368,10 @@ msgstr "ನೀವು ಕಳುಹಿಸುವ ಮೊದಲು ಜ್ಞಾನವ
 msgid "Location"
 msgstr "ಸ್ಥಳ"
 
+#: src/features/linkedin/coach-text.ts
+msgid "Location and Open to work"
+msgstr ""
+
 #: src/features/builder/menu/menu-screen.tsx
 #: src/features/documents/actions.tsx
 msgid "Lock editing"
@@ -4137,6 +4395,19 @@ msgstr "ಮರುಸಂಪರ್ಕ ದಾಖಲಿಸಿ"
 #: src/features/public/ats-messages.ts
 msgid "Long stretches are set in capitals."
 msgstr "ದೀರ್ಘ ಭಾಗಗಳನ್ನು ದೊಡ್ಡಕ್ಷರಗಳಲ್ಲಿ ಬರೆಯಲಾಗಿದೆ."
+
+#: src/features/linkedin/coach-text.ts
+msgid "Look at your Open to work setting and decide who may see it. Only you can see and change it on LinkedIn."
+msgstr ""
+
+#: src/features/autopilot/screens.tsx
+msgid "Look for matches now"
+msgstr ""
+
+#. placeholder {0}: result.considered
+#: src/features/autopilot/model.ts
+msgid "Looked at {0} listings. Nothing new matched your settings."
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 msgid "Looks like part of the entry above"
@@ -4344,6 +4615,10 @@ msgstr "ಹೆಚ್ಚಿನ ಬುಲೆಟ್‌ಗಳು ನೀವು ಮಾ
 msgid "Most entries have no dates."
 msgstr "ಹೆಚ್ಚಿನ ನಮೂದುಗಳಲ್ಲಿ ದಿನಾಂಕಗಳಿಲ್ಲ."
 
+#: src/features/linkedin/coach-text.ts
+msgid "Most of the headline is in capitals, which is harder to read."
+msgstr ""
+
 #: src/features/builder/check/issues.ts
 msgid "Most systems file candidates by email address."
 msgstr "ಹೆಚ್ಚಿನ ವ್ಯವಸ್ಥೆಗಳು ಇಮೇಲ್ ವಿಳಾಸದ ಮೂಲಕ ಅಭ್ಯರ್ಥಿಗಳನ್ನು ಸಲ್ಲಿಸುತ್ತವೆ."
@@ -4456,6 +4731,10 @@ msgstr "{0} ಹಂತಕ್ಕೆ ಸರಿಸಲಾಗಿದೆ."
 msgid "Moved to Trash"
 msgstr "ಕಸದ ಬುಟ್ಟಿಗೆ ಸರಿಸಲಾಗಿದೆ"
 
+#: src/features/autopilot/screens.tsx
+msgid "Moved to Trash. It won't be prepared again."
+msgstr ""
+
 #: src/features/workspace/FitScreen.tsx
 msgid "Must have"
 msgstr "ಅಗತ್ಯವಾದವು"
@@ -4511,6 +4790,10 @@ msgstr "ಸುಧಾರಣೆ ಬೇಕು · ರೆಸ್ಯೂಮೆ ಲಿಂ
 msgid "Needs you"
 msgstr "ನಿಮ್ಮ ಗಮನ ಬೇಕು"
 
+#: src/features/autopilot/screens.tsx
+msgid "Needs your input"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Network"
 msgstr "ನೆಟ್ವರ್ಕ್"
@@ -4519,6 +4802,11 @@ msgstr "ನೆಟ್ವರ್ಕ್"
 #: src/features/settings/AccessScreens.tsx
 msgid "Never"
 msgstr "ಎಂದಿಗೂ ಇಲ್ಲ"
+
+#. placeholder {0}: item.never.join(", ")
+#: src/features/autopilot/screens.tsx
+msgid "Never done for you: {0}."
+msgstr ""
 
 #: src/features/documents/library.tsx
 #: src/features/documents/new.tsx
@@ -4662,6 +4950,10 @@ msgstr "ಇಲ್ಲ"
 msgid "No AI connection"
 msgstr "AI ಸಂಪರ್ಕವಿಲ್ಲ"
 
+#: src/features/linkedin/coach.tsx
+msgid "No AI model is set up. Add one in Settings → AI."
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "No AI provider is used for this operation."
 msgstr "ಈ ಕ್ರಿಯೆಗೆ ಯಾವುದೇ AI ಪ್ರೊವೈಡರ್ ಬಳಸಲಾಗುವುದಿಲ್ಲ."
@@ -4698,6 +4990,10 @@ msgstr "ಯಾವುದೇ ಸಾಂಪ್ರದಾಯಿಕ ವಿಭಾಗ ಶ
 msgid "No dates were found."
 msgstr "ಯಾವುದೇ ದಿನಾಂಕಗಳು ಕಂಡುಬಂದಿಲ್ಲ."
 
+#: src/features/linkedin/coach-text.ts
+msgid "No education entry. For a student or early career profile, this is often what people look at first."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "No education section was found."
 msgstr "ಯಾವುದೇ ಶಿಕ್ಷಣ ವಿಭಾಗ ಕಂಡುಬಂದಿಲ್ಲ."
@@ -4713,6 +5009,10 @@ msgstr "ಯಾವುದೇ ಇಮೇಲ್ ವಿಳಾಸ ಕಂಡುಬಂದ
 #: src/features/workspace/FitScreen.tsx
 msgid "No evidence yet"
 msgstr "ಇನ್ನೂ ಪುರಾವೆ ಇಲ್ಲ"
+
+#: src/features/linkedin/coach-text.ts
+msgid "No experience entries were found. If you have none yet, projects, volunteering and coursework can go in their own sections."
+msgstr ""
 
 #: src/features/settings/DeleteAccountDialog.tsx
 msgid "No export yet · Export first"
@@ -4730,6 +5030,22 @@ msgstr "ಹೊಂದುವ ಸಂಗತಿಗಳು ಇಲ್ಲ. ಬೇರೆ �
 msgid "No facts yet"
 msgstr "ಇನ್ನೂ ಸಂಗತಿಗಳಿಲ್ಲ"
 
+#: src/features/linkedin/coach-text.ts
+msgid "No figure here. If you know a true number for this work, add it; {appName} will not make one up."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "No filler words in the About."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "No filler words in the entry."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "No filler words in the headline."
+msgstr ""
+
 #: src/features/settings/AccessScreens.tsx
 msgid "No keys yet."
 msgstr "ಇನ್ನೂ ಯಾವುದೇ ಕೀಗಳಿಲ್ಲ."
@@ -4745,6 +5061,10 @@ msgstr "ಉದ್ಯೋಗ ಶೀರ್ಷಿಕೆಯನ್ನು ಉದ್ಯ�
 #: src/features/builder/check/issues.ts
 msgid "No location"
 msgstr "ಸ್ಥಳವಿಲ್ಲ"
+
+#: src/features/linkedin/coach-text.ts
+msgid "No location. Employers often search and filter by place."
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "No matches for “{debounced}”. Try different words."
@@ -4773,6 +5093,10 @@ msgstr "ಫೋನ್ ಸಂಖ್ಯೆ ಇಲ್ಲ"
 #: src/features/public/ats-messages.ts
 msgid "No phone number was found."
 msgstr "ಯಾವುದೇ ಫೋನ್ ಸಂಖ್ಯೆ ಕಂಡುಬಂದಿಲ್ಲ."
+
+#: src/features/linkedin/coach-text.ts
+msgid "No profile photo. Many people prefer to open a profile that shows a person. It is your choice, and conventions differ by country."
+msgstr ""
 
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "No proposed edits yet."
@@ -4809,6 +5133,14 @@ msgstr "ಇನ್ನೂ ವೇಳಾಪಟ್ಟಿಗಳಿಲ್ಲ"
 #: src/features/documents/import.tsx
 msgid "No sections were found in this file."
 msgstr "ಈ ಫೈಲ್‌ನಲ್ಲಿ ವಿಭಾಗಗಳು ಸಿಗಲಿಲ್ಲ."
+
+#: src/features/linkedin/coach-text.ts
+msgid "No sentence is copied between jobs."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "No skill is listed twice."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "No skills section was found."
@@ -4874,6 +5206,7 @@ msgstr "ಇನ್ನೂ ಪರಿಶೀಲಿಸಿಲ್ಲ"
 msgid "Not enough applications to compare yet: this needs 3 of each."
 msgstr "ಹೋಲಿಸಲು ಇನ್ನೂ ಸಾಕಷ್ಟು ಅರ್ಜಿಗಳಿಲ್ಲ: ಇದಕ್ಕೆ ಪ್ರತಿ ವಿಧಕ್ಕೂ 3 ಇರಬೇಕು."
 
+#: src/features/autopilot/screens.tsx
 #: src/features/today/screen.tsx
 msgid "Not for me"
 msgstr "ನನಗಲ್ಲ"
@@ -4881,6 +5214,10 @@ msgstr "ನನಗಲ್ಲ"
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Not in your resume yet"
 msgstr "ಇನ್ನೂ ರೆಸ್ಯೂಮೆಯಲ್ಲಿಲ್ಲ"
+
+#: src/features/autopilot/model.ts
+msgid "Not my field"
+msgstr ""
 
 #: src/features/career/coach.tsx
 #: src/features/workspace/DebriefScreen.tsx
@@ -4926,6 +5263,10 @@ msgstr "ಹೊಂದಿಸಲಾಗಿಲ್ಲ"
 msgid "Not shown"
 msgstr "ತೋರಿಸಿಲ್ಲ"
 
+#: src/features/autopilot/model.ts
+msgid "Not this employer"
+msgstr ""
+
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Not true for me"
 msgstr "ನನಗೆ ಅನ್ವಯಿಸುವುದಿಲ್ಲ"
@@ -4960,6 +5301,22 @@ msgstr "ಇಲ್ಲಿ ಇನ್ನೂ ಏನೂ ಇಲ್ಲ"
 msgid "Nothing in your resume or Knowledge says this yet."
 msgstr "ನಿಮ್ಮ ರೆಸ್ಯೂಮೆ ಅಥವಾ ಜ್ಞಾನ ಸಂಗ್ರಹದಲ್ಲಿ ಇನ್ನೂ ಇದಕ್ಕೆ ಸಾಕ್ಷ್ಯವಿಲ್ಲ."
 
+#: src/features/autopilot/model.ts
+msgid "Nothing is being prepared."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Nothing is repeated in the About."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Nothing is repeated in the entry."
+msgstr ""
+
+#: src/features/autopilot/screens.tsx
+msgid "Nothing is waiting for a decision."
+msgstr ""
+
 #: src/features/documents/import.tsx
 msgid "Nothing leaves your phone"
 msgstr "ಫೋನ್‌ನಿಂದ ಏನೂ ಹೊರಹೋಗುವುದಿಲ್ಲ"
@@ -4968,6 +5325,10 @@ msgstr "ಫೋನ್‌ನಿಂದ ಏನೂ ಹೊರಹೋಗುವುದಿ�
 msgid "Nothing marks a role as ongoing."
 msgstr "ಯಾವುದೇ ಪಾತ್ರವನ್ನು ನಡೆಯುತ್ತಿರುವಂತೆ ಗುರುತಿಸುವುದಿಲ್ಲ."
 
+#: src/features/autopilot/screens.tsx
+msgid "Nothing needs your input."
+msgstr ""
+
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Nothing scheduled yet"
 msgstr "ಇನ್ನೂ ಯಾವುದನ್ನೂ ನಿಗದಿಪಡಿಸಿಲ್ಲ"
@@ -4975,6 +5336,10 @@ msgstr "ಇನ್ನೂ ಯಾವುದನ್ನೂ ನಿಗದಿಪಡಿಸ�
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Nothing scheduled yet. Add screening calls and technical interviews to see them here and on the calendar."
 msgstr "ಇನ್ನೂ ಏನೂ ನಿಗದಿಯಾಗಿಲ್ಲ. ಪ್ರಾಥಮಿಕ ಕರೆಗಳು ಮತ್ತು ತಾಂತ್ರಿಕ ಸಂದರ್ಶನಗಳನ್ನು ಸೇರಿಸಿದರೆ ಇಲ್ಲಿ ಮತ್ತು ಕ್ಯಾಲೆಂಡರ್‌ನಲ್ಲಿ ಕಾಣುತ್ತವೆ."
+
+#: src/features/linkedin/coach.tsx
+msgid "Nothing to change here."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Nothing to fix. The remaining pages were simply not covered by this report."
@@ -4988,6 +5353,10 @@ msgstr "ಪರಿಶೀಲಿಸಲು ಏನೂ ಇಲ್ಲ."
 #: src/features/workspace/PracticeScreen.tsx
 msgid "Nothing was heard. Try again, or type your answer."
 msgstr "ಏನೂ ಕೇಳಿಸಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ, ಅಥವಾ ನಿಮ್ಮ ಉತ್ತರವನ್ನು ಟೈಪ್ ಮಾಡಿ."
+
+#: src/features/autopilot/model.ts
+msgid "Nothing was prepared this time."
+msgstr ""
 
 #: src/features/settings/ProfileScreen.tsx
 msgid "Notice period"
@@ -5017,6 +5386,7 @@ msgstr "ಈಗ"
 msgid "Ochre"
 msgstr "ಓಚರ್"
 
+#: src/features/autopilot/screens.tsx
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Off"
 msgstr "ಆಫ್"
@@ -5064,6 +5434,7 @@ msgstr "ಆಫ್‌ಲೈನ್. ಈ ಸಾಧನದಲ್ಲಿ ಸಂಪಾ�
 msgid "Offline. Showing the last saved page."
 msgstr "ಆಫ್‌ಲೈನ್. ಕೊನೆಯದಾಗಿ ಉಳಿಸಿದ ಪುಟ ತೋರಿಸಲಾಗುತ್ತಿದೆ."
 
+#: src/features/autopilot/screens.tsx
 #: src/features/builder/share/web-page-screen.tsx
 #: src/features/settings/TimezoneScreen.tsx
 msgid "On"
@@ -5091,6 +5462,10 @@ msgstr "ಗುರುತಿಸಬಹುದಾದ ಒಂದೇ ಒಂದು ವಿ
 #: src/features/builder/versions/versions-screen.tsx
 msgid "Only one version so far. Every editing session adds one automatically."
 msgstr "ಇಲ್ಲಿಯವರೆಗೆ ಕೇವಲ ಒಂದು ಆವೃತ್ತಿ. ಪ್ರತಿ ಎಡಿಟಿಂಗ್ ಸೆಷನ್ ಒಂದನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸೇರಿಸುತ್ತದೆ."
+
+#: src/features/linkedin/coach-text.ts
+msgid "Only the first lines show before \"see more\". Open with what you do and what you are aiming for, not \"I am a passionate...\"."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Only the first pages were checked."
@@ -5335,6 +5710,14 @@ msgstr "ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ನಿಂದ ಲಿಂಕ್ �
 msgid "Paste the posting to read its requirements"
 msgstr "ಅವಶ್ಯಕತೆಗಳನ್ನು ಓದಲು ಜಾಹೀರಾತು ಅಂಟಿಸಿ"
 
+#: src/features/linkedin/coach.tsx
+msgid "Paste your own profile text. Nothing is read from LinkedIn or posted there."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Paste your profile address (linkedin.com/in/...) so we can check it."
+msgstr ""
+
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Pasted for this visit"
 msgstr "ಈ ಭೇಟಿಗೆ ಅಂಟಿಸಲಾಗಿದೆ"
@@ -5347,6 +5730,11 @@ msgstr "ಅಂಟಿಸಿದ ಉದ್ಯೋಗ ಜಾಹೀರಾತು"
 msgid "Pause"
 msgstr "ವಿರಾಮಗೊಳಿಸಿ"
 
+#: src/features/autopilot/screens.tsx
+msgid "Pause autopilot"
+msgstr ""
+
+#: src/features/autopilot/screens.tsx
 #: src/features/career/schedules.tsx
 msgid "Paused"
 msgstr "ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ"
@@ -5364,6 +5752,10 @@ msgstr "ವಿರಾಮಗೊಂಡಿದೆ: AI ಸಂಪರ್ಕ ಬದಲಾ
 #: src/features/workspace/PrepScreen.tsx
 msgid "Paused: your AI connection changed. Turn it on again to approve {0}."
 msgstr "ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ: ನಿಮ್ಮ AI ಸಂಪರ್ಕ ಬದಲಾಗಿದೆ. {0} ಅನುಮೋದಿಸಲು ಅದನ್ನು ಮತ್ತೆ ಸಕ್ರಿಯಗೊಳಿಸಿ."
+
+#: src/features/autopilot/screens.tsx
+msgid "Paused. Resume it on the web app, signed in: the app can pause autopilot but never switch it back on."
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Pay"
@@ -5403,6 +5795,10 @@ msgstr "ದೂರವಾಣಿ"
 #: src/features/builder/design/DesignScreen.tsx
 msgid "Photo"
 msgstr "ಫೋಟೋ"
+
+#: src/features/linkedin/coach-text.ts
+msgid "Photo and banner"
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 msgid "Photo hidden"
@@ -5536,6 +5932,16 @@ msgstr "ಅದಕ್ಕೆ ಸಿದ್ಧರಾಗಿ"
 msgid "Prepare for your next interview."
 msgstr "ಮುಂದಿನ ಸಂದರ್ಶನಕ್ಕೆ ಸಿದ್ಧರಾಗಿ."
 
+#. placeholder {0}: result.prepared
+#. placeholder {1}: result.needsInput
+#: src/features/autopilot/model.ts
+msgid "Prepared {0}, {1} need your input. Nothing has been sent."
+msgstr ""
+
+#: src/features/autopilot/screens.tsx
+msgid "Prepared application"
+msgstr ""
+
 #: src/features/builder/download/download-screen.tsx
 #: src/features/builder/share/share-screen.tsx
 #: src/features/documents/actions.tsx
@@ -5656,6 +6062,10 @@ msgstr "ಸರಳ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ಮೊದಲ �
 #: src/features/career/preferences.tsx
 msgid "Put what matters most first."
 msgstr "ಮುಖ್ಯವಾದುದನ್ನು ಮೊದಲು ಇರಿಸಿ."
+
+#: src/features/autopilot/screens.tsx
+msgid "Questions for you"
+msgstr ""
 
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Questions they asked, people you met, anything to remember for the next round."
@@ -5809,6 +6219,10 @@ msgstr "ಸ್ವಚ್ಛವಾಗಿ ಓದುತ್ತಾರೆ"
 msgid "Ready"
 msgstr "ಸಿದ್ಧವಾಗಿದೆ"
 
+#: src/features/autopilot/screens.tsx
+msgid "Ready to review"
+msgstr ""
+
 #: src/features/documents/search.tsx
 msgid "Recent searches"
 msgstr "ಇತ್ತೀಚಿನ ಹುಡುಕಾಟಗಳು"
@@ -5875,6 +6289,7 @@ msgstr "ಮುಂದುವರಿಯುವ ಮೊದಲು ಕಸದ ಬುಟ್
 msgid "Refreshing"
 msgstr "ರಿಫ್ರೆಶ್ ಆಗುತ್ತಿದೆ"
 
+#: src/features/autopilot/screens.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Reject"
 msgstr "ತಿರಸ್ಕರಿಸಿ"
@@ -5883,6 +6298,7 @@ msgstr "ತಿರಸ್ಕರಿಸಿ"
 msgid "Reject all"
 msgstr "ಎಲ್ಲವನ್ನೂ ತಿರಸ್ಕರಿಸಿ"
 
+#: src/features/autopilot/screens.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Rejected"
 msgstr "ತಿರಸ್ಕರಿಸಲಾಗಿದೆ"
@@ -6126,6 +6542,10 @@ msgstr "ರೆಸ್ಯೂಮೆಯ ಭಾಷೆ"
 msgid "Resume sent {0}"
 msgstr "ರೆಸ್ಯೂಮೆ {0} ಕಳುಹಿಸಲಾಗಿದೆ"
 
+#: src/features/linkedin/coach.tsx
+msgid "Resume to build from"
+msgstr ""
+
 #: src/features/documents/library.tsx
 #: src/features/documents/search.tsx
 msgid "Resumes"
@@ -6304,6 +6724,10 @@ msgstr "ಪಾಸ್‌ವರ್ಡ್ ಇಲ್ಲದ ಮತ್ತು ಅನು
 msgid "Save and prepare resume"
 msgstr "ರೆಸ್ಯೂಮೆಯನ್ನು ಉಳಿಸಿ ಮತ್ತು ತಯಾರಿಸಿ"
 
+#: src/features/autopilot/screens.tsx
+msgid "Save answer"
+msgstr ""
+
 #: src/features/applications/InterviewSheet.tsx
 msgid "Save interview"
 msgstr "ಸಂದರ್ಶನವನ್ನು ಉಳಿಸಿ"
@@ -6394,6 +6818,10 @@ msgstr "ಈ ಸರ್ವರ್‌ನಲ್ಲಿ ನಿಗದಿತ ಕೆಲಸ
 #: src/features/builder/shared/model.ts
 msgid "School"
 msgstr "ಶಾಲೆ"
+
+#: src/features/career/home.tsx
+msgid "Scores your profile text and suggests rewrites"
+msgstr ""
 
 #: src/features/applications/model.ts
 msgid "screening"
@@ -6576,6 +7004,10 @@ msgstr "ವಿಭಾಗದ ಶೀರ್ಷಿಕೆಗಳು, ದಿನಾಂಕ
 #: src/features/settings/SettingsScreen.tsx
 msgid "Settings"
 msgstr "ಸೆಟ್ಟಿಂಗ್ಸಗಳು"
+
+#: src/features/autopilot/screens.tsx
+msgid "Settle this on the web app; it needs a screen the phone doesn't have yet."
+msgstr ""
 
 #: src/features/builder/download/download-screen.tsx
 #: src/features/builder/share/share-screen.tsx
@@ -6771,8 +7203,25 @@ msgstr "ಸನ್ನಿವೇಶ"
 
 #: src/features/builder/shared/model.ts
 #: src/features/career/facts.tsx
+#: src/features/linkedin/coach-text.ts
 msgid "Skills"
 msgstr "ಕೌಶಲ್ಯಗಳು"
+
+#: src/features/linkedin/coach-text.ts
+msgid "Skills on your resume that your LinkedIn list is missing, including some your saved postings ask for."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Skills on your resume that your LinkedIn list is missing."
+msgstr ""
+
+#: src/features/linkedin/coach.tsx
+msgid "Skills, separated by commas"
+msgstr ""
+
+#: src/features/linkedin/coach.tsx
+msgid "Skip"
+msgstr "ಬಿಟ್ಟುಬಿಡಿ"
 
 #: src/ui/DevMenu.tsx
 msgid "Slow animations ×5"
@@ -6817,6 +7266,19 @@ msgstr "ಕೆಲವು ಪಠ್ಯ ಪುಟದ ಹೊರಗೆ ಬೀಳು�
 #: src/features/public/ats-messages.ts
 msgid "Some text is rotated."
 msgstr "ಕೆಲವು ಪಠ್ಯ ತಿರುಗಿಸಲ್ಪಟ್ಟಿದೆ."
+
+#: src/features/autopilot/model.ts
+msgid "Something else"
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Something is said more than once in this entry."
+msgstr ""
+
+#. placeholder {0}: str(p.phrase).slice(0, 60)
+#: src/features/linkedin/coach-text.ts
+msgid "Something is said more than once: \"{0}\". Say it once."
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "Sort"
@@ -6941,6 +7403,10 @@ msgstr "ಬಲವಾದ ಕ್ರಿಯಾಪದ"
 msgid "Stronger verb"
 msgstr "ಬಲವಾದ ಕ್ರಿಯಾಪದ"
 
+#: src/features/linkedin/coach.tsx
+msgid "Student"
+msgstr ""
+
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Subject"
 msgstr "ವಿಷಯ"
@@ -6958,10 +7424,22 @@ msgstr "ನನ್ನ ರೆಸ್ಯೂಮ್‌ನಿಂದ ಹುದ್ದೆ�
 msgid "Suggest the {0} edit again"
 msgstr "{0} ಬದಲಾವಣೆಯನ್ನು ಮತ್ತೆ ಸೂಚಿಸಿ"
 
+#: src/features/linkedin/coach-text.ts
+msgid "Suggested by your AI model: {reasonText}"
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Suggested by your AI model."
+msgstr ""
+
 #. placeholder {0}: longWeekday(followUp, ws.zone)
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Suggested for {0}"
 msgstr "{0} ಗಾಗಿ ಸೂಚಿಸಲಾಗಿದೆ"
+
+#: src/features/linkedin/coach.tsx
+msgid "Suggested rewrites"
+msgstr ""
 
 #. placeholder {0}: actionName(ask.proposal.action)
 #: src/features/builder/description/DescriptionScreen.tsx
@@ -7246,6 +7724,50 @@ msgstr "ಆ ಫೈಲ್ ಪರಿಶೀಲಿಸಲು ತುಂಬಾ ದೊ�
 msgid "That recording was empty or over 2 MB. Try a shorter answer."
 msgstr "ಆ ರೆಕಾರ್ಡಿಂಗ್ ಖಾಲಿಯಾಗಿತ್ತು ಅಥವಾ 2 MB ಗಿಂತ ಹೆಚ್ಚಿತ್ತು. ಚಿಕ್ಕ ಉತ್ತರವನ್ನು ಪ್ರಯತ್ನಿಸಿ."
 
+#: src/features/linkedin/coach-text.ts
+msgid "The About has at least one figure."
+msgstr ""
+
+#. placeholder {0}: num(p.length)
+#. placeholder {1}: num(p.max)
+#: src/features/linkedin/coach-text.ts
+msgid "The About is {0} characters, over the {1} LinkedIn allows."
+msgstr ""
+
+#. placeholder {0}: num(p.words)
+#: src/features/linkedin/coach-text.ts
+msgid "The About is {0} words, enough to say something."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The About is easy to scan."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The About is not in the first person. Most people write it as \"I\", which reads as a person, not a brochure."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The About is one long block. A blank line between two or three short paragraphs is easier to read."
+msgstr ""
+
+#. placeholder {0}: num(p.words)
+#: src/features/linkedin/coach-text.ts
+msgid "The About is only {0} words. Around 60 or more lets a reader learn what you do and what you want next."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The About section is empty. It is the one place to say in your own words who you are."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The About uses few of the words your saved postings share. Work one in only where it is true of you."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The About uses words your saved postings use."
+msgstr ""
+
 #: src/data/actions.ts
 #: src/data/scope.ts
 msgid "The account changed."
@@ -7256,13 +7778,41 @@ msgstr "ಖಾತೆ ಬದಲಾಗಿದೆ."
 msgid "The account changed. Try again."
 msgstr "ಖಾತೆ ಬದಲಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
+#: src/features/linkedin/coach.tsx
+msgid "The coach works with a signed-in account and one of your resumes. Sign in to use it."
+msgstr ""
+
 #: src/features/settings/providers.ts
 msgid "The connection test failed. Check the key, model and address, then try again."
 msgstr "ಕನೆಕ್ಷನ್ ಟೆಸ್ಟ್ ವಿಫಲವಾಗಿದೆ. ಕೀ, ಮಾಡೆಲ್ ಮತ್ತು ವಿಳಾಸವನ್ನು ಪರಿಶೀಲಿಸಿ, ನಂತರ ಮರುಪ್ರಯತ್ನಿಸಿ."
 
+#: src/features/linkedin/coach-text.ts
+msgid "The description is short. Two or three lines on what you did and what came of it is enough."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The description on your resume for this employer. Your LinkedIn entry is shorter or has no figures."
+msgstr ""
+
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "The end date is before the start date."
 msgstr "ಅಂತ್ಯದ ದಿನಾಂಕ ಆರಂಭದ ದಿನಾಂಕಕ್ಕಿಂತ ಮೊದಲಿದೆ."
+
+#: src/features/linkedin/coach-text.ts
+msgid "The entry has a description."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The entry has a figure."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The entry uses none of the words your saved postings share. Add one only where it is true."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The entry uses words your saved postings use."
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "The exported PDF couldn't be checked. Try again."
@@ -7276,6 +7826,47 @@ msgstr "ಫೈಲ್ ಅನ್ನು ರೆಸ್ಯೂಮ್ ಆಗಿ ಓದ�
 #: src/features/settings/first-send.ts
 msgid "The file you chose"
 msgstr "ನೀವು ಆರಿಸಿದ ಫೈಲ್"
+
+#: src/features/linkedin/coach-text.ts
+msgid "The first lines, which show before \"see more\", say who you are."
+msgstr ""
+
+#. placeholder {0}: str(p.role)
+#: src/features/linkedin/coach-text.ts
+msgid "The headline does not name a role like \"{0}\", which is on your saved targets. Say it only if it is true of you."
+msgstr ""
+
+#. placeholder {0}: num(p.length)
+#: src/features/linkedin/coach-text.ts
+msgid "The headline is {0} characters, a good length."
+msgstr ""
+
+#. placeholder {0}: num(p.length)
+#. placeholder {1}: num(p.max)
+#: src/features/linkedin/coach-text.ts
+msgid "The headline is {0} characters, over the {1} that LinkedIn allows."
+msgstr ""
+
+#. placeholder {0}: num(p.length)
+#: src/features/linkedin/coach-text.ts
+msgid "The headline is {0} characters. A little more room lets you say what you do and for whom."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The headline is in normal capitals."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The headline names the kind of role you are aiming for."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The headline uses few of the words your saved postings share. Add one only if it describes you."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The headline uses words your saved postings use."
+msgstr ""
 
 #: src/features/settings/first-send.ts
 msgid "The job posting"
@@ -7313,6 +7904,10 @@ msgstr "ಪುಟಗಳು ಚಿತ್ರಗಳಾಗಿವೆ, ಅವುಗಳ
 msgid "The passwords don't match."
 msgstr "ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ."
 
+#: src/features/autopilot/model.ts
+msgid "The pay"
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "The posting text or retrieved page. Links also go to the reader and the site being read."
 msgstr "ಪೋಸ್ಟಿಂಗ್ ಪಠ್ಯ ಅಥವಾ ಪಡೆದ ಪುಟ. ಲಿಂಕ್‌ಗಳು ರೀಡರ್ ಮತ್ತು ಓದಲಾಗುತ್ತಿರುವ ತಾಣಕ್ಕೂ ಹೋಗುತ್ತವೆ."
@@ -7337,9 +7932,17 @@ msgstr "ರೆಸ್ಯೂಮೆ ಇದ್ದ ಹಾಗೆ"
 msgid "The same line repeats on every page."
 msgstr "ಅದೇ ಸಾಲು ಪ್ರತಿ ಪುಟದಲ್ಲಿಯೂ ಪುನರಾವರ್ತನೆಯಾಗುತ್ತದೆ."
 
+#: src/features/linkedin/coach-text.ts
+msgid "The same sentence appears under more than one job. Each role is better with its own words."
+msgstr ""
+
 #: src/features/settings/ProviderScreen.tsx
 msgid "The saved key isn't sent to a new base URL. Enter it again."
 msgstr "ಉಳಿಸಿದ ಕೀಲಿಯನ್ನು ಹೊಸ ಮೂಲ URL ಗೆ ಕಳುಹಿಸಲಾಗಿಲ್ಲ. ಮತ್ತೆ ಕೀಲಿಯನ್ನು ನಮೂದಿಸಿ."
+
+#: src/features/linkedin/coach-text.ts
+msgid "The school on your resume. Your LinkedIn has none."
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "The score counts how reliably software reads your resume. It doesn't predict whether you'll be shortlisted."
@@ -7352,6 +7955,10 @@ msgstr "ಸರ್ವರ್ ಪ್ರತಿಕ್ರಿಯಿಸಲಿಲ್ಲ"
 #: src/features/settings/providers.ts
 msgid "The service couldn't be reached. Check the address and connection, then try again."
 msgstr "ಸೇವೆಯನ್ನು ತಲುಪಲಾಗಲಿಲ್ಲ. ವಿಳಾಸ ಮತ್ತು ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ, ನಂತರ ಮರುಪ್ರಯತ್ನಿಸಿ."
+
+#: src/features/linkedin/coach-text.ts
+msgid "The skills list fits LinkedIn's limit."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "The text comes out unreadable."
@@ -7372,6 +7979,18 @@ msgstr "ಥೀಮ್"
 #: src/features/public/ats-messages.ts
 msgid "There is a gap between two dated roles."
 msgstr "ಎರಡು ದಿನಾಂಕವುಳ್ಳ ಪಾತ್ರಗಳ ನಡುವೆ ಅಂತರವಿದೆ."
+
+#: src/features/linkedin/coach-text.ts
+msgid "There is no description."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "There is no figure in the About. If you have a true number (a count, a share, a size), one is worth adding. If not, leave it out."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "There is no headline. Without one, LinkedIn shows only your latest job title."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "There is no link to a profile, portfolio or repository."
@@ -7590,6 +8209,10 @@ msgstr "ಆಯ್ಕೆಮಾಡಿದ ಸಮಯ ವಲಯದಲ್ಲಿ ಈ �
 msgid "Three edits lean this resume toward Lumen's focus on design systems and accessibility. One needs a fact from you first."
 msgstr "ಮೂರು ಸಂಪಾದನೆಗಳು ರೆಸ್ಯೂಮೆಯನ್ನು Lumen ನ ವಿನ್ಯಾಸ ವ್ಯವಸ್ಥೆ ಮತ್ತು ಪ್ರವೇಶಸೌಲಭ್ಯದ ಆದ್ಯತೆಗೆ ಹೊಂದಿಸುತ್ತವೆ. ಒಂದಕ್ಕೆ ಮೊದಲು ನಿಮ್ಮ ಸಂಗತಿ ಬೇಕು."
 
+#: src/features/linkedin/coach-text.ts
+msgid "Three items in Featured give a fuller picture than one."
+msgstr ""
+
 #. placeholder {0}: app.company
 #: src/features/applications/StageSheet.tsx
 msgid "Tick what you sent to {0}. Those versions are kept with this application."
@@ -7636,6 +8259,10 @@ msgstr "ಗೆ"
 #: src/features/applications/InsightsScreen.tsx
 msgid "to first reply"
 msgstr "ಮೊದಲ ಉತ್ತರದವರೆಗೆ"
+
+#: src/features/autopilot/screens.tsx
+msgid "To review"
+msgstr ""
 
 #: src/features/workspace/PrepScreen.tsx
 msgid "today"
@@ -8107,6 +8734,10 @@ msgstr "ಪುಟ ನೋಡುವ ಮೊದಲು ಭೇಟಿದಾರರು �
 msgid "Volunteer"
 msgstr "ಸ್ವಯಂಸೇವಕ"
 
+#: src/features/linkedin/coach-text.ts
+msgid "We have your profile address."
+msgstr ""
+
 #: src/features/settings/AIScreen.tsx
 msgid "Web access"
 msgstr "ವೆಬ್ ಪ್ರವೇಶ"
@@ -8146,6 +8777,10 @@ msgstr "ಸ್ವಾಗತ, {0}."
 msgid "What a parser reads"
 msgstr "ಪಾರ್ಸರ್ ಓದುವುದು ಏನು"
 
+#: src/features/linkedin/coach-text.ts
+msgid "What changed because of this work?"
+msgstr ""
+
 #: src/features/builder/description/DescriptionScreen.tsx
 msgid "What changed because of this?"
 msgstr "ಇದರಿಂದ ಏನು ಬದಲಾಯಿತು?"
@@ -8165,6 +8800,10 @@ msgstr "ಏನಾಯಿತು"
 #: src/features/workspace/DebriefScreen.tsx
 msgid "What happened?"
 msgstr "ಏನಾಯಿತು?"
+
+#: src/features/autopilot/screens.tsx
+msgid "What happens next"
+msgstr ""
 
 #: src/features/career/stories.tsx
 msgid "What I did"
@@ -8207,6 +8846,10 @@ msgstr "ನೀವು ಹೇಳಿದ್ದು"
 msgid "What you sent"
 msgstr "ನೀವು ಏನು ಕಳುಹಿಸಿದ್ದೀರಿ"
 
+#: src/features/autopilot/screens.tsx
+msgid "When the drafts and questions are settled, approve this packet on the queue. Nothing is sent: you apply on the employer's site yourself."
+msgstr ""
+
 #: src/features/applications/InterviewSheet.tsx
 #: src/features/settings/FirstSendSheet.tsx
 #: src/features/workspace/ApplyScreen.tsx
@@ -8220,6 +8863,10 @@ msgstr "ಎಲ್ಲಿಂದ ಉತ್ತರಗಳು ಬಂದವು"
 #: src/features/career/preferences.tsx
 msgid "Where to look"
 msgstr "ಎಲ್ಲಿ ಹುಡುಕುವುದು"
+
+#: src/features/linkedin/coach.tsx
+msgid "Where you are"
+msgstr ""
 
 #. placeholder {0}: localParts(asLocal(choices[0]?.instant ?? now(), zone)).time
 #: src/features/applications/InterviewSheet.tsx
@@ -8245,6 +8892,14 @@ msgstr "ನೀವು ಭೇಟಿಯಾಗುವವರು"
 #: src/features/workspace/PracticeScreen.tsx
 msgid "Why do you want this role at {company}?"
 msgstr "{company} ನಲ್ಲಿ ಈ ಹುದ್ದೆಯನ್ನು ನೀವು ಏಕೆ ಬಯಸುತ್ತೀರಿ?"
+
+#: src/features/autopilot/screens.tsx
+msgid "Why isn't it for you?"
+msgstr ""
+
+#: src/features/autopilot/screens.tsx
+msgid "Why it was prepared"
+msgstr ""
 
 #: src/features/builder/design/presets.ts
 msgid "Wide"
@@ -8360,6 +9015,14 @@ msgstr "ಬರವಣಿಗೆ"
 msgid "Writing suggestions come from the assistant and aren't part of the score."
 msgstr "ಬರವಣಿಗೆ ಸಲಹೆಗಳು ಸಹಾಯಕರಿಂದ ಬರುತ್ತವೆ; ಅಂಕದ ಭಾಗವಲ್ಲ."
 
+#: src/features/autopilot/model.ts
+msgid "Wrong level"
+msgstr ""
+
+#: src/features/autopilot/model.ts
+msgid "Wrong place"
+msgstr ""
+
 #: src/features/builder/entry/MonthPickerSheet.tsx
 msgid "Year"
 msgstr "ವರ್ಷ"
@@ -8387,6 +9050,52 @@ msgstr "ಸೆಟ್ಟಿಂಗ್‌ಗಳು › ಖಾತೆ › ಸಂಪ�
 #: src/auth/messages.ts
 msgid "You canceled the sign-in before it finished."
 msgstr "ಸೈನ್-ಇನ್ ಪೂರ್ಣಗೊಳ್ಳುವ ಮೊದಲು ನೀವು ಅದನ್ನು ರದ್ದುಗೊಳಿಸಿದ್ದೀರಿ."
+
+#: src/features/linkedin/coach-text.ts
+msgid "You checked your Open to work setting."
+msgstr ""
+
+#: src/features/linkedin/coach.tsx
+msgid "You don't have a resume yet, so the coach can score your text but not suggest rewrites from it."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "You have a banner."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "You have a headline."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "You have a profile photo."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "You have an About section."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "You have an education entry."
+msgstr ""
+
+#: src/features/autopilot/model.ts
+msgid "You have reached today's limit."
+msgstr ""
+
+#: src/features/linkedin/coach.tsx
+msgid "You haven't saved a target role, so the headline and About are not checked against one."
+msgstr ""
+
+#. placeholder {0}: num(p.count)
+#: src/features/linkedin/coach-text.ts
+msgid "You list {0} skills."
+msgstr ""
+
+#. placeholder {0}: num(p.count)
+#: src/features/linkedin/coach-text.ts
+msgid "You list {0} skills. Five or more that you can back up helps people find and read you."
+msgstr ""
 
 #: src/data/career-tools.ts
 msgid "You said"
@@ -8420,6 +9129,32 @@ msgstr "ಎಲ್ಲವೂ ನವೀಕೃತವಾಗಿದೆ. ಹೊಸ ಹ�
 msgid "You're using a guest account"
 msgstr "ನೀವು ಅತಿಥಿ ಖಾತೆಯನ್ನು ಬಳಸುತ್ತಿದ್ದೀರಿ"
 
+#. placeholder {0}: str(p.handle)
+#: src/features/linkedin/coach-text.ts
+msgid "Your address ends in a run of characters LinkedIn made up (\"{0}\"). You can choose a plain one from Edit public profile and URL."
+msgstr ""
+
+#. placeholder {0}: num(p.length)
+#: src/features/linkedin/coach-text.ts
+msgid "Your address is {0} characters. A shorter one is easier to put on a resume."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Your address is short."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Your address reads as a name."
+msgstr ""
+
+#: src/features/linkedin/coach.tsx
+msgid "Your AI model"
+msgstr ""
+
+#: src/features/linkedin/coach.tsx
+msgid "Your AI model didn't answer. Your other suggestions are unchanged."
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "Your AI settings changed while you were deciding. Nothing was sent; try again."
 msgstr "ನೀವು ನಿರ್ಧರಿಸುವಾಗ ನಿಮ್ಮ AI ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಬದಲಾಗಿವೆ. ಏನನ್ನೂ ಕಳುಹಿಸಲಾಗಿಲ್ಲ; ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
@@ -8427,6 +9162,10 @@ msgstr "ನೀವು ನಿರ್ಧರಿಸುವಾಗ ನಿಮ್ಮ AI ಸ
 #: src/features/workspace/PracticeScreen.tsx
 msgid "Your answer"
 msgstr "ನಿಮ್ಮ ಉತ್ತರ"
+
+#: src/features/autopilot/screens.tsx
+msgid "Your answer, in your own words"
+msgstr ""
 
 #: src/features/workspace/PracticeScreen.tsx
 msgid "Your answers and their feedback appear here, newest first."
@@ -8480,6 +9219,19 @@ msgstr "ನಿಮ್ಮ ಶೀರ್ಷಿಕೆಗಳು ನಿಮ್ಮ ಮು
 msgid "Your lines are packed very tightly."
 msgstr "ನಿಮ್ಮ ಸಾಲುಗಳನ್ನು ತುಂಬಾ ಬಿಗಿಯಾಗಿ ಪ್ಯಾಕ್ ಮಾಡಲಾಗಿದೆ."
 
+#. placeholder {0}: str(p.wanted)
+#: src/features/linkedin/coach-text.ts
+msgid "Your location does not match a place you want to work, like \"{0}\". That can be right; check that it is what you mean."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Your location is set."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Your location matches a place you want to work."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Your margins are very narrow."
 msgstr "ನಿಮ್ಮ ಅಂಚುಗಳು ಬಹಳ ಕಿರಿದಾಗಿವೆ."
@@ -8505,6 +9257,14 @@ msgstr "ನಿಮ್ಮ ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ಅಸಾ
 #: src/features/builder/basics/BasicsScreen.tsx
 msgid "Your photo"
 msgstr "ನಿಮ್ಮ ಫೋಟೋ"
+
+#: src/features/linkedin/coach-text.ts
+msgid "Your photo is clear and recent."
+msgstr ""
+
+#: src/features/linkedin/coach.tsx
+msgid "Your profile"
+msgstr ""
 
 #: src/features/settings/ProfileScreen.tsx
 msgid "Your profile changed on another device"
@@ -8541,6 +9301,14 @@ msgstr "ನಿಮ್ಮ ರೆಸ್ಯೂಮೆ ಮತ್ತು ಉಳಿಸಿ
 #: src/features/builder/check/issues.ts
 msgid "Your resume has a photo"
 msgstr "ನಿಮ್ಮ ರೆಸ್ಯೂಮೆಯು ಫೋಟೋವನ್ನು ಹೊಂದಿದೆ"
+
+#: src/features/linkedin/coach-text.ts
+msgid "Your resume has no summary. In a sentence, who are you and what are you aiming for? Write it in your own words."
+msgstr ""
+
+#: src/features/linkedin/coach.tsx
+msgid "Your resume has nothing more to offer for these sections."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Your resume uses \"I\" and \"my\"."
@@ -8581,6 +9349,10 @@ msgstr "ನಿಮ್ಮ ಕಿರು ಲಿಂಕ್"
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Your short link rx.cv/{username} opens this one."
 msgstr "ನಿಮ್ಮ ಕಿರು ಲಿಂಕ್ rx.cv/{username} ಇದನ್ನು ತೆರೆಯುತ್ತದೆ."
+
+#: src/features/linkedin/coach-text.ts
+msgid "Your skills include terms your saved postings share."
+msgstr ""
 
 #: src/features/applications/actions.ts
 msgid "Your stages changed somewhere else. They've been refreshed; try again."

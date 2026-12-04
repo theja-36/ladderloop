@@ -158,6 +158,11 @@ msgstr "{0} (kopi)"
 msgid "{0} (mine)"
 msgstr "{0} (min)"
 
+#. placeholder {0}: scores.overall
+#: src/features/linkedin/coach.tsx
+msgid "{0} / 100"
+msgstr ""
+
 #. placeholder {0}: term.label
 #: src/features/builder/check/CheckScreen.tsx
 msgid "{0} added to Skills"
@@ -304,6 +309,11 @@ msgstr "Tid i {0}"
 #: src/features/builder/share/activity-screen.tsx
 msgid "{0} views"
 msgstr "{0} visninger"
+
+#. placeholder {0}: autopilot.data.ready + autopilot.data.needsInput
+#: src/features/career/home.tsx
+msgid "{0} waiting for you"
+msgstr ""
 
 #. placeholder {0}: preferences.data.noticeWeeks
 #: src/data/career-tools.ts
@@ -497,6 +507,12 @@ msgstr "{requirementCount} krav lest fra annonsen"
 msgid "{total, plural, one {# change hasn't synced} other {# changes haven't synced}}"
 msgstr "{total, plural, one {# endring er ikke synkronisert} other {# endringer er ikke synkronisert}}"
 
+#. placeholder {0}: counts.remainingToday
+#. placeholder {1}: counts.maxPerDay
+#: src/features/autopilot/model.ts
+msgid "{waiting} waiting for you · {0} of {1} left today"
+msgstr ""
+
 #. placeholder {0}: requirements.length
 #: src/features/workspace/FitScreen.tsx
 msgid "{withEvidence} of {0}"
@@ -584,6 +600,10 @@ msgstr "7 dager"
 msgid "90 days"
 msgstr "90 dager"
 
+#: src/features/linkedin/coach-text.ts
+msgid "A banner is optional. A plain one with your field or a line about what you do works."
+msgstr ""
+
 #: src/features/builder/check/issues.ts
 msgid "A city and country let roles be matched to where you are."
 msgstr "En by og et land lar roller tilpasses der du er."
@@ -620,6 +640,10 @@ msgstr "Et fullhøyt mellomrom deler siden i to kolonner."
 msgid "A gap is not a problem. Add a one-line explanation if you want to; many strong resumes simply do not."
 msgstr "Et opphold er ikke et problem. Legg gjerne til en kort forklaring på én linje; mange sterke CV-er gjør det rett og slett ikke."
 
+#: src/features/linkedin/coach.tsx
+msgid "A guide to what LinkedIn readers notice, not a ranking or a prediction."
+msgstr ""
+
 #: src/features/settings/AccountScreen.tsx
 msgid "A JSON file of everything"
 msgstr "Alt i én JSON-fil"
@@ -644,6 +668,10 @@ msgstr "En side er rotert."
 msgid "A role has no description"
 msgstr "En rolle har ingen beskrivelse"
 
+#: src/features/linkedin/coach-text.ts
+msgid "A school has no degree or course named."
+msgstr ""
+
 #: src/features/today/screen.tsx
 msgid "A short follow-up is usually fine now"
 msgstr "En kort oppfølging er vanligvis greit nå"
@@ -651,6 +679,10 @@ msgstr "En kort oppfølging er vanligvis greit nå"
 #: src/features/applications/DetailScreen.tsx
 msgid "A short note keeps you in mind while they decide."
 msgstr "En kort melding holder deg i minnet mens de bestemmer seg."
+
+#: src/features/linkedin/coach-text.ts
+msgid "A skill is listed more than once."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "A web address is written without https://."
@@ -664,10 +696,13 @@ msgstr "A4"
 msgid "A4 · normal margins"
 msgstr "A4 · normale marger"
 
+#: src/features/linkedin/coach-text.ts
+#: src/features/linkedin/coach.tsx
 #: src/features/settings/SettingsScreen.tsx
 msgid "About"
 msgstr "Om denne appen"
 
+#: src/features/autopilot/screens.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Accept"
 msgstr "Akseptere"
@@ -680,6 +715,7 @@ msgstr "Godta alle"
 msgid "Accept the others"
 msgstr "Godta de andre"
 
+#: src/features/autopilot/screens.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Accepted"
 msgstr "Godtatt"
@@ -729,6 +765,10 @@ msgstr "Legg til kontakt"
 #: src/features/workspace/FitScreen.tsx
 msgid "Add a fact"
 msgstr "Legg til et faktum"
+
+#: src/features/linkedin/coach-text.ts
+msgid "Add a line about coursework, a project or activities, as long as it is true."
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 msgid "Add a location"
@@ -1052,6 +1092,10 @@ msgstr "Har du allerede en konto?"
 msgid "Already tracked: {0} at {1}. Open it or update only its posting details."
 msgstr "Allerede fulgt: {0} hos {1}. Åpne den, eller oppdater bare utlysingsdetaljene."
 
+#: src/features/linkedin/coach-text.ts
+msgid "An education entry says something about what you did there."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "An embedded font could not be read."
 msgstr "En innebygd skrift kunne ikke leses."
@@ -1134,6 +1178,14 @@ msgstr "Søknadsprofil"
 msgid "Applications"
 msgstr "Søknader"
 
+#: src/features/career/home.tsx
+msgid "Applications prepared for you to review"
+msgstr ""
+
+#: src/features/autopilot/screens.tsx
+msgid "Applications prepared for you, waiting for your say."
+msgstr ""
+
 #: src/features/applications/InsightsScreen.tsx
 msgid "applied"
 msgstr "søkt"
@@ -1160,6 +1212,7 @@ msgid "Applies to the web page after its own styles, at every screen size. The P
 msgstr "Gjelder for nettsiden etter dens egne stiler, på alle skjermstørrelser. PDF-en forblir som den er."
 
 #: src/features/applications/DetailScreen.tsx
+#: src/features/career/home.tsx
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Apply"
 msgstr "Søk"
@@ -1195,6 +1248,14 @@ msgstr "Spør først"
 #: src/features/builder/description/DescriptionScreen.tsx
 msgid "Ask for something else…"
 msgstr "Be om noe annet..."
+
+#: src/features/linkedin/coach.tsx
+msgid "Ask my AI model: About"
+msgstr ""
+
+#: src/features/linkedin/coach.tsx
+msgid "Ask my AI model: headline"
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Ask the assistant to work it in"
@@ -1257,6 +1318,27 @@ msgstr "Legg ved stillingsannonsen som PDF"
 #: src/data/workspace.ts
 msgid "Audio sharing was not approved."
 msgstr "Lyddeling ble ikke godkjent."
+
+#: src/features/autopilot/screens.tsx
+#: src/features/career/home.tsx
+msgid "Autopilot"
+msgstr ""
+
+#: src/features/autopilot/screens.tsx
+msgid "Autopilot is off. Turn it on in the web app, signed in, under Applications → Autopilot."
+msgstr ""
+
+#: src/features/autopilot/model.ts
+msgid "Autopilot is paused."
+msgstr ""
+
+#: src/features/autopilot/screens.tsx
+msgid "Autopilot only prepares. You approve each packet on the queue, then apply on the employer's site yourself."
+msgstr ""
+
+#: src/features/autopilot/screens.tsx
+msgid "Autopilot works with a signed-in account. Sign in to see what it prepared for you."
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Avoid"
@@ -1434,6 +1516,22 @@ msgstr "Importer CV-en din"
 msgid "Bring your resume"
 msgstr "Ta med CV-en din"
 
+#: src/features/linkedin/coach-text.ts
+msgid "Built from a role you saved as a target."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Built from the position and skills on your resume."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Built from your education and skills on your resume, and a role you saved as a target."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Built from your resume summary, your strongest lines and your skills. Edit it into your own voice."
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "built-in reader"
 msgstr "innebygd leser"
@@ -1459,6 +1557,7 @@ msgstr "Kalender"
 msgid "Can't reach {host}"
 msgstr "Kan ikke nå {host}"
 
+#: src/features/autopilot/screens.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 #: src/features/builder/check/CheckScreen.tsx
 #: src/features/builder/description/DescriptionScreen.tsx
@@ -1527,6 +1626,10 @@ msgstr "Endret siden"
 msgid "Changes show on the page right away."
 msgstr "Endringer vises på siden med en gang."
 
+#: src/features/linkedin/coach.tsx
+msgid "Changing field"
+msgstr ""
+
 #: src/features/settings/first-send.ts
 msgid "chats"
 msgstr "samtaler"
@@ -1540,9 +1643,15 @@ msgstr "Sjekk"
 msgid "Check a resume PDF without an account"
 msgstr "Kontroller en CV-PDF uten konto"
 
+#: src/features/linkedin/coach.tsx
 #: src/features/workspace/FitScreen.tsx
 msgid "Check again"
 msgstr "Sjekk igjen"
+
+#. placeholder {0}: proposal.unsupported.map((claim) => claim.text).join(", ")
+#: src/features/linkedin/coach.tsx
+msgid "Check before you copy: {0} is not in what you gave."
+msgstr ""
 
 #: src/features/settings/ProfileScreen.tsx
 msgid "Check email addresses, links, names, countries and salary. A salary amount needs currency and pay period."
@@ -1556,6 +1665,14 @@ msgstr "Sjekk match"
 #: src/features/builder/description/DescriptionScreen.tsx
 msgid "Check it's accurate."
 msgstr "Sjekk at det er nøyaktig."
+
+#: src/features/linkedin/coach.tsx
+msgid "Check my profile"
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Check that the photo is clear, recent and just you."
+msgstr ""
 
 #: src/features/public/feedback.tsx
 msgid "Check that you copied the whole link, or ask the person who sent it for a new one."
@@ -1659,6 +1776,10 @@ msgstr "Velg en PDF-, Word-, JSON- eller LinkedIn-ZIP-fil. Filen din beholdes."
 #: src/data/builder.ts
 msgid "Choose a photo up to 10 MB."
 msgstr "Velg et bilde på opptil 10 MB."
+
+#: src/features/linkedin/coach.tsx
+msgid "Choose a resume to get suggestions built from it."
+msgstr ""
 
 #: src/api/ai-consent.ts
 msgid "Choose a tested AI provider before sharing data."
@@ -1958,11 +2079,20 @@ msgstr "Samtaler"
 msgid "Copied"
 msgstr "Kopiert"
 
+#: src/features/linkedin/coach.tsx
+msgid "Copied. Paste it into LinkedIn yourself."
+msgstr ""
+
 #: src/features/career/coach.tsx
+#: src/features/linkedin/coach.tsx
 #: src/features/workspace/ApplyScreen.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Copy"
 msgstr "Kopier"
+
+#: src/features/linkedin/coach.tsx
+msgid "Copy again"
+msgstr ""
 
 #: src/features/career/coach.tsx
 msgid "Copy conversation"
@@ -2016,6 +2146,10 @@ msgstr "Kan dere si noe om status for stillingen som {0}? Jeg sender gjerne fler
 msgid "Couldn't add it to your calendar. Try again from the interview."
 msgstr "Kunne ikke legge det til i kalenderen din. Prøv igjen fra intervjuet."
 
+#: src/features/linkedin/coach.tsx
+msgid "Couldn't ask your AI model. Your other suggestions are unchanged."
+msgstr ""
+
 #: src/features/applications/detail-sheets.tsx
 msgid "Couldn't attach the posting PDF. Try again."
 msgstr "Kunne ikke legge ved PDF-en av stillingsannonsen. Prøv igjen."
@@ -2068,6 +2202,10 @@ msgstr "Kunne ikke slette alle elementene. Oppdater papirkurven før du prøver 
 #: src/features/settings/ProviderScreen.tsx
 msgid "Couldn't delete this provider. Try again."
 msgstr "Kunne ikke slette denne leverandøren. Prøv igjen."
+
+#: src/features/autopilot/screens.tsx
+msgid "Couldn't dismiss it. Try again."
+msgstr ""
 
 #: src/features/documents/library.tsx
 msgid "Couldn't download every document. Completed files are kept. Try again."
@@ -2162,6 +2300,10 @@ msgstr "Oppfølgingen kunne ikke registreres. Sjekk tidslinjen før du prøver i
 msgid "Couldn't log the follow-up. Try again."
 msgstr "Kunne ikke registrere oppfølgingen. Prøv igjen."
 
+#: src/features/autopilot/screens.tsx
+msgid "Couldn't look for matches. Try again."
+msgstr ""
+
 #: src/features/workspace/PrepScreen.tsx
 msgid "Couldn't make the briefing. Try again."
 msgstr "Kunne ikke lage forberedelsen. Prøv igjen."
@@ -2189,6 +2331,10 @@ msgstr "Kunne ikke åpne PDF-en av stillingsannonsen. Prøv igjen."
 #: src/features/system/notifications.tsx
 msgid "Couldn't open this notification. Open Today to continue."
 msgstr "Kunne ikke åpne dette varselet. Åpne I dag for å fortsette."
+
+#: src/features/autopilot/screens.tsx
+msgid "Couldn't pause autopilot. Try again."
+msgstr ""
 
 #: src/features/auth/ServerSheet.tsx
 msgid "Couldn't reach that server. Check the address and try again."
@@ -2289,11 +2435,19 @@ msgstr "Kunne ikke lagre denne leverandøren. Test tilkoblingen og prøv igjen."
 msgid "Couldn't save this schedule. Try again."
 msgstr "Kunne ikke lagre denne tidsplanen. Prøv igjen."
 
+#: src/features/autopilot/screens.tsx
+msgid "Couldn't save your answer. Try again."
+msgstr ""
+
 #: src/features/documents/actions.tsx
 #: src/features/documents/library.tsx
 #: src/features/today/screen.tsx
 msgid "Couldn't save your changes. Try again."
 msgstr "Kunne ikke lagre endringene dine. Prøv igjen."
+
+#: src/features/autopilot/screens.tsx
+msgid "Couldn't save your decision. Try again."
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Couldn't save your preferences. Try again."
@@ -2436,6 +2590,10 @@ msgstr "Egendefinert farge"
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Custom CSS"
 msgstr "Egendefinert CSS"
+
+#: src/features/linkedin/coach-text.ts
+msgid "Custom web address"
+msgstr ""
 
 #: src/features/career/schedules.tsx
 msgid "Daily"
@@ -2683,6 +2841,10 @@ msgstr "Jobbsøk bruker nettsøktilkoblingen som serveradministratoren har satt 
 msgid "Dismiss"
 msgstr "Avskjedige"
 
+#: src/features/autopilot/screens.tsx
+msgid "Do this on the web app, signed in."
+msgstr ""
+
 #: src/features/builder/menu/menu-screen.tsx
 msgid "Document"
 msgstr "Dokument"
@@ -2782,6 +2944,10 @@ msgstr "Utkast fra stillingsannonsen"
 msgid "Drafting"
 msgstr "Skriver utkast"
 
+#: src/features/autopilot/screens.tsx
+msgid "Drafts"
+msgstr ""
+
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Drag an application here"
 msgstr "Dra en søknad hit"
@@ -2820,9 +2986,17 @@ msgstr "Hver kjøring sender intervjuet, søknaden, CV-en og Kunnskap til {0} me
 msgid "Each run sends your target roles, places and pay to {0} with your key."
 msgstr "Hver kjøring sender ønskede stillinger, steder og lønn til {0} med nøkkelen din."
 
+#: src/features/linkedin/coach-text.ts
+msgid "Each school has a degree or course."
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
 msgstr "Tidligere meldinger og vedlegg i denne samtalen sendes til dette målet når du sender igjen."
+
+#: src/features/linkedin/coach.tsx
+msgid "Early career"
+msgstr ""
 
 #: src/features/builder/assistant/proposals-screen.tsx
 #: src/features/builder/check/issues.ts
@@ -2903,6 +3077,7 @@ msgid "Editing session"
 msgstr "Redigeringsøkt"
 
 #: src/features/builder/shared/model.ts
+#: src/features/linkedin/coach-text.ts
 msgid "Education"
 msgstr "Utdanning"
 
@@ -3047,12 +3222,17 @@ msgstr "Hver redigeringsøkt beholdes."
 
 #: src/features/builder/shared/model.ts
 #: src/features/documents/import.tsx
+#: src/features/linkedin/coach-text.ts
 msgid "Experience"
 msgstr "Erfaring"
 
 #: src/features/public/ats.tsx
 msgid "Experience, education, skills"
 msgstr "Erfaring, utdanning, ferdigheter"
+
+#: src/features/linkedin/coach.tsx
+msgid "Experienced"
+msgstr ""
 
 #: src/features/builder/share/activity-screen.tsx
 msgid "Expired"
@@ -3115,6 +3295,23 @@ msgstr "Fakta"
 msgid "Failed"
 msgstr "Mislyktes"
 
+#: src/features/linkedin/coach-text.ts
+msgid "Featured and links"
+msgstr ""
+
+#. placeholder {0}: num(p.count)
+#: src/features/linkedin/coach-text.ts
+msgid "Featured has {0} items."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Featured has several items."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Featured is empty. A link to your best work, a project or a post gives a reader something to open."
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 #: src/features/system/content.ts
 msgid "Feedback comments"
@@ -3131,6 +3328,10 @@ msgstr "Tilbakemeldingslenker"
 #: src/features/public/feedback.tsx
 msgid "Feedback pages open in your browser."
 msgstr "Tilbakemeldingssider åpnes i nettleseren din."
+
+#: src/features/linkedin/coach-text.ts
+msgid "Few of the skills in your saved postings are in your list. Add one only if you can back it up."
+msgstr ""
 
 #: src/data/import.ts
 msgid "File is too large. Choose a file up to 10 MB."
@@ -3151,6 +3352,21 @@ msgstr "filer"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Fill in the role and company before saving."
 msgstr "Fyll inn stilling og bedrift før du lagrer."
+
+#. placeholder {0}: str(p.terms)
+#: src/features/linkedin/coach-text.ts
+msgid "Filler words ({0}) say little."
+msgstr ""
+
+#. placeholder {0}: str(p.terms)
+#: src/features/linkedin/coach-text.ts
+msgid "Filler words in the About ({0}) say little. A concrete example does more."
+msgstr ""
+
+#. placeholder {0}: str(p.terms)
+#: src/features/linkedin/coach-text.ts
+msgid "Filler words in the headline ({0}) say little. Say what you do instead."
+msgstr ""
 
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "Filter templates"
@@ -3363,6 +3579,7 @@ msgstr "Fra følgebrevet ditt"
 
 #: src/data/career-tools.ts
 #: src/features/career/model.ts
+#: src/features/linkedin/coach.tsx
 msgid "From your resume"
 msgstr "Fra CV-en din"
 
@@ -3437,6 +3654,8 @@ msgid "Heading changed"
 msgstr "Overskriften endret"
 
 #: src/features/builder/basics/BasicsScreen.tsx
+#: src/features/linkedin/coach-text.ts
+#: src/features/linkedin/coach.tsx
 msgid "Headline"
 msgstr "Overskrift"
 
@@ -3507,6 +3726,10 @@ msgstr "Hvordan endte det?"
 #: src/features/applications/InsightsScreen.tsx
 msgid "How far they got"
 msgstr "Hvor langt de kom"
+
+#: src/features/linkedin/coach.tsx
+msgid "How it reads"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "How it works"
@@ -3717,6 +3940,15 @@ msgstr "Ugyldig planfrekvens."
 msgid "Invalid transcript response."
 msgstr "Ugyldig transkripsjonssvar."
 
+#. placeholder {0}: question.params.entry ?? ""
+#: src/features/linkedin/coach-text.ts
+msgid "Is there a true number for {0}? A count, a share, a time saved. Leave it out if you do not know one."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Is there one true number you could put in your About? Leave it out if not."
+msgstr ""
+
 #. placeholder {0}: issue.number
 #. placeholder {1}: issue.title
 #: src/features/builder/check/CheckScreen.tsx
@@ -3743,9 +3975,21 @@ msgstr "Det kan ikke gjenopprettes."
 msgid "It has entries but isn't placed on a page."
 msgstr "Den har oppføringer, men er ikke plassert på en side."
 
+#: src/features/autopilot/model.ts
+msgid "It is inside your quiet hours."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "It is written in the first person, which suits an About."
+msgstr ""
+
 #: src/features/settings/AccessScreens.tsx
 msgid "It loses access now. To use it again, connect it from the app. This cannot be undone."
 msgstr "Den mister tilgangen nå. For å bruke den igjen, kobler du den til fra appen. Dette kan ikke angres."
+
+#: src/features/autopilot/screens.tsx
+msgid "It still has a [blank]. Answer the question about it first."
+msgstr ""
 
 #: src/features/auth/ConsentScreen.tsx
 msgid "It will be able to"
@@ -4087,6 +4331,16 @@ msgstr "Koblet til «{0}»"
 msgid "LinkedIn"
 msgstr "LinkedIn"
 
+#. placeholder {0}: num(p.max)
+#: src/features/linkedin/coach-text.ts
+msgid "LinkedIn allows {0} skills. Keep the ones you would want asked about."
+msgstr ""
+
+#: src/features/career/home.tsx
+#: src/features/linkedin/coach.tsx
+msgid "LinkedIn coach"
+msgstr ""
+
 #: src/features/builder/basics/BasicsScreen.tsx
 msgid "Links"
 msgstr "Lenker"
@@ -4114,6 +4368,10 @@ msgstr "Laster inn Kunnskap før du sender…"
 msgid "Location"
 msgstr "Sted"
 
+#: src/features/linkedin/coach-text.ts
+msgid "Location and Open to work"
+msgstr ""
+
 #: src/features/builder/menu/menu-screen.tsx
 #: src/features/documents/actions.tsx
 msgid "Lock editing"
@@ -4137,6 +4395,19 @@ msgstr "Registrer oppfølging"
 #: src/features/public/ats-messages.ts
 msgid "Long stretches are set in capitals."
 msgstr "Lange tekstpartier er satt i store bokstaver."
+
+#: src/features/linkedin/coach-text.ts
+msgid "Look at your Open to work setting and decide who may see it. Only you can see and change it on LinkedIn."
+msgstr ""
+
+#: src/features/autopilot/screens.tsx
+msgid "Look for matches now"
+msgstr ""
+
+#. placeholder {0}: result.considered
+#: src/features/autopilot/model.ts
+msgid "Looked at {0} listings. Nothing new matched your settings."
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 msgid "Looks like part of the entry above"
@@ -4344,6 +4615,10 @@ msgstr "De fleste punktene åpner med fyllord i stedet for noe du gjorde."
 msgid "Most entries have no dates."
 msgstr "De fleste oppføringene mangler datoer."
 
+#: src/features/linkedin/coach-text.ts
+msgid "Most of the headline is in capitals, which is harder to read."
+msgstr ""
+
 #: src/features/builder/check/issues.ts
 msgid "Most systems file candidates by email address."
 msgstr "De fleste systemer arkiverer kandidater via e-postadresse."
@@ -4456,6 +4731,10 @@ msgstr "Flyttet til {0}."
 msgid "Moved to Trash"
 msgstr "Flyttet til papirkurven"
 
+#: src/features/autopilot/screens.tsx
+msgid "Moved to Trash. It won't be prepared again."
+msgstr ""
+
 #: src/features/workspace/FitScreen.tsx
 msgid "Must have"
 msgstr "Må ha"
@@ -4511,6 +4790,10 @@ msgstr "Trenger arbeid · knytt til en CV"
 msgid "Needs you"
 msgstr "Trenger deg"
 
+#: src/features/autopilot/screens.tsx
+msgid "Needs your input"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Network"
 msgstr "Nettverk"
@@ -4519,6 +4802,11 @@ msgstr "Nettverk"
 #: src/features/settings/AccessScreens.tsx
 msgid "Never"
 msgstr "Aldri"
+
+#. placeholder {0}: item.never.join(", ")
+#: src/features/autopilot/screens.tsx
+msgid "Never done for you: {0}."
+msgstr ""
 
 #: src/features/documents/library.tsx
 #: src/features/documents/new.tsx
@@ -4662,6 +4950,10 @@ msgstr "Nei"
 msgid "No AI connection"
 msgstr "Ingen KI-tilkobling"
 
+#: src/features/linkedin/coach.tsx
+msgid "No AI model is set up. Add one in Settings → AI."
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "No AI provider is used for this operation."
 msgstr "Ingen KI-tilbyder brukes i denne operasjonen."
@@ -4698,6 +4990,10 @@ msgstr "Ingen vanlige seksjonsoverskrifter ble funnet."
 msgid "No dates were found."
 msgstr "Ingen datoer ble funnet."
 
+#: src/features/linkedin/coach-text.ts
+msgid "No education entry. For a student or early career profile, this is often what people look at first."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "No education section was found."
 msgstr "Ingen utdanningsseksjon ble funnet."
@@ -4713,6 +5009,10 @@ msgstr "Ingen e-postadresse ble funnet."
 #: src/features/workspace/FitScreen.tsx
 msgid "No evidence yet"
 msgstr "Ingen belegg ennå"
+
+#: src/features/linkedin/coach-text.ts
+msgid "No experience entries were found. If you have none yet, projects, volunteering and coursework can go in their own sections."
+msgstr ""
 
 #: src/features/settings/DeleteAccountDialog.tsx
 msgid "No export yet · Export first"
@@ -4730,6 +5030,22 @@ msgstr "Ingen fakta samsvarer. Prøv et annet ord eller en annen type."
 msgid "No facts yet"
 msgstr "Ingen fakta ennå"
 
+#: src/features/linkedin/coach-text.ts
+msgid "No figure here. If you know a true number for this work, add it; {appName} will not make one up."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "No filler words in the About."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "No filler words in the entry."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "No filler words in the headline."
+msgstr ""
+
 #: src/features/settings/AccessScreens.tsx
 msgid "No keys yet."
 msgstr "Ingen nøkler ennå."
@@ -4745,6 +5061,10 @@ msgstr "Ingen linjer ser ut som en stillingstittel koblet med en arbeidsgiver."
 #: src/features/builder/check/issues.ts
 msgid "No location"
 msgstr "Ingen plassering"
+
+#: src/features/linkedin/coach-text.ts
+msgid "No location. Employers often search and filter by place."
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "No matches for “{debounced}”. Try different words."
@@ -4773,6 +5093,10 @@ msgstr "Ingen telefonnummer"
 #: src/features/public/ats-messages.ts
 msgid "No phone number was found."
 msgstr "Ingen telefonnummer ble funnet."
+
+#: src/features/linkedin/coach-text.ts
+msgid "No profile photo. Many people prefer to open a profile that shows a person. It is your choice, and conventions differ by country."
+msgstr ""
 
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "No proposed edits yet."
@@ -4809,6 +5133,14 @@ msgstr "Ingen tidsplaner ennå"
 #: src/features/documents/import.tsx
 msgid "No sections were found in this file."
 msgstr "Ingen seksjoner ble funnet i denne filen."
+
+#: src/features/linkedin/coach-text.ts
+msgid "No sentence is copied between jobs."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "No skill is listed twice."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "No skills section was found."
@@ -4874,6 +5206,7 @@ msgstr "Ikke kontrollert ennå"
 msgid "Not enough applications to compare yet: this needs 3 of each."
 msgstr "Ikke nok søknader til å sammenligne ennå: dette krever 3 av hver."
 
+#: src/features/autopilot/screens.tsx
 #: src/features/today/screen.tsx
 msgid "Not for me"
 msgstr "Ikke for meg"
@@ -4881,6 +5214,10 @@ msgstr "Ikke for meg"
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Not in your resume yet"
 msgstr "Ikke i CV-en din ennå"
+
+#: src/features/autopilot/model.ts
+msgid "Not my field"
+msgstr ""
 
 #: src/features/career/coach.tsx
 #: src/features/workspace/DebriefScreen.tsx
@@ -4926,6 +5263,10 @@ msgstr "Ikke satt opp"
 msgid "Not shown"
 msgstr "Ikke vist"
 
+#: src/features/autopilot/model.ts
+msgid "Not this employer"
+msgstr ""
+
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Not true for me"
 msgstr "Stemmer ikke for meg"
@@ -4960,6 +5301,22 @@ msgstr "Ingenting her ennå"
 msgid "Nothing in your resume or Knowledge says this yet."
 msgstr "Ingenting i CV-en eller Kunnskap sier dette ennå."
 
+#: src/features/autopilot/model.ts
+msgid "Nothing is being prepared."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Nothing is repeated in the About."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Nothing is repeated in the entry."
+msgstr ""
+
+#: src/features/autopilot/screens.tsx
+msgid "Nothing is waiting for a decision."
+msgstr ""
+
 #: src/features/documents/import.tsx
 msgid "Nothing leaves your phone"
 msgstr "Ingenting forlater telefonen din"
@@ -4968,6 +5325,10 @@ msgstr "Ingenting forlater telefonen din"
 msgid "Nothing marks a role as ongoing."
 msgstr "Ingenting markerer en rolle som pågående."
 
+#: src/features/autopilot/screens.tsx
+msgid "Nothing needs your input."
+msgstr ""
+
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Nothing scheduled yet"
 msgstr "Ingenting er planlagt ennå"
@@ -4975,6 +5336,10 @@ msgstr "Ingenting er planlagt ennå"
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Nothing scheduled yet. Add screening calls and technical interviews to see them here and on the calendar."
 msgstr "Ingenting planlagt ennå. Legg til innledende samtaler og tekniske intervjuer for å se dem her og i kalenderen."
+
+#: src/features/linkedin/coach.tsx
+msgid "Nothing to change here."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Nothing to fix. The remaining pages were simply not covered by this report."
@@ -4988,6 +5353,10 @@ msgstr "Ingenting å vurdere."
 #: src/features/workspace/PracticeScreen.tsx
 msgid "Nothing was heard. Try again, or type your answer."
 msgstr "Ingenting ble hørt. Prøv igjen, eller skriv svaret ditt."
+
+#: src/features/autopilot/model.ts
+msgid "Nothing was prepared this time."
+msgstr ""
 
 #: src/features/settings/ProfileScreen.tsx
 msgid "Notice period"
@@ -5017,6 +5386,7 @@ msgstr "Nå"
 msgid "Ochre"
 msgstr "Oker"
 
+#: src/features/autopilot/screens.tsx
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Off"
 msgstr "Av"
@@ -5064,6 +5434,7 @@ msgstr "offline. Endringer lagres på denne enheten og synkroniseres når du kob
 msgid "Offline. Showing the last saved page."
 msgstr "Frakoblet. Viser sist lagrede side."
 
+#: src/features/autopilot/screens.tsx
 #: src/features/builder/share/web-page-screen.tsx
 #: src/features/settings/TimezoneScreen.tsx
 msgid "On"
@@ -5091,6 +5462,10 @@ msgstr "Kun én gjenkjennelig seksjonsoverskrift ble funnet."
 #: src/features/builder/versions/versions-screen.tsx
 msgid "Only one version so far. Every editing session adds one automatically."
 msgstr "Bare én versjon så langt. Hver redigeringsøkt legger til en automatisk."
+
+#: src/features/linkedin/coach-text.ts
+msgid "Only the first lines show before \"see more\". Open with what you do and what you are aiming for, not \"I am a passionate...\"."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Only the first pages were checked."
@@ -5335,6 +5710,14 @@ msgstr "Lim inn lenke fra utklippstavlen"
 msgid "Paste the posting to read its requirements"
 msgstr "Lim inn annonsen for å lese kravene"
 
+#: src/features/linkedin/coach.tsx
+msgid "Paste your own profile text. Nothing is read from LinkedIn or posted there."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Paste your profile address (linkedin.com/in/...) so we can check it."
+msgstr ""
+
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Pasted for this visit"
 msgstr "Limt inn for dette besøket"
@@ -5347,6 +5730,11 @@ msgstr "Innlimt stillingsannonse"
 msgid "Pause"
 msgstr "Sett på pause"
 
+#: src/features/autopilot/screens.tsx
+msgid "Pause autopilot"
+msgstr ""
+
+#: src/features/autopilot/screens.tsx
 #: src/features/career/schedules.tsx
 msgid "Paused"
 msgstr "satt på pause"
@@ -5364,6 +5752,10 @@ msgstr "Satt på pause: KI-tilkoblingen din er endret"
 #: src/features/workspace/PrepScreen.tsx
 msgid "Paused: your AI connection changed. Turn it on again to approve {0}."
 msgstr "Satt på pause: KI-tilkoblingen din er endret. Slå den på igjen for å godkjenne {0}."
+
+#: src/features/autopilot/screens.tsx
+msgid "Paused. Resume it on the web app, signed in: the app can pause autopilot but never switch it back on."
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Pay"
@@ -5403,6 +5795,10 @@ msgstr "Telefon"
 #: src/features/builder/design/DesignScreen.tsx
 msgid "Photo"
 msgstr "Bilde"
+
+#: src/features/linkedin/coach-text.ts
+msgid "Photo and banner"
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 msgid "Photo hidden"
@@ -5536,6 +5932,16 @@ msgstr "Forbered deg"
 msgid "Prepare for your next interview."
 msgstr "Forbered deg til neste intervju."
 
+#. placeholder {0}: result.prepared
+#. placeholder {1}: result.needsInput
+#: src/features/autopilot/model.ts
+msgid "Prepared {0}, {1} need your input. Nothing has been sent."
+msgstr ""
+
+#: src/features/autopilot/screens.tsx
+msgid "Prepared application"
+msgstr ""
+
 #: src/features/builder/download/download-screen.tsx
 #: src/features/builder/share/share-screen.tsx
 #: src/features/documents/actions.tsx
@@ -5656,6 +6062,10 @@ msgstr "Plasser en enkel e-postadresse nær toppen av den første siden. Det er 
 #: src/features/career/preferences.tsx
 msgid "Put what matters most first."
 msgstr "Sett det viktigste først."
+
+#: src/features/autopilot/screens.tsx
+msgid "Questions for you"
+msgstr ""
 
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Questions they asked, people you met, anything to remember for the next round."
@@ -5809,6 +6219,10 @@ msgstr "Leser rent"
 msgid "Ready"
 msgstr "Ferdig"
 
+#: src/features/autopilot/screens.tsx
+msgid "Ready to review"
+msgstr ""
+
 #: src/features/documents/search.tsx
 msgid "Recent searches"
 msgstr "Siste søk"
@@ -5875,6 +6289,7 @@ msgstr "Oppdater papirkurven før du fortsetter."
 msgid "Refreshing"
 msgstr "Oppdaterer"
 
+#: src/features/autopilot/screens.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Reject"
 msgstr "Avvis"
@@ -5883,6 +6298,7 @@ msgstr "Avvis"
 msgid "Reject all"
 msgstr "Avvis alle"
 
+#: src/features/autopilot/screens.tsx
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Rejected"
 msgstr "Avvist"
@@ -6126,6 +6542,10 @@ msgstr "CV-ens språk"
 msgid "Resume sent {0}"
 msgstr "CV sendt {0}"
 
+#: src/features/linkedin/coach.tsx
+msgid "Resume to build from"
+msgstr ""
+
 #: src/features/documents/library.tsx
 #: src/features/documents/search.tsx
 msgid "Resumes"
@@ -6304,6 +6724,10 @@ msgstr "Lagre en ubeskyttet kopi, uten passord og uten tillatelsesbegrensninger.
 msgid "Save and prepare resume"
 msgstr "Lagre og klargjør CV"
 
+#: src/features/autopilot/screens.tsx
+msgid "Save answer"
+msgstr ""
+
 #: src/features/applications/InterviewSheet.tsx
 msgid "Save interview"
 msgstr "Lagre intervju"
@@ -6394,6 +6818,10 @@ msgstr "Planlagt arbeid er ikke tilgjengelig på denne serveren. Be serveradmini
 #: src/features/builder/shared/model.ts
 msgid "School"
 msgstr "Skole"
+
+#: src/features/career/home.tsx
+msgid "Scores your profile text and suggests rewrites"
+msgstr ""
 
 #: src/features/applications/model.ts
 msgid "screening"
@@ -6576,6 +7004,10 @@ msgstr "Angir seksjonstitler, datoord og tekstretning. Innholdet ditt blir ikke 
 #: src/features/settings/SettingsScreen.tsx
 msgid "Settings"
 msgstr "Innstillinger"
+
+#: src/features/autopilot/screens.tsx
+msgid "Settle this on the web app; it needs a screen the phone doesn't have yet."
+msgstr ""
 
 #: src/features/builder/download/download-screen.tsx
 #: src/features/builder/share/share-screen.tsx
@@ -6771,8 +7203,25 @@ msgstr "Situasjon"
 
 #: src/features/builder/shared/model.ts
 #: src/features/career/facts.tsx
+#: src/features/linkedin/coach-text.ts
 msgid "Skills"
 msgstr "Ferdigheter"
+
+#: src/features/linkedin/coach-text.ts
+msgid "Skills on your resume that your LinkedIn list is missing, including some your saved postings ask for."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Skills on your resume that your LinkedIn list is missing."
+msgstr ""
+
+#: src/features/linkedin/coach.tsx
+msgid "Skills, separated by commas"
+msgstr ""
+
+#: src/features/linkedin/coach.tsx
+msgid "Skip"
+msgstr "Hopp over"
 
 #: src/ui/DevMenu.tsx
 msgid "Slow animations ×5"
@@ -6817,6 +7266,19 @@ msgstr "Noe tekst havner utenfor siden."
 #: src/features/public/ats-messages.ts
 msgid "Some text is rotated."
 msgstr "Noe tekst er rotert."
+
+#: src/features/autopilot/model.ts
+msgid "Something else"
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Something is said more than once in this entry."
+msgstr ""
+
+#. placeholder {0}: str(p.phrase).slice(0, 60)
+#: src/features/linkedin/coach-text.ts
+msgid "Something is said more than once: \"{0}\". Say it once."
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "Sort"
@@ -6941,6 +7403,10 @@ msgstr "sterkere verb"
 msgid "Stronger verb"
 msgstr "Sterkere verb"
 
+#: src/features/linkedin/coach.tsx
+msgid "Student"
+msgstr ""
+
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Subject"
 msgstr "Emne"
@@ -6958,10 +7424,22 @@ msgstr "Foreslå stillinger fra CV-en min"
 msgid "Suggest the {0} edit again"
 msgstr "Foreslå endringen i {0} på nytt"
 
+#: src/features/linkedin/coach-text.ts
+msgid "Suggested by your AI model: {reasonText}"
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Suggested by your AI model."
+msgstr ""
+
 #. placeholder {0}: longWeekday(followUp, ws.zone)
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Suggested for {0}"
 msgstr "Foreslått for {0}"
+
+#: src/features/linkedin/coach.tsx
+msgid "Suggested rewrites"
+msgstr ""
 
 #. placeholder {0}: actionName(ask.proposal.action)
 #: src/features/builder/description/DescriptionScreen.tsx
@@ -7246,6 +7724,50 @@ msgstr "Den filen er for stor til å sjekke. PDFs opptil 25 MB arbeid."
 msgid "That recording was empty or over 2 MB. Try a shorter answer."
 msgstr "Opptaket var tomt eller over 2 MB. Prøv et kortere svar."
 
+#: src/features/linkedin/coach-text.ts
+msgid "The About has at least one figure."
+msgstr ""
+
+#. placeholder {0}: num(p.length)
+#. placeholder {1}: num(p.max)
+#: src/features/linkedin/coach-text.ts
+msgid "The About is {0} characters, over the {1} LinkedIn allows."
+msgstr ""
+
+#. placeholder {0}: num(p.words)
+#: src/features/linkedin/coach-text.ts
+msgid "The About is {0} words, enough to say something."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The About is easy to scan."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The About is not in the first person. Most people write it as \"I\", which reads as a person, not a brochure."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The About is one long block. A blank line between two or three short paragraphs is easier to read."
+msgstr ""
+
+#. placeholder {0}: num(p.words)
+#: src/features/linkedin/coach-text.ts
+msgid "The About is only {0} words. Around 60 or more lets a reader learn what you do and what you want next."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The About section is empty. It is the one place to say in your own words who you are."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The About uses few of the words your saved postings share. Work one in only where it is true of you."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The About uses words your saved postings use."
+msgstr ""
+
 #: src/data/actions.ts
 #: src/data/scope.ts
 msgid "The account changed."
@@ -7256,13 +7778,41 @@ msgstr "Kontoen er endret."
 msgid "The account changed. Try again."
 msgstr "Kontoen er endret. Prøv igjen."
 
+#: src/features/linkedin/coach.tsx
+msgid "The coach works with a signed-in account and one of your resumes. Sign in to use it."
+msgstr ""
+
 #: src/features/settings/providers.ts
 msgid "The connection test failed. Check the key, model and address, then try again."
 msgstr "Tilkoblingstesten mislyktes. Kontroller nøkkel, modell og adresse, og prøv igjen."
 
+#: src/features/linkedin/coach-text.ts
+msgid "The description is short. Two or three lines on what you did and what came of it is enough."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The description on your resume for this employer. Your LinkedIn entry is shorter or has no figures."
+msgstr ""
+
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "The end date is before the start date."
 msgstr "Sluttdatoen er før startdatoen."
+
+#: src/features/linkedin/coach-text.ts
+msgid "The entry has a description."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The entry has a figure."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The entry uses none of the words your saved postings share. Add one only where it is true."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The entry uses words your saved postings use."
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "The exported PDF couldn't be checked. Try again."
@@ -7276,6 +7826,47 @@ msgstr "Filen kunne ikke leses som en CV."
 #: src/features/settings/first-send.ts
 msgid "The file you chose"
 msgstr "Filen du valgte"
+
+#: src/features/linkedin/coach-text.ts
+msgid "The first lines, which show before \"see more\", say who you are."
+msgstr ""
+
+#. placeholder {0}: str(p.role)
+#: src/features/linkedin/coach-text.ts
+msgid "The headline does not name a role like \"{0}\", which is on your saved targets. Say it only if it is true of you."
+msgstr ""
+
+#. placeholder {0}: num(p.length)
+#: src/features/linkedin/coach-text.ts
+msgid "The headline is {0} characters, a good length."
+msgstr ""
+
+#. placeholder {0}: num(p.length)
+#. placeholder {1}: num(p.max)
+#: src/features/linkedin/coach-text.ts
+msgid "The headline is {0} characters, over the {1} that LinkedIn allows."
+msgstr ""
+
+#. placeholder {0}: num(p.length)
+#: src/features/linkedin/coach-text.ts
+msgid "The headline is {0} characters. A little more room lets you say what you do and for whom."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The headline is in normal capitals."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The headline names the kind of role you are aiming for."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The headline uses few of the words your saved postings share. Add one only if it describes you."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "The headline uses words your saved postings use."
+msgstr ""
 
 #: src/features/settings/first-send.ts
 msgid "The job posting"
@@ -7313,6 +7904,10 @@ msgstr "Sidene er bilder, uten tekst bak seg."
 msgid "The passwords don't match."
 msgstr "Passordene samsvarer ikke."
 
+#: src/features/autopilot/model.ts
+msgid "The pay"
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "The posting text or retrieved page. Links also go to the reader and the site being read."
 msgstr "Utlysningsteksten eller siden som ble hentet. Lenker går også til leseren og nettstedet som leses."
@@ -7337,9 +7932,17 @@ msgstr "CV-en som den er"
 msgid "The same line repeats on every page."
 msgstr "Den samme linjen gjentas på hver side."
 
+#: src/features/linkedin/coach-text.ts
+msgid "The same sentence appears under more than one job. Each role is better with its own words."
+msgstr ""
+
 #: src/features/settings/ProviderScreen.tsx
 msgid "The saved key isn't sent to a new base URL. Enter it again."
 msgstr "Den lagrede nøkkelen sendes ikke til en ny basis-URL. Tast inn nøkkelen igjen."
+
+#: src/features/linkedin/coach-text.ts
+msgid "The school on your resume. Your LinkedIn has none."
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "The score counts how reliably software reads your resume. It doesn't predict whether you'll be shortlisted."
@@ -7352,6 +7955,10 @@ msgstr "Serveren svarte ikke"
 #: src/features/settings/providers.ts
 msgid "The service couldn't be reached. Check the address and connection, then try again."
 msgstr "Fikk ikke kontakt med tjenesten. Kontroller adressen og tilkoblingen, og prøv igjen."
+
+#: src/features/linkedin/coach-text.ts
+msgid "The skills list fits LinkedIn's limit."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "The text comes out unreadable."
@@ -7372,6 +7979,18 @@ msgstr "Tema"
 #: src/features/public/ats-messages.ts
 msgid "There is a gap between two dated roles."
 msgstr "Det er et opphold mellom to daterte roller."
+
+#: src/features/linkedin/coach-text.ts
+msgid "There is no description."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "There is no figure in the About. If you have a true number (a count, a share, a size), one is worth adding. If not, leave it out."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "There is no headline. Without one, LinkedIn shows only your latest job title."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "There is no link to a profile, portfolio or repository."
@@ -7590,6 +8209,10 @@ msgstr "Dette tidspunktet finnes ikke i valgt tidssone. Velg et annet tidspunkt.
 msgid "Three edits lean this resume toward Lumen's focus on design systems and accessibility. One needs a fact from you first."
 msgstr "Tre endringer retter CV-en mot Lumens fokus på designsystemer og tilgjengelighet. Én trenger en faktaopplysning fra deg først."
 
+#: src/features/linkedin/coach-text.ts
+msgid "Three items in Featured give a fuller picture than one."
+msgstr ""
+
 #. placeholder {0}: app.company
 #: src/features/applications/StageSheet.tsx
 msgid "Tick what you sent to {0}. Those versions are kept with this application."
@@ -7636,6 +8259,10 @@ msgstr "Til"
 #: src/features/applications/InsightsScreen.tsx
 msgid "to first reply"
 msgstr "til første svar"
+
+#: src/features/autopilot/screens.tsx
+msgid "To review"
+msgstr ""
 
 #: src/features/workspace/PrepScreen.tsx
 msgid "today"
@@ -8107,6 +8734,10 @@ msgstr "Besøkende oppgir det før de ser siden. Minst 6 tegn."
 msgid "Volunteer"
 msgstr "Frivillig"
 
+#: src/features/linkedin/coach-text.ts
+msgid "We have your profile address."
+msgstr ""
+
 #: src/features/settings/AIScreen.tsx
 msgid "Web access"
 msgstr "Netttilgang"
@@ -8146,6 +8777,10 @@ msgstr "Velkommen, {0}."
 msgid "What a parser reads"
 msgstr "Hva en parser leser"
 
+#: src/features/linkedin/coach-text.ts
+msgid "What changed because of this work?"
+msgstr ""
+
 #: src/features/builder/description/DescriptionScreen.tsx
 msgid "What changed because of this?"
 msgstr "Hva endret seg på grunn av dette?"
@@ -8165,6 +8800,10 @@ msgstr "Hva som skjedde"
 #: src/features/workspace/DebriefScreen.tsx
 msgid "What happened?"
 msgstr "Hva skjedde?"
+
+#: src/features/autopilot/screens.tsx
+msgid "What happens next"
+msgstr ""
 
 #: src/features/career/stories.tsx
 msgid "What I did"
@@ -8207,6 +8846,10 @@ msgstr "Hva du sa"
 msgid "What you sent"
 msgstr "Det du sendte"
 
+#: src/features/autopilot/screens.tsx
+msgid "When the drafts and questions are settled, approve this packet on the queue. Nothing is sent: you apply on the employer's site yourself."
+msgstr ""
+
 #: src/features/applications/InterviewSheet.tsx
 #: src/features/settings/FirstSendSheet.tsx
 #: src/features/workspace/ApplyScreen.tsx
@@ -8220,6 +8863,10 @@ msgstr "Hvor svarene kom fra"
 #: src/features/career/preferences.tsx
 msgid "Where to look"
 msgstr "Hvor du kan lete"
+
+#: src/features/linkedin/coach.tsx
+msgid "Where you are"
+msgstr ""
 
 #. placeholder {0}: localParts(asLocal(choices[0]?.instant ?? now(), zone)).time
 #: src/features/applications/InterviewSheet.tsx
@@ -8245,6 +8892,14 @@ msgstr "Hvem du skal møte"
 #: src/features/workspace/PracticeScreen.tsx
 msgid "Why do you want this role at {company}?"
 msgstr "Hvorfor vil du ha denne rollen hos {company}?"
+
+#: src/features/autopilot/screens.tsx
+msgid "Why isn't it for you?"
+msgstr ""
+
+#: src/features/autopilot/screens.tsx
+msgid "Why it was prepared"
+msgstr ""
 
 #: src/features/builder/design/presets.ts
 msgid "Wide"
@@ -8360,6 +9015,14 @@ msgstr "Skriving"
 msgid "Writing suggestions come from the assistant and aren't part of the score."
 msgstr "Skriveforslag kommer fra assistenten og inngår ikke i poengsummen."
 
+#: src/features/autopilot/model.ts
+msgid "Wrong level"
+msgstr ""
+
+#: src/features/autopilot/model.ts
+msgid "Wrong place"
+msgstr ""
+
 #: src/features/builder/entry/MonthPickerSheet.tsx
 msgid "Year"
 msgstr "År"
@@ -8387,6 +9050,52 @@ msgstr "Du kan koble fra når som helst i Innstillinger › Konto › Tilkoblede
 #: src/auth/messages.ts
 msgid "You canceled the sign-in before it finished."
 msgstr "Du avbrøt innloggingen før den var ferdig."
+
+#: src/features/linkedin/coach-text.ts
+msgid "You checked your Open to work setting."
+msgstr ""
+
+#: src/features/linkedin/coach.tsx
+msgid "You don't have a resume yet, so the coach can score your text but not suggest rewrites from it."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "You have a banner."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "You have a headline."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "You have a profile photo."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "You have an About section."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "You have an education entry."
+msgstr ""
+
+#: src/features/autopilot/model.ts
+msgid "You have reached today's limit."
+msgstr ""
+
+#: src/features/linkedin/coach.tsx
+msgid "You haven't saved a target role, so the headline and About are not checked against one."
+msgstr ""
+
+#. placeholder {0}: num(p.count)
+#: src/features/linkedin/coach-text.ts
+msgid "You list {0} skills."
+msgstr ""
+
+#. placeholder {0}: num(p.count)
+#: src/features/linkedin/coach-text.ts
+msgid "You list {0} skills. Five or more that you can back up helps people find and read you."
+msgstr ""
 
 #: src/data/career-tools.ts
 msgid "You said"
@@ -8420,6 +9129,32 @@ msgstr "Du er ajour. Nye stillinger, påminnelser og ferdige forberedelser vises
 msgid "You're using a guest account"
 msgstr "Du bruker en gjestekonto"
 
+#. placeholder {0}: str(p.handle)
+#: src/features/linkedin/coach-text.ts
+msgid "Your address ends in a run of characters LinkedIn made up (\"{0}\"). You can choose a plain one from Edit public profile and URL."
+msgstr ""
+
+#. placeholder {0}: num(p.length)
+#: src/features/linkedin/coach-text.ts
+msgid "Your address is {0} characters. A shorter one is easier to put on a resume."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Your address is short."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Your address reads as a name."
+msgstr ""
+
+#: src/features/linkedin/coach.tsx
+msgid "Your AI model"
+msgstr ""
+
+#: src/features/linkedin/coach.tsx
+msgid "Your AI model didn't answer. Your other suggestions are unchanged."
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "Your AI settings changed while you were deciding. Nothing was sent; try again."
 msgstr "AI-innstillingene dine endret seg mens du bestemte deg. Ingenting ble sendt; prøv igjen."
@@ -8427,6 +9162,10 @@ msgstr "AI-innstillingene dine endret seg mens du bestemte deg. Ingenting ble se
 #: src/features/workspace/PracticeScreen.tsx
 msgid "Your answer"
 msgstr "Svaret ditt"
+
+#: src/features/autopilot/screens.tsx
+msgid "Your answer, in your own words"
+msgstr ""
 
 #: src/features/workspace/PracticeScreen.tsx
 msgid "Your answers and their feedback appear here, newest first."
@@ -8480,6 +9219,19 @@ msgstr "Overskriftene dine ser like ut som brødteksten."
 msgid "Your lines are packed very tightly."
 msgstr "Linjeavstanden din er svært tett."
 
+#. placeholder {0}: str(p.wanted)
+#: src/features/linkedin/coach-text.ts
+msgid "Your location does not match a place you want to work, like \"{0}\". That can be right; check that it is what you mean."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Your location is set."
+msgstr ""
+
+#: src/features/linkedin/coach-text.ts
+msgid "Your location matches a place you want to work."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Your margins are very narrow."
 msgstr "Margene dine er svært smale."
@@ -8505,6 +9257,14 @@ msgstr "Telefonnummeret ditt er skrevet i et uvanlig format."
 #: src/features/builder/basics/BasicsScreen.tsx
 msgid "Your photo"
 msgstr "Bildet ditt"
+
+#: src/features/linkedin/coach-text.ts
+msgid "Your photo is clear and recent."
+msgstr ""
+
+#: src/features/linkedin/coach.tsx
+msgid "Your profile"
+msgstr ""
 
 #: src/features/settings/ProfileScreen.tsx
 msgid "Your profile changed on another device"
@@ -8541,6 +9301,14 @@ msgstr "CV-en din og lagrede faktaopplysninger"
 #: src/features/builder/check/issues.ts
 msgid "Your resume has a photo"
 msgstr "Din CV har et bilde"
+
+#: src/features/linkedin/coach-text.ts
+msgid "Your resume has no summary. In a sentence, who are you and what are you aiming for? Write it in your own words."
+msgstr ""
+
+#: src/features/linkedin/coach.tsx
+msgid "Your resume has nothing more to offer for these sections."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Your resume uses \"I\" and \"my\"."
@@ -8581,6 +9349,10 @@ msgstr "Kortlenken din"
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Your short link rx.cv/{username} opens this one."
 msgstr "Kortlenken rx.cv/{username} åpner denne."
+
+#: src/features/linkedin/coach-text.ts
+msgid "Your skills include terms your saved postings share."
+msgstr ""
 
 #: src/features/applications/actions.ts
 msgid "Your stages changed somewhere else. They've been refreshed; try again."
