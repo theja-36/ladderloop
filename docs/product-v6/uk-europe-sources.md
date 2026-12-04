@@ -16,20 +16,20 @@ on `FLAG_ENABLE_JOB_SOURCE_FETCH`. Nothing here is legal advice; re-read the ter
 | SmartRecruiters                        | Per employer (large European employers)     | None for public postings           | Not stated; 10 requests a second per credential                                  | `smartrecruiters.ts`; one detail call per new posting, at most 20 per read; shape checked live                                                       |
 | Personio                               | Per employer (common in Germany and Europe) | None                               | Not stated                                                                       | `personio.ts`; read as XML (`listings/xml.ts`); shape checked against Personio's own feed                                                            |
 | NAV pam-stilling-feed                  | Norway                                      | Production token from NAV by email | Free; republishing allowed; remove inactive ads at once; apply via the source    | `nav.ts`; a change log read from 12 hours back, ads fetched one by one (20 a read), contact details never read; shapes checked with NAV's test token |
+| Le Forem open data                     | Wallonia (Belgium)                          | None                               | CC BY-SA 4.0; anonymous daily cap on the portal                                  | `le-forem.ts`; from the dataset metadata (records were rate limited); no job text                                                                    |
+| NHS Jobs Self-Serve XML                | England and Wales                           | None                               | Not found for third-party products                                               | `nhs-jobs.ts`; shape checked live; 10 a page; adverts close on their closing date                                                                    |
+| Jooble                                 | UK and 25 European country sites            | One key per country                | API terms not stated; site terms forbid republishing without written permission  | `jooble.ts`; POST search, key in the URL path; from the docs only                                                                                    |
 
 Built earlier: Reed (UK), Adzuna (UK and Europe), Arbeitnow (Germany and Europe), Himalayas, Greenhouse, Lever, Ashby.
 
 ## Recorded, not built
 
-| Source                              | Why not yet                                                                       |
-| ----------------------------------- | --------------------------------------------------------------------------------- |
-| Le Forem (Wallonia)                 | CC BY-SA 4.0 open data, but no description field and a shared anonymous daily cap |
-| NHS Jobs (England, Wales)           | XML/RSS self-serve feed; terms not found                                          |
-| France Travail                      | Restricted access, currently not exposed while reuse terms are reviewed           |
-| EURES                               | Members and partners only                                                         |
-| Careerjet                           | Live per-user search only (user IP and browser sent), no storing as a feed        |
-| Jooble                              | Key per country, 100 requests a day; terms not read                               |
-| Teamtailor, JOIN, Homerun, Pinpoint | Need a key each employer creates; possible later as an employer opt-in            |
+| Source                              | Why not yet                                                                |
+| ----------------------------------- | -------------------------------------------------------------------------- |
+| France Travail                      | Restricted access, currently not exposed while reuse terms are reviewed    |
+| EURES                               | Members and partners only                                                  |
+| Careerjet                           | Live per-user search only (user IP and browser sent), no storing as a feed |
+| Teamtailor, JOIN, Homerun, Pinpoint | Need a key each employer creates; possible later as an employer opt-in     |
 
 ## No public route found
 

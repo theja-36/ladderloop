@@ -1,5 +1,15 @@
 # Progress Log
 
+## 2026-12-04: Le Forem, NHS Jobs and Jooble adapters (built in parallel)
+
+- Le Forem (Wallonia; CC BY-SA 4.0 open data on odwb.be): from the dataset metadata, as the records endpoint was over
+  its anonymous daily cap; no job text in the data.
+- NHS Jobs (England and Wales; XML, no key): shape checked against the live feed; 10 vacancies a page, so adverts close
+  on their closing date rather than by absence. Terms for third-party products were not found.
+- Jooble (UK and European country sites): from the documentation only. The poller can now read with POST and put a
+  key in the URL path; `JOOBLE_API_KEYS` holds one key per country site (`uk=KEY,de=KEY`).
+- All three stay off until approved. Checks: typecheck 21/21, lint, boundaries; adapter tests 90.
+
 ## 2026-12-04: NAV Norway adapter
 
 - `adapters/nav.ts`: NAV's arbeidsplassen feed is a change log, so each read starts 12 hours back (`If-Modified-Since`),
