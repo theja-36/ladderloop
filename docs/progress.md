@@ -1,5 +1,16 @@
 # Progress Log
 
+## 2026-12-04: Job sources admin screen (D-087)
+
+- Settings, Job sources (operators only): every registry entry with its terms, restrictions, evidence, the settings
+  it needs (shown only as set or not set), its boards and the approval history. Operators approve a source with a
+  scope (and a licence reference where one is needed), revoke it, and add boards with each reader's own rules.
+- Approvals are stored in `job_source_approval` (migration `20261204201816_job_source_approval`); the poller and
+  Discover's coverage read them. A prohibited source, the link reader and entries with no reader can't be approved.
+- Fix: listings now carry their registry id, so the credit line shown matches the source (JobTech, NAV and others
+  have registry ids that differ from their reader's name).
+- Checked in the local preview with a synthetic operator account: approve, board added, phone width, no console errors.
+
 ## 2026-12-04: Le Forem, NHS Jobs and Jooble adapters (built in parallel)
 
 - Le Forem (Wallonia; CC BY-SA 4.0 open data on odwb.be): from the dataset metadata, as the records endpoint was over

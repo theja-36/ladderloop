@@ -57,6 +57,9 @@ All of them have only been tested with stand-ins so far.
 
 ### Job listings
 
+Approve sources in Settings, Job sources, signed in with an admin account (D-087). Each approval records its scope and,
+for licensed sources, the licence relied on. Reading also needs `FLAG_ENABLE_JOB_SOURCE_FETCH=true`.
+
 | Source                                   | Kind             | What you do                                                                                                       | Then                                                                                                                                                                                                   |
 | ---------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | USAJOBS (US federal)                     | Connect          | Read the terms, request the free key under a role email, approve the source in writing                            | `USAJOBS_API_KEY`, `USAJOBS_CONTACT_EMAIL`, `FLAG_ENABLE_JOB_SOURCE_FETCH=true`. Steps: `product-v2/usajobs-activation.md`                                                                             |
