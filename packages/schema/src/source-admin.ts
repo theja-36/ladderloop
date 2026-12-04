@@ -1,5 +1,5 @@
 import z from "zod";
-import { approvalStatusSchema } from "./job-sources";
+import { approvalStatusSchema, EDITABLE_TERMS_STATUSES, EVIDENCE_KINDS } from "./job-sources";
 
 /** The operator's job-source screen (docs/decisions.md D-087). Settings are shown only as set or not set. */
 export const sourceAdminViewSchema = z.strictObject({
@@ -17,6 +17,36 @@ export const sourceAdminViewSchema = z.strictObject({
 			),
 			attribution: z.string().nullable(),
 			adapter: z.enum(["none", "planned", "available"]),
+			/** Whether an operator may edit this entry's terms (D-088). */
+			termsEditable: z.boolean(),
+			/** The newest operator edit of the terms, when there is one; the fields above already include it. */
+			termsEdit: z
+				.strictObject({
+					editedByName: z.string(),
+					editedAt: z.string(),
+					note: z.string(),
+					/** The terms changed after the current approval was recorded: re-read before relying on it. */
+					changedSinceApproval: z.boolean(),
+				})
+				.nullable(),
+			/** The registry's own text in code, to compare with or go back to. */
+			registryTerms: z.strictObject({
+				status: approvalStatusSchema,
+				restrictions: z.array(z.string()),
+				evidence: z.array(
+					z.strictObject({ kind: z.string(), reference: z.string(), date: z.string(), note: z.string().nullable() }),
+				),
+				attribution: z.string().nullable(),
+			}),
+			termsHistory: z.array(
+				z.strictObject({
+					id: z.string(),
+					status: z.string().nullable(),
+					note: z.string(),
+					editedByName: z.string(),
+					editedAt: z.string(),
+				}),
+			),
 			approvable: z.boolean(),
 			needsLicence: z.boolean(),
 			approval: z
@@ -169,4 +199,23 @@ export const updateBoardInputSchema = z.strictObject({
 	label: z.string().trim().min(1).max(120).optional(),
 	/** Between 15 minutes and 7 days. */
 	intervalMinutes: z.number().int().min(15).max(10_080).optional(),
+});
+
+export const updateTermsInputSchema = z.strictObject({
+	registryId: z.string().min(1).max(64),
+	status: z.enum(EDITABLE_TERMS_STATUSES),
+	restrictions: z.array(z.string().trim().min(1).max(300)).max(20),
+	evidence: z
+		.array(
+			z.strictObject({
+				kind: z.enum(EVIDENCE_KINDS),
+				reference: z.string().trim().min(1).max(500),
+				date: z.iso.date(),
+				note: z.string().trim().max(600).nullable().optional(),
+			}),
+		)
+		.max(10),
+	attribution: z.string().trim().max(200).nullable(),
+	/** Why the terms changed: what was read, or who said so. */
+	note: z.string().trim().min(10).max(600),
 });

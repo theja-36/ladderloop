@@ -249,7 +249,14 @@ export const listingViewSchema = z.strictObject({
 	status: listingStatusSchema,
 	isSample: z.boolean(),
 	/** `registryId` names the registry entry, for its attribution and terms. */
-	source: z.strictObject({ id: z.string(), label: z.string(), adapter: z.string(), registryId: z.string() }),
+	source: z.strictObject({
+		id: z.string(),
+		label: z.string(),
+		adapter: z.string(),
+		registryId: z.string(),
+		/** The credit line to show with the listing, as the source's current terms require. */
+		attribution: z.string().nullable(),
+	}),
 	firstSeenAt: z.string(),
 	lastSeenAt: z.string(),
 	lastCheckedAt: z.string(),

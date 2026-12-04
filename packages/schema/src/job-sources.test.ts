@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vite-plus/test";
-import { approvalProblem, canFetchFrom, getJobSource, isApprovable, JOB_SOURCES } from "./job-sources";
+import {
+	approvalProblem,
+	canFetchFrom,
+	getJobSource,
+	isApprovable,
+	isTermsEditable,
+	JOB_SOURCES,
+	withTerms,
+} from "./job-sources";
 import { VERIFIED_JOB_SOURCES, MARKETS } from "./markets";
 
 describe("job-source registry", () => {
@@ -86,6 +94,62 @@ describe("job-source registry", () => {
 			expect(approvalProblem(getJobSource("jobicy"), { scope: "ok" })).toBe("scope-missing");
 			expect(approvalProblem(getJobSource("jobicy"), { scope: "Show remote jobs with credit to Jobicy" })).toBeNull();
 			expect(approvalProblem(undefined, { scope: "anything at all" })).toBe("unknown-source");
+		});
+	});
+
+	describe("terms an operator edits (D-088)", () => {
+		const stored = { registryId: "jobicy", scope: "Show remote jobs credited to Jobicy", licenceReference: null };
+		const terms = (status: string | null, extra: Record<string, unknown> = {}) => ({
+			registryId: "jobicy",
+			status,
+			restrictions: null,
+			evidence: null,
+			attribution: null,
+			...extra,
+		});
+		it("lets an edit make a source prohibited or licence-required, which closes it to a stored approval", () => {
+			expect(canFetchFrom("jobicy", true, stored, terms(null))).toEqual({ allowed: true });
+			expect(canFetchFrom("jobicy", true, stored, terms("prohibited"))).toEqual({
+				allowed: false,
+				reason: "not-approved",
+			});
+			expect(canFetchFrom("jobicy", true, stored, terms("licence-required"))).toEqual({
+				allowed: false,
+				reason: "not-approved",
+			});
+			expect(
+				canFetchFrom("jobicy", true, { ...stored, licenceReference: "Licence 1" }, terms("licence-required")),
+			).toEqual({
+				allowed: true,
+			});
+		});
+		it("never sets permitted, and ignores an edit for another entry or a non-editable one", () => {
+			const jobicy = getJobSource("jobicy");
+			const manual = getJobSource("manual");
+			if (!jobicy || !manual) throw new Error("registry");
+			expect(withTerms(jobicy, terms("permitted")).approval.status).toBe(jobicy.approval.status);
+			expect(withTerms(jobicy, { ...terms("prohibited"), registryId: "lever" })).toBe(jobicy);
+			expect(isTermsEditable(manual)).toBe(false);
+			expect(withTerms(manual, { ...terms("prohibited"), registryId: "manual" })).toBe(manual);
+		});
+		it("replaces only the fields the edit sets", () => {
+			const jobicy = getJobSource("jobicy");
+			if (!jobicy) throw new Error("registry");
+			const edited = withTerms(
+				jobicy,
+				terms(null, {
+					restrictions: ["Credit Jobicy"],
+					attribution: "Source: Jobicy",
+					evidence: [{ kind: "terms", reference: "https://jobicy.com/terms", date: "2026-12-04" }],
+				}),
+			);
+			expect(edited.approval.restrictions).toEqual(["Credit Jobicy"]);
+			expect(edited.attribution).toBe("Source: Jobicy");
+			expect(edited.approval.evidence).toEqual([
+				{ kind: "terms", reference: "https://jobicy.com/terms", date: "2026-12-04" },
+			]);
+			expect(edited.approval.status).toBe(jobicy.approval.status);
+			expect(withTerms(jobicy, terms(null)).attribution).toBe(jobicy.attribution);
 		});
 	});
 });

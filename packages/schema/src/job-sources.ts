@@ -628,6 +628,55 @@ export const getJobSource = (id: string): JobSource | undefined => JOB_SOURCES.f
  */
 export type StoredApproval = { registryId: string; scope: string; licenceReference: string | null };
 
+/** The statuses an operator may set when editing terms (D-088). Never "permitted": approval is its own record. */
+export const EDITABLE_TERMS_STATUSES = ["unreviewed", "licence-required", "prohibited"] as const;
+export type EditableTermsStatus = (typeof EDITABLE_TERMS_STATUSES)[number];
+
+/** An operator's newest edit of an entry's terms. A null field keeps the registry's value. */
+export type TermsRevision = {
+	registryId: string;
+	status: string | null;
+	restrictions: string[] | null;
+	evidence: { kind: string; reference: string; date: string; note?: string | undefined }[] | null;
+	attribution: string | null;
+};
+
+/** Whether an operator may edit this entry's terms: not the manual, sample or link-reader entries. */
+export const isTermsEditable = (entry: JobSource) =>
+	entry.kind !== "user-provided" && entry.kind !== "synthetic" && entry.kind !== "arbitrary-url";
+
+export const EVIDENCE_KINDS = ["vendor-docs", "terms", "licence", "written-permission"] as const;
+
+/**
+ * The entry as it stands with an operator's edit applied (D-088). Only the fields the edit sets change, and only for
+ * entries whose terms are editable; a stored status other than the editable ones is ignored.
+ */
+export function withTerms(entry: JobSource, terms: TermsRevision | null | undefined): JobSource {
+	if (!terms || terms.registryId !== entry.id || !isTermsEditable(entry)) return entry;
+	const status = (EDITABLE_TERMS_STATUSES as readonly string[]).includes(terms.status ?? "")
+		? (terms.status as EditableTermsStatus)
+		: entry.approval.status;
+	return {
+		...entry,
+		approval: {
+			...entry.approval,
+			status,
+			restrictions: terms.restrictions ?? entry.approval.restrictions,
+			evidence: terms.evidence
+				? terms.evidence
+						.filter((item) => (EVIDENCE_KINDS as readonly string[]).includes(item.kind))
+						.map((item) => ({
+							kind: item.kind as (typeof EVIDENCE_KINDS)[number],
+							reference: item.reference,
+							date: item.date,
+							...(item.note ? { note: item.note } : {}),
+						}))
+				: entry.approval.evidence,
+		},
+		...(terms.attribution !== null ? { attribution: terms.attribution } : {}),
+	};
+}
+
 /**
  * Whether an operator may record an approval for this entry in the admin screen. Never for prohibited sources, never
  * for the user-supplied and synthetic entries (they need none), never for reading arbitrary links (D-003), and only
@@ -664,9 +713,12 @@ export function canFetchFrom(
 	id: string,
 	operatorEnabled: boolean,
 	stored: StoredApproval | null = null,
+	terms: TermsRevision | null = null,
 ): FetchDecision {
-	const entry = getJobSource(id);
-	if (!entry) return { allowed: false, reason: "unknown-source" };
+	const registered = getJobSource(id);
+	if (!registered) return { allowed: false, reason: "unknown-source" };
+	// An operator's terms edit can make a source licence-required or prohibited, which closes it to a stored approval.
+	const entry = withTerms(registered, terms);
 	const approved =
 		entry.approval.status === "permitted" ||
 		(stored !== null &&
