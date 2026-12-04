@@ -1,6 +1,7 @@
 export * from "./agent";
 export * from "./ai-usage";
 export * from "./applications";
+export * from "./autopilot";
 export * from "./career";
 export * from "./auth";
 export * from "./cover-letter";

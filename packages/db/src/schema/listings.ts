@@ -160,7 +160,10 @@ export const savedSearch = pg.pgTable(
 			.references(() => user.id, { onDelete: "cascade" }),
 		name: pg.text("name").notNull(),
 		query: pg.jsonb("query").notNull().$type<ListingQuery>(),
+		/** `off`, `instant` (alert after each poll), `daily` or `weekly` (digest). */
 		notify: pg.text("notify").notNull().default("off"),
+		/** When `instant` was chosen: listings first seen before this never alert, so turning it on does not flood. */
+		instantSince: pg.timestamp("instant_since", { withTimezone: true }),
 		pausedAt: pg.timestamp("paused_at", { withTimezone: true }),
 		lastRunAt: pg.timestamp("last_run_at", { withTimezone: true }),
 		createdAt: pg.timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
@@ -193,7 +196,13 @@ export const discoverVisit = pg.pgTable("discover_visit", {
 	lastVisitAt: pg.timestamp("last_visit_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
-/** An employer on an official sponsor register. Evidence about the employer, never about a role or a person. */
+/**
+ * An employer on an official sponsor register. Evidence about the employer, never about a role or a person. One row per
+ * register line (an employer holds one line per route). `market` is the ISO country the register covers, so a second
+ * register (US DOL disclosures, Canada LMIA, Australia accredited sponsors) is another importer writing the same table
+ * with its own market; `importBatchId` identifies the import that wrote a line, and an import replaces the previous
+ * batch of the same market and register name as one transaction.
+ */
 export const sponsorRegisterEntry = pg.pgTable(
 	"sponsor_register_entry",
 	{
@@ -202,13 +211,54 @@ export const sponsorRegisterEntry = pg.pgTable(
 		registerName: pg.text("register_name").notNull(),
 		organisation: pg.text("organisation").notNull(),
 		organisationNorm: pg.text("organisation_norm").notNull(),
+		/** Words sorted, without "the" and "and"; empty under two words. The key of the token-set match. */
+		organisationTokenKey: pg.text("organisation_token_key").notNull().default(""),
+		/** The normalised name without spaces; empty under six characters. The key of the compact match. */
+		organisationCompactKey: pg.text("organisation_compact_key").notNull().default(""),
+		town: pg.text("town"),
+		county: pg.text("county"),
+		/** The licence type as published, e.g. `Worker`, `Temporary Worker`. */
+		licenceType: pg.text("licence_type"),
 		route: pg.text("route"),
 		rating: pg.text("rating"),
 		sourceUrl: pg.text("source_url").notNull(),
 		registerDate: pg.date("register_date"),
+		importBatchId: pg.text("import_batch_id"),
 		importedAt: pg.timestamp("imported_at", { withTimezone: true }).notNull().defaultNow(),
 	},
-	(t) => [pg.index().on(t.market, t.organisationNorm)],
+	(t) => [
+		pg.index().on(t.market, t.organisationNorm),
+		pg.index().on(t.market, t.organisationTokenKey),
+		pg.index().on(t.market, t.organisationCompactKey),
+		pg.index().on(t.importBatchId),
+	],
+);
+
+/**
+ * A listing a person was already alerted about, so one listing alerts a person once however many saved searches match
+ * it and however many polls see it.
+ */
+export const listingAlert = pg.pgTable(
+	"listing_alert",
+	{
+		userId: pg
+			.text("user_id")
+			.notNull()
+			.references(() => user.id, { onDelete: "cascade" }),
+		listingId: pg
+			.text("listing_id")
+			.notNull()
+			.references(() => jobListing.id, { onDelete: "cascade" }),
+		searchId: pg.text("search_id"),
+		/** The run that recorded it; one run sends at most one message per person. */
+		batchKey: pg.text("batch_key").notNull(),
+		createdAt: pg.timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+	},
+	(t) => [
+		pg.primaryKey({ columns: [t.userId, t.listingId] }),
+		pg.index().on(t.listingId),
+		pg.index().on(t.userId, t.createdAt),
+	],
 );
 
 /**
