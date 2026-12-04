@@ -928,8 +928,10 @@ msgstr "{0} reageerde niet."
 msgid "{0} each · {1} requests"
 msgstr ""
 
+#. placeholder {0}: board.consecutiveFailures
 #. placeholder {0}: source.consecutiveFailures
 #: src/features/discover/coverage-sheet.tsx
+#: src/features/settings/sources.tsx
 msgid "{0} failed reads in a row"
 msgstr ""
 
@@ -1043,6 +1045,11 @@ msgstr "{0} regels"
 #. placeholder {0}: data.hiddenByUnknowns
 #: src/features/discover/discover-page.tsx
 msgid "{0} listings are hidden because they don't say something you filtered on. You can keep them in view from the filters."
+msgstr ""
+
+#. placeholder {0}: board.listingCount
+#: src/features/settings/sources.tsx
+msgid "{0} listings stored"
 msgstr ""
 
 #. placeholder {0}: coverage.sampleTotal
@@ -1213,6 +1220,11 @@ msgstr ""
 #. placeholder {0}: coverage.staleLiveOpen
 #: src/features/discover/coverage-sheet.tsx
 msgid "{0} open listings haven't been checked in 14 days. They're marked as such and may have closed."
+msgstr ""
+
+#. placeholder {0}: board.inUse
+#: src/features/settings/sources.tsx
+msgid "{0} people have saved or applied to them"
 msgstr ""
 
 #. placeholder {0}: document.posting.company
@@ -8387,6 +8399,10 @@ msgstr ""
 msgid "Couldn't remove the passkey. Try again."
 msgstr "Kan de toegangssleutel niet verwijderen. Probeer het opnieuw."
 
+#: src/features/settings/sources.tsx
+msgid "Couldn't remove this board."
+msgstr ""
+
 #: src/features/documents/inline-name-input.tsx
 msgid "Couldn't rename the document. Try again."
 msgstr "Kan de naam van het document niet wijzigen. Probeer het opnieuw."
@@ -8548,6 +8564,10 @@ msgstr ""
 msgid "Couldn't save these settings. Try again."
 msgstr ""
 
+#: src/features/settings/sources.tsx
+msgid "Couldn't save this board. Try again."
+msgstr ""
+
 #: src/features/career/today.tsx
 msgid "Couldn't save this role to Applications. Try again."
 msgstr "Kan deze functie niet in Sollicitaties opslaan. Probeer het opnieuw."
@@ -8703,6 +8723,10 @@ msgstr "Kan het gesprek niet starten. Probeer het opnieuw."
 
 #: src/features/discover/listing-detail.tsx
 msgid "Couldn't start this application. Try again."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Couldn't stop this board. Try again."
 msgstr ""
 
 #: src/features/career/role-suggestions.tsx
@@ -10484,6 +10508,7 @@ msgstr "Aardetinten"
 #: src/features/settings/account/profile.tsx
 #: src/features/settings/ai/providers.tsx
 #: src/features/settings/profile.tsx
+#: src/features/settings/sources.tsx
 #: src/features/workspace/portfolio-page.tsx
 msgid "Edit"
 msgstr "Bewerking"
@@ -10530,6 +10555,11 @@ msgstr "bewerk voor het versturen"
 
 #: src/features/ladderloop-home/page.tsx
 msgid "Edit beside a live page, keep versions, and export to PDF or Word. What you sent with an application stays exactly as it was."
+msgstr ""
+
+#. placeholder {0}: board.token
+#: src/features/settings/sources.tsx
+msgid "Edit board {0}"
 msgstr ""
 
 #. placeholder {0}: shownColor.token.value
@@ -11152,17 +11182,39 @@ msgstr ""
 msgid "Estimated this month: {spent}. No cap is set."
 msgstr ""
 
+#. placeholder {0}: Math.round(minutes / 1440)
+#: src/features/settings/sources.tsx
+msgid "every {0} days"
+msgstr ""
+
+#. placeholder {0}: minutes / 60
+#: src/features/settings/sources.tsx
+msgid "every {0} hours"
+msgstr ""
+
 #: src/features/career/schedules.tsx
 #: src/features/career/today.tsx
 msgid "Every {days} days at {clock} · next {next}"
 msgstr "Elke {days} dagen om {clock} · volgende {next}"
 
+#: src/features/settings/sources.tsx
+msgid "every {minutes} minutes"
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 msgid "Every 3 days"
 msgstr "Elke 3 dagen"
 
+#: src/features/settings/sources.tsx
+msgid "Every board from every source. A board is one employer or one search."
+msgstr ""
+
 #: src/features/settings/ai/assistant-access.tsx
 msgid "Every connected assistant can then run it without asking again."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "every day"
 msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
@@ -11172,6 +11224,10 @@ msgstr "Elke dag"
 #: src/features/resume/editor/check/issues.ts
 msgid "Every entry has dates in a form systems read, in order, and none in the future."
 msgstr "Elke invoer heeft datums in een formulier dat door systemen wordt gelezen, in volgorde, en geen in de toekomst."
+
+#: src/features/settings/sources.tsx
+msgid "every hour"
+msgstr ""
 
 #: src/features/discover/discover-page.tsx
 msgid "Every listing shows its source, when it was first seen and when it was last checked. There are no match scores and no guessed applicant counts."
@@ -13026,6 +13082,10 @@ msgstr ""
 #: src/features/career/schedule-sheet.tsx
 msgid "How often"
 msgstr "Hoe vaak"
+
+#: src/features/settings/sources.tsx
+msgid "How often to read it"
+msgstr ""
 
 #: src/features/linkedin/coach-guides.tsx
 msgid "How people can contact you"
@@ -16639,6 +16699,7 @@ msgstr ""
 #: src/features/settings/account/profile.tsx
 #: src/features/settings/ai/provider-fields.tsx
 #: src/features/settings/profile.tsx
+#: src/features/settings/sources.tsx
 #: src/features/workspace/contact-form.tsx
 #: src/features/workspace/portfolio-page.tsx
 msgid "Name"
@@ -16780,6 +16841,10 @@ msgstr "Bijna zwarte tekst op wit drukt netjes af en is wat sollicitantvolgsyste
 
 #: src/features/onboarding/onboarding-page.tsx
 msgid "Needed"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Needing attention"
 msgstr ""
 
 #: src/features/documents/import/import-page.tsx
@@ -17048,6 +17113,11 @@ msgstr "Volgende maand"
 msgid "Next question"
 msgstr "Volgende vraag"
 
+#. placeholder {0}: new Date(board.nextPollAt).toLocaleString()
+#: src/features/settings/sources.tsx
+msgid "next read {0}"
+msgstr ""
+
 #: src/features/career/workspace/debrief.tsx
 msgid "Next round"
 msgstr "Volgende ronde"
@@ -17184,7 +17254,15 @@ msgid "No backup codes either?"
 msgstr "Ook geen back-upcodes?"
 
 #: src/features/settings/sources.tsx
+msgid "No boards match."
+msgstr ""
+
+#: src/features/settings/sources.tsx
 msgid "No boards yet. A board is one employer or one search; add one to read anything."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "No boards yet. Open a source's details below to add one."
 msgstr ""
 
 #: src/features/settings/ai/provider-model.tsx
@@ -20123,6 +20201,10 @@ msgstr "Mensen"
 msgid "People an employer can contact appear here."
 msgstr "Mensen die een werkgever kan benaderen verschijnen hier."
 
+#: src/features/settings/sources.tsx
+msgid "People have saved or applied to listings from this board. Stop and close it instead."
+msgstr ""
+
 #: src/features/homepage/sections.tsx
 msgid "People using it"
 msgstr "Mensen die het gebruiken"
@@ -22177,6 +22259,7 @@ msgstr "Remote, hybride, een stad…"
 #: src/features/resume/share/custom-domain-field.tsx
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/assistant-access.tsx
+#: src/features/settings/sources.tsx
 #: src/features/teams/team-page.tsx
 #: src/features/workspace/portfolio-page.tsx
 #: src/features/workspace/queue-page.tsx
@@ -22199,6 +22282,12 @@ msgstr "“{name}” verwijderen?"
 #: src/features/workspace/readiness-page.tsx
 msgid "Remove {0}"
 msgstr "Verwijder {0}"
+
+#. placeholder {0}: board.token
+#. placeholder {1}: board.listingCount
+#: src/features/settings/sources.tsx
+msgid "Remove {0} with its {1} listings and its read history? This can't be undone."
+msgstr ""
 
 #. Screen reader label for button that removes a keyword chip. Variable is the current keyword text.
 #: src/components/input/chip-input.tsx
@@ -23457,6 +23546,7 @@ msgstr "Voorbeelden tonen 3 van 5"
 #: src/features/linkedin/profile-text-panel.tsx
 #: src/features/settings/account/profile.tsx
 #: src/features/settings/profile.tsx
+#: src/features/settings/sources.tsx
 #: src/features/workspace/portfolio-page.tsx
 #: src/routes/builder/$resumeId/-components/use-editor-hotkeys.ts
 #: src/routes/builder/letter/-components/letter-shell.tsx
@@ -24115,6 +24205,10 @@ msgstr "Zoek sollicitaties"
 #: src/features/command-palette/pages/navigation.tsx
 msgid "Search assistant conversations"
 msgstr "Gesprekken met assistent doorzoeken"
+
+#: src/features/settings/sources.tsx
+msgid "Search boards"
+msgstr ""
 
 #: src/features/workspace/employers-page.tsx
 msgid "Search by name"
@@ -24995,6 +25089,7 @@ msgstr "Moet ik het aanbod van {company} aannemen?"
 #: src/features/career/knowledge/facts.tsx
 #: src/features/documents/documents-page.tsx
 #: src/features/resume/editor/check/check-panel.tsx
+#: src/features/settings/sources.tsx
 #: src/features/trash/trash-page.tsx
 #: src/routes/dashboard/applications/index.tsx
 msgid "Show"
@@ -26120,6 +26215,15 @@ msgstr "Nog bezig"
 msgid "Stop"
 msgstr "Stop"
 
+#. placeholder {0}: board.token
+#: src/features/settings/sources.tsx
+msgid "Stop {0} and close its open listings? People keep what they saved or applied to. You can resume it later."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Stop and close"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Stop audio"
 msgstr "Audio stoppen"
@@ -26165,6 +26269,11 @@ msgstr "Gestopt voordat het antwoord klaar was."
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Stopped before the end. Accept it and finish it yourself, or reject it."
 msgstr "Gestopt vóór het einde. Accepteer het en maak het zelf af, of wijs het af."
+
+#. placeholder {0}: done.closed
+#: src/features/settings/sources.tsx
+msgid "Stopped. {0} open listings were closed; saved and applied ones stay with their owners."
+msgstr ""
 
 #: src/features/assistant/conversation.tsx
 msgid "Stopped. No edits were proposed."
@@ -27140,6 +27249,10 @@ msgstr "De balk toont het stadium van de sollicitatie · tijden in {timeZone}"
 
 #: src/features/teams/team-page.tsx
 msgid "The board is turned off for this team."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "The board name itself can't change; add a new board for a different search or employer."
 msgstr ""
 
 #. placeholder {0}: letterSource.name

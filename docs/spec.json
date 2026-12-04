@@ -104858,6 +104858,39 @@
 																		}
 																	]
 																},
+																"nextPollAt": {
+																	"anyOf": [
+																		{
+																			"type": "string"
+																		},
+																		{
+																			"type": "null"
+																		}
+																	]
+																},
+																"pollIntervalSeconds": {
+																	"type": "integer",
+																	"minimum": -9007199254740991,
+																	"maximum": 9007199254740991
+																},
+																"consecutiveFailures": {
+																	"type": "integer",
+																	"minimum": -9007199254740991,
+																	"maximum": 9007199254740991
+																},
+																"listingCount": {
+																	"type": "integer",
+																	"minimum": -9007199254740991,
+																	"maximum": 9007199254740991
+																},
+																"inUse": {
+																	"type": "integer",
+																	"minimum": -9007199254740991,
+																	"maximum": 9007199254740991
+																},
+																"createdAt": {
+																	"type": "string"
+																},
 																"lastRun": {
 																	"anyOf": [
 																		{
@@ -104934,6 +104967,12 @@
 																"lastPolledAt",
 																"openCount",
 																"backoffUntil",
+																"nextPollAt",
+																"pollIntervalSeconds",
+																"consecutiveFailures",
+																"listingCount",
+																"inUse",
+																"createdAt",
 																"lastRun"
 															],
 															"additionalProperties": false
@@ -105706,6 +105745,306 @@
 						"lang": "bash",
 						"label": "cURL",
 						"source": "curl \"http://localhost:3000/api/openapi/discover/sources/runs\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
+		"/discover/sources/boards/{id}": {
+			"patch": {
+				"operationId": "updateSourceBoard",
+				"summary": "Rename a board or change how often it is read (operators only)",
+				"description": "The interval is between 15 minutes and 7 days; the next read moves with it.",
+				"tags": [
+					"Discover"
+				],
+				"parameters": [
+					{
+						"name": "id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 64
+						}
+					}
+				],
+				"requestBody": {
+					"required": false,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"label": {
+										"type": "string",
+										"minLength": 1,
+										"maxLength": 120
+									},
+									"intervalMinutes": {
+										"type": "integer",
+										"minimum": 15,
+										"maximum": 10080
+									}
+								},
+								"additionalProperties": false
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"id"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request PATCH \"http://localhost:3000/api/openapi/discover/sources/boards/<id>\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{}'"
+					}
+				]
+			},
+			"delete": {
+				"operationId": "removeSourceBoard",
+				"summary": "Remove a board with its listings and history (operators only)",
+				"description": "Refused while anyone has saved, hidden, applied to or queued one of its listings; stop and close the board instead.",
+				"tags": [
+					"Discover"
+				],
+				"parameters": [
+					{
+						"name": "id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 64
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"id"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request DELETE \"http://localhost:3000/api/openapi/discover/sources/boards/<id>\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
+		"/discover/sources/boards/{id}/retire": {
+			"post": {
+				"operationId": "retireSourceBoard",
+				"summary": "Stop a board and close its listings (operators only)",
+				"description": "Pauses the board and closes its open listings, so they leave search and alerts. People keep what they saved or applied to.",
+				"tags": [
+					"Discover"
+				],
+				"parameters": [
+					{
+						"name": "id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 64
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string"
+										},
+										"closed": {
+											"type": "integer",
+											"minimum": -9007199254740991,
+											"maximum": 9007199254740991
+										}
+									},
+									"required": [
+										"id",
+										"closed"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"http://localhost:3000/api/openapi/discover/sources/boards/<id>/retire\" --header \"x-api-key: <api-key>\""
 					}
 				]
 			}

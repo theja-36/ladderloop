@@ -928,8 +928,10 @@ msgstr "{0} ले प्रतिक्रिया दिएन।"
 msgid "{0} each · {1} requests"
 msgstr ""
 
+#. placeholder {0}: board.consecutiveFailures
 #. placeholder {0}: source.consecutiveFailures
 #: src/features/discover/coverage-sheet.tsx
+#: src/features/settings/sources.tsx
 msgid "{0} failed reads in a row"
 msgstr ""
 
@@ -1043,6 +1045,11 @@ msgstr "{0} लाइनहरू"
 #. placeholder {0}: data.hiddenByUnknowns
 #: src/features/discover/discover-page.tsx
 msgid "{0} listings are hidden because they don't say something you filtered on. You can keep them in view from the filters."
+msgstr ""
+
+#. placeholder {0}: board.listingCount
+#: src/features/settings/sources.tsx
+msgid "{0} listings stored"
 msgstr ""
 
 #. placeholder {0}: coverage.sampleTotal
@@ -1213,6 +1220,11 @@ msgstr ""
 #. placeholder {0}: coverage.staleLiveOpen
 #: src/features/discover/coverage-sheet.tsx
 msgid "{0} open listings haven't been checked in 14 days. They're marked as such and may have closed."
+msgstr ""
+
+#. placeholder {0}: board.inUse
+#: src/features/settings/sources.tsx
+msgid "{0} people have saved or applied to them"
 msgstr ""
 
 #. placeholder {0}: document.posting.company
@@ -8387,6 +8399,10 @@ msgstr ""
 msgid "Couldn't remove the passkey. Try again."
 msgstr "पासकी हटाउन सकिएन। पुन: प्रयास गर्नुहोस्।"
 
+#: src/features/settings/sources.tsx
+msgid "Couldn't remove this board."
+msgstr ""
+
 #: src/features/documents/inline-name-input.tsx
 msgid "Couldn't rename the document. Try again."
 msgstr "कागजातको नाम परिवर्तन गर्न सकिएन। पुन: प्रयास गर्नुहोस्।"
@@ -8548,6 +8564,10 @@ msgstr ""
 msgid "Couldn't save these settings. Try again."
 msgstr ""
 
+#: src/features/settings/sources.tsx
+msgid "Couldn't save this board. Try again."
+msgstr ""
+
 #: src/features/career/today.tsx
 msgid "Couldn't save this role to Applications. Try again."
 msgstr "यो पदलाई आवेदनहरूमा सुरक्षित गर्न सकिएन। पुन: प्रयास गर्नुहोस्।"
@@ -8703,6 +8723,10 @@ msgstr "कुराकानी सुरु गर्न सकिएन। �
 
 #: src/features/discover/listing-detail.tsx
 msgid "Couldn't start this application. Try again."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Couldn't stop this board. Try again."
 msgstr ""
 
 #: src/features/career/role-suggestions.tsx
@@ -10484,6 +10508,7 @@ msgstr "माटो रङ"
 #: src/features/settings/account/profile.tsx
 #: src/features/settings/ai/providers.tsx
 #: src/features/settings/profile.tsx
+#: src/features/settings/sources.tsx
 #: src/features/workspace/portfolio-page.tsx
 msgid "Edit"
 msgstr "सम्पादन गर्नुहोस्"
@@ -10530,6 +10555,11 @@ msgstr "पठाउनुअघि सम्पादन गर्नुहो�
 
 #: src/features/ladderloop-home/page.tsx
 msgid "Edit beside a live page, keep versions, and export to PDF or Word. What you sent with an application stays exactly as it was."
+msgstr ""
+
+#. placeholder {0}: board.token
+#: src/features/settings/sources.tsx
+msgid "Edit board {0}"
 msgstr ""
 
 #. placeholder {0}: shownColor.token.value
@@ -11152,17 +11182,39 @@ msgstr ""
 msgid "Estimated this month: {spent}. No cap is set."
 msgstr ""
 
+#. placeholder {0}: Math.round(minutes / 1440)
+#: src/features/settings/sources.tsx
+msgid "every {0} days"
+msgstr ""
+
+#. placeholder {0}: minutes / 60
+#: src/features/settings/sources.tsx
+msgid "every {0} hours"
+msgstr ""
+
 #: src/features/career/schedules.tsx
 #: src/features/career/today.tsx
 msgid "Every {days} days at {clock} · next {next}"
 msgstr "हरेक {days} दिनमा {clock} मा · अर्को {next}"
 
+#: src/features/settings/sources.tsx
+msgid "every {minutes} minutes"
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 msgid "Every 3 days"
 msgstr "हरेक ३ दिनमा"
 
+#: src/features/settings/sources.tsx
+msgid "Every board from every source. A board is one employer or one search."
+msgstr ""
+
 #: src/features/settings/ai/assistant-access.tsx
 msgid "Every connected assistant can then run it without asking again."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "every day"
 msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
@@ -11172,6 +11224,10 @@ msgstr "हरेक दिन"
 #: src/features/resume/editor/check/issues.ts
 msgid "Every entry has dates in a form systems read, in order, and none in the future."
 msgstr "प्रत्येक प्रविष्टिको फारम प्रणालीहरूमा मितिहरू छन्, क्रमबद्ध रूपमा, र भविष्यमा कुनै पनि छैन।"
+
+#: src/features/settings/sources.tsx
+msgid "every hour"
+msgstr ""
 
 #: src/features/discover/discover-page.tsx
 msgid "Every listing shows its source, when it was first seen and when it was last checked. There are no match scores and no guessed applicant counts."
@@ -13026,6 +13082,10 @@ msgstr ""
 #: src/features/career/schedule-sheet.tsx
 msgid "How often"
 msgstr "कति पटक"
+
+#: src/features/settings/sources.tsx
+msgid "How often to read it"
+msgstr ""
 
 #: src/features/linkedin/coach-guides.tsx
 msgid "How people can contact you"
@@ -16639,6 +16699,7 @@ msgstr ""
 #: src/features/settings/account/profile.tsx
 #: src/features/settings/ai/provider-fields.tsx
 #: src/features/settings/profile.tsx
+#: src/features/settings/sources.tsx
 #: src/features/workspace/contact-form.tsx
 #: src/features/workspace/portfolio-page.tsx
 msgid "Name"
@@ -16780,6 +16841,10 @@ msgstr "सेतोमा लगभग कालो पाठ सफा छा�
 
 #: src/features/onboarding/onboarding-page.tsx
 msgid "Needed"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Needing attention"
 msgstr ""
 
 #: src/features/documents/import/import-page.tsx
@@ -17048,6 +17113,11 @@ msgstr "अर्को महिना"
 msgid "Next question"
 msgstr "अर्को प्रश्न"
 
+#. placeholder {0}: new Date(board.nextPollAt).toLocaleString()
+#: src/features/settings/sources.tsx
+msgid "next read {0}"
+msgstr ""
+
 #: src/features/career/workspace/debrief.tsx
 msgid "Next round"
 msgstr "अर्को राउन्ड"
@@ -17184,7 +17254,15 @@ msgid "No backup codes either?"
 msgstr "ब्याकअप कोडहरू पनि छैनन्?"
 
 #: src/features/settings/sources.tsx
+msgid "No boards match."
+msgstr ""
+
+#: src/features/settings/sources.tsx
 msgid "No boards yet. A board is one employer or one search; add one to read anything."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "No boards yet. Open a source's details below to add one."
 msgstr ""
 
 #: src/features/settings/ai/provider-model.tsx
@@ -20123,6 +20201,10 @@ msgstr "व्यक्तिहरू"
 msgid "People an employer can contact appear here."
 msgstr "रोजगारदाताले सम्पर्क गर्न सक्ने व्यक्तिहरू यहाँ देखिन्छन्।"
 
+#: src/features/settings/sources.tsx
+msgid "People have saved or applied to listings from this board. Stop and close it instead."
+msgstr ""
+
 #: src/features/homepage/sections.tsx
 msgid "People using it"
 msgstr "यसलाई प्रयोग गर्ने मानिसहरू"
@@ -22177,6 +22259,7 @@ msgstr "रिमोट, हाइब्रिड, शहर…"
 #: src/features/resume/share/custom-domain-field.tsx
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/assistant-access.tsx
+#: src/features/settings/sources.tsx
 #: src/features/teams/team-page.tsx
 #: src/features/workspace/portfolio-page.tsx
 #: src/features/workspace/queue-page.tsx
@@ -22199,6 +22282,12 @@ msgstr "“{name}” हटाउने?"
 #: src/features/workspace/readiness-page.tsx
 msgid "Remove {0}"
 msgstr "{0} हटाउनुहोस्"
+
+#. placeholder {0}: board.token
+#. placeholder {1}: board.listingCount
+#: src/features/settings/sources.tsx
+msgid "Remove {0} with its {1} listings and its read history? This can't be undone."
+msgstr ""
 
 #. Screen reader label for button that removes a keyword chip. Variable is the current keyword text.
 #: src/components/input/chip-input.tsx
@@ -23457,6 +23546,7 @@ msgstr "नमुनाले ५ मध्ये ३ देखाउँछ"
 #: src/features/linkedin/profile-text-panel.tsx
 #: src/features/settings/account/profile.tsx
 #: src/features/settings/profile.tsx
+#: src/features/settings/sources.tsx
 #: src/features/workspace/portfolio-page.tsx
 #: src/routes/builder/$resumeId/-components/use-editor-hotkeys.ts
 #: src/routes/builder/letter/-components/letter-shell.tsx
@@ -24115,6 +24205,10 @@ msgstr "नौकरी आवेदनहरू खोज्नुहोस्"
 #: src/features/command-palette/pages/navigation.tsx
 msgid "Search assistant conversations"
 msgstr "सहायकसँगका कुराकानीहरू खोज्नुहोस्"
+
+#: src/features/settings/sources.tsx
+msgid "Search boards"
+msgstr ""
 
 #: src/features/workspace/employers-page.tsx
 msgid "Search by name"
@@ -24995,6 +25089,7 @@ msgstr "के मैले {company} को प्रस्ताव लिन�
 #: src/features/career/knowledge/facts.tsx
 #: src/features/documents/documents-page.tsx
 #: src/features/resume/editor/check/check-panel.tsx
+#: src/features/settings/sources.tsx
 #: src/features/trash/trash-page.tsx
 #: src/routes/dashboard/applications/index.tsx
 msgid "Show"
@@ -26120,6 +26215,15 @@ msgstr "अझै जारी"
 msgid "Stop"
 msgstr "रोक्नुहोस्"
 
+#. placeholder {0}: board.token
+#: src/features/settings/sources.tsx
+msgid "Stop {0} and close its open listings? People keep what they saved or applied to. You can resume it later."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Stop and close"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Stop audio"
 msgstr "अडियो रोक्नुहोस्"
@@ -26165,6 +26269,11 @@ msgstr "उत्तर पूरा हुनुअघि रोकियो।
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Stopped before the end. Accept it and finish it yourself, or reject it."
 msgstr "अन्त्यअघि रोकियो। यसलाई स्वीकार गरेर आफैँ पूरा गर्नुहोस्, वा अस्वीकार गर्नुहोस्।"
+
+#. placeholder {0}: done.closed
+#: src/features/settings/sources.tsx
+msgid "Stopped. {0} open listings were closed; saved and applied ones stay with their owners."
+msgstr ""
 
 #: src/features/assistant/conversation.tsx
 msgid "Stopped. No edits were proposed."
@@ -27140,6 +27249,10 @@ msgstr "पट्टीले आवेदनको चरण देखाउँ
 
 #: src/features/teams/team-page.tsx
 msgid "The board is turned off for this team."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "The board name itself can't change; add a new board for a different search or employer."
 msgstr ""
 
 #. placeholder {0}: letterSource.name

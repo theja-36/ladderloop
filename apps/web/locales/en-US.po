@@ -928,8 +928,10 @@ msgstr "{0} didn't respond."
 msgid "{0} each · {1} requests"
 msgstr "{0} each · {1} requests"
 
+#. placeholder {0}: board.consecutiveFailures
 #. placeholder {0}: source.consecutiveFailures
 #: src/features/discover/coverage-sheet.tsx
+#: src/features/settings/sources.tsx
 msgid "{0} failed reads in a row"
 msgstr "{0} failed reads in a row"
 
@@ -1044,6 +1046,11 @@ msgstr "{0} lines"
 #: src/features/discover/discover-page.tsx
 msgid "{0} listings are hidden because they don't say something you filtered on. You can keep them in view from the filters."
 msgstr "{0} listings are hidden because they don't say something you filtered on. You can keep them in view from the filters."
+
+#. placeholder {0}: board.listingCount
+#: src/features/settings/sources.tsx
+msgid "{0} listings stored"
+msgstr "{0} listings stored"
 
 #. placeholder {0}: coverage.sampleTotal
 #: src/features/discover/coverage-sheet.tsx
@@ -1214,6 +1221,11 @@ msgstr "{0} open · last read {1}, {2}"
 #: src/features/discover/coverage-sheet.tsx
 msgid "{0} open listings haven't been checked in 14 days. They're marked as such and may have closed."
 msgstr "{0} open listings haven't been checked in 14 days. They're marked as such and may have closed."
+
+#. placeholder {0}: board.inUse
+#: src/features/settings/sources.tsx
+msgid "{0} people have saved or applied to them"
+msgstr "{0} people have saved or applied to them"
 
 #. placeholder {0}: document.posting.company
 #: src/features/assistant/conversation.tsx
@@ -8387,6 +8399,10 @@ msgstr "Couldn't remove it. Try again."
 msgid "Couldn't remove the passkey. Try again."
 msgstr "Couldn't remove the passkey. Try again."
 
+#: src/features/settings/sources.tsx
+msgid "Couldn't remove this board."
+msgstr "Couldn't remove this board."
+
 #: src/features/documents/inline-name-input.tsx
 msgid "Couldn't rename the document. Try again."
 msgstr "Couldn't rename the document. Try again."
@@ -8548,6 +8564,10 @@ msgstr "Couldn't save the translation. Try again."
 msgid "Couldn't save these settings. Try again."
 msgstr "Couldn't save these settings. Try again."
 
+#: src/features/settings/sources.tsx
+msgid "Couldn't save this board. Try again."
+msgstr "Couldn't save this board. Try again."
+
 #: src/features/career/today.tsx
 msgid "Couldn't save this role to Applications. Try again."
 msgstr "Couldn't save this role to Applications. Try again."
@@ -8704,6 +8724,10 @@ msgstr "Couldn't start the conversation. Try again."
 #: src/features/discover/listing-detail.tsx
 msgid "Couldn't start this application. Try again."
 msgstr "Couldn't start this application. Try again."
+
+#: src/features/settings/sources.tsx
+msgid "Couldn't stop this board. Try again."
+msgstr "Couldn't stop this board. Try again."
 
 #: src/features/career/role-suggestions.tsx
 msgid "Couldn't suggest roles. Try again or enter roles manually."
@@ -10484,6 +10508,7 @@ msgstr "Earthy"
 #: src/features/settings/account/profile.tsx
 #: src/features/settings/ai/providers.tsx
 #: src/features/settings/profile.tsx
+#: src/features/settings/sources.tsx
 #: src/features/workspace/portfolio-page.tsx
 msgid "Edit"
 msgstr "Edit"
@@ -10531,6 +10556,11 @@ msgstr "edit before sending"
 #: src/features/ladderloop-home/page.tsx
 msgid "Edit beside a live page, keep versions, and export to PDF or Word. What you sent with an application stays exactly as it was."
 msgstr "Edit beside a live page, keep versions, and export to PDF or Word. What you sent with an application stays exactly as it was."
+
+#. placeholder {0}: board.token
+#: src/features/settings/sources.tsx
+msgid "Edit board {0}"
+msgstr "Edit board {0}"
 
 #. placeholder {0}: shownColor.token.value
 #: src/features/resume/stylesheet/editor.tsx
@@ -11152,18 +11182,40 @@ msgstr "Estimated this month: {spent} of {capText}."
 msgid "Estimated this month: {spent}. No cap is set."
 msgstr "Estimated this month: {spent}. No cap is set."
 
+#. placeholder {0}: Math.round(minutes / 1440)
+#: src/features/settings/sources.tsx
+msgid "every {0} days"
+msgstr "every {0} days"
+
+#. placeholder {0}: minutes / 60
+#: src/features/settings/sources.tsx
+msgid "every {0} hours"
+msgstr "every {0} hours"
+
 #: src/features/career/schedules.tsx
 #: src/features/career/today.tsx
 msgid "Every {days} days at {clock} · next {next}"
 msgstr "Every {days} days at {clock} · next {next}"
 
+#: src/features/settings/sources.tsx
+msgid "every {minutes} minutes"
+msgstr "every {minutes} minutes"
+
 #: src/features/career/schedule-sheet.tsx
 msgid "Every 3 days"
 msgstr "Every 3 days"
 
+#: src/features/settings/sources.tsx
+msgid "Every board from every source. A board is one employer or one search."
+msgstr "Every board from every source. A board is one employer or one search."
+
 #: src/features/settings/ai/assistant-access.tsx
 msgid "Every connected assistant can then run it without asking again."
 msgstr "Every connected assistant can then run it without asking again."
+
+#: src/features/settings/sources.tsx
+msgid "every day"
+msgstr "every day"
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Every day"
@@ -11172,6 +11224,10 @@ msgstr "Every day"
 #: src/features/resume/editor/check/issues.ts
 msgid "Every entry has dates in a form systems read, in order, and none in the future."
 msgstr "Every entry has dates in a form systems read, in order, and none in the future."
+
+#: src/features/settings/sources.tsx
+msgid "every hour"
+msgstr "every hour"
 
 #: src/features/discover/discover-page.tsx
 msgid "Every listing shows its source, when it was first seen and when it was last checked. There are no match scores and no guessed applicant counts."
@@ -13026,6 +13082,10 @@ msgstr "How many items are in Featured"
 #: src/features/career/schedule-sheet.tsx
 msgid "How often"
 msgstr "How often"
+
+#: src/features/settings/sources.tsx
+msgid "How often to read it"
+msgstr "How often to read it"
 
 #: src/features/linkedin/coach-guides.tsx
 msgid "How people can contact you"
@@ -16639,6 +16699,7 @@ msgstr "My photo is clear, recent and just me"
 #: src/features/settings/account/profile.tsx
 #: src/features/settings/ai/provider-fields.tsx
 #: src/features/settings/profile.tsx
+#: src/features/settings/sources.tsx
 #: src/features/workspace/contact-form.tsx
 #: src/features/workspace/portfolio-page.tsx
 msgid "Name"
@@ -16781,6 +16842,10 @@ msgstr "Near-black text on white prints cleanly and is what applicant tracking s
 #: src/features/onboarding/onboarding-page.tsx
 msgid "Needed"
 msgstr "Needed"
+
+#: src/features/settings/sources.tsx
+msgid "Needing attention"
+msgstr "Needing attention"
 
 #: src/features/documents/import/import-page.tsx
 msgid "Needs AI"
@@ -17048,6 +17113,11 @@ msgstr "Next month"
 msgid "Next question"
 msgstr "Next question"
 
+#. placeholder {0}: new Date(board.nextPollAt).toLocaleString()
+#: src/features/settings/sources.tsx
+msgid "next read {0}"
+msgstr "next read {0}"
+
 #: src/features/career/workspace/debrief.tsx
 msgid "Next round"
 msgstr "Next round"
@@ -17184,8 +17254,16 @@ msgid "No backup codes either?"
 msgstr "No backup codes either?"
 
 #: src/features/settings/sources.tsx
+msgid "No boards match."
+msgstr "No boards match."
+
+#: src/features/settings/sources.tsx
 msgid "No boards yet. A board is one employer or one search; add one to read anything."
 msgstr "No boards yet. A board is one employer or one search; add one to read anything."
+
+#: src/features/settings/sources.tsx
+msgid "No boards yet. Open a source's details below to add one."
+msgstr "No boards yet. Open a source's details below to add one."
 
 #: src/features/settings/ai/provider-model.tsx
 msgid "No built-in suggestions for this provider."
@@ -20123,6 +20201,10 @@ msgstr "People"
 msgid "People an employer can contact appear here."
 msgstr "People an employer can contact appear here."
 
+#: src/features/settings/sources.tsx
+msgid "People have saved or applied to listings from this board. Stop and close it instead."
+msgstr "People have saved or applied to listings from this board. Stop and close it instead."
+
 #: src/features/homepage/sections.tsx
 msgid "People using it"
 msgstr "People using it"
@@ -22177,6 +22259,7 @@ msgstr "Remote, Hybrid, a city…"
 #: src/features/resume/share/custom-domain-field.tsx
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/assistant-access.tsx
+#: src/features/settings/sources.tsx
 #: src/features/teams/team-page.tsx
 #: src/features/workspace/portfolio-page.tsx
 #: src/features/workspace/queue-page.tsx
@@ -22199,6 +22282,12 @@ msgstr "Remove “{name}”?"
 #: src/features/workspace/readiness-page.tsx
 msgid "Remove {0}"
 msgstr "Remove {0}"
+
+#. placeholder {0}: board.token
+#. placeholder {1}: board.listingCount
+#: src/features/settings/sources.tsx
+msgid "Remove {0} with its {1} listings and its read history? This can't be undone."
+msgstr "Remove {0} with its {1} listings and its read history? This can't be undone."
 
 #. Screen reader label for button that removes a keyword chip. Variable is the current keyword text.
 #: src/components/input/chip-input.tsx
@@ -23457,6 +23546,7 @@ msgstr "Samples show 3 of 5"
 #: src/features/linkedin/profile-text-panel.tsx
 #: src/features/settings/account/profile.tsx
 #: src/features/settings/profile.tsx
+#: src/features/settings/sources.tsx
 #: src/features/workspace/portfolio-page.tsx
 #: src/routes/builder/$resumeId/-components/use-editor-hotkeys.ts
 #: src/routes/builder/letter/-components/letter-shell.tsx
@@ -24115,6 +24205,10 @@ msgstr "Search applications"
 #: src/features/command-palette/pages/navigation.tsx
 msgid "Search assistant conversations"
 msgstr "Search assistant conversations"
+
+#: src/features/settings/sources.tsx
+msgid "Search boards"
+msgstr "Search boards"
 
 #: src/features/workspace/employers-page.tsx
 msgid "Search by name"
@@ -24995,6 +25089,7 @@ msgstr "Should I take the {company} offer?"
 #: src/features/career/knowledge/facts.tsx
 #: src/features/documents/documents-page.tsx
 #: src/features/resume/editor/check/check-panel.tsx
+#: src/features/settings/sources.tsx
 #: src/features/trash/trash-page.tsx
 #: src/routes/dashboard/applications/index.tsx
 msgid "Show"
@@ -26120,6 +26215,15 @@ msgstr "Still working"
 msgid "Stop"
 msgstr "Stop"
 
+#. placeholder {0}: board.token
+#: src/features/settings/sources.tsx
+msgid "Stop {0} and close its open listings? People keep what they saved or applied to. You can resume it later."
+msgstr "Stop {0} and close its open listings? People keep what they saved or applied to. You can resume it later."
+
+#: src/features/settings/sources.tsx
+msgid "Stop and close"
+msgstr "Stop and close"
+
 #: src/features/career/workspace/practise.tsx
 msgid "Stop audio"
 msgstr "Stop audio"
@@ -26165,6 +26269,11 @@ msgstr "Stopped before the answer finished."
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Stopped before the end. Accept it and finish it yourself, or reject it."
 msgstr "Stopped before the end. Accept it and finish it yourself, or reject it."
+
+#. placeholder {0}: done.closed
+#: src/features/settings/sources.tsx
+msgid "Stopped. {0} open listings were closed; saved and applied ones stay with their owners."
+msgstr "Stopped. {0} open listings were closed; saved and applied ones stay with their owners."
 
 #: src/features/assistant/conversation.tsx
 msgid "Stopped. No edits were proposed."
@@ -27141,6 +27250,10 @@ msgstr "The bar shows the application's stage · times in {timeZone}"
 #: src/features/teams/team-page.tsx
 msgid "The board is turned off for this team."
 msgstr "The board is turned off for this team."
+
+#: src/features/settings/sources.tsx
+msgid "The board name itself can't change; add a new board for a different search or employer."
+msgstr "The board name itself can't change; add a new board for a different search or employer."
 
 #. placeholder {0}: letterSource.name
 #: src/features/documents/new-document-dialog.tsx
