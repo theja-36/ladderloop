@@ -1,0 +1,35 @@
+{
+	"data": [
+		{
+			"slug": "werkstudent-data-fictional-berlin-1",
+			"company_name": "Fictional Daten GmbH",
+			"title": "Werkstudent Data Analytics",
+			"description": "<p>Synthetic posting. SQL and Python. Visa sponsorship is possible.</p>",
+			"remote": false,
+			"url": "https://www.arbeitnow.com/jobs/companies/fictional/werkstudent-data-fictional-berlin-1",
+			"tags": ["Data", "SQL"],
+			"job_types": ["Working student", "Part-time"],
+			"location": "Berlin",
+			"created_at": 1796391084
+		},
+		{
+			"slug": "remote-designer-2",
+			"company_name": "Fictional Studio",
+			"title": "Product Designer",
+			"description": "Synthetic remote role.",
+			"remote": true,
+			"url": "https://www.arbeitnow.com/jobs/companies/fictional-studio/remote-designer-2",
+			"tags": [],
+			"job_types": ["Full time"],
+			"location": "Remote",
+			"created_at": 1796390000
+		},
+		{ "slug": "no-company", "title": "x", "url": "https://www.arbeitnow.com/jobs/x" },
+		{ "slug": "elsewhere", "company_name": "x", "title": "x", "url": "https://elsewhere.example.test/x" }
+	],
+	"links": {
+		"first": "https://www.arbeitnow.com/api/job-board-api?page=1",
+		"next": "https://www.arbeitnow.com/api/job-board-api?page=2"
+	},
+	"meta": { "current_page": 1, "per_page": 300 }
+}

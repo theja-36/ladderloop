@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vite-plus/test";
 import { normalizedListingSchema } from "@reactive-resume/schema/listings";
 import { adzuna, adzunaBoard } from "./adzuna";
+import { arbeitnow } from "./arbeitnow";
 import { ashby } from "./ashby";
 import adzunaFixture from "./fixtures/adzuna.json";
+import arbeitnowFixture from "./fixtures/arbeitnow.json";
 import ashbyFixture from "./fixtures/ashby.json";
 import greenhouseFixture from "./fixtures/greenhouse.json";
 import himalayasFixture from "./fixtures/himalayas.json";
@@ -196,6 +198,11 @@ describe("adzuna adapter (shape from the documented example response, not the li
 			salary: { min: 26000, max: 30000, currency: "GBP", period: "year" },
 		});
 		expect(rows[1]).toMatchObject({ kind: "internship", employmentType: "part-time", salary: null });
+		// The same posting from the German site is in euros; a country with no listed currency gets no pay.
+		const german = valid(adzuna.normalize(adzunaFixture, { token: "de.data-analyst" }));
+		expect(german[0]?.salary).toMatchObject({ currency: "EUR", period: "year" });
+		const other = valid(adzuna.normalize(adzunaFixture, { token: "br.analista" }));
+		expect(other[0]?.salary).toBeNull();
 	});
 	it("reads a board as one country and one search, and needs the operator's keys", () => {
 		expect(adzunaBoard("gb.data-analyst")).toEqual({ country: "gb", what: "data analyst" });
@@ -246,5 +253,33 @@ describe("reed adapter (field names inferred from the documented labels, not the
 		);
 		expect(reed.requestHeaders?.({})).toBeNull();
 		expect(reed.requestHeaders?.({ reedApiKey: "key" })).toEqual({ authorization: `Basic ${btoa("key:")}` });
+	});
+});
+
+describe("arbeitnow adapter (shape from the documented response, not checked live)", () => {
+	const rows = valid(arbeitnow.normalize(arbeitnowFixture, { token: "latest" }));
+	it("keeps entries with an Arbeitnow link and an employer, and never throws", () => {
+		expect(rows.map((row) => row.externalId)).toEqual(["werkstudent-data-fictional-berlin-1", "remote-designer-2"]);
+		expect(arbeitnow.countEntries(arbeitnowFixture)).toBe(4);
+		expect(arbeitnow.isComplete?.(arbeitnowFixture)).toBe(false);
+		expect(arbeitnow.normalize({}, { token: "latest" })).toEqual([]);
+	});
+	it("reads place, remote work, type, tags and the creation time, and leaves pay out", () => {
+		expect(rows[0]).toMatchObject({
+			city: "Berlin",
+			employmentType: "part-time",
+			skills: ["Data", "SQL"],
+			postedAt: new Date(1796391084 * 1000).toISOString(),
+			salary: null,
+		});
+		expect(rows[1]).toMatchObject({ arrangement: "remote", employmentType: "full-time" });
+	});
+	it("offers a latest board and a visa-sponsorship board, and needs no key", () => {
+		expect(arbeitnow.validBoard?.("visa")).toBe(true);
+		expect(arbeitnow.validBoard?.("anything")).toBe(false);
+		expect(arbeitnow.boardUrl({ token: "visa" })).toBe(
+			"https://www.arbeitnow.com/api/job-board-api?visa_sponsorship=true",
+		);
+		expect(arbeitnow.requestHeaders).toBeUndefined();
 	});
 });

@@ -2,7 +2,16 @@ import type { NormalizedListing } from "@reactive-resume/schema/listings";
 
 export type Board = { token: string };
 
-export type AdapterId = "greenhouse" | "lever" | "ashby" | "usajobs" | "himalayas" | "adzuna" | "reed" | "sample";
+export type AdapterId =
+	| "greenhouse"
+	| "lever"
+	| "ashby"
+	| "usajobs"
+	| "himalayas"
+	| "adzuna"
+	| "reed"
+	| "arbeitnow"
+	| "sample";
 
 export type SourceAdapter = {
 	id: AdapterId;

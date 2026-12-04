@@ -15,6 +15,25 @@ import { asArray, asHttpUrl, asIso, asNumber, asRecord, asString, looksLikeInter
  * `adzuna`, E-2); this is parsing code, not permission to read.
  */
 const PAGE_SIZE = 50;
+
+/**
+ * The currency each UK and European Adzuna site publishes pay in. Adzuna's example response states no currency or
+ * period; the example's figures are annual, so pay is read as yearly in the site's currency. Unverified against live
+ * data for every country: compare one response per country before relying on pay, as for the rest of this parser.
+ */
+const CURRENCY: Record<string, string> = {
+	GB: "GBP",
+	IE: "EUR",
+	DE: "EUR",
+	FR: "EUR",
+	NL: "EUR",
+	BE: "EUR",
+	AT: "EUR",
+	ES: "EUR",
+	IT: "EUR",
+	PL: "PLN",
+	CH: "CHF",
+};
 const BOARD = /^([a-z]{2})\.([a-z0-9][a-z0-9-]{0,60})$/;
 
 export function adzunaBoard(token: string) {
@@ -77,10 +96,10 @@ export const adzuna: SourceAdapter = {
 				team: null,
 				description: description.slice(0, 60_000),
 				skills: [],
-				// The currency is the country's; Adzuna's example states no currency field, so pay is kept only for GB.
+				// Only pay the employer published (never Adzuna's prediction), in the country site's currency.
 				salary:
-					!predicted && country === "GB" && (min !== null || max !== null)
-						? { min, max, currency: "GBP", period: "year" }
+					!predicted && country && CURRENCY[country] && (min !== null || max !== null)
+						? { min, max, currency: CURRENCY[country], period: "year" }
 						: null,
 				postedAt: asIso(job.created),
 				deadline: null,
