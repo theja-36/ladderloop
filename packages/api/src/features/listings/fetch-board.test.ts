@@ -40,6 +40,18 @@ describe("fetchBoard against a local fixture server", () => {
 			if (req.url === "/down") return send(503, {});
 			if (req.url === "/gone") return send(404, {});
 			if (req.url === "/redirect") return send(302, { location: "/ok" });
+			if (req.url === "/post") {
+				let text = "";
+				req.on("data", (chunk) => (text += chunk));
+				req.on("end", () =>
+					send(
+						200,
+						{ "content-type": "application/json" },
+						JSON.stringify({ method: req.method, body: JSON.parse(text) }),
+					),
+				);
+				return;
+			}
 			if (req.url === "/xml")
 				return send(
 					200,
@@ -120,5 +132,11 @@ describe("fetchBoard against a local fixture server", () => {
 			code: "not-xml",
 		});
 		await expect(fetchBoard(`${base}/xml`, fetch, now)).rejects.toMatchObject({ code: "not-json" });
+	});
+	it("sends a JSON body with POST, without conditional headers, when a body is given", async () => {
+		const result = await fetchBoard(`${base}/post`, fetch, now, {}, { etag: '"v1"' }, "json", { keywords: "nurse" });
+		expect(result.kind === "ok" && result.json).toEqual({ method: "POST", body: { keywords: "nurse" } });
+		expect(seen.at(-1)?.headers["content-type"]).toBe("application/json");
+		expect(seen.at(-1)?.headers["if-none-match"]).toBeUndefined();
 	});
 });

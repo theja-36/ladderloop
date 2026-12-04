@@ -15,6 +15,10 @@ const POLICIES: Record<string, RequestPolicy> = {
 	smartrecruiters: { maxPerTick: 21, minIntervalMs: 500 },
 	// One feed page plus up to 20 ads; NAV states no rate limit.
 	"nav-norway": { maxPerTick: 21, minIntervalMs: 500 },
+	// Jooble's free tier is 100 requests a day per key: one read per tick, and boards should poll every few hours.
+	jooble: { maxPerTick: 1, minIntervalMs: 5000 },
+	// The open-data portal caps anonymous use per day across all users of it.
+	"le-forem": { maxPerTick: 1, minIntervalMs: 5000 },
 };
 
 export const requestPolicyFor = (registryId: string): RequestPolicy => POLICIES[registryId] ?? DEFAULT_POLICY;

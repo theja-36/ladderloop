@@ -51,20 +51,23 @@ export async function fetchBoard(
 	extraHeaders: Record<string, string> = {},
 	validators: { etag?: string | null; lastModified?: string | null } = {},
 	format: "json" | "xml" = "json",
+	body?: unknown,
 ): Promise<BoardFetch> {
 	const conditional: Record<string, string> = {};
 	if (validators.etag) conditional["if-none-match"] = validators.etag;
 	else if (validators.lastModified) conditional["if-modified-since"] = validators.lastModified;
 	const response = await fetchImpl(url, {
-		method: "GET",
+		method: body === undefined ? "GET" : "POST",
 		redirect: "error",
 		signal: AbortSignal.timeout(TIMEOUT_MS),
 		headers: {
 			accept: format === "xml" ? "application/xml, text/xml" : "application/json",
 			"user-agent": "lol-job-discovery/1.0",
-			...conditional,
+			// A POST search is not a cacheable read, so no validators go with it.
+			...(body === undefined ? conditional : { "content-type": "application/json" }),
 			...extraHeaders,
 		},
+		...(body === undefined ? {} : { body: JSON.stringify(body) }),
 	});
 	if (response.status === 304) return { kind: "not-modified", status: 304, bytes: 0 };
 	if (response.status === 429 || response.status === 503)
@@ -261,6 +264,16 @@ export async function pollDueSources(deps: Deps = {}): Promise<PollOutcome[]> {
 			for (const [name, value] of Object.entries(query)) withKeys.searchParams.set(name, value);
 			url = withKeys.toString();
 		}
+		if (adapter.credentialUrl) {
+			const keyed = adapter.credentialUrl(url, { joobleApiKeys: env.JOOBLE_API_KEYS });
+			if (!keyed) {
+				await release({ nextPollAt: new Date(now.getTime() + source.pollIntervalSeconds * 1000) });
+				outcomes.push({ sourceId: source.id, status: "skipped", reason: "not-configured" });
+				continue;
+			}
+			// The key is part of the path, as Jooble requires; the URL is never stored or logged.
+			url = keyed;
+		}
 		// Courtesy limits per host. Over budget: nothing is fetched and nothing has failed; the board stays due for the next tick.
 		if (!(await hostGate.acquire(new URL(url).host, requestPolicyFor(adapter.registryId)))) {
 			await release();
@@ -294,6 +307,7 @@ export async function pollDueSources(deps: Deps = {}): Promise<PollOutcome[]> {
 			await run({ ...data, outcome: reason ? "quarantined" : "error", reason: reason ?? errorCode });
 			return { failures: next.consecutiveFailures, blocked: next.lastStatus === "blocked" };
 		};
+		const board = { token: source.boardToken, label: source.label };
 		try {
 			const result = await fetchBoard(
 				url,
@@ -302,6 +316,7 @@ export async function pollDueSources(deps: Deps = {}): Promise<PollOutcome[]> {
 				adapter.windowHeaders ? { ...headers, ...adapter.windowHeaders(now) } : headers,
 				adapter.windowHeaders ? {} : { etag: source.etag, lastModified: source.lastModified },
 				adapter.format ?? "json",
+				adapter.requestBody?.(board),
 			);
 			if (result.kind === "not-modified") {
 				await db.transaction((tx) => touchSource(tx, source.id, now));
@@ -317,7 +332,6 @@ export async function pollDueSources(deps: Deps = {}): Promise<PollOutcome[]> {
 				outcomes.push({ sourceId: source.id, status: "unchanged" });
 				continue;
 			}
-			const board = { token: source.boardToken, label: source.label };
 			let listings: NormalizedListing[] = [];
 			for (const candidate of adapter.normalize(result.json, board)) {
 				const parsed = normalizedListingSchema.safeParse(candidate);

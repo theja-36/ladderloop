@@ -20,6 +20,9 @@ export type AdapterId =
 	| "personio"
 	| "smartrecruiters"
 	| "nav"
+	| "le-forem"
+	| "nhs-jobs"
+	| "jooble"
 	| "sample";
 
 export type SourceAdapter = {
@@ -59,6 +62,10 @@ export type SourceAdapter = {
 	windowHeaders?(now: Date): Record<string, string>;
 	/** Optional: the ids the payload says are no longer open (NAV's INACTIVE entries). Stored ones are closed. */
 	closedIds?(raw: unknown, board: Board): string[];
+	/** Optional: a JSON body; when present the board is read with POST (Jooble's search). */
+	requestBody?(board: Board): unknown;
+	/** Optional: the board URL with an operator key in its path (Jooble). Null means not configured. Never stored or logged. */
+	credentialUrl?(url: string, credentials: SourceCredentials): string | null;
 };
 
 export type DetailField =
@@ -80,6 +87,8 @@ export type SourceCredentials = {
 	reedApiKey?: string | undefined;
 	apprenticeshipsApiKey?: string | undefined;
 	navToken?: string | undefined;
+	/** `uk=KEY,de=KEY`: one Jooble key per country site. */
+	joobleApiKeys?: string | undefined;
 };
 
 export const asRecord = (value: unknown): Record<string, unknown> | null =>
