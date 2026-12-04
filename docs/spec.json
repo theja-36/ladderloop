@@ -105421,6 +105421,295 @@
 				]
 			}
 		},
+		"/discover/sources/runs": {
+			"get": {
+				"operationId": "listSourceRuns",
+				"summary": "Recent reads of job-source boards (operators only)",
+				"description": "The recorded reads, newest first, for one board or all, optionally of one outcome, with counts for the last 24 hours. The last 50 reads per board are kept. Reasons are short codes, never vendor text.",
+				"tags": [
+					"Discover"
+				],
+				"parameters": [
+					{
+						"name": "sourceId",
+						"in": "query",
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 64
+						},
+						"allowEmptyValue": true,
+						"allowReserved": true
+					},
+					{
+						"name": "outcome",
+						"in": "query",
+						"schema": {
+							"enum": [
+								"ok",
+								"partial",
+								"unchanged",
+								"quarantined",
+								"error"
+							],
+							"type": "string"
+						},
+						"allowEmptyValue": true,
+						"allowReserved": true
+					},
+					{
+						"name": "limit",
+						"in": "query",
+						"schema": {
+							"type": "integer",
+							"minimum": 1,
+							"maximum": 200,
+							"default": 50
+						},
+						"allowEmptyValue": true,
+						"allowReserved": true
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"runs": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"id": {
+														"type": "string"
+													},
+													"sourceId": {
+														"type": "string"
+													},
+													"board": {
+														"type": "string"
+													},
+													"boardLabel": {
+														"type": "string"
+													},
+													"registryId": {
+														"type": "string"
+													},
+													"startedAt": {
+														"type": "string"
+													},
+													"durationMs": {
+														"type": "integer",
+														"minimum": -9007199254740991,
+														"maximum": 9007199254740991
+													},
+													"outcome": {
+														"type": "string"
+													},
+													"reason": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"httpStatus": {
+														"anyOf": [
+															{
+																"type": "integer",
+																"minimum": -9007199254740991,
+																"maximum": 9007199254740991
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"bytes": {
+														"anyOf": [
+															{
+																"type": "integer",
+																"minimum": -9007199254740991,
+																"maximum": 9007199254740991
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"entries": {
+														"anyOf": [
+															{
+																"type": "integer",
+																"minimum": -9007199254740991,
+																"maximum": 9007199254740991
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"parsed": {
+														"anyOf": [
+															{
+																"type": "integer",
+																"minimum": -9007199254740991,
+																"maximum": 9007199254740991
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"inserted": {
+														"type": "integer",
+														"minimum": -9007199254740991,
+														"maximum": 9007199254740991
+													},
+													"updated": {
+														"type": "integer",
+														"minimum": -9007199254740991,
+														"maximum": 9007199254740991
+													},
+													"closed": {
+														"type": "integer",
+														"minimum": -9007199254740991,
+														"maximum": 9007199254740991
+													}
+												},
+												"required": [
+													"id",
+													"sourceId",
+													"board",
+													"boardLabel",
+													"registryId",
+													"startedAt",
+													"durationMs",
+													"outcome",
+													"reason",
+													"httpStatus",
+													"bytes",
+													"entries",
+													"parsed",
+													"inserted",
+													"updated",
+													"closed"
+												],
+												"additionalProperties": false
+											}
+										},
+										"lastDay": {
+											"type": "object",
+											"properties": {
+												"total": {
+													"type": "integer",
+													"minimum": -9007199254740991,
+													"maximum": 9007199254740991
+												},
+												"ok": {
+													"type": "integer",
+													"minimum": -9007199254740991,
+													"maximum": 9007199254740991
+												},
+												"partial": {
+													"type": "integer",
+													"minimum": -9007199254740991,
+													"maximum": 9007199254740991
+												},
+												"unchanged": {
+													"type": "integer",
+													"minimum": -9007199254740991,
+													"maximum": 9007199254740991
+												},
+												"quarantined": {
+													"type": "integer",
+													"minimum": -9007199254740991,
+													"maximum": 9007199254740991
+												},
+												"error": {
+													"type": "integer",
+													"minimum": -9007199254740991,
+													"maximum": 9007199254740991
+												}
+											},
+											"required": [
+												"total",
+												"ok",
+												"partial",
+												"unchanged",
+												"quarantined",
+												"error"
+											],
+											"additionalProperties": false
+										}
+									},
+									"required": [
+										"runs",
+										"lastDay"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl \"http://localhost:3000/api/openapi/discover/sources/runs\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
 		"/discover/sources/boards/{id}/read": {
 			"post": {
 				"operationId": "readSourceBoardNow",

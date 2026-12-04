@@ -904,9 +904,11 @@ msgid "{0} at {1} is marked {stage}."
 msgstr ""
 
 #. placeholder {0}: i18n.number(closed)
+#. placeholder {0}: run.closed
 #. placeholder {0}: source.closedCount
 #: src/features/applications/components/insights-view.tsx
 #: src/features/discover/coverage-sheet.tsx
+#: src/features/settings/sources.tsx
 msgid "{0} closed"
 msgstr "{0} fechado"
 
@@ -1028,6 +1030,11 @@ msgstr "{0} ainda não está ligado"
 msgid "{0} is saved and has no resume yet"
 msgstr "{0} está guardada e ainda não tem currículo"
 
+#. placeholder {0}: Math.round(bytes / 1024)
+#: src/features/settings/sources.tsx
+msgid "{0} KB"
+msgstr ""
+
 #. placeholder {0}: text.split("\n").length
 #: src/features/resume/stylesheet/editor.tsx
 msgid "{0} lines"
@@ -1057,7 +1064,9 @@ msgid "{0} more are hidden because they don't say something you filtered on."
 msgstr ""
 
 #. placeholder {0}: i18n.number(unread)
+#. placeholder {0}: run.inserted
 #: src/features/career/today.tsx
+#: src/features/settings/sources.tsx
 msgid "{0} new"
 msgstr "{0} novas"
 
@@ -1113,6 +1122,12 @@ msgstr "{0} de {1} verificações"
 #: src/features/assistant/assistant-panel.tsx
 msgid "{0} of {1} edits accepted"
 msgstr "Edições {0} de {1} aceites"
+
+#. placeholder {0}: run.parsed ?? 0
+#. placeholder {1}: run.entries
+#: src/features/settings/sources.tsx
+msgid "{0} of {1} entries read"
+msgstr ""
 
 #. placeholder {0}: options.length
 #. placeholder {1}: FONT_FAMILY_OPTIONS.length
@@ -1222,6 +1237,11 @@ msgstr ""
 msgid "{0} resume template preview"
 msgstr "Pré-visualização do modelo de currículo {0}"
 
+#. placeholder {0}: (run.durationMs / 1000).toFixed(1)
+#: src/features/settings/sources.tsx
+msgid "{0} s"
+msgstr ""
+
 #. placeholder {0}: entry.label
 #: src/features/linkedin/coach-scores.tsx
 msgid "{0} score"
@@ -1269,6 +1289,11 @@ msgstr "{0} hoje"
 #: src/features/career/today.tsx
 msgid "{0} today · role discovery runs daily at {clock}"
 msgstr "{0} hoje · a descoberta de funções corre diariamente às {clock}"
+
+#. placeholder {0}: run.updated
+#: src/features/settings/sources.tsx
+msgid "{0} updated"
+msgstr ""
 
 #. placeholder {0}: i18n.number(done)
 #. placeholder {1}: i18n.number(failed.length)
@@ -1488,6 +1513,10 @@ msgstr "{base} (cópia)"
 #: src/features/settings/account/sessions.tsx
 msgid "{browser} on {system}"
 msgstr "{browser} em {system}"
+
+#: src/features/settings/sources.tsx
+msgid "{bytes} B"
+msgstr ""
 
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
@@ -4020,6 +4049,10 @@ msgstr "Todas as candidaturas"
 #: src/features/applications/components/export-applications-sheet.tsx
 msgid "All applications, including closed"
 msgstr "Todas as candidaturas, incluindo as fechadas"
+
+#: src/features/settings/sources.tsx
+msgid "All boards"
+msgstr ""
 
 #: src/features/autopilot/item-detail.tsx
 msgid "All drafts are decided."
@@ -11144,6 +11177,10 @@ msgstr "Cada entrada tem datas num formulário lido pelo sistema, por ordem, e n
 msgid "Every listing shows its source, when it was first seen and when it was last checked. There are no match scores and no guessed applicant counts."
 msgstr ""
 
+#: src/features/settings/sources.tsx
+msgid "Every outcome"
+msgstr ""
+
 #: src/features/resume/editor/check/issues.ts
 msgid "Every role says what you did. Opinions on wording live in the Writing tab."
 msgstr "Cada função diz o que fez. As opiniões sobre o texto estão disponíveis no separador Redação."
@@ -11440,6 +11477,10 @@ msgstr ""
 #: src/features/settings/profile.tsx
 msgid "Family name"
 msgstr "Apelido"
+
+#: src/features/settings/sources.tsx
+msgid "far fewer postings than before, so nothing was closed"
+msgstr ""
 
 #: src/features/settings/ai/provider-fields.tsx
 msgid "Fast and capable set"
@@ -12905,6 +12946,7 @@ msgid "Historical review checks unavailable."
 msgstr "As marcas de revisão anteriores não estão disponíveis."
 
 #: src/features/resume/share/history-tab.tsx
+#: src/features/settings/sources.tsx
 #: src/routes/builder/$resumeId/-components/download-sheet.tsx
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "History"
@@ -13033,6 +13075,11 @@ msgstr ""
 msgctxt "Template style tag"
 msgid "HR"
 msgstr "RH"
+
+#. placeholder {0}: run.httpStatus
+#: src/features/settings/sources.tsx
+msgid "HTTP {0}"
+msgstr ""
 
 #: src/libs/locale.ts
 msgid "Hungarian"
@@ -14595,6 +14642,16 @@ msgstr "Texto do corpo maior"
 #: src/routes/builder/$resumeId/-sidebar/right/sections/typography.tsx
 msgid "Larger headings"
 msgstr "Títulos maiores"
+
+#. placeholder {0}: runs.data.lastDay.total
+#. placeholder {1}: runs.data.lastDay.ok
+#. placeholder {2}: runs.data.lastDay.unchanged
+#. placeholder {3}: runs.data.lastDay.partial
+#. placeholder {4}: runs.data.lastDay.quarantined
+#. placeholder {5}: runs.data.lastDay.error
+#: src/features/settings/sources.tsx
+msgid "Last 24 hours: {0} reads · {1} fine · {2} unchanged · {3} partial · {4} not trusted · {5} failed"
+msgstr ""
 
 #. placeholder {0}: source.last24h.runs
 #. placeholder {1}: source.last24h.failures
@@ -16347,6 +16404,10 @@ msgstr "A maioria dos marcadores começa com enchimento, em vez de algo que fez.
 msgid "Most criteria met"
 msgstr ""
 
+#: src/features/settings/sources.tsx
+msgid "most entries could not be read"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Most entries have no dates."
 msgstr "A maioria dos itens não tem datas."
@@ -17556,6 +17617,10 @@ msgstr ""
 msgid "No reader built yet"
 msgstr ""
 
+#: src/features/settings/sources.tsx
+msgid "No reads recorded yet. Reads appear here once a board is approved, reading is on, and the board is read."
+msgstr ""
+
 #: src/features/workspace/employer-page.tsx
 msgid "No record of this employer"
 msgstr ""
@@ -17933,6 +17998,10 @@ msgstr "Ainda não ligado. Adicione os registos DNS dele onde gere o domínio e 
 msgid "Not enough to compare yet: this needs 3 of each."
 msgstr "Ainda não há o suficiente para comparar: são precisas 3 de cada."
 
+#: src/features/settings/sources.tsx
+msgid "not every posting was read"
+msgstr ""
+
 #: src/features/autopilot/item-detail.tsx
 #: src/features/career/today.tsx
 msgid "Not for me"
@@ -18293,6 +18362,10 @@ msgstr ""
 #: src/features/ats-checker/checker.tsx
 msgid "Nothing here should cost you a match."
 msgstr "Nada aqui lhe deve custar um fósforo."
+
+#: src/features/settings/sources.tsx
+msgid "nothing in the answer could be read"
+msgstr ""
 
 #: src/features/career/workspace/saved.tsx
 msgid "Nothing in your library yet"
@@ -19515,6 +19588,7 @@ msgstr "Desatualizado: o texto mudou desde então."
 #: src/features/applications/components/detail/next-step-card.tsx
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/applications/components/manage-lanes-sheet.tsx
+#: src/features/settings/sources.tsx
 msgid "Outcome"
 msgstr "Resultado"
 
@@ -21679,6 +21753,10 @@ msgstr "Conversas recentes"
 
 #: src/features/onboarding/onboarding-page.tsx
 msgid "Recent graduate"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "Recent reads"
 msgstr ""
 
 #: src/features/linkedin/profile-text-panel.tsx
@@ -27011,6 +27089,18 @@ msgstr "O fornecedor de IA rejeitou a chave guardada. Verifique a chave nas Defi
 msgid "The answer changed since, so it wasn't restored."
 msgstr "A resposta mudou entretanto, por isso não foi restaurada."
 
+#: src/features/settings/sources.tsx
+msgid "the answer was too large"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "the answer wasn't the expected JSON"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "the answer wasn't the expected XML"
+msgstr ""
+
 #: src/features/homepage/faq.tsx
 msgid "The app is translated into {languages} languages by volunteers, and a resume can be written in any language, including right-to-left scripts like Arabic and Hebrew."
 msgstr "A aplicação é traduzida para as línguas {languages} por voluntários, e um currículo pode ser escrito em qualquer língua, incluindo guiões da direita para a esquerda, como árabe e hebraico."
@@ -27240,6 +27330,10 @@ msgstr "O PDF exportado"
 msgid "The exported PDF couldn't be checked. Try again."
 msgstr "O PDF exportado não pôde ser verificado. Tente novamente."
 
+#: src/features/settings/sources.tsx
+msgid "the feed's layout changed"
+msgstr ""
+
 #: src/features/documents/import/use-resume-import.ts
 msgid "The file couldn't be read as a resume."
 msgstr "O ficheiro não pôde ser lido como um currículo."
@@ -27320,6 +27414,10 @@ msgstr "O tipo é escolhido quando a secção é adicionada e pode ser qualquer 
 #: src/features/resume/editor/write/basics-card.tsx
 msgid "The label prints in place of the address. Empty prints the address."
 msgstr "A etiqueta é impressa em vez do endereço. Vazia, imprime o endereço."
+
+#: src/features/settings/sources.tsx
+msgid "The last 50 reads of each board are kept. Reasons are short codes, never the source's own text."
+msgstr ""
 
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "The letter as it is"
@@ -27734,9 +27832,18 @@ msgstr ""
 msgid "The skills list fits LinkedIn's limit."
 msgstr ""
 
+#. placeholder {0}: reason.replace("http-", "HTTP ")
+#: src/features/settings/sources.tsx
+msgid "the source answered {0}"
+msgstr ""
+
 #. placeholder {0}: new Date(board.backoffUntil).toLocaleString()
 #: src/features/settings/sources.tsx
 msgid "the source asked to wait until {0}"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "the source couldn't be reached"
 msgstr ""
 
 #: src/features/discover/listing-detail.tsx
@@ -27745,6 +27852,18 @@ msgstr ""
 
 #: src/features/discover/posting-checks.tsx
 msgid "The source no longer lists it as open."
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "the source said too many requests"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "the source took too long"
+msgstr ""
+
+#: src/features/settings/sources.tsx
+msgid "the source was unavailable"
 msgstr ""
 
 #: src/features/settings/sources.tsx
@@ -30949,6 +31068,11 @@ msgstr ""
 
 #: src/features/discover/listing-detail.tsx
 msgid "Why this matched"
+msgstr ""
+
+#. placeholder {0}: reasonText(run.reason)
+#: src/features/settings/sources.tsx
+msgid "Why: {0}"
 msgstr ""
 
 #: src/features/autopilot/item-detail.tsx
