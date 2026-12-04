@@ -190,6 +190,41 @@ describe.skipIf(!databaseUrl)("Sponsor registers: import, lookup and listing evi
 			expect(await lines()).toHaveLength(2);
 		});
 
+		it("reads the Dutch IND work register and the Irish permits list, each as its own market", async () => {
+			const text = (body: string) =>
+				(async function* () {
+					yield body;
+				})();
+			const nl = await importer.importSponsorRegister(
+				getDb() as never,
+				importer.nlWorkImporter,
+				text(
+					"Organisation,KVK (Chamber of Commerce) number\nFictional Bakery B.V.,12345678\nKanaal Data B.V.,87654321",
+				),
+				{ registerDate: "2026-12-01" },
+			);
+			expect(nl).toMatchObject({ market: "NL", imported: 2 });
+			const ie = await importer.importSponsorRegister(
+				getDb() as never,
+				importer.ieEmploymentPermitsImporter,
+				text("Employer Name,Permits Issued Jan,Permits Issued Feb,Total\nFictional Clinic Limited,2,1,3\nTotal,2,1,3"),
+				{ registerDate: "2026-11-30" },
+			);
+			expect(ie).toMatchObject({ market: "IE", imported: 1, skipped: 1, rejected: 0 });
+
+			const dutch = await lookup("Fictional Bakery BV", "NL");
+			expect(dutch).toMatchObject({ registerAvailable: true, listed: true });
+			expect(dutch.statement).toMatch(/Dutch IND public register of recognised sponsors \(work\)/);
+			const irish = await lookup("Fictional Clinic Ltd", "IE");
+			expect(irish).toMatchObject({ listed: true });
+			expect(irish.statement).toMatch(/3 employment permits issued/);
+			expect(irish.statement).toMatch(/say nothing about this job/);
+			// Markets stay apart: a Dutch sponsor is not an Irish one.
+			expect((await lookup("Fictional Bakery BV", "IE")).listed).toBe(false);
+			for (const result of [dutch, irish])
+				expect(result.statement).not.toMatch(/will sponsor|sponsors visas|can sponsor you/i);
+		});
+
 		it("is idempotent: importing the same file again replaces the previous batch with the same rows", async () => {
 			const first = await load();
 			const before = (await lines()).map(({ id: _id, import_batch_id: _batch, imported_at: _at, ...rest }) => rest);

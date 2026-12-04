@@ -144,8 +144,81 @@ export const usLcaImporter: SponsorImporter = {
 	},
 };
 
+/**
+ * The Netherlands: the IND "Public register Work" of recognised sponsors (work and highly skilled migrant), published
+ * as a web-page table with "Organisation" and "KVK (Chamber of Commerce) number" (ind.nl, read 2026-12-04; updated
+ * monthly; reuse allowed with the source named). Save the page (or copy the table to CSV) and import it.
+ */
+export const nlWorkImporter: SponsorImporter = {
+	market: "NL",
+	registerName: "IND public register of recognised sponsors: Work",
+	defaultSourceUrl: "https://ind.nl/en/public-register-recognised-sponsors/public-register-work",
+	readHeader(cells) {
+		const names = cells.map((value) => value.trim().toLowerCase());
+		const organisation = names.findIndex((value) => value === "organisation" || value === "organisatie");
+		if (organisation === -1)
+			throw new Error('This does not look like the IND public register: no "Organisation" column in the first row.');
+		return { organisation, kvk: names.findIndex((value) => value.startsWith("kvk")) };
+	},
+	readRow(cells, columns) {
+		const organisation = (cells[columns.organisation ?? 0] ?? "").trim();
+		if (!organisation) return { rejected: "missing-name" };
+		if (organisation.length > MAX_NAME) return { rejected: "name-too-long" };
+		return {
+			organisation,
+			town: null,
+			county: null,
+			licenceType: "Recognised sponsor",
+			route: "work and highly skilled migrant",
+			rating: null,
+		};
+	},
+};
+
+/**
+ * Ireland: the Department of Enterprise's "Employment permits issued to companies" list for one year (an .xlsx with
+ * "Employer Name", a column per month and "Total"; enterprise.gov.ie, read 2026-12-04; reuse under the PSI licence).
+ * It shows employers that received permits that year, not a licence and not a promise about any job.
+ */
+export const ieEmploymentPermitsImporter: SponsorImporter = {
+	market: "IE",
+	registerName: "Employment permits issued to companies (Ireland)",
+	defaultSourceUrl: "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/statistics/",
+	readHeader(cells) {
+		const names = cells.map((value) => value.trim().toLowerCase());
+		const organisation = names.indexOf("employer name");
+		if (organisation === -1)
+			throw new Error(
+				'This does not look like the Irish employment permits list: no "Employer Name" column in the first row.',
+			);
+		return { organisation, total: names.indexOf("total") };
+	},
+	readRow(cells, columns) {
+		const organisation = (cells[columns.organisation ?? 0] ?? "").trim();
+		if (!organisation) return { rejected: "missing-name" };
+		// The sheet ends with a "Total" row across all employers.
+		if (organisation.toLowerCase() === "total") return { skipped: "total-row" };
+		if (organisation.length > MAX_NAME) return { rejected: "name-too-long" };
+		const total = Number((cells[columns.total ?? -1] ?? "").trim());
+		return {
+			organisation,
+			town: null,
+			county: null,
+			licenceType: "employment permits",
+			// The count sits where the UK register has its route, so it shows with every match.
+			route: Number.isInteger(total) && total > 0 ? String(total) : null,
+			rating: null,
+		};
+	},
+};
+
 /** Add a country's importer here. Matching and lookups work for any market without further change. */
-export const SPONSOR_IMPORTERS: Record<string, SponsorImporter> = { GB: gbWorkersImporter, US: usLcaImporter };
+export const SPONSOR_IMPORTERS: Record<string, SponsorImporter> = {
+	GB: gbWorkersImporter,
+	US: usLcaImporter,
+	NL: nlWorkImporter,
+	IE: ieEmploymentPermitsImporter,
+};
 
 export type SponsorImportMeta = { sourceUrl?: string; registerDate?: string | null; maxRows?: number };
 export type SponsorImportReport = {

@@ -24,6 +24,8 @@ const MAX_LINES_PER_EMPLOYER = 6;
 const REGISTER_LABEL: Record<string, string> = {
 	GB: "UK register of licensed sponsors",
 	US: "US Department of Labor's certified H-1B labor condition applications",
+	NL: "Dutch IND public register of recognised sponsors (work)",
+	IE: "Irish list of companies issued employment permits",
 };
 export const registerLabel = (market: string, registerName: string) =>
 	REGISTER_LABEL[market] ?? `sponsor register "${registerName}"`;
@@ -154,9 +156,15 @@ const lineText = (entry: SponsorRegisterMatch) =>
 	[
 		entry.market === "US"
 			? `certified ${entry.route ?? "H-1B"} labor condition application`
-			: entry.route
-				? `${entry.route} route`
-				: "licensed sponsor",
+			: entry.market === "IE"
+				? entry.route
+					? `${entry.route} employment permits issued`
+					: "employment permits issued"
+				: entry.market === "NL"
+					? "recognised sponsor for work and highly skilled migrants"
+					: entry.route
+						? `${entry.route} route`
+						: "licensed sponsor",
 		ratingText(entry.rating),
 		entry.town ? `in ${entry.town}` : null,
 	]
@@ -186,7 +194,9 @@ export function sponsorStatement(input: {
 	const warning =
 		input.market === "US"
 			? "A certified labor condition application is not a visa approval and says nothing about this job; ask the employer."
-			: WARNING;
+			: input.market === "IE"
+				? "Permits issued to an employer before say nothing about this job or whether it will support a permit now; ask the employer."
+				: WARNING;
 	if (first.rule === "exact") return `The ${label} lists an organisation with this name: ${lines}. ${warning}`;
 	if (first.rule === "token-set")
 		return `The ${label} lists an organisation with the same words in a different order (${first.organisation}): ${lines}. Check it is the same employer. ${warning}`;
