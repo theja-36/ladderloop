@@ -1,5 +1,13 @@
 # Progress Log
 
+## 2026-12-04: Source run history (operators)
+
+- Settings, Job sources, Recent reads: the recorded reads, newest first, filterable by board and outcome, with counts
+  for the last 24 hours, rows read, new, updated and closed listings, time taken, HTTP status, size and the reason in
+  plain words. Each board has a History button that filters to it. `GET /discover/sources/runs` (operators only).
+- The poller keeps the last 50 reads per board; reasons are short codes, never vendor text.
+- Checked in the local preview with four synthetic read records, at desktop and phone width.
+
 ## 2026-12-04: Read a board now (operators)
 
 - Settings, Job sources: each board has Read now, Pause/Resume, its last read and the result of a manual read in
