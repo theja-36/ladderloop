@@ -3,6 +3,7 @@ import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
+import { RUN_OUTCOMES } from "@reactive-resume/schema/source-admin";
 import { Badge } from "@reactive-resume/ui/components/badge";
 import { Button } from "@reactive-resume/ui/components/button";
 import { Checkbox } from "@reactive-resume/ui/components/checkbox";
@@ -296,7 +297,7 @@ const resultText = (result: ReadResult) => {
 		: t`Read: ${added} new, ${closed} closed.`;
 };
 
-function BoardRow({ board }: { board: Board }) {
+function BoardRow({ board, onHistory }: { board: Board; onHistory: () => void }) {
 	const refresh = useRefresh();
 	const [result, setResult] = useState<string | null>(null);
 	const read = useMutation({
@@ -353,6 +354,9 @@ function BoardRow({ board }: { board: Board }) {
 					>
 						{paused || board.lastStatus === "blocked" ? <Trans>Resume</Trans> : <Trans>Pause</Trans>}
 					</Button>
+					<Button size="sm" variant="ghost" onClick={onHistory}>
+						<Trans>History</Trans>
+					</Button>
 				</span>
 			</div>
 			<span className="text-[13px]/[18px] text-ink-3">
@@ -375,7 +379,7 @@ function BoardRow({ board }: { board: Board }) {
 	);
 }
 
-function SourceCard({ source }: { source: Source }) {
+function SourceCard({ source, onHistory }: { source: Source; onHistory: (boardId: string) => void }) {
 	const refresh = useRefresh();
 	const [approving, setApproving] = useState(false);
 	const [open, setOpen] = useState(false);
@@ -523,7 +527,7 @@ function SourceCard({ source }: { source: Source }) {
 							) : (
 								<ul className="grid gap-1.5">
 									{source.boards.map((board) => (
-										<BoardRow key={board.id} board={board} />
+										<BoardRow key={board.id} board={board} onHistory={() => onHistory(board.id)} />
 									))}
 								</ul>
 							)}
@@ -537,9 +541,143 @@ function SourceCard({ source }: { source: Source }) {
 	);
 }
 
+const reasonText = (reason: string) =>
+	({
+		"rate-limited": t`the source said too many requests`,
+		unavailable: t`the source was unavailable`,
+		timeout: t`the source took too long`,
+		"network-error": t`the source couldn't be reached`,
+		"not-json": t`the answer wasn't the expected JSON`,
+		"not-xml": t`the answer wasn't the expected XML`,
+		"too-large": t`the answer was too large`,
+		"unrecognised-shape": t`the feed's layout changed`,
+		"no-yield": t`nothing in the answer could be read`,
+		"low-yield": t`most entries could not be read`,
+		partial: t`not every posting was read`,
+		"suspicious-drop": t`far fewer postings than before, so nothing was closed`,
+	})[reason] ?? (/^http-\d+$/.test(reason) ? t`the source answered ${reason.replace("http-", "HTTP ")}` : reason);
+
+const kilobytes = (bytes: number) => (bytes < 1024 ? t`${bytes} B` : t`${Math.round(bytes / 1024)} KB`);
+
+function RecentReads({
+	boards,
+	board,
+	onBoard,
+}: {
+	boards: (Board & { sourceLabel: string })[];
+	board: string;
+	onBoard: (board: string) => void;
+}) {
+	const [outcome, setOutcome] = useState<"" | (typeof RUN_OUTCOMES)[number]>("");
+	const runs = useQuery(
+		orpc.discover.sources.runs.queryOptions({
+			input: { ...(board ? { sourceId: board } : {}), ...(outcome ? { outcome } : {}), limit: 100 },
+		}),
+	);
+	return (
+		<SettingsSection
+			id="recent-reads"
+			title={<Trans>Recent reads</Trans>}
+			description={
+				<Trans>The last 50 reads of each board are kept. Reasons are short codes, never the source's own text.</Trans>
+			}
+		>
+			<div className="grid gap-3">
+				<div className="grid gap-2 sm:grid-cols-2">
+					<NativeSelect aria-label={t`Board`} value={board} onChange={(event) => onBoard(event.target.value)}>
+						<option value="">{t`All boards`}</option>
+						{boards.map((entry) => (
+							<option key={entry.id} value={entry.id}>
+								{entry.sourceLabel} · {entry.token}
+							</option>
+						))}
+					</NativeSelect>
+					<NativeSelect
+						aria-label={t`Outcome`}
+						value={outcome}
+						onChange={(event) => setOutcome(event.target.value as typeof outcome)}
+					>
+						<option value="">{t`Every outcome`}</option>
+						{RUN_OUTCOMES.map((entry) => (
+							<option key={entry} value={entry}>
+								{runText(entry)}
+							</option>
+						))}
+					</NativeSelect>
+				</div>
+				{runs.isPending ? (
+					<CareerLoading />
+				) : runs.isError ? (
+					<CareerLoadError onRetry={() => void runs.refetch()} />
+				) : (
+					<>
+						<p className="text-[13px]/[18px] text-ink-3" data-testid="last-day">
+							{t`Last 24 hours: ${runs.data.lastDay.total} reads · ${runs.data.lastDay.ok} fine · ${runs.data.lastDay.unchanged} unchanged · ${runs.data.lastDay.partial} partial · ${runs.data.lastDay.quarantined} not trusted · ${runs.data.lastDay.error} failed`}
+						</p>
+						{runs.data.runs.length === 0 ? (
+							<p className="card p-4 text-sm/5 text-ink-3">
+								<Trans>
+									No reads recorded yet. Reads appear here once a board is approved, reading is on, and the board is
+									read.
+								</Trans>
+							</p>
+						) : (
+							<ul className="grid gap-2" data-testid="run-list">
+								{runs.data.runs.map((run) => (
+									<li key={run.id} className="grid gap-1 card p-3 text-[13px]/[18px] text-ink-2">
+										<span className="flex flex-wrap items-center gap-2">
+											<Badge
+												variant={
+													run.outcome === "ok" || run.outcome === "unchanged"
+														? "accent"
+														: run.outcome === "partial"
+															? "info"
+															: run.outcome === "quarantined"
+																? "warn"
+																: "danger"
+												}
+											>
+												{runText(run.outcome)}
+											</Badge>
+											<span className="font-medium text-ink">
+												{run.boardLabel !== run.board ? `${run.boardLabel} · ` : ""}
+												<code>{run.board}</code>
+											</span>
+											<span className="text-ink-3">{new Date(run.startedAt).toLocaleString()}</span>
+										</span>
+										<span>
+											{[
+												t`${run.inserted} new`,
+												t`${run.updated} updated`,
+												t`${run.closed} closed`,
+												run.entries !== null ? t`${run.parsed ?? 0} of ${run.entries} entries read` : null,
+												t`${(run.durationMs / 1000).toFixed(1)} s`,
+												run.httpStatus !== null ? t`HTTP ${run.httpStatus}` : null,
+												run.bytes !== null ? kilobytes(run.bytes) : null,
+											]
+												.filter(Boolean)
+												.join(" · ")}
+										</span>
+										{run.reason && <span className="text-ink-3">{t`Why: ${reasonText(run.reason)}`}</span>}
+									</li>
+								))}
+							</ul>
+						)}
+					</>
+				)}
+			</div>
+		</SettingsSection>
+	);
+}
+
 /** Operators only: the server refuses everyone else, and the page says so. */
 export function SourcesSettings() {
 	const view = useQuery({ ...orpc.discover.sources.admin.queryOptions({ input: {} }), retry: false });
+	const [historyBoard, setHistoryBoard] = useState<string>("");
+	const showHistory = (boardId: string) => {
+		setHistoryBoard(boardId);
+		requestAnimationFrame(() => document.getElementById("recent-reads")?.scrollIntoView({ block: "start" }));
+	};
 	if (view.isPending) return <CareerLoading />;
 	if (view.isError) {
 		const forbidden = (view.error as { code?: string })?.code === "FORBIDDEN";
@@ -552,6 +690,7 @@ export function SourcesSettings() {
 		return <CareerLoadError onRetry={() => void view.refetch()} />;
 	}
 	const { sources, history, fetchEnabled } = view.data;
+	const boards = sources.flatMap((source) => source.boards.map((board) => ({ ...board, sourceLabel: source.label })));
 	const approved = sources.filter((source) => source.approval || source.status === "permitted");
 	const waiting = sources.filter((source) => source.approvable && !source.approval && source.status !== "permitted");
 	const other = sources.filter((source) => !approved.includes(source) && !waiting.includes(source));
@@ -591,7 +730,7 @@ export function SourcesSettings() {
 			>
 				<ul className="grid gap-2.5">
 					{waiting.map((source) => (
-						<SourceCard key={source.id} source={source} />
+						<SourceCard key={source.id} source={source} onHistory={showHistory} />
 					))}
 				</ul>
 			</SettingsSection>
@@ -600,7 +739,7 @@ export function SourcesSettings() {
 				<SettingsSection title={<Trans>Approved</Trans>}>
 					<ul className="grid gap-2.5">
 						{approved.map((source) => (
-							<SourceCard key={source.id} source={source} />
+							<SourceCard key={source.id} source={source} onHistory={showHistory} />
 						))}
 					</ul>
 				</SettingsSection>
@@ -617,10 +756,12 @@ export function SourcesSettings() {
 			>
 				<ul className="grid gap-2.5">
 					{other.map((source) => (
-						<SourceCard key={source.id} source={source} />
+						<SourceCard key={source.id} source={source} onHistory={showHistory} />
 					))}
 				</ul>
 			</SettingsSection>
+
+			<RecentReads boards={boards} board={historyBoard} onBoard={setHistoryBoard} />
 
 			{history.length > 0 && (
 				<SettingsSection title={<Trans>Approval history</Trans>}>

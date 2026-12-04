@@ -6,7 +6,14 @@ import { I18nProvider } from "@lingui/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { SourcesSettings } from "./sources";
 
-const api = vi.hoisted(() => ({ admin: vi.fn(), mutation: () => ({ mutationFn: async () => ({ ok: true }) }) }));
+const api = vi.hoisted(() => ({
+	admin: vi.fn(),
+	runs: vi.fn(async (_input: unknown): Promise<unknown> => ({
+		runs: [],
+		lastDay: { total: 0, ok: 0, partial: 0, unchanged: 0, quarantined: 0, error: 0 },
+	})),
+	mutation: () => ({ mutationFn: async () => ({ ok: true }) }),
+}));
 vi.mock("@/libs/orpc/client", () => ({
 	orpc: {
 		discover: {
@@ -19,6 +26,13 @@ vi.mock("@/libs/orpc/client", () => ({
 				revoke: { mutationOptions: api.mutation },
 				addBoard: { mutationOptions: api.mutation },
 				readNow: { mutationOptions: api.mutation },
+				runs: {
+					queryOptions: ({ input }: { input: unknown }) => ({
+						queryKey: ["source-runs", input],
+						queryFn: () => api.runs(input),
+						retry: false,
+					}),
+				},
 				setPaused: { mutationOptions: api.mutation },
 			},
 		},
@@ -131,5 +145,35 @@ describe("job sources settings", () => {
 		expect(await screen.findByRole("button", { name: "Read now" })).toBeTruthy();
 		expect(screen.getByRole("button", { name: "Pause" })).toBeTruthy();
 		expect(screen.getByTestId("board-uk").textContent).toContain("read fine");
+	});
+
+	it("lists recent reads with their counts and says why one failed", async () => {
+		api.admin.mockResolvedValueOnce({ fetchEnabled: true, history: [], sources: [source({})] });
+		api.runs.mockResolvedValueOnce({
+			runs: [
+				{
+					id: "r1",
+					sourceId: "b1",
+					board: "uk",
+					boardLabel: "uk",
+					registryId: "jobicy",
+					startedAt: "2026-12-04T10:00:00.000Z",
+					durationMs: 10_000,
+					outcome: "error",
+					reason: "timeout",
+					httpStatus: null,
+					bytes: null,
+					entries: null,
+					parsed: null,
+					inserted: 0,
+					updated: 0,
+					closed: 0,
+				},
+			],
+			lastDay: { total: 1, ok: 0, partial: 0, unchanged: 0, quarantined: 0, error: 1 },
+		});
+		view();
+		expect((await screen.findByTestId("run-list")).textContent).toContain("Why: the source took too long");
+		expect(screen.getByTestId("last-day").textContent).toContain("1 failed");
 	});
 });
