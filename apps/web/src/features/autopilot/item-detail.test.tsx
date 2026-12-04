@@ -93,6 +93,9 @@ const item: AutopilotItem = {
 	never: ["Visa questions", "Sending the application: you do that on the employer's own page"],
 	dismissReason: null,
 	preparedAt: "2026-12-04T10:00:00.000Z",
+	scores: null,
+	sent: null,
+	notSentBecause: null,
 };
 
 const view = (value: AutopilotItem = item) =>

@@ -41,6 +41,7 @@ export const ANSWERABLE_KINDS: ReadonlySet<AutopilotQuestion["kind"]> = new Set(
 	"letter-reason",
 	"letter-experience",
 	"choose-resume",
+	"skill-confirm",
 ]);
 export const isAnswerable = (question: AutopilotQuestion): boolean => ANSWERABLE_KINDS.has(question.kind);
 

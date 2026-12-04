@@ -79,7 +79,27 @@ function QuestionForm({ item, question }: { item: AutopilotItem; question: Autop
 			<Label htmlFor={inputId} className="text-sm/5 font-medium">
 				{question.text}
 			</Label>
-			{question.kind === "choose-resume" ? (
+			{question.kind === "skill-confirm" ? (
+				<div className="flex gap-2" id={inputId}>
+					<Button
+						type="button"
+						size="sm"
+						loading={save.isPending}
+						onClick={() => save.mutate({ id: item.id, questionId: question.id, answer: "yes" })}
+					>
+						<Trans>Yes, I have it</Trans>
+					</Button>
+					<Button
+						type="button"
+						size="sm"
+						variant="secondary"
+						disabled={save.isPending}
+						onClick={() => save.mutate({ id: item.id, questionId: question.id, answer: "no" })}
+					>
+						<Trans>No</Trans>
+					</Button>
+				</div>
+			) : question.kind === "choose-resume" ? (
 				resumes.isError ? (
 					<p role="alert" className="text-[13px]/[18px] text-ink-2">
 						<Trans>Couldn't load your resumes.</Trans>{" "}
@@ -107,7 +127,7 @@ function QuestionForm({ item, question }: { item: AutopilotItem; question: Autop
 					placeholder={t`Write it in your own words`}
 				/>
 			)}
-			<div className="flex flex-wrap items-center gap-2">
+			<div className={cn("flex flex-wrap items-center gap-2", question.kind === "skill-confirm" && "hidden")}>
 				<Button type="submit" size="sm" disabled={!answer.trim()} loading={save.isPending}>
 					<Trans>Save answer</Trans>
 				</Button>
@@ -386,6 +406,38 @@ export function ItemDetail({ item, onDismissed }: { item: AutopilotItem; onDismi
 				{item.note && <p className="text-[13px]/[18px] text-ink-3">{item.note}</p>}
 			</Block>
 
+			{item.scores && (
+				<Block title={t`Scores`} id={`scores-${item.id}`}>
+					<p className="text-sm/6 text-ink-2">
+						<Trans>
+							Match {item.scores.match} (was {item.scores.matchBefore}) · format {item.scores.format}, out of 100
+						</Trans>
+					</p>
+					{item.scores.added.length > 0 && (
+						<p className="text-[13px]/[18px] text-ink-2">
+							<Trans>Added from your confirmed skills: {item.scores.added.join(", ")}.</Trans>
+						</p>
+					)}
+					{item.sent ? (
+						<p className="text-[13px]/[18px] text-accent-text">
+							<Trans>Sent for you to {item.sent.to}.</Trans>
+						</p>
+					) : (
+						item.notSentBecause && (
+							<p className="text-[13px]/[18px] text-ink-3">
+								<Trans>Not sent for you: {notSentText(item.notSentBecause)}</Trans>
+							</p>
+						)
+					)}
+					<p className="text-[13px]/[18px] text-ink-3">
+						<Trans>
+							A guide to how well your resume covers the posting and how plainly it reads, not a prediction of any
+							employer's decision.
+						</Trans>
+					</p>
+				</Block>
+			)}
+
 			{signals && (
 				<Block title={t`Fake-job check`} id={`verdict-${item.id}`}>
 					<PostingSignalList signals={signals} />
@@ -499,4 +551,23 @@ export function ItemDetail({ item, onDismissed }: { item: AutopilotItem; onDismi
 			/>
 		</article>
 	);
+}
+
+/** Why autopilot did not send a packet by itself, in words (codes from the server's send step). */
+function notSentText(code: string): string {
+	const texts: Record<string, string> = {
+		off: t`sending by email is off.`,
+		paused: t`autopilot is paused.`,
+		"no-consent": t`sending by email has not been agreed to.`,
+		"mail-not-connected": t`Gmail is not connected.`,
+		"not-by-email": t`this employer takes applications on its own page, so you apply there.`,
+		"listing-check": t`the posting has warning signs, so it is left for you to check.`,
+		scores: t`the match or format score is below what you set.`,
+		letter: t`the letter still needs your words.`,
+		questions: t`a question needs your answer first.`,
+		"no-resume": t`there is no resume to send.`,
+		"daily-limit": t`today's limit is reached.`,
+		failed: t`sending failed, so nothing was sent.`,
+	};
+	return texts[code] ?? t`it needs your review.`;
 }

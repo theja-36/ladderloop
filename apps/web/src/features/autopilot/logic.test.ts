@@ -28,6 +28,9 @@ const item = (patch: Partial<AutopilotItem> & { id: string }): AutopilotItem => 
 	never: [],
 	dismissReason: null,
 	preparedAt: "2026-12-04T10:00:00.000Z",
+	scores: null,
+	sent: null,
+	notSentBecause: null,
 	...patch,
 });
 
@@ -55,6 +58,10 @@ const settings: AutopilotSettings = {
 	onlySponsorRegister: false,
 	quietHours: { enabled: false, start: "22:00", end: "07:00", timezone: "Europe/London" },
 	excludedEmployers: [],
+	template: null,
+	autoSend: { enabled: false, minMatch: 70, minFormat: 85, copyToMe: true, consentAt: null },
+	followUp: { enabled: false, afterDays: 7, consentAt: null },
+	linkedinWeekly: false,
 	lastRunAt: null,
 };
 

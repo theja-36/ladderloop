@@ -498,6 +498,9 @@ const resultKind = (kind: Notification["notice"]["type"]): { icon: IconName; sou
 	if (kind === "briefing")
 		return { icon: "clipboard-text", source: t`Interview preparation`, action: t`Open briefing` };
 	if (kind === "autopilot") return { icon: "lightning", source: t`Autopilot`, action: t`Review` };
+	if (kind === "reply") return { icon: "envelope-simple", source: t`Employer reply`, action: t`Open application` };
+	if (kind === "followup-sent") return { icon: "envelope-simple", source: t`Autopilot`, action: t`Open application` };
+	if (kind === "linkedin-week") return { icon: "compass", source: t`LinkedIn coach`, action: t`Open coach` };
 	if (kind === "listings") return { icon: "magnifying-glass", source: t`Saved search`, action: t`Open Discover` };
 	return { icon: "warning-circle", source: t`Schedules`, action: t`Open` };
 };
@@ -563,6 +566,9 @@ function ScheduleResults({
 			});
 		if (notice.type === "listings")
 			return plural(notice.count, { one: "# new listing matches", other: "# new listings match" });
+		if (notice.type === "reply") return t`${isolate(notice.company)} replied`;
+		if (notice.type === "followup-sent") return t`Follow-up sent to ${isolate(notice.company)}`;
+		if (notice.type === "linkedin-week") return t`Your LinkedIn list for this week`;
 		return row.title;
 	};
 	const detail = (row: Notification) => {
@@ -572,6 +578,16 @@ function ScheduleResults({
 		if (notice.type === "briefing") return notice.role;
 		if (notice.type === "autopilot") return t`Nothing is sent until you approve it`;
 		if (notice.type === "listings") return t`for “${notice.name}”`;
+		if (notice.type === "reply")
+			return notice.status === "interview"
+				? t`It reads like an interview invitation. Open the application to confirm.`
+				: notice.status === "closed"
+					? t`It reads like a no. Open the application to confirm.`
+					: notice.status === "offer"
+						? t`It reads like an offer. Open the application to confirm.`
+						: notice.role;
+		if (notice.type === "followup-sent") return t`One polite follow-up, as you allowed. No more will be sent.`;
+		if (notice.type === "linkedin-week") return t`A few small changes, made by you.`;
 		return row.body || null;
 	};
 	const open = (row: Notification) => {

@@ -13,6 +13,7 @@ import { SegmentedControl, SegmentedControlItem } from "@reactive-resume/ui/comp
 import { cn } from "@reactive-resume/utils/style";
 import { ItemDetail } from "./item-detail";
 import { itemsForView, pendingProposals, remainingWork, type InboxView } from "./logic";
+import { SendingSection, SentList } from "./sent-list";
 import { AutopilotSettingsPanel } from "./settings-panel";
 import { Doodle } from "@/components/art/doodle";
 import { Stamp } from "@/components/art/stamp";
@@ -399,6 +400,9 @@ export function AutopilotPage() {
 						<Trans>Daily limit, strength, kinds of role, countries, quiet hours and excluded employers.</Trans>
 					</p>
 				)}
+
+				<SendingSection />
+				<SentList />
 			</PageBody>
 		</Page>
 	);
