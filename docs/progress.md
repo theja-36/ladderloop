@@ -1,5 +1,153 @@
 # Progress Log
 
+## 2026-12-04: full audit of the LadderLoop branch, and fixes (same branch, uncommitted)
+
+- Audit: seven areas (autopilot, LinkedIn coach, resume markets, discovery, server security, web quality, platform),
+  each finding re-checked by a second reviewer, then a completeness pass. Every confirmed code finding below is fixed;
+  what needs the owner is in `product-v6/ladderloop-plan.md` ("Status") and `external-dependencies.md`.
+- Broken build fixed: a comment in `app-shell.tsx` broke the web typecheck; `autopilot/draft.test.ts` imported `vitest`
+  (boundaries); two non-null assertions failed lint; 461 new strings were missing from the catalogs; `docs/spec.json`
+  lacked the LinkedIn routes; a stale `packages/api/node_modules/.vitest-cache` stopped every API test from loading.
+- Security: an API key or assistant could undo the autopilot kill switch (`resume`); it now needs a signed-in session
+  like switching on (D-082), with a test.
+- Autopilot: the daily cap is re-checked under the person's lock, so a manual and a scheduled run cannot exceed it
+  (items take the run's clock); `runNow` no longer spends its slot when paused or in quiet hours; one shared rule
+  (`isAwaitingReview`, `isAskingInput` in the schema) now drives the inbox list, its counts and Review next, so
+  approved, taken or applied packets leave the inbox; a packet whose address is queued under another application is
+  set aside instead of waiting forever; a model letter with a `[placeholder]` keeps the local, fillable draft; a `$`
+  in a person's answer is kept as typed; the web blank rule matches the server; the form refuses more than 25 a day.
+- Discovery: daily and weekly digests leave out listings with strong scam signs, like alerts and autopilot; sponsor
+  names drop legal forms only at the end ("AG Barr plc" no longer matches "Barr Ltd"; re-import a register to refresh
+  stored keys); instant alerts take the people checked longest ago first, so no one past the first 100 is starved; a
+  failing scheduler step no longer stops the next; the newest register per market is used; every Discover row shows
+  its screening label (D-079), the quiet "No scam signs found" included.
+- LinkedIn coach: a card remounts when its proposed wording changes (no stale text or decision after a recheck or a
+  second AI answer); titles no longer read "Headline, Headline".
+- Market tab: the fit chip names the countries; the accepted list reads "Undone" from the resume itself, so undo from
+  the toast or the editor shows; a skipped empty-entry suggestion stays skipped after edits.
+- Account export now includes autopilot settings and items, saved searches, listing states and listing alerts; the
+  deletion test covers them.
+- Rename finished: about 60 interface strings, the HTML shell, service worker, digest email subject, unsubscribe page,
+  MCP guard, prompts and helper messages use `APP_NAME`; existing translations were carried over to `{appName}`.
+- Smaller: field focus adds a 2px ink outline (the yellow ring alone was about 1.4:1); the wax seal follows theme
+  tokens; on phones the Applications tab carries the Autopilot count and is current on its page; Today words autopilot
+  and saved-search notices itself; the PWA Documents shortcut opens Documents; font notices list Bricolage Grotesque
+  and Figtree instead of Instrument Serif; `.env.example` has `INSTANT_ALERTS_PER_HOUR`; stray
+  `tsconfig.tmp-linkedin.json` removed; `E2E_CHANNEL=chrome` runs journeys on the installed Chrome (video off then).
+- New tests: kill-switch credential test, dollar-sign fill test, inbox grouping, register near-misses, export rows, and
+  `tests/e2e/specs/autopilot.spec.ts` (on, pause, resume, axe, no outside requests).
+- Checks: typecheck 21/21, lint, catalogs, boundaries clean. Package tests on PostgreSQL and Redis: 20/20 tasks, api
+  3345, web 1292 (9 skipped), server 258, resume 434, pdf 494, all others passing. Chromium journeys on installed Chrome:
+  every spec passes except the host-WebKit form-fill specs (WebKit is not installed here) and the extension specs
+  (not run); sample-listing journeys 27 passed, 2 skipped. Not run: WebKit, mobile, screen reader.
+- Environment: the review database containers were missing, so `lol-review-pg` and `lol-review-redis` were recreated
+  (pulling the `postgres:18` image again).
+- Still open (code): no mobile screens for autopilot, coach or markets; market choice not saved per resume; engine
+  messages and server sponsor text are English only; ATS check per market; five D-079 signals; US sponsor importer;
+  browser journeys for the coach and Market tab; data-model, threat-model and privacy docs do not cover the new tables.
+
+## 2026-12-04: LadderLoop backend: sponsors, alerts, autopilot (same branch, uncommitted)
+
+- Sponsors: streaming Home Office CSV importer (`pnpm db:import-sponsors`, atomic batch replace, rejected rows counted,
+  country keyed, GB only); conservative name matching (exact, same words, spacing-only as a possible match, never prefix);
+  `sponsors.lookup` and `sponsors.registers`; the listing explanation and the Discover filter use the result.
+- Instant alerts: per-search `off | instant | daily`; one message and one in-app notice per person per run; opt-in, verified
+  address, one-click unsubscribe, no private subject, `INSTANT_ALERTS_PER_HOUR` cap; never for scam-flagged or closed
+  listings; `push` channel interface only (E-7).
+- Autopilot (D-077, D-082): settings (off by default), kill switch, daily cap, quiet hours, scheduled and rate-limited
+  `runNow`, inbox, counts, dismiss with learning, proposals and questions, `reviewNext` (read only). No approve-all.
+  Migration `20261204100848_ladderloop_sponsors_alerts_autopilot`. Design in `docs/product-v6/alerts-and-autopilot.md`.
+- Checks: `pnpm typecheck` 21 of 21 tasks; api suite with the test database 155 files, 3335 tests (4 timed out under
+  load, all three files then passed alone: 66 tests); schema 37 files, 257 tests; utils 24 files, 272 tests; new tests:
+  autopilot 18 integration and 16 unit, sponsors 12, alerts 11, csv-stream and sponsor-name unit tests; guard test extended
+  (autopilot has no network, mail, approve or take path, no approve-all route); lint clean and `docs:gen` run.
+- Not done: no web or mobile screens; no real register file imported (owner downloads it, E-9); no push provider; email
+  delivery stays off until `DIGEST_EMAIL_MODE` is configured; AI drafting path tested with fakes only, not a real provider.
+
+## 2026-12-04: LadderLoop look, "paper and ink" (D-081, same branch, uncommitted)
+
+- Web app, shared UI, PDF shell, brand assets and docs restyled to a comic, minimal, premium look: paper and ink surfaces,
+  1.5 to 2px ink outlines, hard offset sticker shadows, one yellow accent used as a fill with ink text, Bricolage Grotesque
+  700 titles. Done through tokens in `packages/ui/src/styles/globals.css`, the UI primitives, then the app components.
+- Art: watercolour (`desk-scene`, `public/doodles`, `public/illustrations`) removed; 17 inline SVG comic drawings behind the
+  unchanged `Doodle` API, plus `ComicHero`, `Burst`, flat `Stamp`s. New logo, favicons, PWA icons and OG images.
+- Docs: `docs/product-v6/design-system.md` (replaces v5's), `apps/web/DESIGN.md` updated. Mobile untouched.
+
+## 2026-12-04: LadderLoop resume markets engine (same branch, uncommitted)
+
+- Country-aware resume engine, pure TypeScript, no UI or API wiring yet. Data: `packages/schema/src/resume/market-profile.ts`
+  (`MarketResumeProfile` zod schema; 17 markets US, CA, GB, IE, DE, FR, NL, ES, IT, SE, CH, IN, AE, SG, AU, NZ, JP, each with
+  a source note per rule, marked a convention and unreviewed). `MARKETS` gained CA, IT, SE, CH, AE, SG, NZ, JP
+  (`VERIFIED_JOB_SOURCES` untouched; `docs/region-support.md` table updated).
+- Engine in `packages/resume/src/market-*.ts`: `marketResumeCheck` (typed findings with proposals), `applyMarketPreset`,
+  `marketDetailPrompts`, proposal apply/revert helpers, a conservative US/UK spelling list. Explained in
+  `docs/product-v6/resume-markets.md`.
+- Every automated change is a proposal accepted one by one and revertible; presets only hide, rename and reorder; the one
+  removal (a contact-line personal detail) comes from a check finding and keeps the removed field for revert. Nothing is
+  generated: missing items are questions or empty draft entries.
+- Checks: resume typecheck and schema typecheck pass; resume tests 33 files, 409 tests passed (47 new in `market-check.test.ts`);
+  schema tests 37 files, 257 passed (5 new in `market-profile.test.ts`, `markets.test.ts` updated); lint clean on changed
+  files; `turbo boundaries` no issues.
+- Not done: no UI (web editor, mobile) or API wiring; no local-expert review of any market rule (all unverified); no
+  rendered-page measurement (length uses authored pages and a rough word budget); no translations of messages or section
+  titles; Japanese rirekisho unsupported; section reordering never moves a section between columns.
+
+## 2026-12-04: phone app brought to "morning post", phases 1–2 (same branch, uncommitted)
+
+- Plan approved by the owner for colour, type and art only; the app icon, splash art, logo and identity (name, bundle id
+  `me.rxresu`) are untouched and wait on the owner's decision.
+- Tokens (`apps/mobile/src/ui/tokens.ts`): v5 colours for both themes (coral accent, warm paper neutrals, per-theme stage
+  colours, an `art*` palette), warm web shadows plus `shCard` for resting cards, softer radii (6 · 10 · 12 · 14 · 18 ·
+  24). Splash background colours `#F6F2EA` / `#171512`. The recording button's stop state uses `dangerFill`.
+- Type: Bricolage Grotesque SemiBold (OFL, static TTF from `@expo-google-fonts/bricolage-grotesque` 0.4.1, file only)
+  replaces Instrument Serif for titles, headings, section headings and big numbers, about 2 pt smaller with the web's
+  tracking. Serif-only glyph offsets removed; Bricolage not yet measured on a device (`FIDELITY-LOG.md`).
+- Art: employer monograms are postage stamps (`src/ui/Stamp.tsx`) on Today, Applications, search and Trash, with inks
+  shared with the web through `@reactive-resume/utils/stamp`. Five watercolour doodles (about 135 KB) on the full empty
+  states: first job, insights, calendar, offers, facts. Paper confetti (`src/ui/Confetti.tsx`) when an application moves
+  to Offer or closes as accepted, with the success haptic; off under reduced motion. Motion timing is unchanged.
+- Checks: mobile typecheck passes; `test:ci` 41 suites, 149 tests passed; `check-motion.sh` clean; `check:bundle`
+  exports both platforms; web and utils typecheck pass; utils stamp test 2 passed; lint and format clean on changed
+  files. Not run: simulator captures or fidelity runs (no device check of the new font yet).
+
+## 2026-12-04: "morning post" follow-up: brand assets, public pages, browser journeys (same branch, uncommitted)
+
+- Brand: one-colour stamp mark (`BRAND_MARK_PATH`: perforated stamp, sunrise, road) replaces the document placeholder in
+  the web page credit and the Insights export watermark. Favicon (16/32/48), PWA, Apple touch and maskable icons
+  rendered from `favicon.svg`; manifest colours `#F6F2EA`. New share images `opengraph/banner.jpg` (desk scene) and
+  `opengraph/ats-checker.png` (the old one still said Rx Resume and rxresu.me); `opengraph/logo.svg` is the stamp.
+- Public pages: the resume web page and its password and not-shared pages (`packages/pdf/src/html/document.ts`) use the
+  v5 colours and Bricolage Grotesque titles; the offline page is restyled with the stamp (service worker cache
+  `lol-offline-v2` so installed apps fetch it). `apps/web/DESIGN.md` rewritten for v5.
+- Fixed: the production build failed (prerender preloaded the removed Instrument Serif; now Bricolage and Figtree, and
+  `@fontsource/instrument-serif` is gone). Art idles looped forever, so pages never settled; they now play a few
+  cycles (about 13 s at most). Onboarding choice cards hid the real input under the label; it now covers the card.
+  Narrowing a window to phone width left the sidebar column for a frame; the shell grid now also switches by CSS.
+  Settings content columns can shrink (`minmax(0,1fr)`). Board "Drop a card here" hint darkened for contrast.
+- Checks: typecheck 21/21 and lint clean; web tests 1246 passed, 9 skipped; pdf HTML tests 14 passed; production build
+  passes; Chromium journeys (installed Chrome) 94 passed, 12 skipped, host-WebKit specs not run (no WebKit on this
+  machine). axe (WCAG 2.2 AA) on Today, Discover, Applications list/board/calendar/workspace, Documents, Career,
+  Offers, Settings, Trash and the editor in light and dark: clean apart from the editor's 18 px drag handles
+  (pre-existing; they grow to 44 px on touch screens). No screen-reader pass.
+- Not done: the Expo mobile app still carries the upstream identity and the v4 palette; it ships to the stores on push
+  to main, so it needs its own change.
+
+## 2026-12-01: "morning post" redesign of the web interface (branch `design/morning-post`, uncommitted)
+
+- Why: the owner found the calm v3/v4 interface bland and asked for a friendly, animated, illustrated redesign of every
+  screen (D-075). Direction, tokens and building blocks: `product-v5/design-system.md`; screenshots: `product-v5/screens/`.
+- Foundation: new tokens in `packages/ui/src/styles/globals.css` (warm palette, coral accent, art palette with a dusk
+  variant, radii, motion, stagger and art keyframes), Bricolage Grotesque and Figtree (OFL, `@fontsource-variable`), a
+  stamp logo in `apps/web/public/{icon,logo}` and `favicon.svg` (PNG and PWA icons not regenerated), `components/art`
+  (`Doodle`, `DeskScene`, `Stamp`, `CalendarPage`), `libs/celebrate.ts`, `EmptyState art`, `RootHeader art`, a sliding
+  nav chip, coloured stepper and pipeline stages.
+- Screens: Today, Discover, Applications (list, board, calendar, insights, workspace, dialogs), Documents, editor
+  outline and Check, Career, workspace pages, Teams, Settings, Trash, sign-in, onboarding, landing, error and loading.
+- Checks: web typecheck and `packages/ui` typecheck clean; lint clean; web tests 1246 passed, 9 skipped; `packages/ui`
+  tests 18 passed; catalogs extracted and in sync (new strings English only). Browser journeys (Playwright) not run;
+  visual QA by screenshot in Chromium only, light, dark and one phone width. No screen-reader pass.
+- Not done: PNG/PWA icon regeneration, the mobile (Expo) app, `packages/pdf` HTML chrome.
+
 ## 2026-11-28: session check failure on load; plan for the five Part rows
 
 - Fixed: when the session or flag request failed on page load, `main.tsx` rejected before React mounted and the HTML

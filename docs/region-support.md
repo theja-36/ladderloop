@@ -22,17 +22,28 @@
 
 `packages/schema/src/markets.ts` (tests: `packages/schema/src/markets.test.ts`):
 
-| Market              | Status  | Formatting locale | Salary default | Document term | Internship terms                        | Verified job sources |
-| ------------------- | ------- | ----------------- | -------------- | ------------- | --------------------------------------- | -------------------- |
-| United States (US)  | planned | en-US             | USD / year     | resume        | internship, co-op                       | none                 |
-| United Kingdom (GB) | planned | en-GB             | GBP / year     | cv            | internship, placement, graduate scheme  | none                 |
-| India (IN)          | planned | en-IN             | INR / year     | resume        | internship, fresher                     | none                 |
-| Australia (AU)      | planned | en-AU             | AUD / year     | resume        | internship, graduate program            | none                 |
-| Germany (DE)        | planned | de-DE             | EUR / year     | cv            | Praktikum, Werkstudent, Traineeprogramm | none                 |
-| France (FR)         | planned | fr-FR             | EUR / year     | cv            | stage, alternance                       | none                 |
-| Netherlands (NL)    | planned | nl-NL             | EUR / month    | cv            | stage, internship, traineeship          | none                 |
-| Ireland (IE)        | planned | en-IE             | EUR / year     | cv            | internship, graduate programme          | none                 |
-| Spain (ES)          | planned | es-ES             | EUR / year     | cv            | prácticas, beca                         | none                 |
+| Market                    | Status  | Formatting locale | Salary default | Document term | Internship terms                        | Verified job sources |
+| ------------------------- | ------- | ----------------- | -------------- | ------------- | --------------------------------------- | -------------------- |
+| United States (US)        | planned | en-US             | USD / year     | resume        | internship, co-op                       | none                 |
+| United Kingdom (GB)       | planned | en-GB             | GBP / year     | cv            | internship, placement, graduate scheme  | none                 |
+| India (IN)                | planned | en-IN             | INR / year     | resume        | internship, fresher                     | none                 |
+| Australia (AU)            | planned | en-AU             | AUD / year     | resume        | internship, graduate program            | none                 |
+| Germany (DE)              | planned | de-DE             | EUR / year     | cv            | Praktikum, Werkstudent, Traineeprogramm | none                 |
+| France (FR)               | planned | fr-FR             | EUR / year     | cv            | stage, alternance                       | none                 |
+| Netherlands (NL)          | planned | nl-NL             | EUR / month    | cv            | stage, internship, traineeship          | none                 |
+| Ireland (IE)              | planned | en-IE             | EUR / year     | cv            | internship, graduate programme          | none                 |
+| Spain (ES)                | planned | es-ES             | EUR / year     | cv            | prácticas, beca                         | none                 |
+| Canada (CA)               | planned | en-CA             | CAD / year     | resume        | internship, co-op                       | none                 |
+| Italy (IT)                | planned | it-IT             | EUR / year     | cv            | stage, tirocinio                        | none                 |
+| Sweden (SE)               | planned | sv-SE             | SEK / month    | cv            | praktik, internship, trainee            | none                 |
+| Switzerland (CH)          | planned | de-CH             | CHF / year     | cv            | Praktikum, stage, internship            | none                 |
+| United Arab Emirates (AE) | planned | en-AE             | AED / month    | cv            | internship, graduate programme          | none                 |
+| Singapore (SG)            | planned | en-SG             | SGD / month    | resume        | internship, attachment                  | none                 |
+| New Zealand (NZ)          | planned | en-NZ             | NZD / year     | cv            | internship, graduate programme          | none                 |
+| Japan (JP)                | planned | ja-JP             | JPY / year     | cv            | internship, インターン, 新卒            | none                 |
+
+Resume conventions per market (length, photo, personal details, date format, section names) are separate data in
+`packages/schema/src/resume/market-profile.ts`; see `docs/product-v6/resume-markets.md`.
 
 The defaults are working assumptions the user can override. **Each needs confirming in that market's launch review.**
 
