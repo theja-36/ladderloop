@@ -1,5 +1,19 @@
 # Progress Log
 
+## 2026-12-04: US sponsor data and a Reed adapter
+
+- US sponsor importer (`usLcaImporter`, `pnpm db:import-sponsors <file.csv> --country US`): the Department of Labor's
+  LCA disclosure file in the FY2026 record layout (read from the DOL PDF), saved as CSV. Only certified H-1B, H-1B1 and
+  E-3 rows; only employer name, city and state are read; the file's contacts, agents and preparers are never read or
+  stored. Denied and withdrawn rows are skipped (not counted as malformed). Lookups say "certified H-1B labor
+  condition application" and that it is not a visa approval and says nothing about the job.
+- Reed adapter (`adapters/reed.ts`, `REED_API_KEY`, boards like `data-analyst.leeds`): Reed documents only labels, not
+  JSON names, so the names are inferred and marked unverified; a response that does not match yields nothing and the
+  poller quarantines it. Entries without a Reed link are skipped; pay is left out (no period or currency stated). The
+  registry entry `reed` is unreviewed: Reed's reuse terms are not stated.
+- Tests: US import (certified only, no contact data stored, wrong file refused), Reed fixture and mismatch cases.
+- Not done: no real DOL file imported; no real Reed response compared.
+
 ## 2026-12-04: push notifications and Himalayas expiry
 
 - Himalayas: listings keep the source's expiry (`job_listing.expires_at`) and the scheduler closes them when it passes

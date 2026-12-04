@@ -12,17 +12,17 @@ Each item is one of three kinds:
 
 ## 1. The order to do it in
 
-| Step | What                                                   | Kind             | Why this order                                                 |
-| ---- | ------------------------------------------------------ | ---------------- | -------------------------------------------------------------- |
-| 1    | Domain, hosting, database, Redis, file storage         | Connect          | Nothing else works without a server and an address             |
-| 2    | Email (SMTP)                                           | Connect          | Sign-up, password reset, alerts and digests all need it        |
-| 3    | AI provider key and spend cap                          | Connect          | Tailoring, letters, coach rewrites and autopilot drafts use it |
-| 4    | First job source (USAJOBS) and the UK sponsor register | Connect + Decide | Discover, alerts and autopilot need real listings              |
-| 5    | Legal pages: privacy policy, terms, AI processing      | Decide           | Required before anyone outside tests uses it                   |
-| 6    | Billing (Stripe or another)                            | Build + Decide   | Only when you want to charge                                   |
-| 7    | Push notifications (phone and browser)                 | Build            | Instant alerts reach people faster; email works meanwhile      |
-| 8    | Phone app identity and store accounts                  | Decide + Build   | The app still carries the upstream name and bundle id          |
-| 9    | More job sources, US sponsor data                      | Decide + Build   | Wider coverage, each with its own permission                   |
+| Step | What                                                   | Kind             | Why this order                                                         |
+| ---- | ------------------------------------------------------ | ---------------- | ---------------------------------------------------------------------- |
+| 1    | Domain, hosting, database, Redis, file storage         | Connect          | Nothing else works without a server and an address                     |
+| 2    | Email (SMTP)                                           | Connect          | Sign-up, password reset, alerts and digests all need it                |
+| 3    | AI provider key and spend cap                          | Connect          | Tailoring, letters, coach rewrites and autopilot drafts use it         |
+| 4    | First job source (USAJOBS) and the UK sponsor register | Connect + Decide | Discover, alerts and autopilot need real listings                      |
+| 5    | Legal pages: privacy policy, terms, AI processing      | Decide           | Required before anyone outside tests uses it                           |
+| 6    | Billing (Stripe or another)                            | Build + Decide   | Only when you want to charge                                           |
+| 7    | Push notifications (phone and browser)                 | Connect          | Built: generate the browser keys, create an Expo project for the phone |
+| 8    | Phone app identity and store accounts                  | Decide + Build   | The app still carries the upstream name and bundle id                  |
+| 9    | More job sources                                       | Decide           | Wider coverage, each with its own permission                           |
 
 ## 2. Connect: adapters that exist
 
@@ -57,13 +57,15 @@ All of them have only been tested with stand-ins so far.
 
 ### Job listings
 
-| Source                          | Kind             | What you do                                                                            | Then                                                                                                                       |
-| ------------------------------- | ---------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| USAJOBS (US federal)            | Connect          | Read the terms, request the free key under a role email, approve the source in writing | `USAJOBS_API_KEY`, `USAJOBS_CONTACT_EMAIL`, `FLAG_ENABLE_JOB_SOURCE_FETCH=true`. Steps: `product-v2/usajobs-activation.md` |
-| Greenhouse, Lever, Ashby boards | Connect + Decide | Get written permission from each employer, or from the vendor, to show their listings  | Approve each board in `packages/schema/src/job-sources.ts`                                                                 |
-| Himalayas (remote jobs)         | Build + Decide   | Approve it                                                                             | We first build expiry closing for it                                                                                       |
-| Adzuna                          | Decide           | Licence needed once the product makes money                                            | Adapter not built                                                                                                          |
-| UK sponsor register             | Connect + Decide | Download the Home Office CSV yourself; confirm its licence                             | `pnpm db:import-sponsors <file> --country GB ...` (see `external-dependencies.md`). Repeat when it is republished          |
+| Source                          | Kind             | What you do                                                                                  | Then                                                                                                                                                        |
+| ------------------------------- | ---------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| USAJOBS (US federal)            | Connect          | Read the terms, request the free key under a role email, approve the source in writing       | `USAJOBS_API_KEY`, `USAJOBS_CONTACT_EMAIL`, `FLAG_ENABLE_JOB_SOURCE_FETCH=true`. Steps: `product-v2/usajobs-activation.md`                                  |
+| Greenhouse, Lever, Ashby boards | Connect + Decide | Get written permission from each employer, or from the vendor, to show their listings        | Approve each board in `packages/schema/src/job-sources.ts`                                                                                                  |
+| Himalayas (remote jobs)         | Connect + Decide | Approve it in writing                                                                        | Expiry closing is built: listings close when Himalayas says they expire                                                                                     |
+| Reed (UK)                       | Connect + Decide | Get a key and ask Reed in writing about showing its jobs                                     | `REED_API_KEY`; boards like `data-analyst.leeds`. Field names are not documented: compare one real response with the fixture first                          |
+| Adzuna                          | Connect + Decide | Licence needed once the product makes money; get an app id and key                           | `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`; boards like `gb.data-analyst`. Built from the documented example, not yet checked live                                   |
+| UK sponsor register             | Connect + Decide | Download the Home Office CSV yourself; confirm its licence                                   | `pnpm db:import-sponsors <file> --country GB ...` (see `external-dependencies.md`). Repeat when it is republished                                           |
+| US sponsor data (H-1B)          | Connect          | Download the DOL LCA disclosure .xlsx from the OFLC performance data page and save it as CSV | `pnpm db:import-sponsors <file.csv> --country US --date <YYYY-MM-DD>`. Only certified H-1B, H-1B1 and E-3 rows; only employer name, city and state are read |
 
 ### Gmail: sending, follow-ups and reply alerts (D-084 to D-086)
 
@@ -94,15 +96,11 @@ Email and password sign-in works without any of them.
 
 ## 3. Build: adapters that are missing
 
-| Adapter                    | Recommended provider               | What we build                                                                                                     | What you supply                                                                  |
-| -------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| Billing                    | Stripe (test mode first)           | A `BILLING_PROVIDER=stripe` adapter: checkout, webhooks, plan state. Today only `none` and a test fixture exist   | Stripe account, plans and prices, tax and refund terms, `BILLING_WEBHOOK_SECRET` |
-| Push to phones             | Expo Push Notifications            | An `AlertPushChannel` for instant alerts and autopilot, a device-token table with deletion, an opt-in in Settings | Apple and Google push credentials, through the store accounts in step 8          |
-| Push to browsers           | Web Push (VAPID)                   | Subscriptions, opt-in, sender; the service worker already has handlers                                            | Nothing beyond hosting (keys are generated)                                      |
-| US sponsor data            | US DOL H-1B (LCA) disclosure files | An importer for the xlsx files (the CSV importer cannot read them)                                                | Download the files; confirm the terms                                            |
-| Himalayas                  | Himalayas public feed              | Closing listings when they expire                                                                                 | Written approval of the source                                                   |
-| Phone app identity         | Expo build service or local builds | Rename the app, new bundle id and icons, remove upstream team and domain, sign-in deep links on your domain       | Name, bundle id, Apple Developer and Google Play accounts, signing keys          |
-| Error reporting (optional) | Sentry or similar                  | Server and app error capture, with personal data scrubbed                                                         | An account and a DSN                                                             |
+| Adapter                    | Recommended provider               | What we build                                                                                                   | What you supply                                                                  |
+| -------------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Billing                    | Stripe (test mode first)           | A `BILLING_PROVIDER=stripe` adapter: checkout, webhooks, plan state. Today only `none` and a test fixture exist | Stripe account, plans and prices, tax and refund terms, `BILLING_WEBHOOK_SECRET` |
+| Phone app identity         | Expo build service or local builds | Rename the app, new bundle id and icons, remove upstream team and domain, sign-in deep links on your domain     | Name, bundle id, Apple Developer and Google Play accounts, signing keys          |
+| Error reporting (optional) | Sentry or similar                  | Server and app error capture, with personal data scrubbed                                                       | An account and a DSN                                                             |
 
 ## 4. Decide: only you
 
