@@ -24,6 +24,7 @@ vi.mock("@/libs/orpc/client", () => ({
 				},
 				approve: { mutationOptions: api.mutation },
 				revoke: { mutationOptions: api.mutation },
+				updateTerms: { mutationOptions: api.mutation },
 				addBoard: { mutationOptions: api.mutation },
 				readNow: { mutationOptions: api.mutation },
 				updateBoard: { mutationOptions: api.mutation },
@@ -64,6 +65,10 @@ const source = (overrides: Record<string, unknown>) => ({
 	evidence: [],
 	attribution: null,
 	adapter: "available",
+	termsEditable: true,
+	termsEdit: null,
+	registryTerms: { status: "unreviewed", restrictions: ["Credit the source"], evidence: [], attribution: null },
+	termsHistory: [],
 	approvable: true,
 	needsLicence: false,
 	approval: null,
@@ -191,5 +196,32 @@ describe("job sources settings", () => {
 		view();
 		expect((await screen.findByTestId("run-list")).textContent).toContain("Why: the source took too long");
 		expect(screen.getByTestId("last-day").textContent).toContain("1 failed");
+	});
+
+	it("warns when an approved source's terms changed after the approval", async () => {
+		api.admin.mockResolvedValueOnce({
+			fetchEnabled: true,
+			history: [],
+			sources: [
+				source({
+					approval: {
+						id: "a1",
+						scope: "Show listings with credit",
+						licenceReference: null,
+						note: null,
+						approvedByName: "Fixture Operator",
+						approvedAt: "2026-12-04T10:00:00.000Z",
+					},
+					termsEdit: {
+						editedByName: "Fixture Operator",
+						editedAt: "2026-12-04T11:00:00.000Z",
+						note: "Re-read the terms page",
+						changedSinceApproval: true,
+					},
+				}),
+			],
+		});
+		view();
+		expect(await screen.findByText(/The terms changed after this source was approved/)).toBeTruthy();
 	});
 });

@@ -6,7 +6,6 @@ import { Trans } from "@lingui/react/macro";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { getJobSource } from "@reactive-resume/schema/job-sources";
 import { comparePay, type VisaFact, visaFactsFor } from "@reactive-resume/schema/visa-facts";
 import { Badge } from "@reactive-resume/ui/components/badge";
 import { Button } from "@reactive-resume/ui/components/button";
@@ -288,7 +287,7 @@ export function ListingDetail({ listing, onClose }: { listing: ListingView; onCl
 	const closing = deadlineText(listing.deadline, now);
 	const stale = isStale(listing.lastCheckedAt, now);
 	// Wording a source requires beside its records, from the registry.
-	const attribution = getJobSource(listing.source.registryId)?.attribution;
+	const attribution = listing.source.attribution;
 
 	return (
 		<article className="grid gap-4" aria-labelledby={`listing-${listing.id}`}>

@@ -607,9 +607,214 @@ function AllBoards({
 	);
 }
 
+type EvidenceRow = { kind: string; reference: string; date: string; note: string };
+
+const today = () => new Date().toISOString().slice(0, 10);
+
+function TermsDialog({ source, onClose }: { source: Source; onClose: () => void }) {
+	const refresh = useRefresh();
+	const editable = (["unreviewed", "licence-required", "prohibited"] as const).includes(source.status as "unreviewed")
+		? (source.status as "unreviewed" | "licence-required" | "prohibited")
+		: "unreviewed";
+	const [status, setStatus] = useState<"unreviewed" | "licence-required" | "prohibited">(editable);
+	const [restrictions, setRestrictions] = useState(source.restrictions.join("\n"));
+	const [evidence, setEvidence] = useState<EvidenceRow[]>(
+		source.evidence.map((item) => ({ ...item, note: item.note ?? "" })),
+	);
+	const [attribution, setAttribution] = useState(source.attribution ?? "");
+	const [note, setNote] = useState("");
+	const save = useMutation({
+		...orpc.discover.sources.updateTerms.mutationOptions(),
+		onSuccess: async () => {
+			await refresh();
+			onClose();
+		},
+		onError: (error) => toastError(error, t`Couldn't save the terms. Try again.`),
+	});
+	const setRow = (index: number, patch: Partial<EvidenceRow>) =>
+		setEvidence((rows) => rows.map((row, at) => (at === index ? { ...row, ...patch } : row)));
+	const rowsValid = evidence.every((row) => row.reference.trim() && /^\d{4}-\d{2}-\d{2}$/.test(row.date));
+	const ready = note.trim().length >= 10 && rowsValid;
+	const resetToRegistry = () => {
+		const registry = source.registryTerms;
+		setStatus(
+			registry.status === "licence-required" || registry.status === "prohibited" ? registry.status : "unreviewed",
+		);
+		setRestrictions(registry.restrictions.join("\n"));
+		setEvidence(registry.evidence.map((item) => ({ ...item, note: item.note ?? "" })));
+		setAttribution(registry.attribution ?? "");
+	};
+	return (
+		<Dialog open onOpenChange={(open) => !open && !save.isPending && onClose()}>
+			<DialogContent closeLabel={t`Close`} className="max-h-[85svh] overflow-y-auto sm:max-w-[640px]">
+				<DialogHeader>
+					<DialogTitle>
+						<Trans>Edit the terms for {source.label}</Trans>
+					</DialogTitle>
+					<DialogDescription>
+						<Trans>
+							A new version is saved with your name and the time; the earlier ones stay in the history. Approval is
+							separate: saving terms never approves a source.
+						</Trans>
+					</DialogDescription>
+				</DialogHeader>
+				<form
+					className="grid gap-4"
+					onSubmit={(event) => {
+						event.preventDefault();
+						if (!ready) return;
+						save.mutate({
+							registryId: source.id,
+							status,
+							restrictions: restrictions
+								.split("\n")
+								.map((line) => line.trim())
+								.filter(Boolean),
+							evidence: evidence.map((row) => ({
+								kind: row.kind as "terms",
+								reference: row.reference.trim(),
+								date: row.date,
+								note: row.note.trim() || null,
+							})),
+							attribution: attribution.trim() || null,
+							note: note.trim(),
+						});
+					}}
+				>
+					<div className="grid gap-1.5">
+						<Label htmlFor="terms-status">
+							<Trans>Status</Trans>
+						</Label>
+						<NativeSelect
+							id="terms-status"
+							value={status}
+							onChange={(event) => setStatus(event.target.value as typeof status)}
+						>
+							<option value="unreviewed">{statusText("unreviewed")}</option>
+							<option value="licence-required">{statusText("licence-required")}</option>
+							<option value="prohibited">{statusText("prohibited")}</option>
+						</NativeSelect>
+						{status === "prohibited" && (
+							<p className="text-[13px]/[18px] text-warn-text">
+								<Trans>A prohibited source can't be approved and stops being read at the next poll.</Trans>
+							</p>
+						)}
+					</div>
+					<div className="grid gap-1.5">
+						<Label htmlFor="terms-restrictions">
+							<Trans>Restrictions, one per line</Trans>
+						</Label>
+						<Textarea
+							id="terms-restrictions"
+							rows={4}
+							value={restrictions}
+							onChange={(event) => setRestrictions(event.target.value)}
+						/>
+					</div>
+					<fieldset className="grid gap-2">
+						<legend className="mb-1 text-sm font-medium text-ink">
+							<Trans>Evidence</Trans>
+						</legend>
+						{evidence.map((row, index) => (
+							<div
+								key={index}
+								className="grid gap-2 rounded-xl border border-line p-3 sm:grid-cols-[160px_minmax(0,1fr)]"
+							>
+								<NativeSelect
+									aria-label={t`Kind of evidence`}
+									value={row.kind}
+									onChange={(event) => setRow(index, { kind: event.target.value })}
+								>
+									<option value="terms">{evidenceText("terms")}</option>
+									<option value="vendor-docs">{evidenceText("vendor-docs")}</option>
+									<option value="licence">{evidenceText("licence")}</option>
+									<option value="written-permission">{evidenceText("written-permission")}</option>
+								</NativeSelect>
+								<Input
+									aria-label={t`Link or document`}
+									placeholder={t`Link or file in docs/`}
+									value={row.reference}
+									onChange={(event) => setRow(index, { reference: event.target.value })}
+								/>
+								<Input
+									aria-label={t`Date read`}
+									type="date"
+									value={row.date}
+									onChange={(event) => setRow(index, { date: event.target.value })}
+								/>
+								<div className="flex gap-2">
+									<Input
+										aria-label={t`Note`}
+										placeholder={t`What it says (optional)`}
+										value={row.note}
+										onChange={(event) => setRow(index, { note: event.target.value })}
+									/>
+									<Button
+										type="button"
+										variant="ghost"
+										size="sm"
+										onClick={() => setEvidence((rows) => rows.filter((_, at) => at !== index))}
+									>
+										<Trans>Remove</Trans>
+									</Button>
+								</div>
+							</div>
+						))}
+						<Button
+							type="button"
+							variant="secondary"
+							size="sm"
+							className="w-fit"
+							disabled={evidence.length >= 10}
+							onClick={() =>
+								setEvidence((rows) => [...rows, { kind: "terms", reference: "", date: today(), note: "" }])
+							}
+						>
+							<Trans>Add evidence</Trans>
+						</Button>
+					</fieldset>
+					<div className="grid gap-1.5">
+						<Label htmlFor="terms-attribution">
+							<Trans>Credit line shown with each listing</Trans>
+						</Label>
+						<Input
+							id="terms-attribution"
+							value={attribution}
+							onChange={(event) => setAttribution(event.target.value)}
+						/>
+					</div>
+					<div className="grid gap-1.5">
+						<Label htmlFor="terms-note">
+							<Trans>Why the terms changed</Trans>
+						</Label>
+						<Input
+							id="terms-note"
+							value={note}
+							placeholder={t`e.g. re-read the terms page; commercial use now needs a licence`}
+							onChange={(event) => setNote(event.target.value)}
+						/>
+					</div>
+					<DialogFooter>
+						<Button type="button" variant="ghost" onClick={resetToRegistry} disabled={save.isPending}>
+							<Trans>Use the registry's text</Trans>
+						</Button>
+						<Button type="button" variant="ghost" onClick={onClose} disabled={save.isPending}>
+							<Trans>Cancel</Trans>
+						</Button>
+						<Button type="submit" disabled={!ready || save.isPending}>
+							<Trans>Save terms</Trans>
+						</Button>
+					</DialogFooter>
+				</form>
+			</DialogContent>
+		</Dialog>
+	);
+}
+
 function SourceCard({ source, onHistory }: { source: Source; onHistory: (boardId: string) => void }) {
 	const refresh = useRefresh();
 	const [approving, setApproving] = useState(false);
+	const [editingTerms, setEditingTerms] = useState(false);
 	const [open, setOpen] = useState(false);
 	const revoke = useMutation({
 		...orpc.discover.sources.revoke.mutationOptions(),
@@ -672,6 +877,14 @@ function SourceCard({ source, onHistory }: { source: Source; onHistory: (boardId
 				</div>
 			</div>
 
+			{source.termsEdit?.changedSinceApproval && (
+				<p role="status" className="rounded-lg bg-warn-soft px-3 py-2 text-[13px]/[18px] text-warn-text">
+					<Trans>
+						The terms changed after this source was approved. Re-read them, then revoke and approve again if the
+						approval no longer fits.
+					</Trans>
+				</p>
+			)}
 			{source.approval && (
 				<p className="text-[13px]/[18px] text-ink-3">
 					<Trans>
@@ -689,6 +902,18 @@ function SourceCard({ source, onHistory }: { source: Source; onHistory: (boardId
 
 			{open && (
 				<div className="grid gap-3 border-t border-line pt-3 text-sm/5 text-ink-2">
+					{source.termsEditable && (
+						<div className="flex flex-wrap items-center justify-between gap-2">
+							<span className="text-[13px]/[18px] text-ink-3">
+								{source.termsEdit
+									? t`Terms edited by ${source.termsEdit.editedByName} on ${new Date(source.termsEdit.editedAt).toLocaleDateString()}: ${source.termsEdit.note}`
+									: t`Terms as written in the registry.`}
+							</span>
+							<Button size="sm" variant="secondary" onClick={() => setEditingTerms(true)}>
+								<Trans>Edit terms</Trans>
+							</Button>
+						</div>
+					)}
 					{source.restrictions.length > 0 && (
 						<div className="grid gap-1">
 							<p className="font-medium text-ink">
@@ -723,6 +948,21 @@ function SourceCard({ source, onHistory }: { source: Source; onHistory: (boardId
 						<p>
 							<Trans>Shown with each listing: “{source.attribution}”</Trans>
 						</p>
+					)}
+					{source.termsHistory.length > 0 && (
+						<div className="grid gap-1">
+							<p className="font-medium text-ink">
+								<Trans>Terms history</Trans>
+							</p>
+							<ul className="grid gap-1 text-[13px]/[18px]">
+								{source.termsHistory.map((entry) => (
+									<li key={entry.id}>
+										{new Date(entry.editedAt).toLocaleDateString()} · {entry.editedByName}
+										{entry.status ? ` · ${statusText(entry.status as Source["status"])}` : ""}: {entry.note}
+									</li>
+								))}
+							</ul>
+						</div>
 					)}
 					{source.credentials.length > 0 && (
 						<div className="grid gap-1">
@@ -765,6 +1005,7 @@ function SourceCard({ source, onHistory }: { source: Source; onHistory: (boardId
 				</div>
 			)}
 			{approving && <ApproveDialog source={source} onClose={() => setApproving(false)} />}
+			{editingTerms && <TermsDialog source={source} onClose={() => setEditingTerms(false)} />}
 		</li>
 	);
 }
