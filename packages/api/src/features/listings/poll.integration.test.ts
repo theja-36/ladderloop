@@ -533,4 +533,69 @@ describe.skipIf(!databaseUrl)("Scheduled source polling: gates, pause, resume an
 		const cleared = await row(created.id);
 		expect(cleared).toMatchObject({ consecutive_failures: 0, backoff_until: null, last_status: "never" });
 	});
+
+	describe("feeds read as XML and lists completed by detail calls (fixtures, never the live APIs)", () => {
+		const noWait = async () => {};
+		it("reads a Personio XML feed and names the employer from the board when the feed does not", async () => {
+			await source({
+				adapter: "personio",
+				registryId: "personio",
+				boardToken: "fictionallogistics",
+				label: "Fictional Logistics",
+			});
+			fixture.allowed = true;
+			const xml = (await readFile(new URL("./adapters/fixtures/personio.xml", import.meta.url), "utf8")).replace(
+				/<position>\s*<id>1000003[\s\S]*?<\/position>/,
+				"",
+			);
+			const fetchImpl = vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
+				expect((init?.headers as Record<string, string> | undefined)?.accept).toBe("application/xml, text/xml");
+				return new Response(xml, { status: 200, headers: { "content-type": "text/xml" } });
+			});
+			const outcomes = await poll.pollDueSources({ now, fetchImpl, sleep: noWait });
+			expect(outcomes[0]).toMatchObject({ status: "ok", inserted: 2 });
+			const companies = (await pool.query("SELECT company FROM job_listing ORDER BY external_id")).rows.map(
+				(entry) => entry.company,
+			);
+			expect(companies).toEqual(["Fictional Logistics GmbH", "Fictional Logistics"]);
+		});
+
+		it("fetches SmartRecruiters job text once per new posting, then keeps the stored text without asking again", async () => {
+			await source({ adapter: "smartrecruiters", registryId: "smartrecruiters", boardToken: "FictionalGroup" });
+			fixture.allowed = true;
+			const list = JSON.parse(
+				await readFile(new URL("./adapters/fixtures/smartrecruiters.json", import.meta.url), "utf8"),
+			) as { totalFound: number; content: { id: string }[] };
+			list.content = list.content.filter((entry) => /^\d+$/.test(entry.id));
+			list.totalFound = list.content.length;
+			const detail = JSON.parse(
+				await readFile(new URL("./adapters/fixtures/smartrecruiters-detail.json", import.meta.url), "utf8"),
+			) as { id: string };
+			const urls: string[] = [];
+			const fetchImpl = vi.fn(async (input: string | URL | Request) => {
+				const url = String(input);
+				urls.push(url);
+				const id = /\/postings\/(\d+)$/.exec(url)?.[1];
+				return new Response(JSON.stringify(id ? { ...detail, id } : list), { status: 200 });
+			});
+			const first = await poll.pollDueSources({ now, fetchImpl, sleep: noWait });
+			expect(first[0]).toMatchObject({ status: "ok", inserted: 2 });
+			expect(urls).toHaveLength(3);
+			const stored = (await pool.query("SELECT description, apply_url FROM job_listing ORDER BY external_id")).rows;
+			expect(stored[0].description).toContain("Design bridges.");
+			expect(stored[0].apply_url).toMatch(/^https:\/\/jobs\.smartrecruiters\.com\//);
+
+			urls.length = 0;
+			const later = new Date(now.getTime() + 2 * 86_400_000);
+			const second = await poll.pollDueSources({ now: later, fetchImpl, sleep: noWait });
+			expect(second[0]).toMatchObject({ status: "ok", inserted: 0 });
+			// Only the list: both postings are known, so no detail call, and their stored text is unchanged.
+			expect(urls).toHaveLength(1);
+			const again = (await pool.query("SELECT description FROM job_listing ORDER BY external_id")).rows;
+			expect(again[0].description).toBe(stored[0].description);
+			const updated = (await pool.query("SELECT outcome, updated FROM job_source_run ORDER BY started_at DESC LIMIT 1"))
+				.rows[0];
+			expect(updated).toMatchObject({ outcome: "ok", updated: 0 });
+		});
+	});
 });

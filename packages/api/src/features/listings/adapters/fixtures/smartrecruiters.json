@@ -1,0 +1,34 @@
+{
+	"offset": 0,
+	"limit": 100,
+	"totalFound": 140,
+	"content": [
+		{
+			"id": "744000000000001",
+			"name": "Graduate Engineer",
+			"company": { "identifier": "FictionalGroup", "name": "Fictional Group" },
+			"releasedDate": "2026-12-04T17:11:15.447Z",
+			"location": {
+				"city": "Leeds",
+				"country": "gb",
+				"remote": false,
+				"hybrid": true,
+				"fullLocation": "Leeds, England, United Kingdom"
+			},
+			"department": {},
+			"function": { "id": "engineering", "label": "Engineering" },
+			"typeOfEmployment": { "id": "permanent", "label": "Full-time" },
+			"experienceLevel": { "id": "entry_level", "label": "Entry Level" }
+		},
+		{
+			"id": "744000000000002",
+			"name": "Praktikum Vertrieb",
+			"company": { "identifier": "FictionalGroup", "name": "Fictional Group" },
+			"releasedDate": "2026-12-03T10:00:00.000Z",
+			"location": { "city": "Eschborn", "country": "de", "remote": true, "fullLocation": "Eschborn, HE, Germany" },
+			"typeOfEmployment": { "id": "intern", "label": "Intern" },
+			"experienceLevel": { "id": "internship", "label": "Internship" }
+		},
+		{ "id": "not-a-number", "name": "Broken", "company": { "name": "Fictional Group" } }
+	]
+}

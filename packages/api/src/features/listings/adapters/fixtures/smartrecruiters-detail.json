@@ -1,0 +1,15 @@
+{
+	"id": "744000000000001",
+	"name": "Graduate Engineer",
+	"active": true,
+	"postingUrl": "https://jobs.smartrecruiters.com/FictionalGroup/744000000000001-graduate-engineer",
+	"applyUrl": "https://jobs.smartrecruiters.com/FictionalGroup/744000000000001-graduate-engineer?oga=true",
+	"jobAd": {
+		"sections": {
+			"companyDescription": { "title": "Company Description", "text": "<p>We make things.</p>" },
+			"jobDescription": { "title": "Job Description", "text": "<p>Design bridges.</p>" },
+			"qualifications": { "title": "Qualifications", "text": "<p>We cannot sponsor visas for this role.</p>" },
+			"additionalInformation": { "title": "Additional Information", "text": "" }
+		}
+	}
+}

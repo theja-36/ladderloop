@@ -1,5 +1,7 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vite-plus/test";
 import { normalizedListingSchema } from "@reactive-resume/schema/listings";
+import { parseXml } from "../xml";
 import { adzuna, adzunaBoard } from "./adzuna";
 import { apprenticeships } from "./apprenticeships";
 import { arbeitnow } from "./arbeitnow";
@@ -15,6 +17,8 @@ import jobtechFixture from "./fixtures/jobtech.json";
 import leverFixture from "./fixtures/lever.json";
 import recruiteeFixture from "./fixtures/recruitee.json";
 import reedFixture from "./fixtures/reed.json";
+import smartrecruitersDetailFixture from "./fixtures/smartrecruiters-detail.json";
+import smartrecruitersFixture from "./fixtures/smartrecruiters.json";
 import usajobsFixture from "./fixtures/usajobs.json";
 import workableFixture from "./fixtures/workable.json";
 import { greenhouse } from "./greenhouse";
@@ -22,8 +26,10 @@ import { himalayas } from "./himalayas";
 import { jobicy } from "./jobicy";
 import { jobtech, stockholmToIso } from "./jobtech";
 import { lever } from "./lever";
+import { personio } from "./personio";
 import { recruitee } from "./recruitee";
 import { reed, reedBoard } from "./reed";
+import { smartrecruiters } from "./smartrecruiters";
 import { usajobs } from "./usajobs";
 import { workable } from "./workable";
 
@@ -418,5 +424,86 @@ describe("find an apprenticeship adapter (field names from the documentation, co
 			"Ocp-Apim-Subscription-Key": "key",
 			"X-Version": "2",
 		});
+	});
+});
+
+describe("personio adapter (shape from Personio's own public feed, values synthetic)", () => {
+	const feed = parseXml(readFileSync(new URL("./fixtures/personio.xml", import.meta.url), "utf8"));
+	const rows = valid(personio.normalize(feed, { token: "fictionallogistics", label: "Fictional Logistics" }));
+	it("keeps positions whose apply link is on the employer's Personio site", () => {
+		expect(rows.map((row) => row.externalId)).toEqual(["1000001", "1000002"]);
+		expect(personio.countEntries(feed)).toBe(3);
+		expect(personio.countEntries({ jobs: [] })).toBeNull();
+		expect(personio.format).toBe("xml");
+	});
+	it("reads offices, schedule, keywords, pay with its period and the text, without guessing a country", () => {
+		expect(rows[0]).toMatchObject({
+			company: "Fictional Logistics GmbH",
+			city: "Berlin",
+			country: null,
+			locations: ["Berlin", "Hamburg"],
+			employmentType: "part-time",
+			skills: ["SQL", "Python"],
+			salary: { min: 18.5, max: null, currency: "EUR", period: "hour" },
+			postedAt: "2026-11-26T16:55:38.000Z",
+			team: "Data",
+		});
+		expect(rows[0]?.description).not.toContain("x()");
+		expect(rows[0]?.sponsorship[0]?.state).toBe("offers");
+	});
+	it("uses the board's name when a position has no subcompany, and reads remote and internships", () => {
+		expect(rows[1]).toMatchObject({
+			company: "Fictional Logistics",
+			kind: "internship",
+			arrangement: "remote",
+			city: null,
+			salary: null,
+		});
+		expect(rows[1]?.description).toContain("Campaigns.");
+		expect(valid(personio.normalize(feed, { token: "fictionallogistics" })).map((row) => row.externalId)).toEqual([
+			"1000001",
+		]);
+	});
+});
+
+describe("smartrecruiters adapter (shape from a live public company, values synthetic)", () => {
+	const rows = valid(smartrecruiters.normalize(smartrecruitersFixture, { token: "FictionalGroup" }));
+	it("reads the list, which has no job text, and pages", () => {
+		expect(rows.map((row) => row.externalId)).toEqual(["744000000000001", "744000000000002"]);
+		expect(smartrecruiters.isComplete?.(smartrecruitersFixture)).toBe(false);
+		expect(rows[0]).toMatchObject({
+			country: "GB",
+			city: "Leeds",
+			arrangement: "hybrid",
+			employmentType: "full-time",
+			team: "Engineering",
+			description: "",
+			listingUrl: "https://jobs.smartrecruiters.com/FictionalGroup/744000000000001",
+		});
+		expect(rows[1]).toMatchObject({ country: "DE", arrangement: "remote", kind: "internship" });
+	});
+	it("completes a new posting from its detail call", () => {
+		const details = smartrecruiters.details;
+		const first = rows[0];
+		if (!details || !first) throw new Error("missing");
+		expect(details.url(first, { token: "FictionalGroup" })).toBe(
+			"https://api.smartrecruiters.com/v1/companies/FictionalGroup/postings/744000000000001",
+		);
+		const merged = details.merge(first, smartrecruitersDetailFixture);
+		expect(merged).toMatchObject({
+			listingUrl: "https://jobs.smartrecruiters.com/FictionalGroup/744000000000001-graduate-engineer",
+			applyUrl: "https://jobs.smartrecruiters.com/FictionalGroup/744000000000001-graduate-engineer?oga=true",
+		});
+		expect(merged?.description).toContain("Design bridges.");
+		expect(merged?.sponsorship[0]?.state).toBe("denies");
+		expect(valid(merged ? [merged] : [])).toHaveLength(1);
+	});
+	it("refuses a detail for another posting, an inactive one or one with no text", () => {
+		const details = smartrecruiters.details;
+		const second = rows[1];
+		if (!details || !second) throw new Error("missing");
+		expect(details.merge(second, smartrecruitersDetailFixture)).toBeNull();
+		expect(details.merge(rows[0] as never, { ...smartrecruitersDetailFixture, active: false })).toBeNull();
+		expect(details.merge(rows[0] as never, { id: "744000000000001", jobAd: { sections: {} } })).toBeNull();
 	});
 });

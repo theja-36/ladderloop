@@ -430,11 +430,12 @@ export const JOB_SOURCES: readonly JobSource[] = [
 					kind: "vendor-docs",
 					reference: "https://developers.smartrecruiters.com/reference/v1listpostings",
 					date: "2026-12-04",
-					note: "Public postings need no auth; the list has no description, so each posting needs a second call. No reuse terms stated.",
+					note: "Public postings need no auth; the list has no description, so each new posting gets one detail call. No reuse terms stated.",
 				},
 			],
 		},
-		technical: { adapter: "planned" },
+		// Shape checked against a public company's postings (2026-12-04). At most 20 detail calls per read.
+		technical: { adapter: "available" },
 	}),
 	source({
 		id: "personio",
@@ -448,11 +449,12 @@ export const JOB_SOURCES: readonly JobSource[] = [
 					kind: "vendor-docs",
 					reference: "https://developer.personio.de/docs/retrieving-open-job-positions",
 					date: "2026-12-04",
-					note: "{account}.jobs.personio.de/xml with no auth. XML only (the poller reads JSON), and no apply URL field.",
+					note: "{account}.jobs.personio.de/xml with no auth. The field table omits applyUrl, createdAt and salaryInformation, which Personio's own feed carries.",
 				},
 			],
 		},
-		technical: { adapter: "planned" },
+		// Shape checked against Personio's own public feed (2026-12-04); the poller reads it as XML.
+		technical: { adapter: "available" },
 	}),
 	source({
 		id: "nav-norway",
