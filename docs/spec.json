@@ -176725,6 +176725,558 @@
 				]
 			}
 		},
+		"/sponsors/admin": {
+			"get": {
+				"operationId": "getSponsorRegisterAdmin",
+				"summary": "Every sponsor register LadderLoop can import, what each holds, and recent imports (operators only)",
+				"tags": [
+					"Sponsors"
+				],
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"registers": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"market": {
+														"type": "string"
+													},
+													"registerName": {
+														"type": "string"
+													},
+													"sourceUrl": {
+														"type": "string"
+													},
+													"howTo": {
+														"type": "string"
+													},
+													"held": {
+														"anyOf": [
+															{
+																"type": "object",
+																"properties": {
+																	"lines": {
+																		"type": "integer",
+																		"minimum": -9007199254740991,
+																		"maximum": 9007199254740991
+																	},
+																	"organisations": {
+																		"type": "integer",
+																		"minimum": -9007199254740991,
+																		"maximum": 9007199254740991
+																	},
+																	"registerDate": {
+																		"anyOf": [
+																			{
+																				"type": "string"
+																			},
+																			{
+																				"type": "null"
+																			}
+																		]
+																	},
+																	"importedAt": {
+																		"type": "string"
+																	},
+																	"sourceUrl": {
+																		"type": "string"
+																	}
+																},
+																"required": [
+																	"lines",
+																	"organisations",
+																	"registerDate",
+																	"importedAt",
+																	"sourceUrl"
+																],
+																"additionalProperties": false
+															},
+															{
+																"type": "null"
+															}
+														]
+													}
+												},
+												"required": [
+													"market",
+													"registerName",
+													"sourceUrl",
+													"howTo",
+													"held"
+												],
+												"additionalProperties": false
+											}
+										},
+										"imports": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"id": {
+														"type": "string"
+													},
+													"market": {
+														"type": "string"
+													},
+													"registerName": {
+														"type": "string"
+													},
+													"fileName": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"registerDate": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"rowsRead": {
+														"type": "integer",
+														"minimum": -9007199254740991,
+														"maximum": 9007199254740991
+													},
+													"imported": {
+														"type": "integer",
+														"minimum": -9007199254740991,
+														"maximum": 9007199254740991
+													},
+													"rejected": {
+														"type": "integer",
+														"minimum": -9007199254740991,
+														"maximum": 9007199254740991
+													},
+													"skipped": {
+														"type": "integer",
+														"minimum": -9007199254740991,
+														"maximum": 9007199254740991
+													},
+													"duplicates": {
+														"type": "integer",
+														"minimum": -9007199254740991,
+														"maximum": 9007199254740991
+													},
+													"replaced": {
+														"type": "integer",
+														"minimum": -9007199254740991,
+														"maximum": 9007199254740991
+													},
+													"importedByName": {
+														"type": "string"
+													},
+													"importedAt": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"id",
+													"market",
+													"registerName",
+													"fileName",
+													"registerDate",
+													"rowsRead",
+													"imported",
+													"rejected",
+													"skipped",
+													"duplicates",
+													"replaced",
+													"importedByName",
+													"importedAt"
+												],
+												"additionalProperties": false
+											}
+										},
+										"maxUploadBytes": {
+											"type": "integer",
+											"minimum": -9007199254740991,
+											"maximum": 9007199254740991
+										}
+									},
+									"required": [
+										"registers",
+										"imports",
+										"maxUploadBytes"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl \"http://localhost:3000/api/openapi/sponsors/admin\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
+		"/sponsors/admin/imports": {
+			"post": {
+				"operationId": "importSponsorRegisterFile",
+				"summary": "Check or import a downloaded sponsor register file (operators only)",
+				"description": "Upload the file as published (CSV, the Irish .xlsx, or the Dutch page saved as .html). With dryRun it is read and checked and nothing changes; otherwise it replaces that country's register in one transaction. LadderLoop fetches nothing.",
+				"tags": [
+					"Sponsors"
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"multipart/form-data": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"market": {
+										"type": "string",
+										"pattern": "^[A-Z]{2}$"
+									},
+									"file": {
+										"type": "string",
+										"contentMediaType": "*/*"
+									},
+									"sourceUrl": {
+										"type": "string",
+										"maxLength": 500
+									},
+									"registerDate": {
+										"type": "string",
+										"format": "date"
+									},
+									"dryRun": {
+										"type": "boolean",
+										"default": true
+									}
+								},
+								"required": [
+									"market",
+									"file"
+								]
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"market": {
+											"type": "string"
+										},
+										"registerName": {
+											"type": "string"
+										},
+										"dryRun": {
+											"type": "boolean"
+										},
+										"rowsRead": {
+											"type": "integer",
+											"minimum": -9007199254740991,
+											"maximum": 9007199254740991
+										},
+										"imported": {
+											"type": "integer",
+											"minimum": -9007199254740991,
+											"maximum": 9007199254740991
+										},
+										"duplicates": {
+											"type": "integer",
+											"minimum": -9007199254740991,
+											"maximum": 9007199254740991
+										},
+										"rejected": {
+											"type": "integer",
+											"minimum": -9007199254740991,
+											"maximum": 9007199254740991
+										},
+										"rejectedByReason": {
+											"type": "object",
+											"propertyNames": {
+												"type": "string"
+											},
+											"additionalProperties": {
+												"type": "integer",
+												"minimum": -9007199254740991,
+												"maximum": 9007199254740991
+											}
+										},
+										"rejectedLines": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"row": {
+														"type": "integer",
+														"minimum": -9007199254740991,
+														"maximum": 9007199254740991
+													},
+													"reason": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"row",
+													"reason"
+												],
+												"additionalProperties": false
+											}
+										},
+										"skipped": {
+											"type": "integer",
+											"minimum": -9007199254740991,
+											"maximum": 9007199254740991
+										},
+										"skippedByReason": {
+											"type": "object",
+											"propertyNames": {
+												"type": "string"
+											},
+											"additionalProperties": {
+												"type": "integer",
+												"minimum": -9007199254740991,
+												"maximum": 9007199254740991
+											}
+										},
+										"replaced": {
+											"type": "integer",
+											"minimum": -9007199254740991,
+											"maximum": 9007199254740991
+										},
+										"sample": {
+											"type": "array",
+											"items": {
+												"type": "string"
+											}
+										}
+									},
+									"required": [
+										"market",
+										"registerName",
+										"dryRun",
+										"rowsRead",
+										"imported",
+										"duplicates",
+										"rejected",
+										"rejectedByReason",
+										"rejectedLines",
+										"skipped",
+										"skippedByReason",
+										"replaced",
+										"sample"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"http://localhost:3000/api/openapi/sponsors/admin/imports\" --header \"x-api-key: <api-key>\" --form \"market=<string>\" --form \"file=@<file>\""
+					}
+				]
+			}
+		},
+		"/sponsors/admin/registers/{market}": {
+			"delete": {
+				"operationId": "removeSponsorRegister",
+				"summary": "Remove a country's sponsor register (operators only)",
+				"description": "Employer checks against it stop at once. The import history stays.",
+				"tags": [
+					"Sponsors"
+				],
+				"parameters": [
+					{
+						"name": "market",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"pattern": "^[A-Z]{2}$"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"removed": {
+											"type": "integer",
+											"minimum": -9007199254740991,
+											"maximum": 9007199254740991
+										}
+									},
+									"required": [
+										"removed"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request DELETE \"http://localhost:3000/api/openapi/sponsors/admin/registers/<market>\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
 		"/statistics": {
 			"get": {
 				"operationId": "getStatisticsTotals",

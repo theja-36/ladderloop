@@ -928,6 +928,17 @@ msgstr "{0} స్పందించలేదు."
 msgid "{0} each · {1} requests"
 msgstr ""
 
+#. placeholder {0}: report.replaced
+#: src/features/settings/registers.tsx
+msgid "{0} earlier lines were replaced."
+msgstr ""
+
+#. placeholder {0}: register.held.organisations
+#. placeholder {1}: register.held.lines
+#: src/features/settings/registers.tsx
+msgid "{0} employers on {1} lines"
+msgstr ""
+
 #. placeholder {0}: board.consecutiveFailures
 #. placeholder {0}: source.consecutiveFailures
 #: src/features/discover/coverage-sheet.tsx
@@ -1042,6 +1053,14 @@ msgstr ""
 msgid "{0} lines"
 msgstr "{0} లైన్‌లు"
 
+#. placeholder {0}: entry.imported
+#. placeholder {1}: entry.fileName ?? "a file"
+#. placeholder {2}: entry.importedByName
+#. placeholder {3}: new Date(entry.importedAt).toLocaleString()
+#: src/features/settings/registers.tsx
+msgid "{0} lines from {1} by {2} on {3}"
+msgstr ""
+
 #. placeholder {0}: data.hiddenByUnknowns
 #: src/features/discover/discover-page.tsx
 msgid "{0} listings are hidden because they don't say something you filtered on. You can keep them in view from the filters."
@@ -1055,6 +1074,11 @@ msgstr ""
 #. placeholder {0}: coverage.sampleTotal
 #: src/features/discover/coverage-sheet.tsx
 msgid "{0} made-up listings are switched on so you can review the product. They're always labelled and never mixed up with live ones."
+msgstr ""
+
+#. placeholder {0}: entry.rejected
+#: src/features/settings/registers.tsx
+msgid "{0} malformed"
 msgstr ""
 
 #. placeholder {0}: i18n.number(row.minutes)
@@ -1248,6 +1272,15 @@ msgstr ""
 #: src/features/templates/gallery.tsx
 msgid "{0} resume template preview"
 msgstr "{0} రెజ్యూమ్ టెంప్లేట్ ప్రివ్యూ"
+
+#. placeholder {0}: report.rowsRead
+#. placeholder {1}: report.imported
+#. placeholder {2}: report.duplicates
+#. placeholder {3}: report.rejected
+#. placeholder {4}: report.skipped
+#: src/features/settings/registers.tsx
+msgid "{0} rows read · {1} employer lines kept · {2} duplicates · {3} malformed · {4} not part of the register"
+msgstr ""
 
 #. placeholder {0}: (run.durationMs / 1000).toFixed(1)
 #: src/features/settings/sources.tsx
@@ -1448,6 +1481,10 @@ msgstr "{appName} {__APP_VERSION__}"
 
 #: src/features/workspace/outreach-page.tsx
 msgid "{appName} can't send email or message anyone. It never looks up or guesses addresses. You approve the exact text, copy it, and send it from your own account."
+msgstr ""
+
+#: src/features/settings/registers.tsx
+msgid "{appName} checks employers against these official lists. Download each file from the official page, check it here, then import it. {appName} fetches nothing itself, and a listed employer is never a promise of sponsorship."
 msgstr ""
 
 #: src/features/workspace/updates-page.tsx
@@ -6264,6 +6301,10 @@ msgstr ""
 msgid "Check every claim, date and result against your experience"
 msgstr "ప్రతి క్లెయిమ్, తేదీ మరియు ఫలితాన్ని మీ అనుభవంతో సరిచూడండి"
 
+#: src/features/settings/registers.tsx
+msgid "Check file"
+msgstr ""
+
 #: src/features/discover/posting-checks.tsx
 msgid "Check first"
 msgstr ""
@@ -6409,6 +6450,10 @@ msgstr "మీ బ్రౌజర్‌లో తనిఖీ చేయబడి
 msgid "Checked once you set a requirement."
 msgstr "మీరు ఒక అవసరం సెట్ చేసిన తర్వాత తనిఖీ చేయబడుతుంది."
 
+#: src/features/settings/registers.tsx
+msgid "Checked: nothing has changed yet."
+msgstr ""
+
 #. placeholder {0}: file.name
 #: src/features/ats-checker/checker.tsx
 msgid "Checking {0}"
@@ -6445,6 +6490,10 @@ msgstr "మీ షార్ట్ లింక్ ఏ రెజ్యూమ్�
 #: src/features/career/shared.tsx
 msgid "Checking your preferences"
 msgstr "మీ ప్రాధాన్యతలను తనిఖీ చేస్తోంది"
+
+#: src/features/settings/registers.tsx
+msgid "Checking…"
+msgstr ""
 
 #: src/features/resume/share/address-field.tsx
 msgid "Checking… Copy is available after saving."
@@ -8361,6 +8410,10 @@ msgstr ""
 msgid "Couldn't read this board. Try again."
 msgstr ""
 
+#: src/features/settings/registers.tsx
+msgid "Couldn't read this file."
+msgstr ""
+
 #. placeholder {0}: part.errorText
 #: src/features/assistant/conversation.tsx
 msgid "Couldn't read this page: {0}"
@@ -8413,6 +8466,10 @@ msgstr "పాస్‌కీని తీసివేయడం సాధ్య�
 
 #: src/features/settings/sources.tsx
 msgid "Couldn't remove this board."
+msgstr ""
+
+#: src/features/settings/registers.tsx
+msgid "Couldn't remove this register."
 msgstr ""
 
 #: src/features/documents/inline-name-input.tsx
@@ -9380,6 +9437,10 @@ msgstr ""
 
 #: src/features/settings/sources.tsx
 msgid "Date read"
+msgstr ""
+
+#: src/features/settings/registers.tsx
+msgid "Date the publisher gave it (optional)"
 msgstr ""
 
 #: src/features/applications/components/detail/activity.tsx
@@ -10927,6 +10988,10 @@ msgstr "యజమాని"
 msgid "Employer and source"
 msgstr ""
 
+#: src/features/settings/registers.tsx
+msgid "Employer checks for {country} say no register is imported."
+msgstr ""
+
 #: src/features/discover/filters.tsx
 msgid "Employer contains"
 msgstr ""
@@ -11694,6 +11759,10 @@ msgstr ""
 msgid "File"
 msgstr "ఫైల్"
 
+#: src/features/settings/registers.tsx
+msgid "File as downloaded"
+msgstr ""
+
 #: src/features/resume/share/download-menu.tsx
 #: src/features/resume/share/download-tab.tsx
 msgid "File name"
@@ -11837,6 +11906,11 @@ msgstr ""
 #: src/libs/locale.ts
 msgid "Finnish"
 msgstr "ఫిన్నిష్"
+
+#. placeholder {0}: report.sample.join("; ")
+#: src/features/settings/registers.tsx
+msgid "First employers read: {0}"
+msgstr ""
 
 #: src/features/career/workspace/fill-sheet-panel.tsx
 msgid "First name"
@@ -13480,6 +13554,18 @@ msgstr "దిగుమతి విఫలమైంది. CSVని తని�
 msgid "Import from CSV"
 msgstr "CSV నుండి దిగుమతి చేయండి"
 
+#: src/features/settings/registers.tsx
+msgid "Import history"
+msgstr ""
+
+#: src/features/settings/registers.tsx
+msgid "Import it"
+msgstr ""
+
+#: src/features/settings/root.tsx
+msgid "Import official sponsor lists (operators)"
+msgstr ""
+
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/settings/ai/next-steps.tsx
 msgid "Import or create a resume"
@@ -13528,8 +13614,14 @@ msgstr ""
 #: src/features/applications/components/detail/activity.tsx
 #: src/features/documents/import/import-page.tsx
 #: src/features/resume/share/format.ts
+#: src/features/settings/registers.tsx
 msgid "Imported"
 msgstr "దిగుమతి చేయబడింది"
+
+#. placeholder {0}: new Date(register.held.importedAt).toLocaleString()
+#: src/features/settings/registers.tsx
+msgid "imported {0}"
+msgstr ""
 
 #: src/features/resume/editor/write/write-panel.tsx
 msgid "Imported from {imported}."
@@ -13539,6 +13631,10 @@ msgstr "{imported} నుండి దిగుమతి చేయబడిం�
 msgid "Imported from a file"
 msgstr ""
 
+#: src/features/settings/registers.tsx
+msgid "Imported. The previous register was replaced."
+msgstr ""
+
 #: src/features/documents/import/import-page.tsx
 msgid "Importing"
 msgstr "దిగుమతి చేస్తోంది"
@@ -13546,6 +13642,15 @@ msgstr "దిగుమతి చేస్తోంది"
 #: src/features/ats-checker/checker.tsx
 msgid "Importing it into your new resume…"
 msgstr "దీన్ని మీ కొత్త రెజ్యూమేలోకి దిగుమతి చేస్తోంది..."
+
+#. placeholder {0}: report.replaced
+#: src/features/settings/registers.tsx
+msgid "Importing it would replace {0} lines held now."
+msgstr ""
+
+#: src/features/settings/registers.tsx
+msgid "Importing…"
+msgstr ""
 
 #: src/features/ai/usage.tsx
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
@@ -16014,6 +16119,12 @@ msgstr "మలయ్"
 msgid "Malayalam"
 msgstr "మలయాళం"
 
+#. placeholder {0}: reasonsText(report.rejectedByReason)
+#. placeholder {1}: report.rejectedLines.map((line) => line.row).join(", ")
+#: src/features/settings/registers.tsx
+msgid "Malformed rows: {0}. First ones at rows {1}."
+msgstr ""
+
 #: src/features/career/today.tsx
 #: src/features/settings/account/security.tsx
 #: src/features/settings/account/sessions.tsx
@@ -18153,6 +18264,10 @@ msgstr ""
 msgid "Not found in your resume or Knowledge: {0}"
 msgstr ""
 
+#: src/features/settings/registers.tsx
+msgid "Not imported"
+msgstr ""
+
 #: src/features/settings/sources.tsx
 msgid "Not in the registry"
 msgstr ""
@@ -18218,6 +18333,11 @@ msgstr ""
 
 #: src/features/linkedin/coach-guides.tsx
 msgid "Not on your resume"
+msgstr ""
+
+#. placeholder {0}: reasonsText(report.skippedByReason)
+#: src/features/settings/registers.tsx
+msgid "Not part of the register: {0}."
 msgstr ""
 
 #: src/features/discover/listing-detail.tsx
@@ -19084,6 +19204,10 @@ msgstr "మీరు నమ్మే యాప్‌లను మాత్రమ
 msgid "Only an operator account can manage job sources."
 msgstr ""
 
+#: src/features/settings/registers.tsx
+msgid "Only an operator account can manage sponsor registers."
+msgstr ""
+
 #: src/features/workspace/queue-page.tsx
 msgid "Only applications still in Saved can be queued."
 msgstr ""
@@ -19433,6 +19557,10 @@ msgstr "పూర్తి ప్రణాళిక తెరవండి"
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Open the letter version sent"
 msgstr "పంపిన లెటర్ వెర్షన్ తెరవండి"
+
+#: src/features/settings/registers.tsx
+msgid "Open the official page"
+msgstr ""
 
 #: src/features/discover/listing-detail.tsx
 msgid "Open the original listing"
@@ -22123,6 +22251,11 @@ msgstr "OlaCVలో రిజిస్టర్ చేయండి"
 msgid "Register date not stated"
 msgstr ""
 
+#. placeholder {0}: register.held.registerDate
+#: src/features/settings/registers.tsx
+msgid "register dated {0}"
+msgstr ""
+
 #. placeholder {0}: register.registerDate
 #: src/features/autopilot/sponsor-check.tsx
 msgid "Register dated {0}"
@@ -22306,6 +22439,7 @@ msgstr "రిమోట్, హైబ్రిడ్, ఒక నగరం…"
 #: src/features/resume/share/custom-domain-field.tsx
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/assistant-access.tsx
+#: src/features/settings/registers.tsx
 #: src/features/settings/sources.tsx
 #: src/features/teams/team-page.tsx
 #: src/features/workspace/portfolio-page.tsx
@@ -22452,6 +22586,10 @@ msgstr "దశను తీసివేయండి"
 msgid "Remove tag"
 msgstr "ట్యాగ్‌ను తీసివేయండి"
 
+#: src/features/settings/registers.tsx
+msgid "Remove the {country} register? Employer checks against it stop at once. You can import it again later."
+msgstr ""
+
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "Remove the custom domain?"
 msgstr "అనుకూల డొమైన్‌ను తీసివేయాలా?"
@@ -22591,6 +22729,11 @@ msgstr ""
 #: src/features/ats-checker/messages.ts
 msgid "Replace tables with plain paragraphs and lists. Cells extract in storage order, not reading order."
 msgstr "టేబుల్‌లను సాదా పేరాగ్రాఫ్‌లు మరియు జాబితాలతో మార్చండి. సెల్‌లు చదివే క్రమంలో కాకుండా స్టోరేజ్ క్రమంలో ఎక్స్‌ట్రాక్ట్ అవుతాయి."
+
+#. placeholder {0}: report.imported
+#: src/features/settings/registers.tsx
+msgid "Replace the {country} register with this file's {0} lines? People's employer checks use it straight away."
+msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Replace the marked placeholder before sending."
@@ -25880,6 +26023,10 @@ msgid "Sponsor register"
 msgstr ""
 
 #: src/features/autopilot/sponsor-check.tsx
+#: src/features/settings/registers.tsx
+#: src/features/settings/root.tsx
+#: src/routes/dashboard/settings/registers.tsx
+#: src/routes/dashboard/settings/route.tsx
 msgid "Sponsor registers"
 msgstr ""
 
@@ -28452,6 +28599,11 @@ msgstr "రెజ్యూమ్‌కు ఈ ఫైల్ పెద్దది
 #: src/features/ats-checker/messages.ts
 msgid "This file is larger than many application forms accept."
 msgstr "చాలా అప్లికేషన్ ఫారమ్‌లు అంగీకరించే దానికంటే ఈ ఫైల్ పెద్దది."
+
+#. placeholder {0}: megabytes(maxUploadBytes)
+#: src/features/settings/registers.tsx
+msgid "This file is over {0}. Save it as CSV and use the command-line import (pnpm db:import-sponsors) instead."
+msgstr ""
 
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "This file isn't a readable image. Choose a PNG, JPEG, WebP or GIF photo."
@@ -31131,6 +31283,10 @@ msgstr ""
 
 #: src/features/linkedin/coach.tsx
 msgid "Where you are"
+msgstr ""
+
+#: src/features/settings/registers.tsx
+msgid "Where you downloaded it (optional; the official page otherwise)"
 msgstr ""
 
 #: src/features/workspace/outreach-page.tsx
