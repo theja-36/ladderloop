@@ -1,5 +1,19 @@
 # Progress Log
 
+## 2026-12-05: Audit log screen (D-091)
+
+- Settings, Audit log: every operator action newest first, one sentence each with the operator's own reason, note,
+  scope or file after it, filterable (everything, operator roles, bans, job sources, boards, sponsor registers), with
+  Show older. `operators.audit` endpoint, operators only.
+- New `operator_action` table (migration `20261205101857_operator_action`) for actions that had no record: board
+  add, change, pause, resume, stop, remove and read now, and sponsor register removal. Written after the action
+  succeeds; a refused action records nothing.
+- Checked in tests: all kinds combined in order, each filter, and paging 110 entries recorded in the same
+  microsecond without a gap or repeat. Checked in the local preview: pausing and resuming the dev Jobicy board appear
+  at once; desktop and phone layouts.
+- Not covered: actions taken before this change (board changes, reads started by hand, register removals) were never
+  recorded and can't be recovered.
+
 ## 2026-12-05: Banned accounts screen (D-090)
 
 - Settings, Banned accounts: the accounts banned now (who banned them, why, until when), Ban an account by exact email

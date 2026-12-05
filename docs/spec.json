@@ -178197,6 +178197,212 @@
 				]
 			}
 		},
+		"/operators/audit": {
+			"get": {
+				"operationId": "listOperatorAudit",
+				"summary": "What operators did, newest first (operators only)",
+				"description": "Role changes, bans, source approvals and terms, board actions and sponsor register imports and removals, 50 at a time. Pass the returned cursor for older entries.",
+				"tags": [
+					"Operators"
+				],
+				"parameters": [
+					{
+						"name": "category",
+						"in": "query",
+						"schema": {
+							"enum": [
+								"roles",
+								"bans",
+								"sources",
+								"boards",
+								"registers"
+							],
+							"type": "string"
+						},
+						"allowEmptyValue": true,
+						"allowReserved": true
+					},
+					{
+						"name": "cursor",
+						"in": "query",
+						"schema": {
+							"type": "string",
+							"maxLength": 200,
+							"pattern": "^\\d{1,20}~[a-z]+:[A-Za-z0-9_-]{1,64}$"
+						},
+						"allowEmptyValue": true,
+						"allowReserved": true
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"entries": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"id": {
+														"type": "string"
+													},
+													"kind": {
+														"enum": [
+															"operator.grant",
+															"operator.revoke",
+															"account.ban",
+															"account.lift",
+															"source.approve",
+															"source.revoke",
+															"source.terms",
+															"board.add",
+															"board.update",
+															"board.retire",
+															"board.remove",
+															"board.read",
+															"board.pause",
+															"board.resume",
+															"register.import",
+															"register.remove"
+														],
+														"type": "string"
+													},
+													"at": {
+														"type": "string"
+													},
+													"actorName": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"subject": {
+														"type": "string"
+													},
+													"detail": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"count": {
+														"anyOf": [
+															{
+																"type": "number"
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"until": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													}
+												},
+												"required": [
+													"id",
+													"kind",
+													"at",
+													"actorName",
+													"subject",
+													"detail",
+													"count",
+													"until"
+												],
+												"additionalProperties": false
+											}
+										},
+										"nextCursor": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										}
+									},
+									"required": [
+										"entries",
+										"nextCursor"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl \"http://localhost:3000/api/openapi/operators/audit\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
 		"/statistics": {
 			"get": {
 				"operationId": "getStatisticsTotals",
