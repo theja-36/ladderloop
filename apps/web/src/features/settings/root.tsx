@@ -126,6 +126,15 @@ export function SettingsRoot() {
 							caret
 						/>
 					)}
+					{(session.user as { role?: string | null }).role === "admin" && (
+						<ListRow
+							render={<Link to="/dashboard/settings/operators" viewTransition={pushTransition} />}
+							leading={<SettingsIconTile icon="user-gear" />}
+							title={<Trans>Operators</Trans>}
+							subtitle={<Trans>Who can run the service (operators)</Trans>}
+							caret
+						/>
+					)}
 				</List>
 			</nav>
 			<List boxed>

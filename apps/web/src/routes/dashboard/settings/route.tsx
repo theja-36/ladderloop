@@ -29,7 +29,8 @@ type Section = {
 		| "/dashboard/settings/plan"
 		| "/dashboard/settings/developer"
 		| "/dashboard/settings/sources"
-		| "/dashboard/settings/registers";
+		| "/dashboard/settings/registers"
+		| "/dashboard/settings/operators";
 	icon: IconName;
 	label: () => string;
 	/** Shown only to operator accounts; the server refuses everyone else anyway. */
@@ -46,6 +47,7 @@ const SECTIONS: Section[] = [
 	{ to: "/dashboard/settings/developer", icon: "code", label: () => t`Developer` },
 	{ to: "/dashboard/settings/sources", icon: "shield-check", label: () => t`Job sources`, operator: true },
 	{ to: "/dashboard/settings/registers", icon: "list-checks", label: () => t`Sponsor registers`, operator: true },
+	{ to: "/dashboard/settings/operators", icon: "user-gear", label: () => t`Operators`, operator: true },
 ];
 
 export const Route = createFileRoute("/dashboard/settings")({
