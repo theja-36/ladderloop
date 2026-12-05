@@ -161,3 +161,17 @@ export function htmlTableRows(html: string): string[][] {
 
 const csvCell = (value: string) => (/[",\r\n]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value);
 export const rowsToCsv = (rows: string[][]) => rows.map((row) => row.map(csvCell).join(",")).join("\n");
+
+/**
+ * A downloaded register file as CSV text: an Excel workbook's first sheet, a saved web page's tables, or the file
+ * itself when it is already CSV. Excel and HTML are read whole, so they must fit in `MAX_TABLE_FILE_BYTES`.
+ */
+export function tableFileText(fileName: string, bytes: Uint8Array): string {
+	if (bytes.byteLength > MAX_TABLE_FILE_BYTES)
+		throw new Error("This file is too large. Save it as CSV and import it with the command-line import instead.");
+	const lower = fileName.toLowerCase();
+	if (lower.endsWith(".xlsx")) return rowsToCsv(xlsxRows(bytes));
+	if (lower.endsWith(".html") || lower.endsWith(".htm"))
+		return rowsToCsv(htmlTableRows(new TextDecoder().decode(bytes)));
+	return new TextDecoder().decode(bytes);
+}

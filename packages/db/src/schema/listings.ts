@@ -262,6 +262,33 @@ export const discoverVisit = pg.pgTable("discover_visit", {
 });
 
 /**
+ * One import of a sponsor register by an operator, from the admin screen or the command line: what was read and what
+ * changed. Counts only; never a row's content beyond the published organisation names already in the register.
+ */
+export const sponsorRegisterImport = pg.pgTable(
+	"sponsor_register_import",
+	{
+		id: id(),
+		market: pg.text("market").notNull(),
+		registerName: pg.text("register_name").notNull(),
+		batchId: pg.text("batch_id").notNull(),
+		fileName: pg.text("file_name"),
+		sourceUrl: pg.text("source_url").notNull(),
+		registerDate: pg.date("register_date"),
+		rowsRead: pg.integer("rows_read").notNull(),
+		imported: pg.integer("imported").notNull(),
+		rejected: pg.integer("rejected").notNull(),
+		skipped: pg.integer("skipped").notNull(),
+		duplicates: pg.integer("duplicates").notNull(),
+		replaced: pg.integer("replaced").notNull(),
+		importedBy: pg.text("imported_by").references(() => user.id, { onDelete: "set null" }),
+		importedByName: pg.text("imported_by_name").notNull(),
+		importedAt: pg.timestamp("imported_at", { withTimezone: true }).notNull().defaultNow(),
+	},
+	(t) => [pg.index().on(t.market, t.importedAt), pg.index().on(t.importedBy)],
+);
+
+/**
  * An employer on an official sponsor register. Evidence about the employer, never about a role or a person. One row per
  * register line (an employer holds one line per route). `market` is the ISO country the register covers, so a second
  * register (US DOL disclosures, Canada LMIA, Australia accredited sponsors) is another importer writing the same table

@@ -220,7 +220,13 @@ export const SPONSOR_IMPORTERS: Record<string, SponsorImporter> = {
 	IE: ieEmploymentPermitsImporter,
 };
 
-export type SponsorImportMeta = { sourceUrl?: string; registerDate?: string | null; maxRows?: number };
+export type SponsorImportMeta = {
+	sourceUrl?: string;
+	registerDate?: string | null;
+	maxRows?: number;
+	/** Read and check the whole file, then roll back: the report says what an import would do, and nothing changes. */
+	dryRun?: boolean;
+};
 export type SponsorImportReport = {
 	market: string;
 	registerName: string;
@@ -235,9 +241,15 @@ export type SponsorImportReport = {
 	/** Well-formed rows that are not part of the register (a denied US application), by reason. */
 	skipped: number;
 	skippedByReason: Record<string, number>;
-	/** Lines of the previous batch that this import replaced. */
+	/** Lines of the previous batch that this import replaced (or, in a dry run, would replace). */
 	replaced: number;
+	/** The first few organisation names read, as published, so an operator can see the right file was chosen. */
+	sample: string[];
+	dryRun: boolean;
 };
+
+/** Thrown inside the transaction to roll a dry run back; never escapes `importSponsorRegister`. */
+class DryRunRollback extends Error {}
 
 export const MAX_SPONSOR_ROWS = 500_000;
 const CHUNK = 1000;
@@ -271,104 +283,114 @@ export async function importSponsorRegister(
 		skipped: 0,
 		skippedByReason: {},
 		replaced: 0,
+		sample: [],
+		dryRun: Boolean(meta.dryRun),
 	};
 
-	await db.transaction(async (tx) => {
-		const decoder = new TextDecoder();
-		const csv = new CsvStream();
-		const seen = new Set<string>();
-		let columns: Record<string, number> | null = null;
-		let width = 0;
-		let line = 0;
-		let buffer: (typeof sponsorRegisterEntry.$inferInsert)[] = [];
+	try {
+		await db.transaction(async (tx) => {
+			const decoder = new TextDecoder();
+			const csv = new CsvStream();
+			const seen = new Set<string>();
+			let columns: Record<string, number> | null = null;
+			let width = 0;
+			let line = 0;
+			let buffer: (typeof sponsorRegisterEntry.$inferInsert)[] = [];
 
-		const flush = async () => {
-			if (buffer.length === 0) return;
-			const rows = buffer;
-			buffer = [];
-			await tx.insert(sponsorRegisterEntry).values(rows);
-		};
-		const handle = async (cells: string[]) => {
-			line++;
-			if (!columns) {
-				columns = importer.readHeader(cells);
-				width = cells.length;
-				return;
-			}
-			report.rowsRead++;
-			if (report.rowsRead > maxRows) throw new Error(`The file has more than ${maxRows} rows.`);
-			const parsed = importer.readRow(cells, columns, width);
-			if ("skipped" in parsed) {
-				report.skipped++;
-				report.skippedByReason[parsed.skipped] = (report.skippedByReason[parsed.skipped] ?? 0) + 1;
-				return;
-			}
-			if ("rejected" in parsed) {
-				report.rejected++;
-				report.rejectedByReason[parsed.rejected] = (report.rejectedByReason[parsed.rejected] ?? 0) + 1;
-				if (report.rejectedLines.length < 10) report.rejectedLines.push({ row: line, reason: parsed.rejected });
-				return;
-			}
-			const keys = sponsorNameKeys(parsed.organisation);
-			if (!keys.norm) {
-				report.rejected++;
-				report.rejectedByReason["unusable-name"] = (report.rejectedByReason["unusable-name"] ?? 0) + 1;
-				if (report.rejectedLines.length < 10) report.rejectedLines.push({ row: line, reason: "unusable-name" });
-				return;
-			}
-			const key = [keys.norm, parsed.route, parsed.town, parsed.rating, parsed.licenceType].join("|").toLowerCase();
-			if (seen.has(key)) {
-				report.duplicates++;
-				return;
-			}
-			seen.add(key);
-			buffer.push({
-				market: importer.market,
-				registerName: importer.registerName,
-				organisation: parsed.organisation,
-				organisationNorm: keys.norm,
-				organisationTokenKey: keys.tokenKey,
-				organisationCompactKey: keys.compactKey,
-				town: parsed.town,
-				county: parsed.county,
-				licenceType: parsed.licenceType,
-				route: parsed.route,
-				rating: parsed.rating,
-				sourceUrl,
-				registerDate: meta.registerDate ?? null,
-				importBatchId: batchId,
-			});
-			report.imported++;
-			if (buffer.length >= CHUNK) await flush();
-		};
+			const flush = async () => {
+				if (buffer.length === 0) return;
+				const rows = buffer;
+				buffer = [];
+				await tx.insert(sponsorRegisterEntry).values(rows);
+			};
+			const handle = async (cells: string[]) => {
+				line++;
+				if (!columns) {
+					columns = importer.readHeader(cells);
+					width = cells.length;
+					return;
+				}
+				report.rowsRead++;
+				if (report.rowsRead > maxRows) throw new Error(`The file has more than ${maxRows} rows.`);
+				const parsed = importer.readRow(cells, columns, width);
+				if ("skipped" in parsed) {
+					report.skipped++;
+					report.skippedByReason[parsed.skipped] = (report.skippedByReason[parsed.skipped] ?? 0) + 1;
+					return;
+				}
+				if ("rejected" in parsed) {
+					report.rejected++;
+					report.rejectedByReason[parsed.rejected] = (report.rejectedByReason[parsed.rejected] ?? 0) + 1;
+					if (report.rejectedLines.length < 10) report.rejectedLines.push({ row: line, reason: parsed.rejected });
+					return;
+				}
+				const keys = sponsorNameKeys(parsed.organisation);
+				if (!keys.norm) {
+					report.rejected++;
+					report.rejectedByReason["unusable-name"] = (report.rejectedByReason["unusable-name"] ?? 0) + 1;
+					if (report.rejectedLines.length < 10) report.rejectedLines.push({ row: line, reason: "unusable-name" });
+					return;
+				}
+				const key = [keys.norm, parsed.route, parsed.town, parsed.rating, parsed.licenceType].join("|").toLowerCase();
+				if (seen.has(key)) {
+					report.duplicates++;
+					return;
+				}
+				seen.add(key);
+				if (report.sample.length < 5 && !report.sample.includes(parsed.organisation))
+					report.sample.push(parsed.organisation);
+				buffer.push({
+					market: importer.market,
+					registerName: importer.registerName,
+					organisation: parsed.organisation,
+					organisationNorm: keys.norm,
+					organisationTokenKey: keys.tokenKey,
+					organisationCompactKey: keys.compactKey,
+					town: parsed.town,
+					county: parsed.county,
+					licenceType: parsed.licenceType,
+					route: parsed.route,
+					rating: parsed.rating,
+					sourceUrl,
+					registerDate: meta.registerDate ?? null,
+					importBatchId: batchId,
+				});
+				report.imported++;
+				if (buffer.length >= CHUNK) await flush();
+			};
 
-		for await (const chunk of text) {
-			const piece = typeof chunk === "string" ? chunk : decoder.decode(chunk, { stream: true });
-			for (const record of csv.push(piece)) await handle(record);
-		}
-		for (const record of csv.push(decoder.decode())) await handle(record);
-		for (const record of csv.finish()) await handle(record);
-		if (!columns) throw new Error("The file is empty.");
-		await flush();
+			for await (const chunk of text) {
+				const piece = typeof chunk === "string" ? chunk : decoder.decode(chunk, { stream: true });
+				for (const record of csv.push(piece)) await handle(record);
+			}
+			for (const record of csv.push(decoder.decode())) await handle(record);
+			for (const record of csv.finish()) await handle(record);
+			if (!columns) throw new Error("The file is empty.");
+			await flush();
 
-		if (report.imported === 0) throw new Error("Nothing to import: refusing to replace a register with an empty one.");
-		if (report.rejected > 25 && report.rejected > report.rowsRead * 0.05)
-			throw new Error(
-				`Refusing the import: ${report.rejected} of ${report.rowsRead} rows are malformed (${JSON.stringify(report.rejectedByReason)}).`,
-			);
+			if (report.imported === 0)
+				throw new Error("Nothing to import: refusing to replace a register with an empty one.");
+			if (report.rejected > 25 && report.rejected > report.rowsRead * 0.05)
+				throw new Error(
+					`Refusing the import: ${report.rejected} of ${report.rowsRead} rows are malformed (${JSON.stringify(report.rejectedByReason)}).`,
+				);
 
-		// The new batch is complete: drop what the previous batch of this register held. Same transaction.
-		const old = await tx
-			.delete(sponsorRegisterEntry)
-			.where(
-				and(
-					eq(sponsorRegisterEntry.market, importer.market),
-					eq(sponsorRegisterEntry.registerName, importer.registerName),
-					or(isNull(sponsorRegisterEntry.importBatchId), ne(sponsorRegisterEntry.importBatchId, batchId)),
-				),
-			)
-			.returning({ id: sponsorRegisterEntry.id });
-		report.replaced = old.length;
-	});
+			// The new batch is complete: drop what the previous batch of this register held. Same transaction.
+			const old = await tx
+				.delete(sponsorRegisterEntry)
+				.where(
+					and(
+						eq(sponsorRegisterEntry.market, importer.market),
+						eq(sponsorRegisterEntry.registerName, importer.registerName),
+						or(isNull(sponsorRegisterEntry.importBatchId), ne(sponsorRegisterEntry.importBatchId, batchId)),
+					),
+				)
+				.returning({ id: sponsorRegisterEntry.id });
+			report.replaced = old.length;
+			if (meta.dryRun) throw new DryRunRollback();
+		});
+	} catch (error) {
+		if (!(error instanceof DryRunRollback)) throw error;
+	}
 	return report;
 }

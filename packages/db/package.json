@@ -13,6 +13,7 @@
 			"default": "./src/redis.ts"
 		},
 		"./sponsor-register-import": "./src/sponsor-register-import.ts",
+		"./table-files": "./src/table-files.ts",
 		"./schema": {
 			"default": "./src/schema/index.ts"
 		}
