@@ -20,3 +20,4 @@ export * from "./guide";
 export * from "./workspace";
 export * from "./mail";
 export * from "./push";
+export * from "./operators";
