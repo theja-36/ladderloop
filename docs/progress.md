@@ -6,7 +6,8 @@
   exact email or username (masked email shown; verified accounts only; a reason is required), Remove (never the last
   operator, checked under a row lock), and the history of changes in `operator_role_change` (migration
   `20261205010858_operator_role_change`). `operators.*` endpoints, operators only.
-- Open: Better Auth's own admin endpoints can still change roles without this record; restrict them before launch.
+- Better Auth's admin plugin endpoints (`/api/auth/admin/*`, all 15 in 1.7.23, and any new `/admin/` path) answer
+  404, so roles change only through Settings, Operators. Checked in tests and against the local app (sign-in unaffected).
 - Checked in the local preview: the single operator can't be removed; an unverified account is refused with a reason.
 
 ## 2026-12-05: Sponsor registers screen (operators)
