@@ -117,6 +117,15 @@ export function SettingsRoot() {
 							caret
 						/>
 					)}
+					{(session.user as { role?: string | null }).role === "admin" && (
+						<ListRow
+							render={<Link to="/dashboard/settings/registers" viewTransition={pushTransition} />}
+							leading={<SettingsIconTile icon="list-checks" />}
+							title={<Trans>Sponsor registers</Trans>}
+							subtitle={<Trans>Import official sponsor lists (operators)</Trans>}
+							caret
+						/>
+					)}
 				</List>
 			</nav>
 			<List boxed>
