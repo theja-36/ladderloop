@@ -31,7 +31,8 @@ type Section = {
 		| "/dashboard/settings/sources"
 		| "/dashboard/settings/registers"
 		| "/dashboard/settings/operators"
-		| "/dashboard/settings/bans";
+		| "/dashboard/settings/bans"
+		| "/dashboard/settings/audit";
 	icon: IconName;
 	label: () => string;
 	/** Shown only to operator accounts; the server refuses everyone else anyway. */
@@ -50,6 +51,7 @@ const SECTIONS: Section[] = [
 	{ to: "/dashboard/settings/registers", icon: "list-checks", label: () => t`Sponsor registers`, operator: true },
 	{ to: "/dashboard/settings/operators", icon: "user-gear", label: () => t`Operators`, operator: true },
 	{ to: "/dashboard/settings/bans", icon: "prohibit", label: () => t`Banned accounts`, operator: true },
+	{ to: "/dashboard/settings/audit", icon: "clock-counter-clockwise", label: () => t`Audit log`, operator: true },
 ];
 
 export const Route = createFileRoute("/dashboard/settings")({

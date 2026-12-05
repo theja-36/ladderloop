@@ -2547,9 +2547,86 @@ msgstr "{visible} بخش نمایش داده شده، {hidden} پنهان"
 msgid "{where}, not one of your places"
 msgstr "{where}، جزو مکان‌های شما نیست"
 
+#: src/features/settings/audit.tsx
+msgid "{who} added the board {what}"
+msgstr ""
+
+#: src/features/settings/audit.tsx
+msgid "{who} approved {what}"
+msgstr ""
+
+#. placeholder {0}: when(entry.until)
+#: src/features/settings/audit.tsx
+msgid "{who} banned {what} until {0}"
+msgstr ""
+
+#: src/features/settings/audit.tsx
+msgid "{who} banned {what} until lifted"
+msgstr ""
+
 #: src/features/career/hooks.ts
 msgid "{who} didn't respond. Nothing was changed; try again."
 msgstr "{who} پاسخ نداد. چیزی تغییر نکرد؛ دوباره تلاش کنید."
+
+#: src/features/settings/audit.tsx
+msgid "{who} edited the terms of {what}"
+msgstr ""
+
+#. placeholder {0}: entry.count ?? 0
+#: src/features/settings/audit.tsx
+msgid "{who} imported {0} lines into {what}"
+msgstr ""
+
+#: src/features/settings/audit.tsx
+msgid "{who} lifted {what}'s ban"
+msgstr ""
+
+#: src/features/settings/audit.tsx
+msgid "{who} made {what} an operator"
+msgstr ""
+
+#: src/features/settings/audit.tsx
+msgid "{who} paused the board {what}"
+msgstr ""
+
+#: src/features/settings/audit.tsx
+msgid "{who} read the board {what} now"
+msgstr ""
+
+#: src/features/settings/audit.tsx
+msgid "{who} removed {what} as an operator"
+msgstr ""
+
+#. placeholder {0}: entry.count ?? 0
+#: src/features/settings/audit.tsx
+msgid "{who} removed the {what} sponsor register ({0} lines)"
+msgstr ""
+
+#: src/features/settings/audit.tsx
+msgid "{who} removed the board {what}"
+msgstr ""
+
+#: src/features/settings/audit.tsx
+msgid "{who} renamed the board {what}"
+msgstr ""
+
+#: src/features/settings/audit.tsx
+msgid "{who} resumed the board {what}"
+msgstr ""
+
+#: src/features/settings/audit.tsx
+msgid "{who} revoked the approval of {what}"
+msgstr ""
+
+#. placeholder {0}: entry.count
+#: src/features/settings/audit.tsx
+msgid "{who} set the board {what} to be read every {0} minutes"
+msgstr ""
+
+#. placeholder {0}: entry.count ?? 0
+#: src/features/settings/audit.tsx
+msgid "{who} stopped the board {what} and closed {0} listings"
+msgstr ""
 
 #: src/features/career/workspace/apply.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -4399,6 +4476,10 @@ msgstr ""
 msgid "an internship, placement or first role"
 msgstr ""
 
+#: src/features/settings/audit.tsx
+msgid "An operator"
+msgstr ""
+
 #: src/features/linkedin/linkedin-page.tsx
 msgid "Analyse a job description you paste in"
 msgstr ""
@@ -5237,6 +5318,13 @@ msgstr ""
 msgid "Attachment"
 msgstr "پیوست"
 
+#: src/features/settings/audit.tsx
+#: src/features/settings/root.tsx
+#: src/routes/dashboard/settings/audit.tsx
+#: src/routes/dashboard/settings/route.tsx
+msgid "Audit log"
+msgstr ""
+
 #: src/routes/auth/error.tsx
 msgid "Authentication error"
 msgstr "خطای احراز هویت"
@@ -5495,6 +5583,10 @@ msgstr ""
 msgid "Banner"
 msgstr "بنر"
 
+#: src/features/settings/audit.tsx
+msgid "Bans"
+msgstr ""
+
 #: src/features/resume/editor/design/entries-group.tsx
 msgctxt "Entry header accent: a bar beside the header"
 msgid "Bar"
@@ -5676,6 +5768,7 @@ msgstr "آبی"
 msgid "Board"
 msgstr "برد"
 
+#: src/features/settings/audit.tsx
 #: src/features/settings/sources.tsx
 msgid "Boards"
 msgstr ""
@@ -11490,6 +11583,10 @@ msgstr "هر هفته"
 msgid "Everyone in the team sees the employer, job title and stage of what's here. Notes, salary, contacts and documents are never shown."
 msgstr ""
 
+#: src/features/settings/audit.tsx
+msgid "Everything"
+msgstr ""
+
 #: src/features/assistant/assistant-panel.tsx
 msgid "Everything below works without it."
 msgstr "همهٔ موارد زیر بدون آن کار می‌کنند."
@@ -11900,6 +11997,11 @@ msgstr "نام فایل"
 #: src/features/resume/import/read-file.ts
 msgid "file read"
 msgstr "فایل خوانده شده"
+
+#. placeholder {0}: entry.detail
+#: src/features/settings/audit.tsx
+msgid "File: {0}"
+msgstr ""
 
 #: src/features/assistant/chat.ts
 msgid "Files can be up to 25 MB."
@@ -14506,6 +14608,7 @@ msgstr "فرایند جستجوی شغل"
 msgid "Job search preferences"
 msgstr "ترجیحات جستجوی کار"
 
+#: src/features/settings/audit.tsx
 #: src/features/settings/root.tsx
 #: src/routes/dashboard/settings/route.tsx
 #: src/routes/dashboard/settings/sources.tsx
@@ -15946,6 +16049,7 @@ msgstr ""
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/ai/assistant-access.tsx
 #: src/features/settings/ai/next-steps.tsx
+#: src/features/settings/audit.tsx
 #: src/features/settings/profile.tsx
 msgid "Loading…"
 msgstr "در حال بارگیری…"
@@ -18901,6 +19005,10 @@ msgstr ""
 msgid "Nothing recorded as sent."
 msgstr "چیزی به‌عنوان ارسال‌شده ثبت نشده است."
 
+#: src/features/settings/audit.tsx
+msgid "Nothing recorded yet."
+msgstr ""
+
 #: src/features/discover/discover-page.tsx
 msgid "Nothing saved yet"
 msgstr ""
@@ -19391,6 +19499,10 @@ msgstr ""
 msgid "Only an operator account can manage sponsor registers."
 msgstr ""
 
+#: src/features/settings/audit.tsx
+msgid "Only an operator account can read the audit log."
+msgstr ""
+
 #: src/features/workspace/queue-page.tsx
 msgid "Only applications still in Saved can be queued."
 msgstr ""
@@ -19837,6 +19949,10 @@ msgstr "با نام و اطلاعات تماس شما باز می‌شود. اب
 msgctxt "Template style tag"
 msgid "Operations"
 msgstr "عملیات"
+
+#: src/features/settings/audit.tsx
+msgid "Operator roles"
+msgstr ""
 
 #: src/features/settings/operators.tsx
 #: src/features/settings/root.tsx
@@ -23227,6 +23343,11 @@ msgstr "نتیجه"
 msgid "Result left out: no fact backs it. Switch it on, or add one, and it comes back."
 msgstr "نتیجه کنار گذاشته شد: هیچ واقعیتی پشتوانهٔ آن نیست. آن را روشن کنید یا یکی اضافه کنید تا برگردد."
 
+#. placeholder {0}: entry.detail
+#: src/features/settings/audit.tsx
+msgid "Result: {0}"
+msgstr ""
+
 #: src/features/discover/discover-page.tsx
 msgid "Results"
 msgstr ""
@@ -24541,6 +24662,11 @@ msgstr ""
 msgid "School"
 msgstr "مدرسه"
 
+#. placeholder {0}: entry.detail
+#: src/features/settings/audit.tsx
+msgid "Scope: {0}"
+msgstr ""
+
 #: src/features/autopilot/item-detail.tsx
 msgid "Scores"
 msgstr ""
@@ -25490,6 +25616,7 @@ msgstr "پیشنهاد {company} را بپذیرم؟"
 #: src/features/career/knowledge/facts.tsx
 #: src/features/documents/documents-page.tsx
 #: src/features/resume/editor/check/check-panel.tsx
+#: src/features/settings/audit.tsx
 #: src/features/settings/sources.tsx
 #: src/features/trash/trash-page.tsx
 #: src/routes/dashboard/applications/index.tsx
@@ -25598,6 +25725,10 @@ msgstr "نمایش لینک در عنوان"
 
 #: src/features/discover/filters.tsx
 msgid "Show listings where"
+msgstr ""
+
+#: src/features/settings/audit.tsx
+msgid "Show older"
 msgstr ""
 
 #: src/features/resume/editor/check/check-panel.tsx
@@ -26226,6 +26357,7 @@ msgid "Sponsor register"
 msgstr ""
 
 #: src/features/autopilot/sponsor-check.tsx
+#: src/features/settings/audit.tsx
 #: src/features/settings/registers.tsx
 #: src/features/settings/root.tsx
 #: src/routes/dashboard/settings/registers.tsx
@@ -31228,6 +31360,14 @@ msgstr "آنچه اهمیت دارد"
 #: src/features/career/knowledge/preferences.tsx
 msgid "What matters to you"
 msgstr "آنچه برای شما مهم است"
+
+#: src/features/settings/root.tsx
+msgid "What operators did (operators)"
+msgstr ""
+
+#: src/features/settings/audit.tsx
+msgid "What operators did, newest first: role changes, bans, source approvals and terms, board actions and sponsor registers. Entries can't be edited or removed here."
+msgstr ""
 
 #: src/features/onboarding/onboarding-page.tsx
 msgid "What pay are you hoping for?"

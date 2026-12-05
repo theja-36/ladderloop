@@ -144,6 +144,15 @@ export function SettingsRoot() {
 							caret
 						/>
 					)}
+					{(session.user as { role?: string | null }).role === "admin" && (
+						<ListRow
+							render={<Link to="/dashboard/settings/audit" viewTransition={pushTransition} />}
+							leading={<SettingsIconTile icon="clock-counter-clockwise" />}
+							title={<Trans>Audit log</Trans>}
+							subtitle={<Trans>What operators did (operators)</Trans>}
+							caret
+						/>
+					)}
 				</List>
 			</nav>
 			<List boxed>
