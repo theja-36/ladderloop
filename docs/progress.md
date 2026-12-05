@@ -1,5 +1,17 @@
 # Progress Log
 
+## 2026-12-05: Sponsor registers screen (operators)
+
+- Settings, Sponsor registers: each register LadderLoop can import (UK, US, Netherlands, Ireland) with what it holds,
+  the official download page and how to get the file. Upload the file as published (CSV, the Irish .xlsx or the
+  Dutch page saved as .html, up to 60 MB): Check file reads and validates it in a transaction that is rolled back,
+  reporting counts, malformed rows by reason and the first employers read; Import it replaces the register in one
+  transaction; Remove deletes a register. Each import is recorded in `sponsor_register_import` (migration
+  `20261205005421_sponsor_register_import`) with who imported which file.
+- Larger files (the US disclosure data) still go through `pnpm db:import-sponsors`.
+- The operator check is shared by the job-source and register screens (`listings/operator.ts`).
+- Checked in the local preview with a synthetic register: check, import, history, remove, phone width.
+
 ## 2026-12-04: Edit source terms (operators, D-088)
 
 - Settings, Job sources: Edit terms on each source changes its status (not reviewed, licence required, prohibited),
