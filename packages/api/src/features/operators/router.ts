@@ -1,5 +1,7 @@
 import z from "zod";
 import {
+	banInputSchema,
+	bansViewSchema,
 	findAccountInputSchema,
 	foundAccountSchema,
 	operatorChangeInputSchema,
@@ -7,6 +9,7 @@ import {
 } from "@reactive-resume/schema/operators";
 import { resumeMutationRateLimit } from "../../middleware/rate-limit";
 import { operatorProcedure } from "../listings/operator";
+import { banAccount, bansView, liftBan } from "./bans";
 import { findAccount, grantOperator, operatorsView, revokeOperator } from "./service";
 
 const tags = ["Operators"];
@@ -63,4 +66,45 @@ export const operatorsRouter = {
 		.input(operatorChangeInputSchema)
 		.output(z.object({ ok: z.literal(true) }))
 		.handler(({ input, context }) => revokeOperator(context.user.id, input.userId, input.reason)),
+	/** Banned accounts (D-090): can't sign in or use the API; every ban and lift is recorded. */
+	bans: {
+		view: operatorProcedure
+			.route({
+				method: "GET",
+				path: "/operators/bans",
+				tags,
+				operationId: "listBannedAccounts",
+				summary: "Banned accounts, and recent bans and lifts (operators only)",
+			})
+			.input(z.object({}))
+			.output(bansViewSchema)
+			.handler(() => bansView()),
+		ban: operatorProcedure
+			.route({
+				method: "POST",
+				path: "/operators/bans",
+				tags,
+				operationId: "banAccount",
+				summary: "Ban an account (operators only)",
+				description:
+					"Signs the account out everywhere and refuses its sign-in, API keys and OAuth tokens until the ban ends or is lifted. Operators and your own account can't be banned. The reason is kept for operators only.",
+			})
+			.use(resumeMutationRateLimit)
+			.input(banInputSchema)
+			.output(z.object({ ok: z.literal(true) }))
+			.handler(({ input, context }) => banAccount(context.user.id, input.userId, input.reason, input.days)),
+		lift: operatorProcedure
+			.route({
+				method: "DELETE",
+				path: "/operators/bans/{userId}",
+				tags,
+				operationId: "liftBan",
+				summary: "Lift an account's ban (operators only)",
+				description: "The reason is recorded with the change.",
+			})
+			.use(resumeMutationRateLimit)
+			.input(operatorChangeInputSchema)
+			.output(z.object({ ok: z.literal(true) }))
+			.handler(({ input, context }) => liftBan(context.user.id, input.userId, input.reason)),
+	},
 };

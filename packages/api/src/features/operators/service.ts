@@ -11,12 +11,16 @@ import * as tables from "@reactive-resume/db/schema";
 
 const ADMIN = "admin";
 
+/** A ban counts only while it lasts; the sign-in library clears an ended one at the next sign-in. */
+export const isBannedNow = (row: { banned: boolean | null; banExpires: Date | null }, now = new Date()) =>
+	Boolean(row.banned) && (!row.banExpires || row.banExpires > now);
+
 export function maskEmail(email: string) {
 	const [local = "", domain = ""] = email.split("@");
 	return `${local.slice(0, 1)}•••@${domain}`;
 }
 
-async function nameOf(userId: string) {
+export async function nameOf(userId: string) {
 	const [row] = await db
 		.select({ name: tables.user.name })
 		.from(tables.user)
@@ -66,6 +70,8 @@ export async function findAccount(query: string) {
 			email: tables.user.email,
 			emailVerified: tables.user.emailVerified,
 			role: tables.user.role,
+			banned: tables.user.banned,
+			banExpires: tables.user.banExpires,
 		})
 		.from(tables.user)
 		.where(
@@ -85,21 +91,23 @@ export async function findAccount(query: string) {
 		emailMasked: maskEmail(row.email),
 		emailVerified: row.emailVerified,
 		isOperator: row.role === ADMIN,
+		banned: isBannedNow(row),
 	};
 }
 
 /** Gives the operator role to a verified account that isn't banned. Takes effect on that person's next request. */
 export async function grantOperator(changedBy: string, userId: string, reason: string) {
-	const [target] = await db.select().from(tables.user).where(eq(tables.user.id, userId)).limit(1);
-	if (!target || target.isAnonymous) throw new ORPCError("NOT_FOUND", { message: "That account isn't there." });
-	if (target.role === ADMIN) throw new ORPCError("CONFLICT", { message: "This account is already an operator." });
-	if (!target.emailVerified)
-		throw new ORPCError("BAD_REQUEST", {
-			message: "Only an account with a verified email address can be an operator.",
-		});
-	if (target.banned) throw new ORPCError("BAD_REQUEST", { message: "A banned account can't be an operator." });
 	const changedByName = await nameOf(changedBy);
 	await db.transaction(async (tx) => {
+		// Lock the row so a ban made at the same moment can't slip past this check.
+		const [target] = await tx.select().from(tables.user).where(eq(tables.user.id, userId)).for("update").limit(1);
+		if (!target || target.isAnonymous) throw new ORPCError("NOT_FOUND", { message: "That account isn't there." });
+		if (target.role === ADMIN) throw new ORPCError("CONFLICT", { message: "This account is already an operator." });
+		if (!target.emailVerified)
+			throw new ORPCError("BAD_REQUEST", {
+				message: "Only an account with a verified email address can be an operator.",
+			});
+		if (isBannedNow(target)) throw new ORPCError("BAD_REQUEST", { message: "A banned account can't be an operator." });
 		await tx.update(tables.user).set({ role: ADMIN }).where(eq(tables.user.id, userId));
 		await tx.insert(tables.operatorRoleChange).values({
 			action: "grant",
