@@ -742,5 +742,30 @@ describe.skipIf(!databaseUrl)("Discover listings: real rows, owner isolation and
 			const reed = view.sources.find((source) => source.id === "reed");
 			expect(reed?.credentials).toEqual([{ name: "REED_API_KEY", set: false }]);
 		});
+
+		it("records who added, changed, paused, resumed, stopped and removed a board, by name, in the audit log", async () => {
+			await addOps();
+			await getDb().delete(tables.operatorAction);
+			const { id } = await api("ops").sources.addBoard({ adapter: "jobicy", token: "uk", label: "Jobicy UK" });
+			await api("ops").sources.updateBoard({ id, intervalMinutes: 60 });
+			await api("ops").sources.setPaused({ id, paused: true });
+			await api("ops").sources.setPaused({ id, paused: false });
+			await api("ops").sources.retireBoard({ id });
+			await api("ops").sources.removeBoard({ id });
+			// A refused action records nothing.
+			await expect(api("ops").sources.removeBoard({ id })).rejects.toMatchObject({ code: "NOT_FOUND" });
+			const rows = (
+				await pool.query("SELECT kind, subject, detail, actor_id, actor_name FROM operator_action ORDER BY at")
+			).rows;
+			expect(rows.map((row) => [row.kind, row.subject, row.detail])).toEqual([
+				["board.add", "Jobicy UK (jobicy)", null],
+				["board.update", "Jobicy UK (jobicy)", "60"],
+				["board.pause", "Jobicy UK (jobicy)", null],
+				["board.resume", "Jobicy UK (jobicy)", null],
+				["board.retire", "Jobicy UK (jobicy)", "0"],
+				["board.remove", "Jobicy UK (jobicy)", null],
+			]);
+			expect(rows.every((row) => row.actor_id === "ops")).toBe(true);
+		});
 	});
 });

@@ -26,6 +26,7 @@ import {
 } from "@reactive-resume/schema/source-admin";
 import { protectedProcedure } from "../../context";
 import { aiRequestRateLimit, resumeMutationRateLimit } from "../../middleware/rate-limit";
+import { boardSubject, recordOperatorAction } from "../operators/audit";
 import {
 	addBoard,
 	approveSource,
@@ -313,7 +314,11 @@ export const listingsRouter = {
 			.use(resumeMutationRateLimit)
 			.input(addBoardInputSchema)
 			.output(z.object({ id: z.string() }))
-			.handler(({ input }) => addBoard(input)),
+			.handler(async ({ input, context }) => {
+				const result = await addBoard(input);
+				await recordOperatorAction(context.user.id, "board.add", await boardSubject(result.id));
+				return result;
+			}),
 		runs: operatorProcedure
 			.route({
 				method: "GET",
@@ -339,7 +344,16 @@ export const listingsRouter = {
 			.use(resumeMutationRateLimit)
 			.input(updateBoardInputSchema)
 			.output(z.object({ id: z.string() }))
-			.handler(({ input }) => updateBoard(input.id, input)),
+			.handler(async ({ input, context }) => {
+				const result = await updateBoard(input.id, input);
+				await recordOperatorAction(
+					context.user.id,
+					"board.update",
+					await boardSubject(input.id),
+					input.intervalMinutes,
+				);
+				return result;
+			}),
 		retireBoard: operatorProcedure
 			.route({
 				method: "POST",
@@ -353,7 +367,11 @@ export const listingsRouter = {
 			.use(resumeMutationRateLimit)
 			.input(idInput)
 			.output(z.object({ id: z.string(), closed: z.number().int() }))
-			.handler(({ input }) => retireBoard(input.id)),
+			.handler(async ({ input, context }) => {
+				const result = await retireBoard(input.id);
+				await recordOperatorAction(context.user.id, "board.retire", await boardSubject(input.id), result.closed);
+				return result;
+			}),
 		removeBoard: operatorProcedure
 			.route({
 				method: "DELETE",
@@ -367,7 +385,13 @@ export const listingsRouter = {
 			.use(resumeMutationRateLimit)
 			.input(idInput)
 			.output(z.object({ id: z.string() }))
-			.handler(({ input }) => removeBoard(input.id)),
+			.handler(async ({ input, context }) => {
+				// Named before it goes, so the record still says which board it was.
+				const subject = await boardSubject(input.id);
+				const result = await removeBoard(input.id);
+				await recordOperatorAction(context.user.id, "board.remove", subject);
+				return result;
+			}),
 		readNow: operatorProcedure
 			.route({
 				method: "POST",
@@ -381,7 +405,11 @@ export const listingsRouter = {
 			.use(resumeMutationRateLimit)
 			.input(idInput)
 			.output(readNowResultSchema)
-			.handler(({ input }) => readBoardNow(input.id)),
+			.handler(async ({ input, context }) => {
+				const result = await readBoardNow(input.id);
+				await recordOperatorAction(context.user.id, "board.read", await boardSubject(input.id), result.status);
+				return result;
+			}),
 		setPaused: operatorProcedure
 			.route({
 				method: "PUT",
@@ -395,7 +423,15 @@ export const listingsRouter = {
 			.use(resumeMutationRateLimit)
 			.input(idInput.extend({ paused: z.boolean() }))
 			.output(z.object({ id: z.string(), pausedAt: z.string().nullable() }))
-			.handler(({ input }) => listingService.setSourcePaused(input.id, input.paused)),
+			.handler(async ({ input, context }) => {
+				const result = await listingService.setSourcePaused(input.id, input.paused);
+				await recordOperatorAction(
+					context.user.id,
+					input.paused ? "board.pause" : "board.resume",
+					await boardSubject(input.id),
+				);
+				return result;
+			}),
 	},
 
 	savedSearches: {

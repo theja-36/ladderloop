@@ -91,3 +91,58 @@ export const banInputSchema = z.strictObject({
 	/** Whole days until the ban ends by itself; leave out to ban until an operator lifts it. */
 	days: z.number().int().min(1).max(MAX_BAN_DAYS).optional(),
 });
+
+/** Settings, Audit log (D-091): what operators did, newest first, from every operator record. */
+export const AUDIT_CATEGORIES = ["roles", "bans", "sources", "boards", "registers"] as const;
+export type AuditCategory = (typeof AUDIT_CATEGORIES)[number];
+
+export const AUDIT_KINDS = [
+	"operator.grant",
+	"operator.revoke",
+	"account.ban",
+	"account.lift",
+	"source.approve",
+	"source.revoke",
+	"source.terms",
+	"board.add",
+	"board.update",
+	"board.retire",
+	"board.remove",
+	"board.read",
+	"board.pause",
+	"board.resume",
+	"register.import",
+	"register.remove",
+] as const;
+
+export const auditLogInputSchema = z.strictObject({
+	category: z.enum(AUDIT_CATEGORIES).optional(),
+	/** The `nextCursor` of the page before; leave out for the newest entries. */
+	cursor: z
+		.string()
+		.max(200)
+		.regex(/^\d{1,20}~[a-z]+:[A-Za-z0-9_-]{1,64}$/)
+		.optional(),
+});
+
+export const auditLogSchema = z.strictObject({
+	entries: z.array(
+		z.strictObject({
+			id: z.string(),
+			kind: z.enum(AUDIT_KINDS),
+			at: z.string(),
+			/** The operator's name as it was; null when the record doesn't say who. */
+			actorName: z.string().nullable(),
+			/** What it was done to: an account, a source, a board or a register. */
+			subject: z.string(),
+			/** The reason, note or scope the operator gave, or a reader outcome. */
+			detail: z.string().nullable(),
+			/** Lines imported or removed, listings closed, or a board's new interval in minutes. */
+			count: z.number().nullable(),
+			/** When a ban ends by itself. */
+			until: z.string().nullable(),
+		}),
+	),
+	nextCursor: z.string().nullable(),
+});
+export type AuditLog = z.infer<typeof auditLogSchema>;

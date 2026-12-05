@@ -1,5 +1,7 @@
 import z from "zod";
 import {
+	auditLogInputSchema,
+	auditLogSchema,
 	banInputSchema,
 	bansViewSchema,
 	findAccountInputSchema,
@@ -9,6 +11,7 @@ import {
 } from "@reactive-resume/schema/operators";
 import { resumeMutationRateLimit } from "../../middleware/rate-limit";
 import { operatorProcedure } from "../listings/operator";
+import { auditLog } from "./audit";
 import { banAccount, bansView, liftBan } from "./bans";
 import { findAccount, grantOperator, operatorsView, revokeOperator } from "./service";
 
@@ -107,4 +110,18 @@ export const operatorsRouter = {
 			.output(z.object({ ok: z.literal(true) }))
 			.handler(({ input, context }) => liftBan(context.user.id, input.userId, input.reason)),
 	},
+	/** The operator audit log (D-091): what operators did, newest first, across every operator record. */
+	audit: operatorProcedure
+		.route({
+			method: "GET",
+			path: "/operators/audit",
+			tags,
+			operationId: "listOperatorAudit",
+			summary: "What operators did, newest first (operators only)",
+			description:
+				"Role changes, bans, source approvals and terms, board actions and sponsor register imports and removals, 50 at a time. Pass the returned cursor for older entries.",
+		})
+		.input(auditLogInputSchema)
+		.output(auditLogSchema)
+		.handler(({ input }) => auditLog(input)),
 };

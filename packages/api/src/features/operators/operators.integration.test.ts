@@ -72,6 +72,10 @@ describe.skipIf(!databaseUrl)("Operators: who holds the admin role, and every ch
 	beforeEach(async () => {
 		await getDb().delete(tables.operatorRoleChange);
 		await getDb().delete(tables.accountBanChange);
+		await getDb().delete(tables.operatorAction);
+		await getDb().delete(tables.jobSourceApproval);
+		await getDb().delete(tables.jobSourceTerms);
+		await getDb().delete(tables.sponsorRegisterImport);
 		await getDb().delete(tables.user);
 		await getDb().delete(tables.releasedUsername);
 		await getDb()
@@ -267,6 +271,163 @@ describe.skipIf(!databaseUrl)("Operators: who holds the admin role, and every ch
 			expect(results.filter((result) => result.status === "fulfilled")).toHaveLength(1);
 			const row = (await pool.query('SELECT role, banned FROM "user" WHERE id = $1', ["bob"])).rows[0];
 			expect(row.role === "admin" && row.banned).toBe(false);
+		});
+	});
+
+	describe("audit log", () => {
+		const at = (iso: string) => new Date(iso);
+
+		it("is refused to an ordinary account and to an API key", async () => {
+			await expect(api("alice").audit({})).rejects.toMatchObject({ code: "FORBIDDEN" });
+			await expect(api("ops", "apiKey").audit({})).rejects.toMatchObject({ code: "FORBIDDEN" });
+		});
+
+		it("lists every kind of operator record newest first, with names as they were, and filters by category", async () => {
+			const db = getDb();
+			await db.insert(tables.jobSourceApproval).values({
+				registryId: "jobicy",
+				scope: "Remote UK jobs, credited",
+				approvedBy: "ops",
+				approvedByName: "Ops Person",
+				approvedAt: at("2026-12-01T09:00:00Z"),
+				revokedAt: at("2026-12-01T10:00:00Z"),
+				revokedBy: "ops",
+			});
+			await db.insert(tables.jobSourceTerms).values({
+				registryId: "jobicy",
+				status: "unreviewed",
+				note: "Terms page changed; reading again",
+				editedBy: "ops",
+				editedByName: "Ops Person",
+				editedAt: at("2026-12-01T11:00:00Z"),
+			});
+			await db.insert(tables.sponsorRegisterImport).values({
+				market: "GB",
+				registerName: "Register of licensed sponsors: workers",
+				batchId: "b1",
+				fileName: "register.csv",
+				sourceUrl: "https://example.test/register",
+				rowsRead: 10,
+				imported: 9,
+				rejected: 1,
+				skipped: 0,
+				duplicates: 0,
+				replaced: 0,
+				importedBy: "ops",
+				importedByName: "Ops Person",
+				importedAt: at("2026-12-01T12:00:00Z"),
+			});
+			await db.insert(tables.operatorAction).values([
+				{
+					kind: "register.remove",
+					subject: "GB",
+					detail: "9",
+					actorId: "ops",
+					actorName: "Ops Person",
+					at: at("2026-12-01T13:00:00Z"),
+				},
+				{
+					kind: "board.read",
+					subject: "Jobicy UK (jobicy)",
+					detail: "unchanged",
+					actorId: "ops",
+					actorName: "Ops Person",
+					at: at("2026-12-01T14:00:00Z"),
+				},
+			]);
+			await api("ops").grant({ userId: "alice", reason });
+			await api("ops").bans.ban({ userId: "bob", reason: "Posted fake job adverts twice", days: 7 });
+			// Names recorded with a change stay as they were; the revoker, recorded by id only, shows today's name.
+			await pool.query(`UPDATE "user" SET name = 'Renamed Ops' WHERE id = 'ops'`);
+
+			const log = await api("alice").audit({});
+			expect(log.entries.map((entry) => entry.kind)).toEqual([
+				"account.ban",
+				"operator.grant",
+				"board.read",
+				"register.remove",
+				"register.import",
+				"source.terms",
+				"source.revoke",
+				"source.approve",
+			]);
+			expect(log.nextCursor).toBeNull();
+			const byKind = Object.fromEntries(log.entries.map((entry) => [entry.kind, entry]));
+			expect(byKind["account.ban"]).toMatchObject({
+				subject: "Bob Fixture",
+				actorName: "Ops Person",
+				detail: "Posted fake job adverts twice",
+			});
+			expect(byKind["account.ban"]?.until).not.toBeNull();
+			expect(byKind["board.read"]).toMatchObject({ subject: "Jobicy UK (jobicy)", detail: "unchanged", count: null });
+			expect(byKind["register.remove"]).toMatchObject({ subject: "GB", detail: null, count: 9 });
+			expect(byKind["register.import"]).toMatchObject({
+				subject: "Register of licensed sponsors: workers (GB)",
+				detail: "register.csv",
+				count: 9,
+			});
+			expect(byKind["source.approve"]).toMatchObject({
+				subject: "Jobicy (remote jobs open to the UK and Europe)",
+				actorName: "Ops Person",
+				detail: "Remote UK jobs, credited",
+			});
+			expect(byKind["source.revoke"]).toMatchObject({ actorName: "Renamed Ops", detail: null });
+
+			const kinds = async (category: "roles" | "bans" | "sources" | "boards" | "registers") =>
+				(await api("ops").audit({ category })).entries.map((entry) => entry.kind);
+			expect(await kinds("roles")).toEqual(["operator.grant"]);
+			expect(await kinds("bans")).toEqual(["account.ban"]);
+			expect(await kinds("sources")).toEqual(["source.terms", "source.revoke", "source.approve"]);
+			expect(await kinds("boards")).toEqual(["board.read"]);
+			expect(await kinds("registers")).toEqual(["register.remove", "register.import"]);
+		});
+
+		it("pages 50 at a time without skipping or repeating entries, even many recorded in the same microsecond", async () => {
+			const same = at("2026-12-02T08:00:00.123456Z");
+			await getDb()
+				.insert(tables.operatorAction)
+				.values(
+					Array.from({ length: 70 }, (_, index) => ({
+						kind: index % 2 ? "board.add" : "register.remove",
+						subject: `Thing ${index}`,
+						actorId: "ops",
+						actorName: "Ops Person",
+						at: same,
+					})),
+				);
+			await pool.query(
+				`INSERT INTO operator_role_change (id, action, target_name, changed_by_name, reason, changed_at)
+				 SELECT 'r' || g, 'grant', 'Someone ' || g, 'Ops Person', 'Fixture change for paging', '2026-12-02T08:00:00.123456Z'
+				 FROM generate_series(1, 40) g`,
+			);
+			const seen: string[] = [];
+			let cursor: string | undefined;
+			let pages = 0;
+			do {
+				const page = await api("ops").audit(cursor ? { cursor } : {});
+				expect(page.entries.length).toBeLessThanOrEqual(50);
+				seen.push(...page.entries.map((entry) => entry.id));
+				cursor = page.nextCursor ?? undefined;
+				pages += 1;
+			} while (cursor && pages < 10);
+			expect(pages).toBe(3);
+			expect(seen).toHaveLength(110);
+			expect(new Set(seen).size).toBe(110);
+
+			const boards: string[] = [];
+			cursor = undefined;
+			do {
+				const page = await api("ops").audit({ category: "boards", ...(cursor ? { cursor } : {}) });
+				boards.push(...page.entries.map((entry) => entry.id));
+				cursor = page.nextCursor ?? undefined;
+			} while (cursor);
+			expect(new Set(boards).size).toBe(35);
+		});
+
+		it("refuses a cursor that isn't one it gave out", async () => {
+			await expect(api("ops").audit({ cursor: "x'; drop table user; --" })).rejects.toMatchObject({
+				code: "BAD_REQUEST",
+			});
 		});
 	});
 });

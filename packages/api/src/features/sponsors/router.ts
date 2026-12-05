@@ -10,6 +10,7 @@ import {
 import { protectedProcedure } from "../../context";
 import { resumeMutationRateLimit } from "../../middleware/rate-limit";
 import { operatorProcedure } from "../listings/operator";
+import { recordOperatorAction } from "../operators/audit";
 import { importRegisterFile, removeRegister, sponsorRegisterAdmin } from "./admin";
 import { lookupSponsor, registerStatus } from "./lookup";
 
@@ -80,6 +81,10 @@ export const sponsorsRouter = {
 			.use(resumeMutationRateLimit)
 			.input(z.object({ market: z.string().regex(/^[A-Z]{2}$/) }))
 			.output(z.object({ removed: z.number().int() }))
-			.handler(({ input }) => removeRegister(input.market)),
+			.handler(async ({ input, context }) => {
+				const result = await removeRegister(input.market);
+				await recordOperatorAction(context.user.id, "register.remove", input.market, result.removed);
+				return result;
+			}),
 	},
 };
