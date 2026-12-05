@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { createReadStream } from "node:fs";
+import { createReadStream, readFileSync } from "node:fs";
 import { readdir as listMigrations, readFile as readMigration } from "node:fs/promises";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { createRouterClient } from "@orpc/server";
@@ -89,6 +89,7 @@ describe.skipIf(!databaseUrl)("Sponsor registers: import, lookup and listing evi
 	});
 	beforeEach(async () => {
 		await pool.query("DELETE FROM sponsor_register_entry");
+		await pool.query("DELETE FROM sponsor_register_import");
 		await getDb().delete(tables.jobListing);
 		await getDb().delete(tables.jobSource);
 		await getDb().delete(tables.user);
@@ -288,6 +289,111 @@ describe.skipIf(!databaseUrl)("Sponsor registers: import, lookup and listing evi
 		it("refuses a source link that is not https and a bad date", async () => {
 			await expect(load(FILE, { sourceUrl: "http://example.test" })).rejects.toThrow(/https/);
 			await expect(load(FILE, { registerDate: "01/12/2026" })).rejects.toThrow(/date/);
+		});
+	});
+
+	describe("operator screen", () => {
+		const upload = (name: string, path: URL = FILE) => new File([readFileSync(path)], name, { type: "text/csv" });
+		const ops = () => createRouterClient(sponsors, { context: ctx("ops") });
+		const addOps = () =>
+			getDb().insert(tables.user).values({
+				id: "ops",
+				name: "Ops Person",
+				email: "ops@example.test",
+				emailVerified: true,
+				username: "ops",
+				displayUsername: "ops",
+				role: "admin",
+			});
+
+		it("refuses every admin action to an ordinary account and to an API key, and changes nothing", async () => {
+			await addOps();
+			const alice = createRouterClient(sponsors, { context: ctx("alice") });
+			await expect(alice.admin.view({})).rejects.toMatchObject({ code: "FORBIDDEN" });
+			await expect(
+				alice.admin.import({ market: "GB", file: upload("register.csv"), dryRun: false }),
+			).rejects.toMatchObject({ code: "FORBIDDEN" });
+			await expect(alice.admin.remove({ market: "GB" })).rejects.toMatchObject({ code: "FORBIDDEN" });
+			const viaKey = createRouterClient(sponsors, {
+				context: {
+					locale: "en-US",
+					reqHeaders: new Headers(),
+					authentication: { user: { id: "ops" }, method: "apiKey", permissions: ["read", "write", "delete"] },
+				} as never,
+			});
+			await expect(
+				viaKey.admin.import({ market: "GB", file: upload("register.csv"), dryRun: false }),
+			).rejects.toMatchObject({
+				code: "FORBIDDEN",
+			});
+			expect(await lines()).toHaveLength(0);
+		});
+
+		it("checks a file without changing anything, then imports it, records the import and shows the register", async () => {
+			await addOps();
+			const check = await ops().admin.import({ market: "GB", file: upload("register.csv"), dryRun: true });
+			expect(check).toMatchObject({ dryRun: true, imported: 8, rejected: 2, duplicates: 1 });
+			expect(check.sample[0]).toBe("Northern Widgets Ltd");
+			expect(await lines()).toHaveLength(0);
+			expect((await ops().admin.view({})).imports).toHaveLength(0);
+
+			const done = await ops().admin.import({
+				market: "GB",
+				file: upload("register.csv"),
+				registerDate: "2026-12-01",
+				dryRun: false,
+			});
+			expect(done).toMatchObject({ dryRun: false, imported: 8, replaced: 0 });
+			expect(await lines()).toHaveLength(8);
+			const view = await ops().admin.view({});
+			expect(view.registers.find((register) => register.market === "GB")?.held).toMatchObject({
+				lines: 8,
+				registerDate: "2026-12-01",
+			});
+			expect(view.imports[0]).toMatchObject({
+				market: "GB",
+				fileName: "register.csv",
+				imported: 8,
+				importedByName: "Ops Person",
+			});
+			expect(view.registers.map((register) => register.market).toSorted()).toEqual(["GB", "IE", "NL", "US"]);
+		});
+
+		it("refuses the wrong file, a non-https link and an unknown market, and keeps the register as it was", async () => {
+			await addOps();
+			await ops().admin.import({ market: "GB", file: upload("register.csv"), dryRun: false });
+			await expect(
+				ops().admin.import({
+					market: "GB",
+					file: upload("other.csv", new URL("fixtures/not-a-register.csv", import.meta.url)),
+					dryRun: false,
+				}),
+			).rejects.toMatchObject({ code: "BAD_REQUEST" });
+			await expect(
+				ops().admin.import({
+					market: "GB",
+					file: upload("register.csv"),
+					sourceUrl: "http://example.com",
+					dryRun: false,
+				}),
+			).rejects.toMatchObject({ code: "BAD_REQUEST" });
+			await expect(
+				ops().admin.import({ market: "ZZ", file: upload("register.csv"), dryRun: true }),
+			).rejects.toMatchObject({
+				code: "BAD_REQUEST",
+			});
+			expect(await lines()).toHaveLength(8);
+		});
+
+		it("removes a register and keeps its import history", async () => {
+			await addOps();
+			await ops().admin.import({ market: "GB", file: upload("register.csv"), dryRun: false });
+			expect(await ops().admin.remove({ market: "GB" })).toEqual({ removed: 8 });
+			expect(await lines()).toHaveLength(0);
+			const view = await ops().admin.view({});
+			expect(view.registers.find((register) => register.market === "GB")?.held).toBeNull();
+			expect(view.imports).toHaveLength(1);
+			await expect(ops().admin.remove({ market: "GB" })).rejects.toMatchObject({ code: "NOT_FOUND" });
 		});
 	});
 

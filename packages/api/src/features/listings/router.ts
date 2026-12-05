@@ -1,4 +1,3 @@
-import { ORPCError } from "@orpc/client";
 import z from "zod";
 import {
 	coverageSchema,
@@ -40,6 +39,7 @@ import {
 	updateTerms,
 } from "./approvals";
 import { getEmailPreference, setEmailPreference } from "./digest-email";
+import { isOperator, operatorProcedure } from "./operator";
 import { listingService } from "./service";
 import { understandSearch } from "./understand";
 import { MAX_UNDERSTAND_CHARS } from "./understand-rules";
@@ -52,16 +52,6 @@ const emailPreferenceSchema = z.strictObject({
 });
 
 const idInput = z.object({ id: z.string().min(1).max(64) });
-
-/** Operators are accounts with the `admin` role, signed in with a session (not an API key or OAuth grant). */
-const isOperator = (context: { user: { id: string }; authentication?: { method?: string } | null }) =>
-	context.authentication?.method === "session" ? listingService.isOperator(context.user.id) : Promise.resolve(false);
-
-const operatorProcedure = protectedProcedure.use(async ({ context, next }) => {
-	if (!(await isOperator(context)))
-		throw new ORPCError("FORBIDDEN", { message: "Only an operator can manage sources." });
-	return next();
-});
 
 export const listingsRouter = {
 	understand: protectedProcedure

@@ -51,3 +51,74 @@ export const sponsorRegisterStatusSchema = z.array(
 		importedAt: z.string(),
 	}),
 );
+
+/** The operator's sponsor-register screen: every register LadderLoop can import, what it holds, and the imports. */
+export const sponsorRegisterAdminSchema = z.strictObject({
+	registers: z.array(
+		z.strictObject({
+			market: z.string(),
+			registerName: z.string(),
+			/** The official page to download the file from. */
+			sourceUrl: z.string(),
+			/** Which file types the screen accepts for it, and how to get the file, in a line. */
+			howTo: z.string(),
+			held: z
+				.strictObject({
+					lines: z.number().int(),
+					organisations: z.number().int(),
+					registerDate: z.string().nullable(),
+					importedAt: z.string(),
+					sourceUrl: z.string(),
+				})
+				.nullable(),
+		}),
+	),
+	imports: z.array(
+		z.strictObject({
+			id: z.string(),
+			market: z.string(),
+			registerName: z.string(),
+			fileName: z.string().nullable(),
+			registerDate: z.string().nullable(),
+			rowsRead: z.number().int(),
+			imported: z.number().int(),
+			rejected: z.number().int(),
+			skipped: z.number().int(),
+			duplicates: z.number().int(),
+			replaced: z.number().int(),
+			importedByName: z.string(),
+			importedAt: z.string(),
+		}),
+	),
+	/** Larger files go through the command-line import (pnpm db:import-sponsors). */
+	maxUploadBytes: z.number().int(),
+});
+export type SponsorRegisterAdmin = z.infer<typeof sponsorRegisterAdminSchema>;
+
+export const MAX_REGISTER_UPLOAD_BYTES = 60 * 1024 * 1024;
+
+export const sponsorRegisterImportInputSchema = z.object({
+	market: z.string().regex(/^[A-Z]{2}$/),
+	file: z.file().max(MAX_REGISTER_UPLOAD_BYTES),
+	/** Where the file was downloaded; the register's official page when empty. https only. */
+	sourceUrl: z.string().trim().max(500).optional(),
+	registerDate: z.iso.date().optional(),
+	/** Check the file and report what an import would do, changing nothing. */
+	dryRun: z.boolean().default(true),
+});
+
+export const sponsorRegisterImportReportSchema = z.strictObject({
+	market: z.string(),
+	registerName: z.string(),
+	dryRun: z.boolean(),
+	rowsRead: z.number().int(),
+	imported: z.number().int(),
+	duplicates: z.number().int(),
+	rejected: z.number().int(),
+	rejectedByReason: z.record(z.string(), z.number().int()),
+	rejectedLines: z.array(z.strictObject({ row: z.number().int(), reason: z.string() })),
+	skipped: z.number().int(),
+	skippedByReason: z.record(z.string(), z.number().int()),
+	replaced: z.number().int(),
+	sample: z.array(z.string()),
+});
