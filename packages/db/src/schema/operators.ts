@@ -48,3 +48,28 @@ export const accountBanChange = pg.pgTable(
 	},
 	(t) => [pg.index().on(t.changedAt), pg.index().on(t.targetId), pg.index().on(t.changedBy)],
 );
+
+/**
+ * Operator actions that have no record of their own (D-091): board added, changed, paused, resumed, stopped, removed
+ * or read now, and
+ * a sponsor register removed. Written after the action succeeds, with the operator's name as it was and a short
+ * subject (the board or register), never user data. Settings, Audit log reads this with the other operator records.
+ */
+export const operatorAction = pg.pgTable(
+	"operator_action",
+	{
+		id: pg
+			.text("id")
+			.primaryKey()
+			.$defaultFn(() => generateId()),
+		/** board.add, board.update, board.retire, board.remove, board.read, board.pause, board.resume, register.remove */
+		kind: pg.text("kind").notNull(),
+		subject: pg.text("subject").notNull(),
+		/** A short summary of what changed (counts, a new interval); never vendor or user text. */
+		detail: pg.text("detail"),
+		actorId: pg.text("actor_id").references(() => user.id, { onDelete: "set null" }),
+		actorName: pg.text("actor_name").notNull(),
+		at: pg.timestamp("at", { withTimezone: true }).notNull().defaultNow(),
+	},
+	(t) => [pg.index().on(t.at), pg.index().on(t.actorId)],
+);
