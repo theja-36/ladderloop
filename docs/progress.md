@@ -1,5 +1,16 @@
 # Progress Log
 
+## 2026-12-05: Banned accounts screen (D-090)
+
+- Settings, Banned accounts: the accounts banned now (who banned them, why, until when), Ban an account by exact email
+  or username (until lifted or 1, 7, 30, 90 or 365 days; a reason is required; confirmation says what happens), Lift
+  ban (reason required), and the history in `account_ban_change` (migration `20261205092314_account_ban_change`).
+  `operators.bans.{view, ban, lift}` endpoints, operators only. A ban deletes the account's sessions.
+- Operators can't be banned and nobody bans themself; ban and operator grant lock the account row. The Operators
+  screen now says when a found account is banned.
+- Checked in the local preview with a synthetic account (since removed): a 7-day ban, the operator refusal, lift, and
+  the phone layout. Not checked live: a banned account's sign-in attempt (the sign-in library's own check, unchanged).
+
 ## 2026-12-05: Operators screen (D-089)
 
 - Settings, Operators: the current operators (with a warning for any without two-step sign-in), Add an operator by
