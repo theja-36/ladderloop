@@ -18,6 +18,7 @@ type Found = {
 	emailMasked: string;
 	emailVerified: boolean;
 	isOperator: boolean;
+	banned: boolean;
 };
 
 function useRefresh() {
@@ -85,6 +86,10 @@ function AddOperator() {
 					{found.isOperator ? (
 						<p className="text-sm/5 text-ink-3">
 							<Trans>This account is already an operator.</Trans>
+						</p>
+					) : found.banned ? (
+						<p className="text-sm/5 text-ink-3">
+							<Trans>This account is banned, so it can't be an operator. Lift the ban in Banned accounts first.</Trans>
 						</p>
 					) : !found.emailVerified ? (
 						<p className="text-sm/5 text-warn-text">

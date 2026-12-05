@@ -64,6 +64,7 @@ import { Route as DashboardSettingsAccountRouteImport } from "./routes/dashboard
 import { Route as DashboardSettingsAiRouteImport } from "./routes/dashboard/settings/ai";
 import { Route as DashboardSettingsAlertsRouteImport } from "./routes/dashboard/settings/alerts";
 import { Route as DashboardSettingsApiKeysRouteImport } from "./routes/dashboard/settings/api-keys";
+import { Route as DashboardSettingsBansRouteImport } from "./routes/dashboard/settings/bans";
 import { Route as DashboardSettingsDeveloperRouteImport } from "./routes/dashboard/settings/developer";
 import { Route as DashboardSettingsIntegrationsRouteRouteImport } from "./routes/dashboard/settings/integrations/route";
 import { Route as DashboardSettingsJobSearchRouteImport } from "./routes/dashboard/settings/job-search";
@@ -372,6 +373,11 @@ const DashboardSettingsApiKeysRoute =
     path: "/api-keys",
     getParentRoute: () => DashboardSettingsRouteRoute,
   } as any);
+const DashboardSettingsBansRoute = DashboardSettingsBansRouteImport.update({
+  id: "/bans",
+  path: "/bans",
+  getParentRoute: () => DashboardSettingsRouteRoute,
+} as any);
 const DashboardSettingsDeveloperRoute =
   DashboardSettingsDeveloperRouteImport.update({
     id: "/developer",
@@ -543,6 +549,7 @@ export interface FileRoutesByFullPath {
   "/dashboard/settings/ai": typeof DashboardSettingsAiRoute;
   "/dashboard/settings/alerts": typeof DashboardSettingsAlertsRoute;
   "/dashboard/settings/api-keys": typeof DashboardSettingsApiKeysRoute;
+  "/dashboard/settings/bans": typeof DashboardSettingsBansRoute;
   "/dashboard/settings/developer": typeof DashboardSettingsDeveloperRoute;
   "/dashboard/settings/job-search": typeof DashboardSettingsJobSearchRoute;
   "/dashboard/settings/operators": typeof DashboardSettingsOperatorsRoute;
@@ -613,6 +620,7 @@ export interface FileRoutesByTo {
   "/dashboard/settings/ai": typeof DashboardSettingsAiRoute;
   "/dashboard/settings/alerts": typeof DashboardSettingsAlertsRoute;
   "/dashboard/settings/api-keys": typeof DashboardSettingsApiKeysRoute;
+  "/dashboard/settings/bans": typeof DashboardSettingsBansRoute;
   "/dashboard/settings/developer": typeof DashboardSettingsDeveloperRoute;
   "/dashboard/settings/job-search": typeof DashboardSettingsJobSearchRoute;
   "/dashboard/settings/operators": typeof DashboardSettingsOperatorsRoute;
@@ -691,6 +699,7 @@ export interface FileRoutesById {
   "/dashboard/settings/ai": typeof DashboardSettingsAiRoute;
   "/dashboard/settings/alerts": typeof DashboardSettingsAlertsRoute;
   "/dashboard/settings/api-keys": typeof DashboardSettingsApiKeysRoute;
+  "/dashboard/settings/bans": typeof DashboardSettingsBansRoute;
   "/dashboard/settings/developer": typeof DashboardSettingsDeveloperRoute;
   "/dashboard/settings/job-search": typeof DashboardSettingsJobSearchRoute;
   "/dashboard/settings/operators": typeof DashboardSettingsOperatorsRoute;
@@ -769,6 +778,7 @@ export interface FileRouteTypes {
     | "/dashboard/settings/ai"
     | "/dashboard/settings/alerts"
     | "/dashboard/settings/api-keys"
+    | "/dashboard/settings/bans"
     | "/dashboard/settings/developer"
     | "/dashboard/settings/job-search"
     | "/dashboard/settings/operators"
@@ -839,6 +849,7 @@ export interface FileRouteTypes {
     | "/dashboard/settings/ai"
     | "/dashboard/settings/alerts"
     | "/dashboard/settings/api-keys"
+    | "/dashboard/settings/bans"
     | "/dashboard/settings/developer"
     | "/dashboard/settings/job-search"
     | "/dashboard/settings/operators"
@@ -916,6 +927,7 @@ export interface FileRouteTypes {
     | "/dashboard/settings/ai"
     | "/dashboard/settings/alerts"
     | "/dashboard/settings/api-keys"
+    | "/dashboard/settings/bans"
     | "/dashboard/settings/developer"
     | "/dashboard/settings/job-search"
     | "/dashboard/settings/operators"
@@ -1340,6 +1352,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof DashboardSettingsApiKeysRouteImport;
       parentRoute: typeof DashboardSettingsRouteRoute;
     };
+    "/dashboard/settings/bans": {
+      id: "/dashboard/settings/bans";
+      path: "/bans";
+      fullPath: "/dashboard/settings/bans";
+      preLoaderRoute: typeof DashboardSettingsBansRouteImport;
+      parentRoute: typeof DashboardSettingsRouteRoute;
+    };
     "/dashboard/settings/developer": {
       id: "/dashboard/settings/developer";
       path: "/developer";
@@ -1609,6 +1628,7 @@ interface DashboardSettingsRouteRouteChildren {
   DashboardSettingsAiRoute: typeof DashboardSettingsAiRoute;
   DashboardSettingsAlertsRoute: typeof DashboardSettingsAlertsRoute;
   DashboardSettingsApiKeysRoute: typeof DashboardSettingsApiKeysRoute;
+  DashboardSettingsBansRoute: typeof DashboardSettingsBansRoute;
   DashboardSettingsDeveloperRoute: typeof DashboardSettingsDeveloperRoute;
   DashboardSettingsJobSearchRoute: typeof DashboardSettingsJobSearchRoute;
   DashboardSettingsOperatorsRoute: typeof DashboardSettingsOperatorsRoute;
@@ -1629,6 +1649,7 @@ const DashboardSettingsRouteRouteChildren: DashboardSettingsRouteRouteChildren =
     DashboardSettingsAiRoute: DashboardSettingsAiRoute,
     DashboardSettingsAlertsRoute: DashboardSettingsAlertsRoute,
     DashboardSettingsApiKeysRoute: DashboardSettingsApiKeysRoute,
+    DashboardSettingsBansRoute: DashboardSettingsBansRoute,
     DashboardSettingsDeveloperRoute: DashboardSettingsDeveloperRoute,
     DashboardSettingsJobSearchRoute: DashboardSettingsJobSearchRoute,
     DashboardSettingsOperatorsRoute: DashboardSettingsOperatorsRoute,

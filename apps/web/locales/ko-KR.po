@@ -903,6 +903,23 @@ msgstr ""
 msgid "{0} at {1} is marked {stage}."
 msgstr ""
 
+#. placeholder {0}: entry.changedByName
+#. placeholder {1}: entry.targetName
+#. placeholder {2}: when(entry.expiresAt)
+#. placeholder {3}: when(entry.changedAt)
+#. placeholder {4}: entry.reason
+#: src/features/settings/bans.tsx
+msgid "{0} banned {1} until {2} on {3}: {4}"
+msgstr ""
+
+#. placeholder {0}: entry.changedByName
+#. placeholder {1}: entry.targetName
+#. placeholder {2}: when(entry.changedAt)
+#. placeholder {3}: entry.reason
+#: src/features/settings/bans.tsx
+msgid "{0} banned {1} until lifted on {2}: {3}"
+msgstr ""
+
 #. placeholder {0}: i18n.number(closed)
 #. placeholder {0}: run.closed
 #. placeholder {0}: source.closedCount
@@ -1046,6 +1063,14 @@ msgstr "{0}은(는) 저장되었지만 아직 이력서가 없습니다"
 #. placeholder {0}: Math.round(bytes / 1024)
 #: src/features/settings/sources.tsx
 msgid "{0} KB"
+msgstr ""
+
+#. placeholder {0}: entry.changedByName
+#. placeholder {1}: entry.targetName
+#. placeholder {2}: when(entry.changedAt)
+#. placeholder {3}: entry.reason
+#: src/features/settings/bans.tsx
+msgid "{0} lifted {1}'s ban on {2}: {3}"
 msgstr ""
 
 #. placeholder {0}: text.split("\n").length
@@ -2502,6 +2527,10 @@ msgstr "연 {value}"
 msgid "{value} an hour"
 msgstr "시간당 {value}"
 
+#: src/features/settings/bans.tsx
+msgid "{value} days"
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "{verb}: {label}"
 msgstr "{verb}: {label}"
@@ -2600,6 +2629,10 @@ msgstr "06/2017 – 2021"
 #: src/features/resume/share/feedback-links.tsx
 msgid "1 comment, done"
 msgstr "댓글 1개, 처리됨"
+
+#: src/features/settings/bans.tsx
+msgid "1 day"
+msgstr ""
 
 #: src/features/discover/filters.tsx
 msgid "1 filter set"
@@ -2706,6 +2739,10 @@ msgstr ""
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "A backup of this letter. Imports back into {appName} as a letter."
 msgstr "이 편지의 백업본입니다. 문자로 {appName}에 다시 가져옵니다."
+
+#: src/features/settings/bans.tsx
+msgid "A banned account can't sign in or use the API, and its public resumes are hidden. Nothing it holds is deleted, so lifting the ban gives it all back, except scheduled jobs, which were cancelled."
+msgstr ""
 
 #: src/features/linkedin/coach-text.ts
 msgid "A banner is optional. A plain one with your field or a line about what you do works."
@@ -5414,6 +5451,19 @@ msgstr "백업 코드가 복사되었습니다"
 msgid "Balanced"
 msgstr "균형 잡힌"
 
+#. placeholder {0}: found.name
+#: src/features/settings/bans.tsx
+msgid "Ban {0} ({length})? They are signed out everywhere at once and can't sign in or use the API. Their public resumes are hidden, emails stop and scheduled jobs are cancelled."
+msgstr ""
+
+#: src/features/settings/bans.tsx
+msgid "Ban account"
+msgstr ""
+
+#: src/features/settings/bans.tsx
+msgid "Ban an account"
+msgstr ""
+
 #: src/features/resume/editor/design/entries-group.tsx
 msgctxt "Entry header accent: a tinted background behind the header"
 msgid "Band"
@@ -5422,6 +5472,24 @@ msgstr "띠"
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "Band accent"
 msgstr "띠 강조"
+
+#: src/features/settings/bans.tsx
+#: src/features/settings/root.tsx
+#: src/routes/dashboard/settings/bans.tsx
+#: src/routes/dashboard/settings/route.tsx
+msgid "Banned accounts"
+msgstr ""
+
+#: src/features/settings/bans.tsx
+msgid "Banned before bans were recorded here."
+msgstr ""
+
+#. placeholder {0}: account.bannedByName ?? "an operator"
+#. placeholder {1}: when(account.bannedAt)
+#. placeholder {2}: account.reason
+#: src/features/settings/bans.tsx
+msgid "Banned by {0} on {1}: {2}"
+msgstr ""
 
 #: src/features/homepage/sheet.tsx
 msgid "Banner"
@@ -6224,6 +6292,7 @@ msgstr ""
 msgid "Changelog"
 msgstr "변경 로그"
 
+#: src/features/settings/bans.tsx
 #: src/features/settings/operators.tsx
 msgid "Changes"
 msgstr ""
@@ -7871,6 +7940,10 @@ msgstr ""
 msgid "Couldn't attach the file. Try again."
 msgstr "파일을 첨부할 수 없습니다. 다시 시도해 보세요."
 
+#: src/features/settings/bans.tsx
+msgid "Couldn't ban this account."
+msgstr ""
+
 #: src/features/workspace/portfolio-page.tsx
 msgid "Couldn't build the portfolio. Try again."
 msgstr ""
@@ -8163,6 +8236,10 @@ msgstr ""
 msgid "Couldn't keep this answer. Try again."
 msgstr "이 답변을 보관할 수 없습니다. 다시 시도하세요."
 
+#: src/features/settings/bans.tsx
+msgid "Couldn't lift this ban."
+msgstr ""
+
 #: src/features/auth/pages/error.tsx
 msgid "Couldn't link that provider account."
 msgstr "해당 제공자 계정을 연결할 수 없습니다."
@@ -8305,6 +8382,7 @@ msgstr "후속 연락을 기록하지 못했습니다. 다시 시도하기 전�
 msgid "Couldn't look for matches. Try again."
 msgstr ""
 
+#: src/features/settings/bans.tsx
 #: src/features/settings/operators.tsx
 msgid "Couldn't look up that account."
 msgstr ""
@@ -10546,6 +10624,10 @@ msgstr ""
 msgid "e.g. Manchester"
 msgstr ""
 
+#: src/features/settings/bans.tsx
+msgid "e.g. posted fake job adverts twice"
+msgstr ""
+
 #: src/features/settings/sources.tsx
 msgid "e.g. re-read the terms page; commercial use now needs a licence"
 msgstr ""
@@ -11440,6 +11522,7 @@ msgstr "근거가 변경되었거나 삭제되었습니다. 재사용하기 전�
 msgid "Evidence from the listing and from public registers. It is not an immigration decision and does not say whether you would qualify."
 msgstr ""
 
+#: src/features/settings/bans.tsx
 #: src/features/settings/operators.tsx
 msgid "Exact email address or username"
 msgstr ""
@@ -11911,6 +11994,7 @@ msgctxt "Template style tag"
 msgid "Finance"
 msgstr "금융"
 
+#: src/features/settings/bans.tsx
 #: src/features/settings/operators.tsx
 msgid "Find"
 msgstr ""
@@ -11929,6 +12013,10 @@ msgstr "직무 찾기"
 
 #: src/features/settings/operators.tsx
 msgid "Find the account by its exact email address or username. It needs a verified email address."
+msgstr ""
+
+#: src/features/settings/bans.tsx
+msgid "Find the account by its exact email address or username. Operators can't be banned, and neither can your own account."
 msgstr ""
 
 #: src/features/career/workspace/fit-local.tsx
@@ -12294,6 +12382,10 @@ msgstr ""
 #: src/features/career/workspace/prepare-review.tsx
 msgid "For example: Why do you want this role?"
 msgstr "예: 이 직무에 지원한 이유는 무엇인가요?"
+
+#: src/features/settings/bans.tsx
+msgid "For how long"
+msgstr ""
 
 #: src/features/resume/share/download-tab.tsx
 msgid "For LibreOffice and other open editors. Simpler layout."
@@ -15346,6 +15438,15 @@ msgstr ""
 msgid "Licensed under <0>MIT</0>"
 msgstr "<0>MIT</0> 라이선스"
 
+#. placeholder {0}: account.name
+#: src/features/settings/bans.tsx
+msgid "Lift {0}'s ban? Why (at least 10 characters)?"
+msgstr ""
+
+#: src/features/settings/bans.tsx
+msgid "Lift ban"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Ligatures can drop letters out of words such as \"workflow\"."
 msgstr "합자(리게이처)는 \"workflow\"와 같은 단어에서 글자를 누락시킬 수 있습니다."
@@ -17391,8 +17492,13 @@ msgstr "아니요"
 msgid "No accent"
 msgstr "강조 없음"
 
+#: src/features/settings/bans.tsx
 #: src/features/settings/operators.tsx
 msgid "No account has exactly that email address or username."
+msgstr ""
+
+#: src/features/settings/bans.tsx
+msgid "No account is banned."
 msgstr ""
 
 #: src/features/ats-checker/checker.tsx
@@ -19268,6 +19374,10 @@ msgstr "테스트를 통과한 연결만 켤 수 있습니다."
 #: src/features/auth/pages/consent.tsx
 msgid "Only allow applications you trust. This one will be able to:"
 msgstr "신뢰하는 애플리케이션만 허용하세요. 이 애플리케이션은 다음을 할 수 있습니다:"
+
+#: src/features/settings/bans.tsx
+msgid "Only an operator account can manage banned accounts."
+msgstr ""
 
 #: src/features/settings/sources.tsx
 msgid "Only an operator account can manage job sources."
@@ -26516,6 +26626,10 @@ msgstr "멈추다"
 msgid "Stop {0} and close its open listings? People keep what they saved or applied to. You can resume it later."
 msgstr ""
 
+#: src/features/settings/root.tsx
+msgid "Stop an account signing in (operators)"
+msgstr ""
+
 #: src/features/settings/sources.tsx
 msgid "Stop and close"
 msgstr ""
@@ -28537,6 +28651,18 @@ msgstr ""
 msgid "This account is already an operator."
 msgstr ""
 
+#: src/features/settings/bans.tsx
+msgid "This account is already banned."
+msgstr ""
+
+#: src/features/settings/bans.tsx
+msgid "This account is an operator. Remove the operator role in Operators first."
+msgstr ""
+
+#: src/features/settings/operators.tsx
+msgid "This account is banned, so it can't be an operator. Lift the ban in Banned accounts first."
+msgstr ""
+
 #: src/features/settings/account/data.tsx
 msgid "This account is too large for one archive. Individual exports omit other account records."
 msgstr "이 계정은 하나의 압축 파일로 내보내기에는 너무 큽니다. 개별 내보내기에는 다른 계정 기록이 포함되지 않습니다."
@@ -29955,8 +30081,17 @@ msgstr ""
 msgid "Until"
 msgstr ""
 
+#. placeholder {0}: when(account.expiresAt)
+#: src/features/settings/bans.tsx
+msgid "Until {0}"
+msgstr ""
+
 #: src/features/teams/team-page.tsx
 msgid "until {until}"
+msgstr ""
+
+#: src/features/settings/bans.tsx
+msgid "Until lifted"
 msgstr ""
 
 #: src/features/career/workspace/debrief.tsx
@@ -31517,6 +31652,10 @@ msgstr "만날 사람"
 
 #: src/features/settings/operators.tsx
 msgid "Why (kept with the change)"
+msgstr ""
+
+#: src/features/settings/bans.tsx
+msgid "Why (seen by operators only)"
 msgstr ""
 
 #: src/features/career/workspace/practise.tsx

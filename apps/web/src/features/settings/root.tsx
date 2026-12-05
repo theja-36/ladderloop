@@ -135,6 +135,15 @@ export function SettingsRoot() {
 							caret
 						/>
 					)}
+					{(session.user as { role?: string | null }).role === "admin" && (
+						<ListRow
+							render={<Link to="/dashboard/settings/bans" viewTransition={pushTransition} />}
+							leading={<SettingsIconTile icon="prohibit" />}
+							title={<Trans>Banned accounts</Trans>}
+							subtitle={<Trans>Stop an account signing in (operators)</Trans>}
+							caret
+						/>
+					)}
 				</List>
 			</nav>
 			<List boxed>
