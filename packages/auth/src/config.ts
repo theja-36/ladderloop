@@ -58,6 +58,29 @@ import { authRateLimitStorage } from "./rate-limit";
 import { getTrustedOrigins } from "./trusted-origins";
 
 /** Better Auth's verification tokens carry `updateTo` when they move the account to a new address. */
+
+/**
+ * Better Auth's admin plugin endpoints (1.7.x). None is used by the app, and set-role would change who is an operator
+ * without the record and checks in Settings, Operators (D-089), so all are switched off.
+ */
+export const ADMIN_PLUGIN_PATHS = [
+	"/admin/ban-user",
+	"/admin/create-user",
+	"/admin/get-user",
+	"/admin/has-permission",
+	"/admin/impersonate-user",
+	"/admin/list-user-sessions",
+	"/admin/list-users",
+	"/admin/remove-user",
+	"/admin/revoke-user-session",
+	"/admin/revoke-user-sessions",
+	"/admin/set-role",
+	"/admin/set-user-password",
+	"/admin/stop-impersonating",
+	"/admin/unban-user",
+	"/admin/update-user",
+];
+
 export function isEmailChangeToken(token: string): boolean {
 	try {
 		const payload = token.split(".")[1];
@@ -881,11 +904,15 @@ const getAuthConfig = () => {
 			},
 		},
 
-		// Unused endpoints: guest deletion skips the app's storage cleanup; the session JWT has no consumer.
-		disabledPaths: ["/delete-anonymous-user", "/token"],
+		// Unused endpoints: guest deletion skips the app's storage cleanup; the session JWT has no consumer. The admin
+		// plugin's endpoints are off too (D-089): roles change only in Settings, Operators, which records each change and
+		// never removes the last operator. The plugin stays for the role and ban fields and the ban check at sign-in.
+		disabledPaths: ["/delete-anonymous-user", "/token", ...ADMIN_PLUGIN_PATHS],
 
 		hooks: {
 			before: createAuthMiddleware(async (ctx) => {
+				// A later version of the admin plugin may add endpoints the list above doesn't name: refuse them too.
+				if (ctx.path.startsWith("/admin/")) throw new APIError("NOT_FOUND");
 				if (ctx.path === "/oauth2/authorize") {
 					// Read the request the way the provider does: a direct POST carries it in the form body, while
 					// continue and consent re-enter this endpoint with the signed query.

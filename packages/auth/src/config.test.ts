@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import { env } from "@reactive-resume/env/server";
-import { auth, isEmailChangeToken } from "./config";
+import { ADMIN_PLUGIN_PATHS, auth, isEmailChangeToken } from "./config";
 
 describe("social provider signup policy", () => {
 	it.each(["google", "github", "linkedin"] as const)(
@@ -81,6 +81,41 @@ it.each([
 ])("does not serve %s %s", async (method, path) => {
 	const response = await auth.handler(new Request(`${env.APP_URL}/api/auth${path}`, { method }));
 	expect(response.status).toBe(404);
+});
+
+it.each(ADMIN_PLUGIN_PATHS.flatMap((path) => [["GET", path] as const, ["POST", path] as const]))(
+	"does not serve the admin plugin's %s %s (roles change only in Settings, Operators)",
+	async (method, path) => {
+		const response = await auth.handler(
+			new Request(`${env.APP_URL}/api/auth${path}`, {
+				method,
+				...(method === "POST"
+					? {
+							body: JSON.stringify({ userId: "someone", role: "admin" }),
+							headers: { "content-type": "application/json" },
+						}
+					: {}),
+			}),
+		);
+		expect(response.status).toBe(404);
+	},
+);
+
+it("refuses an admin path the list doesn't name, as a later library version might add", async () => {
+	const response = await auth.handler(
+		new Request(`${env.APP_URL}/api/auth/admin/some-new-endpoint`, {
+			method: "POST",
+			body: "{}",
+			headers: { "content-type": "application/json" },
+		}),
+	);
+	expect(response.status).toBe(404);
+});
+
+it("keeps the admin endpoints out of the published authentication contract", async () => {
+	const response = await auth.handler(new Request(`${env.APP_URL}/api/auth/open-api/generate-schema`));
+	const spec = (await response.json()) as { paths: Record<string, unknown> };
+	expect(Object.keys(spec.paths).filter((path) => path.startsWith("/admin/"))).toEqual([]);
 });
 
 it("publishes the configured native authentication HTTP contract", async () => {
