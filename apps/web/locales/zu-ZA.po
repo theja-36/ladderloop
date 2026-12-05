@@ -1071,6 +1071,14 @@ msgstr ""
 msgid "{0} listings stored"
 msgstr ""
 
+#. placeholder {0}: entry.changedByName
+#. placeholder {1}: entry.targetName
+#. placeholder {2}: new Date(entry.changedAt).toLocaleString()
+#. placeholder {3}: entry.reason
+#: src/features/settings/operators.tsx
+msgid "{0} made {1} an operator on {2}: {3}"
+msgstr ""
+
 #. placeholder {0}: coverage.sampleTotal
 #: src/features/discover/coverage-sheet.tsx
 msgid "{0} made-up listings are switched on so you can review the product. They're always labelled and never mixed up with live ones."
@@ -1254,6 +1262,14 @@ msgstr ""
 #. placeholder {0}: document.posting.company
 #: src/features/assistant/conversation.tsx
 msgid "{0} posting"
+msgstr ""
+
+#. placeholder {0}: entry.changedByName
+#. placeholder {1}: entry.targetName
+#. placeholder {2}: new Date(entry.changedAt).toLocaleString()
+#. placeholder {3}: entry.reason
+#: src/features/settings/operators.tsx
+msgid "{0} removed {1} as an operator on {2}: {3}"
 msgstr ""
 
 #. placeholder {0}: isolate(notice.company)
@@ -3520,6 +3536,10 @@ msgstr ""
 
 #: src/features/career/career-page.tsx
 msgid "Add an offer"
+msgstr ""
+
+#: src/features/settings/operators.tsx
+msgid "Add an operator"
 msgstr ""
 
 #: src/features/ai/set-up-ai.tsx
@@ -6202,6 +6222,10 @@ msgstr ""
 msgid "Changelog"
 msgstr ""
 
+#: src/features/settings/operators.tsx
+msgid "Changes"
+msgstr ""
+
 #. placeholder {0}: versionLabel(base)
 #: src/features/career/offers.tsx
 msgid "Changes since {0}"
@@ -8279,6 +8303,10 @@ msgstr "Couldn't log the follow-up. Check the timeline before trying again."
 msgid "Couldn't look for matches. Try again."
 msgstr ""
 
+#: src/features/settings/operators.tsx
+msgid "Couldn't look up that account."
+msgstr ""
+
 #: src/features/assistant/accept-on-copy.ts
 msgid "Couldn't make a copy to work on."
 msgstr ""
@@ -8289,6 +8317,10 @@ msgstr ""
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "Couldn't make the link. Try again."
+msgstr ""
+
+#: src/features/settings/operators.tsx
+msgid "Couldn't make this account an operator."
 msgstr ""
 
 #: src/features/settings/ai/providers.tsx
@@ -8464,6 +8496,10 @@ msgstr ""
 
 #: src/features/settings/sources.tsx
 msgid "Couldn't remove this board."
+msgstr ""
+
+#: src/features/settings/operators.tsx
+msgid "Couldn't remove this operator."
 msgstr ""
 
 #: src/features/settings/registers.tsx
@@ -10512,6 +10548,10 @@ msgstr ""
 msgid "e.g. re-read the terms page; commercial use now needs a licence"
 msgstr ""
 
+#: src/features/settings/operators.tsx
+msgid "e.g. runs the UK job sources from January"
+msgstr ""
+
 #: src/features/discover/filters.tsx
 msgid "e.g. SQL"
 msgstr ""
@@ -11398,6 +11438,10 @@ msgstr ""
 msgid "Evidence from the listing and from public registers. It is not an immigration decision and does not say whether you would qualify."
 msgstr ""
 
+#: src/features/settings/operators.tsx
+msgid "Exact email address or username"
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "Exactly the minimum"
 msgstr ""
@@ -11865,6 +11909,10 @@ msgctxt "Template style tag"
 msgid "Finance"
 msgstr ""
 
+#: src/features/settings/operators.tsx
+msgid "Find"
+msgstr ""
+
 #: src/features/guide/copy.ts
 msgid "Find one in Discover, or paste a link to one you found elsewhere."
 msgstr ""
@@ -11875,6 +11923,10 @@ msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Find roles"
+msgstr ""
+
+#: src/features/settings/operators.tsx
+msgid "Find the account by its exact email address or username. It needs a verified email address."
 msgstr ""
 
 #: src/features/career/workspace/fit-local.tsx
@@ -16015,6 +16067,11 @@ msgstr ""
 msgid "Main"
 msgstr ""
 
+#. placeholder {0}: found.name
+#: src/features/settings/operators.tsx
+msgid "Make {0} an operator? They will be able to approve job sources, manage boards, import sponsor registers and change operators."
+msgstr ""
+
 #: src/features/teams/team-page.tsx
 msgid "Make {name} the owner?"
 msgstr ""
@@ -16058,6 +16115,10 @@ msgstr ""
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "Make link"
+msgstr ""
+
+#: src/features/settings/operators.tsx
+msgid "Make operator"
 msgstr ""
 
 #: src/features/resume/share/share-panel.tsx
@@ -17327,6 +17388,10 @@ msgstr ""
 msgid "No accent"
 msgstr ""
 
+#: src/features/settings/operators.tsx
+msgid "No account has exactly that email address or username."
+msgstr ""
+
 #: src/features/ats-checker/checker.tsx
 msgid "No account yet? You create one first, and the file waits."
 msgstr ""
@@ -18036,6 +18101,10 @@ msgstr ""
 
 #: src/features/settings/preferences.tsx
 msgid "No timezone matches."
+msgstr ""
+
+#: src/features/settings/operators.tsx
+msgid "No two-step sign-in"
 msgstr ""
 
 #: src/routes/builder/letter/-components/letter-assist.tsx
@@ -19201,6 +19270,10 @@ msgstr ""
 msgid "Only an operator account can manage job sources."
 msgstr ""
 
+#: src/features/settings/operators.tsx
+msgid "Only an operator account can manage operators."
+msgstr ""
+
 #: src/features/settings/registers.tsx
 msgid "Only an operator account can manage sponsor registers."
 msgstr ""
@@ -19650,6 +19723,17 @@ msgstr ""
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Operations"
+msgstr ""
+
+#: src/features/settings/operators.tsx
+#: src/features/settings/root.tsx
+#: src/routes/dashboard/settings/operators.tsx
+#: src/routes/dashboard/settings/route.tsx
+msgid "Operators"
+msgstr ""
+
+#: src/features/settings/operators.tsx
+msgid "Operators approve job sources, manage boards, import sponsor registers and change who is an operator. Give the role only to people who run the service, and ask them to turn on two-step sign-in."
 msgstr ""
 
 #: src/features/career/knowledge/stories.tsx
@@ -22436,6 +22520,7 @@ msgstr ""
 #: src/features/resume/share/custom-domain-field.tsx
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/assistant-access.tsx
+#: src/features/settings/operators.tsx
 #: src/features/settings/registers.tsx
 #: src/features/settings/sources.tsx
 #: src/features/teams/team-page.tsx
@@ -22497,6 +22582,10 @@ msgstr ""
 
 #: src/features/teams/team-page.tsx
 msgid "Remove {name}?"
+msgstr ""
+
+#: src/features/settings/operators.tsx
+msgid "Remove {name}'s operator role? Why (at least 10 characters)?"
 msgstr ""
 
 #: src/features/teams/team-page.tsx
@@ -22609,6 +22698,10 @@ msgstr ""
 
 #: src/features/career/workspace/answer-library.tsx
 msgid "Remove unavailable story reference"
+msgstr ""
+
+#: src/features/settings/operators.tsx
+msgid "Remove your own operator role? You will lose access to these screens. Why (at least 10 characters)?"
 msgstr ""
 
 #: src/features/workspace/queue-page.tsx
@@ -27747,6 +27840,10 @@ msgstr ""
 msgid "The last 50 reads of each board are kept. Reasons are short codes, never the source's own text."
 msgstr ""
 
+#: src/features/settings/operators.tsx
+msgid "The last operator can't be removed. Add another operator first."
+msgstr ""
+
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "The letter as it is"
 msgstr ""
@@ -28427,6 +28524,14 @@ msgstr ""
 
 #: src/features/assistant/conversation.tsx
 msgid "Thinking…"
+msgstr ""
+
+#: src/features/settings/operators.tsx
+msgid "This account hasn't verified its email address, so it can't be an operator yet."
+msgstr ""
+
+#: src/features/settings/operators.tsx
+msgid "This account is already an operator."
 msgstr ""
 
 #: src/features/settings/account/data.tsx
@@ -31382,6 +31487,10 @@ msgstr ""
 msgid "Who can find your web page, reach you from it and take a copy."
 msgstr ""
 
+#: src/features/settings/root.tsx
+msgid "Who can run the service (operators)"
+msgstr ""
+
 #: src/features/homepage/faq.tsx
 msgid "Who can see my resume?"
 msgstr ""
@@ -31401,6 +31510,10 @@ msgstr ""
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/career/workspace/prepare.tsx
 msgid "Who you'll meet"
+msgstr ""
+
+#: src/features/settings/operators.tsx
+msgid "Why (kept with the change)"
 msgstr ""
 
 #: src/features/career/workspace/practise.tsx
@@ -31892,6 +32005,7 @@ msgstr ""
 
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach.tsx
+#: src/features/settings/operators.tsx
 msgid "You"
 msgstr ""
 

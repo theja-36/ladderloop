@@ -177277,6 +177277,502 @@
 				]
 			}
 		},
+		"/operators": {
+			"get": {
+				"operationId": "listOperators",
+				"summary": "Who is an operator, and recent changes (operators only)",
+				"tags": [
+					"Operators"
+				],
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"operators": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"id": {
+														"type": "string"
+													},
+													"name": {
+														"type": "string"
+													},
+													"username": {
+														"type": "string"
+													},
+													"email": {
+														"type": "string"
+													},
+													"twoFactorEnabled": {
+														"type": "boolean"
+													},
+													"you": {
+														"type": "boolean"
+													}
+												},
+												"required": [
+													"id",
+													"name",
+													"username",
+													"email",
+													"twoFactorEnabled",
+													"you"
+												],
+												"additionalProperties": false
+											}
+										},
+										"history": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"id": {
+														"type": "string"
+													},
+													"action": {
+														"enum": [
+															"grant",
+															"revoke"
+														],
+														"type": "string"
+													},
+													"targetName": {
+														"type": "string"
+													},
+													"changedByName": {
+														"type": "string"
+													},
+													"reason": {
+														"type": "string"
+													},
+													"changedAt": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"id",
+													"action",
+													"targetName",
+													"changedByName",
+													"reason",
+													"changedAt"
+												],
+												"additionalProperties": false
+											}
+										}
+									},
+									"required": [
+										"operators",
+										"history"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl \"http://localhost:3000/api/openapi/operators\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			},
+			"post": {
+				"operationId": "grantOperator",
+				"summary": "Make an account an operator (operators only)",
+				"description": "Only a verified, unbanned account. The reason is recorded with the change.",
+				"tags": [
+					"Operators"
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"userId": {
+										"type": "string",
+										"minLength": 1,
+										"maxLength": 64
+									},
+									"reason": {
+										"type": "string",
+										"minLength": 10,
+										"maxLength": 400
+									}
+								},
+								"required": [
+									"userId",
+									"reason"
+								],
+								"additionalProperties": false
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"ok": {
+											"const": true
+										}
+									},
+									"required": [
+										"ok"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"http://localhost:3000/api/openapi/operators\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"userId\": \"<string>\",\n  \"reason\": \"<string>\"\n}'"
+					}
+				]
+			}
+		},
+		"/operators/find": {
+			"post": {
+				"operationId": "findOperatorCandidate",
+				"summary": "Find one account by its exact email or username (operators only)",
+				"description": "Exact matches only; nothing is listed or searched by part of a name. The email is shown masked.",
+				"tags": [
+					"Operators"
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"query": {
+										"type": "string",
+										"minLength": 2,
+										"maxLength": 200
+									}
+								},
+								"required": [
+									"query"
+								],
+								"additionalProperties": false
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"anyOf": [
+										{
+											"type": "object",
+											"properties": {
+												"id": {
+													"type": "string"
+												},
+												"name": {
+													"type": "string"
+												},
+												"username": {
+													"type": "string"
+												},
+												"emailMasked": {
+													"type": "string"
+												},
+												"emailVerified": {
+													"type": "boolean"
+												},
+												"isOperator": {
+													"type": "boolean"
+												}
+											},
+											"required": [
+												"id",
+												"name",
+												"username",
+												"emailMasked",
+												"emailVerified",
+												"isOperator"
+											],
+											"additionalProperties": false
+										},
+										{
+											"type": "null"
+										}
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"http://localhost:3000/api/openapi/operators/find\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"query\": \"<string>\"\n}'"
+					}
+				]
+			}
+		},
+		"/operators/{userId}": {
+			"delete": {
+				"operationId": "revokeOperator",
+				"summary": "Remove an account's operator role (operators only)",
+				"description": "Refused for the last operator. The reason is recorded with the change.",
+				"tags": [
+					"Operators"
+				],
+				"parameters": [
+					{
+						"name": "userId",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 64
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"reason": {
+										"type": "string",
+										"minLength": 10,
+										"maxLength": 400
+									}
+								},
+								"required": [
+									"reason"
+								],
+								"additionalProperties": false
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"ok": {
+											"const": true
+										}
+									},
+									"required": [
+										"ok"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request DELETE \"http://localhost:3000/api/openapi/operators/<userId>\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"reason\": \"<string>\"\n}'"
+					}
+				]
+			}
+		},
 		"/statistics": {
 			"get": {
 				"operationId": "getStatisticsTotals",
